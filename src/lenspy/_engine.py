@@ -14,8 +14,9 @@ generic read fallback uses a private exception to request early termination.
 
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
 from collections.abc import Callable
-from typing import Any, Literal, cast
+from typing import Any, Literal, Protocol, cast
 
 from .results import Hit, Miss, Segment
 
@@ -29,6 +30,20 @@ type Put = Callable[[Any, Any], Any]
 
 
 ABSENT = object()
+
+
+class Applicative[V](Protocol):
+    """The common value algebra at the erased walk boundary.
+
+    V may be a direct value, a checked value, or a deferred instruction.
+    This is a static contract; no runtime protocol checks are needed.
+    """
+
+    def pure(self, value: Any) -> V: ...
+
+    def map(self, fn: Action, value: V) -> V: ...
+
+    def lift2(self, fn: Put, left: V, right: V) -> V: ...
 
 
 class _IdentityApp:
@@ -129,7 +144,7 @@ def _finish_reversed(chain: Any) -> list[Any]:
     return result
 
 
-def traverse_list(app: Any, effect: Action, source: Any) -> Any:
+def traverse_list(app: Applicative[Any], effect: Action, source: Any) -> Any:
     """A linear, immutable-accumulator Applicative traversal of a plain list.
 
     This is the default meaning of ``each_list``. Immutable cons cells avoid
@@ -139,13 +154,103 @@ def traverse_list(app: Any, effect: Action, source: Any) -> Any:
     values = plain_list(source)
     if not values:
         return app.pure(values)
+    combine = app.lift2
     accumulated = app.pure(None)
     for value in values:
-        accumulated = app.lift2(_prepend_reversed, accumulated, effect(value))
+        accumulated = combine(_prepend_reversed, accumulated, effect(value))
     return app.map(_finish_reversed, accumulated)
 
 
-class FunctionP:
+class ProfunctorP[P](ABC):
+    """Source-free algebra of programs, with reference derived operations.
+
+    P is the representation chosen by a runner (ordinary function, async
+    function, visitor, or checked program). Only preparation uses this
+    dictionary. In particular, an async program is not a synchronous update.
+    Public custom recipes deliberately retain their erased signature.
+    """
+
+    __slots__ = ()
+
+    @abstractmethod
+    def dimap(self, before: Action, after: Action, body: P) -> P: ...
+
+    @abstractmethod
+    def first(self, body: P) -> P: ...
+
+    @abstractmethod
+    def right(self, body: P) -> P: ...
+
+    @abstractmethod
+    def wander(self, walk: Walk, body: P) -> P: ...
+
+    def lens(
+        self,
+        get: Action,
+        put: Put,
+        body: P,
+        *,
+        segment: Segment | None = None,
+        lookup: Action | None = None,
+    ) -> P:
+        return self.dimap(
+            lambda source: (get(source), source),
+            lambda pair: put(pair[1], pair[0]),
+            self.first(body),
+        )
+
+    def prism(
+        self,
+        match: Action,
+        build: Action,
+        body: P,
+        *,
+        segment: Segment | None = None,
+    ) -> P:
+        return self.dimap(
+            match,
+            lambda result: (
+                cast("Miss[object]", result).value
+                if isinstance(result, Miss)
+                else build(result.value)
+            ),
+            self.right(body),
+        )
+
+    def affine(
+        self, match: Action, put: Put, body: P, *, segment: Segment | None = None
+    ) -> P:
+        def split(source: Any) -> Any:
+            result = match(source)
+            if isinstance(result, Miss):
+                return cast("Miss[object]", result)
+            if isinstance(result, Hit):
+                return Hit((cast("Hit[object]", result).value, source))
+            raise TypeError("a matcher must return Hit(focus) or Miss(target)")
+
+        def rebuild(result: Any) -> Any:
+            if isinstance(result, Miss):
+                return cast("Miss[object]", result).value
+            value, source = result.value
+            return put(source, value)
+
+        return self.dimap(split, rebuild, self.right(self.first(body)))
+
+    def item(self, key: Any, body: P) -> P:
+        return self.lens(
+            lambda source: plain_dict(source)[key],
+            lambda source, value: put_item(source, key, value),
+            body,
+        )
+
+    def each_list(self, body: P) -> P:
+        return self.wander(traverse_list, body)
+
+    def __repr__(self) -> str:
+        return f"{type(self).__name__}()"
+
+
+class FunctionP(ProfunctorP[Action]):
     """Reference update interpretation using ordinary Python functions."""
 
     __slots__ = ()
@@ -177,71 +282,6 @@ class FunctionP:
             return walk(_IDENTITY, body, source)
 
         return run
-
-    def lens(
-        self,
-        get: Action,
-        put: Put,
-        body: Action,
-        *,
-        segment: Segment | None = None,
-        lookup: Action | None = None,
-    ) -> Action:
-        return self.dimap(
-            lambda source: (get(source), source),
-            lambda pair: put(pair[1], pair[0]),
-            self.first(body),
-        )
-
-    def prism(
-        self,
-        match: Action,
-        build: Action,
-        body: Action,
-        *,
-        segment: Segment | None = None,
-    ) -> Action:
-        return self.dimap(
-            match,
-            lambda result: (
-                cast("Miss[object]", result).value
-                if isinstance(result, Miss)
-                else build(result.value)
-            ),
-            self.right(body),
-        )
-
-    def affine(
-        self, match: Action, put: Put, body: Action, *, segment: Segment | None = None
-    ) -> Action:
-        def split(source: Any) -> Any:
-            result = match(source)
-            if isinstance(result, Miss):
-                return cast("Miss[object]", result)
-            if isinstance(result, Hit):
-                return Hit((cast("Hit[object]", result).value, source))
-            raise TypeError("a matcher must return Hit(focus) or Miss(target)")
-
-        def rebuild(result: Any) -> Any:
-            if isinstance(result, Miss):
-                return cast("Miss[object]", result).value
-            value, source = result.value
-            return put(source, value)
-
-        return self.dimap(split, rebuild, self.right(self.first(body)))
-
-    def item(self, key: Any, body: Action) -> Action:
-        return self.lens(
-            lambda source: plain_dict(source)[key],
-            lambda source, value: put_item(source, key, value),
-            body,
-        )
-
-    def each_list(self, body: Action) -> Action:
-        return self.wander(traverse_list, body)
-
-    def __repr__(self) -> str:
-        return f"{type(self).__name__}()"
 
 
 class FastP(FunctionP):
@@ -314,7 +354,7 @@ class FastP(FunctionP):
         return run
 
 
-class VisitP:
+class VisitP(ProfunctorP[Visit]):
     """Read-only interpretation with linear collection and early termination.
 
     A program returns ``False`` when its visitor requested a stop. No
@@ -419,6 +459,16 @@ class VisitP:
         return "VisitP()"
 
 
+def prepare_program[P](
+    recipe: Recipe, algebra: ProfunctorP[P], body: P, *, kind: str = "program"
+) -> P:
+    """Interpret once, then keep only the residual callable for execution."""
+    program = recipe(algebra, body)
+    if not callable(program):
+        raise TypeError(f"an optic recipe must produce a callable {kind}")
+    return cast(P, program)
+
+
 def prepare_update(
     recipe: Recipe,
     action: Action,
@@ -431,10 +481,7 @@ def prepare_update(
         interpreter = FunctionP()
     else:
         raise ValueError(f"unknown update backend: {backend!r}")
-    program = recipe(interpreter, action)
-    if not callable(program):
-        raise TypeError("an optic recipe must produce a callable program")
-    return cast(Action, program)
+    return prepare_program(recipe, interpreter, action)
 
 
 def prepare_visit(recipe: Recipe) -> Visit:
@@ -443,10 +490,7 @@ def prepare_visit(recipe: Recipe) -> Visit:
     def focus(value: Any, visitor: Visitor) -> bool:
         return visitor(value)
 
-    program = recipe(VisitP(), focus)
-    if not callable(program):
-        raise TypeError("an optic recipe must produce a callable visitor program")
-    return cast(Visit, program)
+    return prepare_program(recipe, VisitP(), focus, kind="visitor program")
 
 
 def collect(visit: Visit, source: Any) -> list[Any]:

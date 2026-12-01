@@ -15,29 +15,25 @@ from __future__ import annotations
 
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
-from typing import Any, Literal, Protocol, cast
+from typing import Any, Literal, cast
 
 from ._engine import (
     Action,
+    Applicative,
     Backend,
-    FunctionP,
+    ProfunctorP,
     Put,
     Recipe,
     Walk,
     _IDENTITY,  # pyright: ignore[reportPrivateUsage]
     plain_dict,
     plain_list,
+    prepare_program,
 )
 from .results import Hit, Miss, Segment
 
 type AsyncAction = Callable[[Any], Awaitable[Any]]
 type _Instruction = tuple[Literal["pure", "effect", "map", "lift2"], Any, Any, Any]
-
-
-class _Rebuild(Protocol):
-    def map(self, fn: Action, value: Any) -> Any: ...
-
-    def lift2(self, fn: Put, left: Any, right: Any) -> Any: ...
 
 
 @dataclass(frozen=True, slots=True, repr=False, eq=False)
@@ -79,7 +75,7 @@ class _AsyncApp:
     def lift2(self, fn: Put, left: _Deferred, right: _Deferred) -> _Deferred:
         return self._add(("lift2", fn, self._index(left), self._index(right)))
 
-    async def run(self, output: _Deferred, rebuild: _Rebuild = _IDENTITY) -> Any:
+    async def run(self, output: _Deferred, rebuild: Applicative[Any] = _IDENTITY) -> Any:
         index = self._index(output)
         map_value, lift2_values = rebuild.map, rebuild.lift2
         values: list[Any] = []
@@ -98,7 +94,7 @@ class _AsyncApp:
         return f"SequentialAsyncApplicative(steps={len(self._steps)})"
 
 
-class AsyncFunctionP(FunctionP):
+class AsyncFunctionP(ProfunctorP[AsyncAction]):
     """Reference update interpretation in sequential async functions."""
 
     __slots__ = ()
@@ -230,7 +226,4 @@ def prepare_async(
         interpreter = AsyncFunctionP()
     else:
         raise ValueError(f"unknown update backend: {backend!r}")
-    program = recipe(interpreter, action)
-    if not callable(program):
-        raise TypeError("an optic recipe must produce a callable program")
-    return cast(AsyncAction, program)
+    return prepare_program(recipe, interpreter, action)

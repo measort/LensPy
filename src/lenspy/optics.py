@@ -715,7 +715,9 @@ def at_index[A](index: int, value_type: type[A], /) -> Lens[list[A], A]:
         return cast(A, _engine.plain_list(source, "at_index")[index])
 
     def put(source: list[A], value: A) -> list[A]:
-        return replace_indices(source, {index: value})
+        candidate = _engine.plain_list(source, "at_index").copy()
+        candidate[index] = value
+        return cast(list[A], candidate)
 
     slot = Slot(
         Segment("index", index),

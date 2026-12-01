@@ -39,6 +39,8 @@ Result 对应左偏的失败选择。第一个 issue 确定后，解释器立即
 
 `Path` 是从外到内的 `tuple[Segment, ...]`。常见段为 `key`、`index`、`field` 和命名的 `optic`。通用 `wander` 使用从零开始的 `visit` 序号。Pydantic 继续同步验证重建后的候选并保留原生错误码。
 
+a6 在准备时选择 Result / Validated 的效果策略；已知列表下标仅在拒绝时构造 `Segment`，静态地址后缀复用。外部 `Path` 表示、业务错误相对路径前缀和失败依赖的重建规则不变。两个 runner 独立执行同步调用或 await，而不是在每个 callback 上动态探测效果。[a6 设计与实测](effect-interpreters-a6.md)
+
 每次调用在调用方的任务里顺序等待一个焦点。取消通过当前 await 传递，callback 的 `async with` 和 `finally` 按 Python 语义清理。调用方管理 callback 自行创建的任务与外部副作用。
 
 ## 输入借用和并发

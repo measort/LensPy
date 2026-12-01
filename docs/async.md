@@ -62,6 +62,8 @@ for value in source:
 
 `backend="reference"` 以基本 `dimap / first / right / wander` 组合保留参考解释。源对象与 callback 的公共合同相同，准备及执行机制可不同。
 
+a6 将普通、异步、visitor 与 checked 的准备合同表达为同一个参数化 Profunctor 代数；已准备的同步和异步程序继续分别执行，不对每个焦点引入通用 coroutine/awaitable 适配。[设计与测量](effect-interpreters-a6.md)
+
 既有 `wander` 接收的是同步 Applicative walk，它不能在自己的调用栈中直接挂起。因此 generic 回退分为两个执行步骤：先用 `pure / map / lift2 / effect` 记录有限的指令，再按 Python walk 的构造顺序迭代求值。callback 只有在解释器到达对应 effect 时才执行。复用同一个指令值会复用已完成结果；左结合 walk 不会形成递归 await 链。
 
 此指令表是一次数据执行的局部状态，不会进入 optic 的全局描述，也不会保留到下一次调用。它需要与指令数成正比的临时空间。内置列表快路径不建立指令表。标准同步执行器及其普通更新不承担这项开销。

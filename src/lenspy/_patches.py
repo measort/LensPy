@@ -151,7 +151,7 @@ def _commit(node: _Node, values: list[Any], state: Run) -> Any:
             changes[key] = candidate
     if failed:
         return FAILED
-    return state.call(node.path, rebuild, values[node.index], changes)
+    return state.call2(node.path, rebuild, values[node.index], changes)
 
 
 def patch[S](
@@ -174,16 +174,17 @@ def patch[S](
 
     def run(source: S) -> Validated[S]:
         state = Run(accumulate=True)
+        call = state.call1
         values: list[Any] = [source]
         for parent_index, slot, path in reads:
-            value = state.call(path, slot.lookup, values[parent_index])
+            value = call(path, slot.lookup, values[parent_index])
             if value is ABSENT:
                 return Invalid((MissingStructure(path),))
             if value is FAILED:
                 return Invalid(tuple(state.issues))
             values.append(value)
         for node, apply in writes:
-            value = state.call(node.path, apply, values[node.index])
+            value = call(node.path, apply, values[node.index])
             if value is FAILED:
                 return Invalid(tuple(state.issues))
             values[node.index] = value
@@ -193,7 +194,7 @@ def patch[S](
             return Invalid(tuple(state.issues))
         if validate is None:
             return Valid(cast(S, candidate))
-        outcome = state.call((), validate, candidate)
+        outcome = call((), validate, candidate)
         if outcome is FAILED:
             return Invalid(tuple(state.issues))
         if not isinstance(outcome, (Valid, Invalid)):

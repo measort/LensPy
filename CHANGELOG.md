@@ -1,5 +1,14 @@
 # 变更记录
 
+## 0.1.0a6
+
+- 普通、visitor、checked 与 async 解释在准备阶段共享参数化 Profunctor / Applicative 代数；同步和异步继续使用独立直达 runner，不引入动态 awaitable 分派或全局 AST。
+- Result / Validated 的成功类型与拒绝策略提前绑定。checked 列表下标延迟到拒绝时转换为 `Segment`，静态路径后缀复用；错误组共用一次路径转换，内置 issue 直接复制字段并保留扩展 issue 的重建合同。
+- 已知 arity 的 checked 及 Patch 调用避免可变参数打包；单 `at_index` 更新直接复制一次列表。Patch 的原焦点读取、一次父级重建与校验顺序不变。
+- 增加跨 runner 差分、代数定律、路径与同步隔离回归及类型合同；对精确 a4/a5/a6 源码、手写实现和共享 generator 内核测量准备与重复执行成本。
+
+[a6 发布说明](docs/release-0.1.0a6.md) · [设计与实测](docs/effect-interpreters-a6.md) · [原始基准](verification/a6/benchmark.json)
+
 ## 0.1.0a5
 
 - 增加 `modify_result_async` 和 `modify_validated_async`。前者在首个带路径的 issue 处停止，后者按访问顺序累积独立验证错误。两者都返回可复用的 `AsyncUpdate`，绑定对象也提供对应便利方法。

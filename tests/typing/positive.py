@@ -260,6 +260,24 @@ pending.close()
 async_callable: Callable[[list[int]], Awaitable[list[str]]] = async_texts
 
 
+def get_payload(source: tuple[list[int], str]) -> list[int]:
+    return source[0]
+
+
+def put_payload(source: tuple[list[int], str], value: list[str]) -> tuple[list[str], str]:
+    return value, source[1]
+
+
+payload = lens(get_payload, put_payload, name="payload") >> converted
+assert_type(payload, PTraversal[tuple[list[int], str], tuple[list[str], str], int, str])
+assert_type(payload.modify(str), Update[tuple[list[int], str], tuple[list[str], str]])
+assert_type(payload.modify_result(checked_string), CheckedUpdate[tuple[list[int], str], Result[tuple[list[str], str]]])
+assert_type(payload.modify_validated(lambda value: Valid(str(value))), CheckedUpdate[tuple[list[int], str], Validated[tuple[list[str], str]]])
+assert_type(payload.modify_async(stringify_async), AsyncUpdate[tuple[list[int], str], tuple[list[str], str]])
+assert_type(payload.modify_result_async(check_string_async), AsyncUpdate[tuple[list[int], str], Result[tuple[list[str], str]]])
+assert_type(payload.modify_validated_async(validate_string_future), AsyncUpdate[tuple[list[int], str], Validated[tuple[list[str], str]]])
+
+
 async def async_contracts() -> None:
     assert_type(await async_age(person), Person)
     assert_type(await async_texts([1, 2]), list[str])
@@ -280,3 +298,5 @@ async def async_contracts() -> None:
     assert_type(await async_validated([1, 2]), Validated[list[str]])
     checked_task = asyncio.create_task(async_validated([1, 2]))
     assert_type(checked_task, asyncio.Task[Validated[list[str]]])
+    assert_type(await payload.bind(([1, 2], "keep")).modify_result_async(check_string_async), Result[tuple[list[str], str]])
+    assert_type(await payload.bind(([1, 2], "keep")).modify_validated_async(validate_string_future), Validated[tuple[list[str], str]])
