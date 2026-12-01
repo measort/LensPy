@@ -1,6 +1,6 @@
 # LensPy
 
-LensPy 是一个以分阶段 Profunctor 解释为核心的 Python optics 框架，提供同步访问、不可变更新、顺序异步更新、带路径的短路与累积校验、批量修改，以及可选的 Pydantic v2 接入。`0.1.0a4` 增加可复用的 `AsyncUpdate`，并补齐对象表示与自动验证。核心包只依赖 Python 标准库，要求 Python 3.12 或更高版本。
+LensPy 是一个以分阶段 Profunctor 解释为核心的 Python optics 框架，提供同步访问、不可变更新、带路径的同步和顺序异步校验、批量修改，以及可选的 Pydantic v2 接入。`0.1.0a5` 增加异步 Result 短路和 Validated 累积。核心包只依赖 Python 标准库，要求 Python 3.12 或更高版本。
 
 Optic 描述访问与重建；生成 `Read` / `Update` 操作时完成解释。重复处理数据时运行已准备好的 callable。默认 `fast` 后端为常见字段与列表遍历使用直接闭包，`reference` 后端保留基本组合语义，供扩展和差分验证使用。
 
@@ -23,13 +23,13 @@ python -m pip install -e ".[dev,pydantic]"
 python tests/check_typing.py --pyright
 ```
 
-类型门槛使用 mypy 2.4.1 和 Pyright 1.1.414，检查全部包实现、正向 `assert_type` 样例和应当被拒绝的调用。只运行 mypy 时可省略 `--pyright`；已有 Node 安装也可使用 `--pyright-cli /path/to/pyright/index.js`。运行 Pydantic 行为测试和适配器类型检查需要安装 `pydantic` extra。[a4 验证记录](verification/a4/)
+类型门槛使用 mypy 2.4.1 和 Pyright 1.1.414，检查全部包实现、正向 `assert_type` 样例和应当被拒绝的调用。只运行 mypy 时可省略 `--pyright`。已有 Node 安装也可使用 `--pyright-cli /path/to/pyright/index.js`。运行 Pydantic 行为测试和适配器类型检查需要安装 `pydantic` extra。
 
 分发验证可以复用同一套命令：
 
 ```bash
 python -m build
-python tests/check_wheel.py dist/lenspy-0.1.0a4-py3-none-any.whl
+python tests/check_wheel.py dist/lenspy-0.1.0a5-py3-none-any.whl
 ```
 
 第二条命令在新的纯核心环境中安装 wheel，从源码目录之外运行测试，并核对实际导入位置、包文件、版本及 `py.typed`。两种验证脚本都支持 `--report-dir`，供 CI 保存本次结果。
@@ -128,6 +128,10 @@ print(update)
 焦点按遍历顺序逐个等待。异常或取消会停止后续 callback，当前 callback 自己管理的 `async with` 会沿普通取消路径清理。同步 `.then(fn)` 在更新完成后计算下一步，`.then_async(fn)` 等待下一步。`modify_async` 返回普通更新结果，`modify_result` / `modify_validated` / `patch` 继续使用各自的同步合同。
 
 默认快路径直接逐项等待；不透明的同步 `wander` 与参考遍历需要先记录有限的执行指令，因此可能提前枚举源结构。两种后端都在执行到焦点时才创建其 awaitable。等待期间调用方应保持借用的输入结构稳定。[完整异步合同](docs/async.md) · [可运行示例](examples/async_records.py)
+
+### 异步短路与累积校验
+
+`modify_result_async(fn)` 等待返回 `Ok` 或 `Err` 的 callback，在第一个 issue 处停止。`modify_validated_async(fn)` 等待返回 `Valid` 或 `Invalid` 的 callback，按访问顺序收集独立分支的 issue。两者都沿用同步更新的路径与匹配规则，普通异常和取消沿当前调用传播。 [完整合同](docs/async-effects.md) · [可运行示例](examples/async_effects.py)
 
 ## 接入已有 dataclass
 
@@ -240,4 +244,4 @@ assert left.view((1, "tag")) == 1
 
 ## 当前阶段
 
-`0.1.0a4` 完成顺序异步更新、对象表示修复与可重复运行的类型和分发门槛。下一阶段优先为异步 Result / Validated 明确失败路径与停止规则，再设计显式有界并发。流、资源管理和 schema 生成继续以各自的输入及所有权合同推进。[a4 发布说明](docs/release-0.1.0a4.md) · [a3 审阅](docs/review-0.1.0a3.md) · [变更记录](CHANGELOG.md) · [架构说明](docs/architecture.md)
+`0.1.0a5` 完成顺序异步的路径感知短路和累积校验。有界并发延期，具体条件见异步效果合同。 [a5 发布说明](docs/release-0.1.0a5.md) · [变更记录](CHANGELOG.md) · [架构说明](docs/architecture.md)

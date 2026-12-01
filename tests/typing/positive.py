@@ -212,8 +212,29 @@ def increment_future(value: int) -> asyncio.Future[int]:
     return result
 
 
+async def check_string_async(value: int) -> Result[str]:
+    return checked_string(value)
+
+
+def validate_string_future(value: int) -> asyncio.Future[Validated[str]]:
+    result: asyncio.Future[Validated[str]] = asyncio.get_running_loop().create_future()
+    result.set_result(Valid(str(value)))
+    return result
+
+
+async def check_first_async(value: int) -> Ok[float]:
+    return Ok(float(value))
+
+
 async_age = age.modify_async(increment_async)
 async_texts = converted.modify_async(stringify_async)
+async_result = converted.modify_result_async(check_string_async)
+async_validated = converted.modify_validated_async(validate_string_future, require_match=True)
+assert_type(async_result, AsyncUpdate[list[int], Result[list[str]]])
+assert_type(async_validated, AsyncUpdate[list[int], Validated[list[str]]])
+assert_type(async_result.compile(), AsyncUpdate[list[int], Result[list[str]]])
+assert_type(first.modify_result_async(check_first_async), AsyncUpdate[tuple[int, str], Result[tuple[float, str]]])
+assert_type(async_result.then(lambda result: isinstance(result, Ok)), AsyncUpdate[list[int], bool])
 assert_type(async_age, AsyncUpdate[Person, Person])
 assert_type(async_texts, AsyncUpdate[list[int], list[str]])
 assert_type(async_age.compile(), AsyncUpdate[Person, Person])
@@ -239,3 +260,7 @@ async def async_contracts() -> None:
     task = asyncio.create_task(async_texts([1, 2]))
     assert_type(task, asyncio.Task[list[str]])
     assert_type(await task, list[str])
+    assert_type(await async_result([1, 2]), Result[list[str]])
+    assert_type(await async_validated([1, 2]), Validated[list[str]])
+    checked_task = asyncio.create_task(async_validated([1, 2]))
+    assert_type(checked_task, asyncio.Task[Validated[list[str]]])

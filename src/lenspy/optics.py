@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING, Any, ClassVar, Generic, TypeVar, cast, overloa
 
 from . import _engine
 from ._async import prepare_async
-from ._checked import prepare_checked
+from ._checked import prepare_async_checked, prepare_checked
 from ._display import Description, callable_name, safe_repr, type_name
 from ._engine import Backend, Recipe, Visit, Visitor
 from ._patches import (
@@ -163,6 +163,40 @@ class _Writable(Generic[S, T, A, B]):
         return CheckedUpdate(
             cast(Callable[[S], Validated[T]], run),
             f"{self._description.render()}, modify_validated={callable_name(operation)}, "
+            f"require_match={safe_repr(require_match)}",
+        )
+
+    def modify_result_async(
+        self,
+        operation: Callable[[A], Awaitable[Result[B]]],
+        /,
+        *,
+        require_match: bool = False,
+    ) -> AsyncUpdate[S, Result[T]]:
+        """Await focus results in order and stop at the first issue."""
+        run = prepare_async_checked(
+            self._recipe, operation, accumulate=False, require_match=require_match
+        )
+        return AsyncUpdate(
+            cast(Callable[[S], Awaitable[Result[T]]], run),
+            f"{self._description.render()}, modify_result_async={callable_name(operation)}, "
+            f"require_match={safe_repr(require_match)}",
+        )
+
+    def modify_validated_async(
+        self,
+        operation: Callable[[A], Awaitable[Validated[B]]],
+        /,
+        *,
+        require_match: bool = False,
+    ) -> AsyncUpdate[S, Validated[T]]:
+        """Await independent validations in order and accumulate their issues."""
+        run = prepare_async_checked(
+            self._recipe, operation, accumulate=True, require_match=require_match
+        )
+        return AsyncUpdate(
+            cast(Callable[[S], Awaitable[Validated[T]]], run),
+            f"{self._description.render()}, modify_validated_async={callable_name(operation)}, "
             f"require_match={safe_repr(require_match)}",
         )
 

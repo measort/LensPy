@@ -95,3 +95,28 @@ text_items.modify_async(increment_async)  # E: traversal target is str
 bad_root = age.modify_async(increment_async)("bad root")  # E: source remains Person
 age.modify_async(increment_async).then_async(str)  # E: chaining requires Awaitable
 age.select(str).modify_async(stringify_async)  # E: Getter is read-only
+
+
+async def result_int(value: int) -> Ok[int]:
+    return Ok(value)
+
+
+async def validation_int(value: int) -> Valid[int]:
+    return Valid(value)
+
+
+async def result_wrong_focus(value: str) -> Ok[int]:
+    return Ok(len(value))
+
+
+age.modify_result_async(lambda value: Ok(value))  # E: an immediate Result is not Awaitable
+age.modify_validated_async(lambda value: Valid(value))  # E: an immediate Validated is not Awaitable
+age.modify_result_async(validation_int)  # E: Validated differs from Result
+age.modify_validated_async(result_int)  # E: Result differs from Validated
+age.modify_result_async(result_wrong_focus)  # E: focus type is int
+text_items.modify_result_async(result_int)  # E: target is str
+text_items.modify_validated_async(validation_int)  # E: target is str
+age.modify_result_async(increment_async)  # E: awaited value must wrap the replacement
+bad_checked_source = age.modify_validated_async(validation_int)("bad")  # E: source remains Person
+age.select(str).modify_result_async(result_int)  # E: Getter is read-only
+each_list(int).select(str).modify_validated_async(validation_int)  # E: Fold is read-only

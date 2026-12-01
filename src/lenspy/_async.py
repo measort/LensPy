@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
-from typing import Any, Literal, cast
+from typing import Any, Literal, Protocol, cast
 
 from ._engine import (
     Action,
@@ -24,6 +24,7 @@ from ._engine import (
     Put,
     Recipe,
     Walk,
+    _IDENTITY,  # pyright: ignore[reportPrivateUsage]
     plain_dict,
     plain_list,
 )
@@ -31,6 +32,12 @@ from .results import Hit, Miss, Segment
 
 type AsyncAction = Callable[[Any], Awaitable[Any]]
 type _Instruction = tuple[Literal["pure", "effect", "map", "lift2"], Any, Any, Any]
+
+
+class _Rebuild(Protocol):
+    def map(self, fn: Action, value: Any) -> Any: ...
+
+    def lift2(self, fn: Put, left: Any, right: Any) -> Any: ...
 
 
 @dataclass(frozen=True, slots=True, repr=False, eq=False)
@@ -72,8 +79,9 @@ class _AsyncApp:
     def lift2(self, fn: Put, left: _Deferred, right: _Deferred) -> _Deferred:
         return self._add(("lift2", fn, self._index(left), self._index(right)))
 
-    async def run(self, output: _Deferred) -> Any:
+    async def run(self, output: _Deferred, rebuild: _Rebuild = _IDENTITY) -> Any:
         index = self._index(output)
+        map_value, lift2_values = rebuild.map, rebuild.lift2
         values: list[Any] = []
         for kind, operation, left, right in self._steps:
             if kind == "pure":
@@ -81,9 +89,9 @@ class _AsyncApp:
             elif kind == "effect":
                 values.append(await operation(left))
             elif kind == "map":
-                values.append(operation(values[left]))
+                values.append(map_value(operation, values[left]))
             else:
-                values.append(operation(values[left], values[right]))
+                values.append(lift2_values(operation, values[left], values[right]))
         return values[index]
 
     def __repr__(self) -> str:

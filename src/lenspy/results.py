@@ -1,4 +1,4 @@
-"""Explicit matching and preview results; a focused None is not absence."""
+"""Matching, preview, and path-aware checked update results."""
 
 from __future__ import annotations
 
@@ -180,8 +180,11 @@ class Invalid:
     errors: tuple[Issue, ...]
 
     def __post_init__(self) -> None:
-        if not self.errors:
+        errors = tuple(self.errors)
+        if not errors:
             raise ValueError("Invalid requires at least one issue")
+        if errors is not self.errors:
+            object.__setattr__(self, "errors", errors)
 
     def __repr__(self) -> str:
         return f"Invalid({_issues_repr(self.errors)})"

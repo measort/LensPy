@@ -34,6 +34,35 @@ def success(value):
 
 
 class CheckedTests(unittest.TestCase):
+    def test_invalid_owns_a_nonempty_tuple_of_issues(self):
+        issue = ValidationFailure("bad")
+        original = [issue]
+        invalid = Invalid(original)
+        original.clear()
+        self.assertIs(type(invalid.errors), tuple)
+        self.assertEqual(invalid.errors, (issue,))
+        self.assertEqual(each_list(int).modify_validated(lambda _: invalid)([1]), Invalid((
+            ValidationFailure("bad", (Segment("index", 0),)),
+        )))
+
+        class PretendsNonempty(tuple):
+            def __bool__(self):
+                return True
+
+        with self.assertRaisesRegex(ValueError, "at least one issue"):
+            Invalid(PretendsNonempty())
+
+    def test_empty_explicit_rejection_cannot_become_success(self):
+        rejection = ValidationRejected(ValidationFailure("bad"))
+        rejection.failures = ()
+
+        def reject(_):
+            raise rejection
+
+        for prepare in (each_list(int).modify_result, each_list(int).modify_validated):
+            with self.assertRaisesRegex(ValueError, "at least one issue"):
+                prepare(reject)([1])
+
     def test_interpreter_diagnostics_are_passive_and_bounded(self):
         class Key:
             def __repr__(self):
