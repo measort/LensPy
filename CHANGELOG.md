@@ -2,13 +2,40 @@
 
 ## 0.1.0a5
 
-- 新增 `modify_result_async` 和 `modify_validated_async`，提供顺序异步短路与错误累积。
-- 新增可复用 `AsyncCheckedUpdate` 及 Bound 便利方法。
-- 取消与非预期异常原样传播；领域拒绝通过 `ValidationRejected` 表达。
-- 增加异步 checked 回归测试与合同文档。
+- 新增 `modify_result_async` 与 `modify_validated_async`，分别提供顺序异步短路和按焦点顺序累积错误。
+- 新增可复用 `AsyncCheckedUpdate` 与 Bound 异步便利方法；复用现有路径错误类型。
+- 普通异常和取消原样传播；只有显式 `ValidationRejected` 被解释为领域拒绝。
+- 增加异步 checked 行为与类型合同；有界并发继续延期。
 
 [a5 发布说明](docs/release-0.1.0a5.md) · [异步 checked 合同](docs/async-checked.md)
 
-## Previous releases
+## 0.1.0a4
 
-See the repository history for 0.1.0a1–0.1.0a4.
+- 新增 `modify_async`、绑定对象的异步更新和可复用的 `AsyncUpdate`；支持同步 `.then`、异步 `.then_async`、两种后端与描述性 `repr`。
+- 默认派生操作按焦点顺序直接 `await`；通用同步 `wander` 通过执行局部的有限 Applicative 指令表接入，保持 callback 顺序并避免提前创建协程。异常和取消向调用方传播。
+- 限制函数名称元数据长度；为 checked 执行器与 Patch 内部计划补齐被动、有界的诊断表示。
+- 增加异步正负类型合同、分发安装检查、可复现异步基准和 GitHub CI。开发 extra 现在包含两个类型检查器和 `build`。
+
+[a4 发布说明](docs/release-0.1.0a4.md) · [异步合同](docs/async.md) · [a3 源码审阅](docs/review-0.1.0a3.md)
+
+## 0.1.0a3
+
+- Pydantic 重建在 schema 验证前深拷贝候选输入，隔离验证器对嵌套数据的就地归一化。普通模型与 RootModel 都适用。
+- Pydantic 字段从声明字段的存储读取。声明字段缺失时，checked 与 patch 报告 `MissingStructure`。名称模式无法同时表示声明字段及同名 extra 时，改为报告 `shadowed_extra`。
+- Patch 按底层容器的键等价性判断地址重叠。同一个 NaN 键对象的两条独立 optic 会在准备阶段被拒绝。
+- 限制嵌套 callable 描述的深度，准备普通、checked 或批量更新时可处理深层 `functools.partial`。
+
+[a3 发布说明](docs/release-0.1.0a3.md) · [a2 源码审阅](verification/a3/review-0.1.0a2.md)
+
+## 0.1.0a2
+
+- 新增 `modify_result` 和 `modify_validated`，支持带路径的短路和累积执行。可用 `require_match=True` 要求每个经过的 Prism 或 affine 分支匹配。
+- 新增 `at_index`、`edit`、`edit_with` 和 `patch`，组合多个现有位置的修改并按父级重建。批量修改可附加一个接收完整候选值的验证函数。
+- 新增可选的 `lenspy.pydantic`，以最终候选的 Python 值运行 Pydantic v2 模型校验并转换错误位置。
+- 补齐描述对象读取类和方法元数据时的隔离，避免自定义描述符和字符串子类在生成描述时执行。
+
+a1 的公共普通读写、两种 plain 更新后端、异常和对象表示调用方式可直接沿用。使用结构化错误时可按需改用新入口。[API](docs/a2-api.md) · [设计说明](docs/a2-design.md)
+
+## 0.1.0a1
+
+首个可安装开发版，包含类型化 Lens / Prism / Traversal、只读 Getter / Fold、可复用操作和显式 dataclass 字段接入。[a1 阶段记录](docs/milestone-0.1.md)
