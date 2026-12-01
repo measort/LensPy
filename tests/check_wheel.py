@@ -1,6 +1,6 @@
 """Verify a wheel in a fresh, dependency-free virtual environment.
 
-Usage: python tests/check_wheel.py dist/lenspy-0.1.0a4-py3-none-any.whl
+Usage: python tests/check_wheel.py dist/lenspy-0.1.0a5-py3-none-any.whl
 The stdlib-only driver installs with --no-index --no-deps, runs the repository's
 runtime tests outside the checkout using python -I, and writes wheel-core.json
 and wheel-core.txt. A failed installation, contract check, test or timeout exits
@@ -130,7 +130,7 @@ raise SystemExit(0 if report["passed"] else 1)
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("wheel", type=Path)
-    parser.add_argument("--report-dir", type=Path, default=ROOT / "verification" / "a4")
+    parser.add_argument("--report-dir", type=Path, default=ROOT / "verification" / "a5")
     args = parser.parse_args()
     wheel = args.wheel.resolve()
     if not wheel.is_file() or wheel.suffix != ".whl":

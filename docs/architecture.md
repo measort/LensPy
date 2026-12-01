@@ -45,13 +45,13 @@
 
 普通执行保留严格键访问的 `KeyError`、Prism 的 `Miss` 残值和观察用的 `Missing`。新的 checked 解释器用 `MissingStructure` 表示实际地址缺失，用 `NonMatch` 表示调用方要求匹配的分支未匹配，用 `ValidationFailure` 表示业务拒绝。`Found(None)` 和成功结果中的 `None` 都可以是合法焦点。普通 Python 异常向调用方传播。[a2 设计说明](a2-design.md)
 
-## 后续方向
+## 异步执行
 
 a4 为同一开放 recipe 增加独立的 `AsyncFunctionP` / `AsyncFastP`。已知派生操作直接等待焦点，普通同步解释器不承担异步分派。`AsyncUpdate` 包装一个可复用程序，每次调用创建独立 coroutine。[异步合同](async.md)
 
 同步的自定义 `wander` 无法在自身的 Python 调用栈中直接 `await`。异步回退因此在每次执行时先记录 Applicative 指令，再按 Python walk 的构造次序迭代求值；指令值可以被复用，callback 只在到达对应 effect 时执行。这保留开放扩展能力，但需要与指令数成正比的暂存空间。内置 `each_list` 快路径直接循环，不使用该指令表。
 
-下一阶段优先增加异步 Result / Validated 的路径合同，再设计有界并发所需的错误选择、取消等待和确定性重建。当前顺序异步保留普通异常；没有把同步的结构化错误接口隐式变成 async。记录流仍通过普通或异步 callable 与应用已有的流处理工具组合。
+a5 增加路径感知的顺序异步解释器。Result 在首个 issue 处退出，Validated 使用执行局部的列表按访问顺序累积问题。两者共用同步 checked 执行的路径、结果拆箱和重建门槛，也复用 a4 的延迟指令表。对应的公开接口以不同结果类型约束 callback。 [异步效果合同](async-effects.md)
 
 ## 依据
 

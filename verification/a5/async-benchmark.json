@@ -1,0 +1,1335 @@
+{
+  "baseline_commit": "ce28efb0d04990b5c0fed2d6821fbed3352f51d4",
+  "runs": {
+    "plain-a4": {
+      "python": "3.12.16 (main, Nov 24 2026, 16:59:49) [MSC v.1944 64 bit (AMD64)]",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "lenspy_version": "0.1.0a4",
+      "method": "One event loop; sequential awaits; median of rotated timed samples. Preparation measures modify_async or handwritten closure creation, excluding optic, source and callback construction. Execution uses already prepared callables and the same callback, source shape and result values. sleep(0) is scheduling, not I/O. These microbenchmarks do not predict arbitrary async workload performance.",
+      "parameters": {
+        "repeats": 7,
+        "deep_iterations": 2000,
+        "list_iterations": 120,
+        "prepare_iterations": 1000,
+        "list_size": 1000,
+        "yield_once": true
+      },
+      "package_sha256": {
+        "__init__.py": "870c6a5c69a7d3488be58e72a49eaf90bcbe2920adefb6034778ea5165ddffa7",
+        "_async.py": "02e81767cd3412b12730528ce839a337e5c36639059d0263c35b7f9661e677f4",
+        "_checked.py": "c0516d8a65a145e0b7e5c22d69d1cbd8f52949e04c416bde27d14da8775dbe64",
+        "_display.py": "65408663eda0a31127952025027516983b6526eaa07b56b15881983149615560",
+        "_engine.py": "06bca6ff0eabb65f8ec0adb39762ed92ea3d83d821024777a64064b67576a8ed",
+        "_patches.py": "fae6049e9e201de49fa194d6994028b0e561f7707d4b81e75b30f187194f94eb",
+        "fields.py": "a62364686a3466a6d8c4e53808e638036606dba0bcd5521edb1c4da0a3b000d6",
+        "operations.py": "0bb8d86e9f5ffb226c055d860254fd01bf6db5b38923b493863878e1f812342d",
+        "optics.py": "0587a6b24e152c81ece40b0afb826fcabd30a5300f07f0937cd2a354af29da25",
+        "pydantic.py": "746e43476ed3ad3ffaef1fbc69fe422ca46a3c7c7a1349bcf2d6355c4e784243",
+        "results.py": "e2f673025141bea579e1b91eeebf156d3e65949faf9503a77b828261dc458652"
+      },
+      "benchmark_sha256": "1a38d1a9d73a65f187935c4d4d498bff835ace63499943fdf4d8df8b46a69dfe",
+      "results": {
+        "no_io": {
+          "dict_depth_4": {
+            "preparation": {
+              "iterations_per_sample": 1000,
+              "samples_us": {
+                "handwritten": [
+                  0.0858,
+                  0.09079999999999999,
+                  0.0864,
+                  0.0833,
+                  0.0912,
+                  0.0873,
+                  0.0848
+                ],
+                "fast": [
+                  3.3988,
+                  3.1294,
+                  3.068,
+                  3.1183,
+                  3.1045,
+                  3.1191999999999998,
+                  3.1191
+                ],
+                "reference": [
+                  4.6706,
+                  4.6617,
+                  4.6685,
+                  4.5584,
+                  4.5405,
+                  4.595899999999999,
+                  4.8077
+                ]
+              },
+              "median_us": {
+                "handwritten": 0.0864,
+                "fast": 3.1191,
+                "reference": 4.6617
+              },
+              "ratio_to_handwritten": {
+                "handwritten": 1.0,
+                "fast": 36.10069444444444,
+                "reference": 53.95486111111111
+              }
+            },
+            "execution": {
+              "iterations_per_sample": 2000,
+              "samples_us": {
+                "handwritten": [
+                  0.31575,
+                  0.29645,
+                  0.2725,
+                  0.27155,
+                  0.28155,
+                  0.2682,
+                  0.26794999999999997
+                ],
+                "fast": [
+                  0.64595,
+                  0.6332000000000001,
+                  0.6295,
+                  0.6267999999999999,
+                  0.6235499999999999,
+                  0.6517000000000001,
+                  0.63795
+                ],
+                "reference": [
+                  1.345,
+                  1.3665,
+                  1.3893,
+                  1.35375,
+                  1.8287,
+                  1.37025,
+                  1.3626500000000001
+                ]
+              },
+              "median_us": {
+                "handwritten": 0.2725,
+                "fast": 0.6332000000000001,
+                "reference": 1.3665
+              },
+              "ratio_to_handwritten": {
+                "handwritten": 1.0,
+                "fast": 2.3236697247706424,
+                "reference": 5.014678899082568
+              }
+            },
+            "focus_count": 1
+          },
+          "list_1000": {
+            "preparation": {
+              "iterations_per_sample": 1000,
+              "samples_us": {
+                "handwritten": [
+                  0.0877,
+                  0.08990000000000001,
+                  0.0886,
+                  0.09040000000000001,
+                  0.09290000000000001,
+                  0.09390000000000001,
+                  0.09040000000000001
+                ],
+                "fast": [
+                  2.1197,
+                  2.0976,
+                  2.1339,
+                  2.1649000000000003,
+                  2.0961,
+                  2.1183,
+                  2.1201999999999996
+                ],
+                "reference": [
+                  2.2508000000000004,
+                  2.1924,
+                  2.1935,
+                  2.1863,
+                  2.1606,
+                  2.1555,
+                  2.3798000000000004
+                ]
+              },
+              "median_us": {
+                "handwritten": 0.09040000000000001,
+                "fast": 2.1197,
+                "reference": 2.1924
+              },
+              "ratio_to_handwritten": {
+                "handwritten": 1.0,
+                "fast": 23.448008849557517,
+                "reference": 24.25221238938053
+              }
+            },
+            "execution": {
+              "iterations_per_sample": 120,
+              "samples_us": {
+                "handwritten": [
+                  58.721666666666664,
+                  59.725,
+                  59.31333333333333,
+                  59.58833333333334,
+                  59.08416666666666,
+                  64.82,
+                  61.25333333333334
+                ],
+                "fast": [
+                  59.920833333333334,
+                  60.75083333333333,
+                  59.74,
+                  60.854166666666664,
+                  61.678333333333335,
+                  62.065,
+                  64.45166666666667
+                ],
+                "reference": [
+                  797.2525,
+                  790.6033333333334,
+                  796.9675,
+                  795.0991666666666,
+                  808.4941666666666,
+                  824.9775,
+                  822.6383333333333
+                ]
+              },
+              "median_us": {
+                "handwritten": 59.58833333333334,
+                "fast": 60.854166666666664,
+                "reference": 797.2525
+              },
+              "ratio_to_handwritten": {
+                "handwritten": 1.0,
+                "fast": 1.0212429726176824,
+                "reference": 13.37933879674433
+              }
+            },
+            "focus_count": 1000
+          }
+        },
+        "sleep0_scheduling": {
+          "dict_depth_4": {
+            "preparation": {
+              "iterations_per_sample": 1000,
+              "samples_us": {
+                "handwritten": [
+                  0.0854,
+                  0.0874,
+                  0.0856,
+                  0.0848,
+                  0.0874,
+                  0.0848,
+                  0.0877
+                ],
+                "fast": [
+                  4.4384,
+                  3.0909,
+                  3.1228000000000002,
+                  3.214,
+                  3.153,
+                  3.2544,
+                  3.7081999999999997
+                ],
+                "reference": [
+                  4.8267,
+                  4.6743999999999994,
+                  4.67,
+                  4.6903999999999995,
+                  4.797899999999999,
+                  4.6028,
+                  4.7563
+                ]
+              },
+              "median_us": {
+                "handwritten": 0.0856,
+                "fast": 3.214,
+                "reference": 4.6903999999999995
+              },
+              "ratio_to_handwritten": {
+                "handwritten": 1.0,
+                "fast": 37.546728971962615,
+                "reference": 54.79439252336448
+              }
+            },
+            "execution": {
+              "iterations_per_sample": 2000,
+              "samples_us": {
+                "handwritten": [
+                  2.0783,
+                  1.93975,
+                  1.9291500000000001,
+                  2.0031,
+                  1.96,
+                  2.13245,
+                  2.0000999999999998
+                ],
+                "fast": [
+                  3.1136999999999997,
+                  2.4406,
+                  2.4215500000000003,
+                  2.46135,
+                  2.5442,
+                  2.9937,
+                  2.7091
+                ],
+                "reference": [
+                  3.3935999999999997,
+                  3.4335,
+                  3.42125,
+                  3.4346,
+                  3.40535,
+                  3.4001,
+                  3.6776
+                ]
+              },
+              "median_us": {
+                "handwritten": 2.0000999999999998,
+                "fast": 2.5442,
+                "reference": 3.42125
+              },
+              "ratio_to_handwritten": {
+                "handwritten": 1.0,
+                "fast": 1.272036398180091,
+                "reference": 1.710539473026349
+              }
+            },
+            "focus_count": 1
+          },
+          "list_1000": {
+            "preparation": {
+              "iterations_per_sample": 1000,
+              "samples_us": {
+                "handwritten": [
+                  0.09029999999999999,
+                  0.0902,
+                  0.0888,
+                  0.0896,
+                  0.0883,
+                  0.09029999999999999,
+                  0.0875
+                ],
+                "fast": [
+                  2.054,
+                  2.0736999999999997,
+                  2.1068000000000002,
+                  2.1135,
+                  3.0504000000000002,
+                  2.0917,
+                  2.0575
+                ],
+                "reference": [
+                  2.1259,
+                  2.2494,
+                  2.1024000000000003,
+                  3.9783000000000004,
+                  2.1885,
+                  3.7426,
+                  2.1435999999999997
+                ]
+              },
+              "median_us": {
+                "handwritten": 0.0896,
+                "fast": 2.0917,
+                "reference": 2.1885
+              },
+              "ratio_to_handwritten": {
+                "handwritten": 1.0,
+                "fast": 23.34486607142857,
+                "reference": 24.42522321428571
+              }
+            },
+            "execution": {
+              "iterations_per_sample": 120,
+              "samples_us": {
+                "handwritten": [
+                  1608.5491666666667,
+                  1606.975,
+                  1963.6433333333332,
+                  1989.1058333333333,
+                  1754.0458333333333,
+                  1631.8058333333333,
+                  1608.7291666666667
+                ],
+                "fast": [
+                  1611.2741666666668,
+                  1656.68,
+                  1854.3341666666668,
+                  2256.4516666666664,
+                  1611.9666666666667,
+                  1668.3391666666666,
+                  1628.6341666666667
+                ],
+                "reference": [
+                  2422.7966666666666,
+                  2499.8125,
+                  2629.99,
+                  3120.705,
+                  2579.6475,
+                  2658.2733333333335,
+                  2567.75
+                ]
+              },
+              "median_us": {
+                "handwritten": 1631.8058333333333,
+                "fast": 1656.68,
+                "reference": 2579.6475
+              },
+              "ratio_to_handwritten": {
+                "handwritten": 1.0,
+                "fast": 1.01524333726388,
+                "reference": 1.5808544419347277
+              }
+            },
+            "focus_count": 1000
+          }
+        }
+      }
+    },
+    "plain-a5": {
+      "python": "3.12.16 (main, Nov 24 2026, 16:59:49) [MSC v.1944 64 bit (AMD64)]",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "lenspy_version": "0.1.0a5",
+      "method": "One event loop; sequential awaits; median of rotated timed samples. Preparation measures modify_async or handwritten closure creation, excluding optic, source and callback construction. Execution uses already prepared callables and the same callback, source shape and result values. sleep(0) is scheduling, not I/O. These microbenchmarks do not predict arbitrary async workload performance.",
+      "parameters": {
+        "repeats": 7,
+        "deep_iterations": 2000,
+        "list_iterations": 120,
+        "prepare_iterations": 1000,
+        "list_size": 1000,
+        "yield_once": true
+      },
+      "package_sha256": {
+        "__init__.py": "b29853f3fdd7068bc8725f2b9a859a27a1c5da68d6507f26503c6e25283cd889",
+        "_async.py": "3a96c44b66b8c959eccb3cdcfe2d6686139f4482090298d17d74a13334f85de4",
+        "_checked.py": "26bfec40024449e6c9bf06958c7159e557cdf8301d8089bed337f68980912081",
+        "_display.py": "65408663eda0a31127952025027516983b6526eaa07b56b15881983149615560",
+        "_engine.py": "06bca6ff0eabb65f8ec0adb39762ed92ea3d83d821024777a64064b67576a8ed",
+        "_patches.py": "fae6049e9e201de49fa194d6994028b0e561f7707d4b81e75b30f187194f94eb",
+        "fields.py": "a62364686a3466a6d8c4e53808e638036606dba0bcd5521edb1c4da0a3b000d6",
+        "operations.py": "0bb8d86e9f5ffb226c055d860254fd01bf6db5b38923b493863878e1f812342d",
+        "optics.py": "e845e868f413f59e7a2144bb4a893efbc7f301035bc39974edd0b9df4e8e08ec",
+        "pydantic.py": "746e43476ed3ad3ffaef1fbc69fe422ca46a3c7c7a1349bcf2d6355c4e784243",
+        "results.py": "6ba1ef828242f336727e3d165a35fecafc6eefd92b79dce96c3fe23d1dc1089a"
+      },
+      "benchmark_sha256": "1a38d1a9d73a65f187935c4d4d498bff835ace63499943fdf4d8df8b46a69dfe",
+      "results": {
+        "no_io": {
+          "dict_depth_4": {
+            "preparation": {
+              "iterations_per_sample": 1000,
+              "samples_us": {
+                "handwritten": [
+                  0.0857,
+                  0.0843,
+                  0.0846,
+                  0.0855,
+                  0.084,
+                  0.0852,
+                  0.0843
+                ],
+                "fast": [
+                  3.1244,
+                  3.1957,
+                  3.1363000000000003,
+                  3.1599,
+                  3.1233,
+                  3.205,
+                  3.2199
+                ],
+                "reference": [
+                  4.614,
+                  4.5331,
+                  4.5955,
+                  4.534,
+                  4.4835,
+                  4.4761999999999995,
+                  4.610399999999999
+                ]
+              },
+              "median_us": {
+                "handwritten": 0.0846,
+                "fast": 3.1599,
+                "reference": 4.534
+              },
+              "ratio_to_handwritten": {
+                "handwritten": 1.0,
+                "fast": 37.351063829787236,
+                "reference": 53.593380614657214
+              }
+            },
+            "execution": {
+              "iterations_per_sample": 2000,
+              "samples_us": {
+                "handwritten": [
+                  0.2724,
+                  0.298,
+                  0.27425,
+                  0.27635000000000004,
+                  0.27564999999999995,
+                  0.2731,
+                  0.2725
+                ],
+                "fast": [
+                  0.6403,
+                  0.6514,
+                  0.64205,
+                  0.6309,
+                  0.6354500000000001,
+                  0.6556000000000001,
+                  0.68255
+                ],
+                "reference": [
+                  1.38375,
+                  1.3789,
+                  1.3654000000000002,
+                  1.37025,
+                  1.3669,
+                  1.41125,
+                  1.7566
+                ]
+              },
+              "median_us": {
+                "handwritten": 0.27425,
+                "fast": 0.64205,
+                "reference": 1.3789
+              },
+              "ratio_to_handwritten": {
+                "handwritten": 1.0,
+                "fast": 2.341112123974476,
+                "reference": 5.027894257064722
+              }
+            },
+            "focus_count": 1
+          },
+          "list_1000": {
+            "preparation": {
+              "iterations_per_sample": 1000,
+              "samples_us": {
+                "handwritten": [
+                  0.0859,
+                  0.1055,
+                  0.0887,
+                  0.08979999999999999,
+                  0.0889,
+                  0.0881,
+                  0.0867
+                ],
+                "fast": [
+                  2.1361,
+                  2.1244,
+                  2.0929,
+                  2.1651,
+                  2.097,
+                  2.1415,
+                  2.2985
+                ],
+                "reference": [
+                  2.1269,
+                  2.1780999999999997,
+                  2.2049000000000003,
+                  2.2437,
+                  2.142,
+                  2.1656999999999997,
+                  2.2684
+                ]
+              },
+              "median_us": {
+                "handwritten": 0.0887,
+                "fast": 2.1361,
+                "reference": 2.1780999999999997
+              },
+              "ratio_to_handwritten": {
+                "handwritten": 1.0,
+                "fast": 24.082299887260426,
+                "reference": 24.555806087936862
+              }
+            },
+            "execution": {
+              "iterations_per_sample": 120,
+              "samples_us": {
+                "handwritten": [
+                  59.295,
+                  60.285,
+                  63.62916666666666,
+                  63.67666666666666,
+                  59.26916666666666,
+                  59.9,
+                  58.97666666666667
+                ],
+                "fast": [
+                  59.12916666666666,
+                  68.80333333333333,
+                  60.44833333333334,
+                  62.98916666666666,
+                  59.48583333333334,
+                  59.458333333333336,
+                  59.91
+                ],
+                "reference": [
+                  809.055,
+                  789.0316666666666,
+                  779.3075,
+                  772.7241666666666,
+                  829.5716666666666,
+                  784.9025,
+                  787.7683333333333
+                ]
+              },
+              "median_us": {
+                "handwritten": 59.9,
+                "fast": 59.91,
+                "reference": 787.7683333333333
+              },
+              "ratio_to_handwritten": {
+                "handwritten": 1.0,
+                "fast": 1.0001669449081803,
+                "reference": 13.15139120756817
+              }
+            },
+            "focus_count": 1000
+          }
+        },
+        "sleep0_scheduling": {
+          "dict_depth_4": {
+            "preparation": {
+              "iterations_per_sample": 1000,
+              "samples_us": {
+                "handwritten": [
+                  0.0832,
+                  0.0853,
+                  0.0841,
+                  0.0851,
+                  0.0858,
+                  0.0851,
+                  0.0851
+                ],
+                "fast": [
+                  3.4526999999999997,
+                  3.1958,
+                  3.2952,
+                  3.3114,
+                  3.2958000000000003,
+                  3.213,
+                  3.3707
+                ],
+                "reference": [
+                  4.658399999999999,
+                  4.7376000000000005,
+                  4.7178,
+                  4.8586,
+                  4.7318999999999996,
+                  4.7802,
+                  4.7043
+                ]
+              },
+              "median_us": {
+                "handwritten": 0.0851,
+                "fast": 3.2958000000000003,
+                "reference": 4.7318999999999996
+              },
+              "ratio_to_handwritten": {
+                "handwritten": 1.0,
+                "fast": 38.72855464159812,
+                "reference": 55.60399529964747
+              }
+            },
+            "execution": {
+              "iterations_per_sample": 2000,
+              "samples_us": {
+                "handwritten": [
+                  1.9342000000000001,
+                  2.0023,
+                  2.18625,
+                  2.1419,
+                  2.6003000000000003,
+                  2.4800500000000003,
+                  2.0741
+                ],
+                "fast": [
+                  2.4356,
+                  2.5619,
+                  2.6039,
+                  2.4556,
+                  2.5711,
+                  3.0601,
+                  2.43555
+                ],
+                "reference": [
+                  3.50535,
+                  3.3911,
+                  3.3458,
+                  3.3455,
+                  4.2757,
+                  3.5934,
+                  3.3691
+                ]
+              },
+              "median_us": {
+                "handwritten": 2.1419,
+                "fast": 2.5619,
+                "reference": 3.3911
+              },
+              "ratio_to_handwritten": {
+                "handwritten": 1.0,
+                "fast": 1.1960875857883186,
+                "reference": 1.5832205051589707
+              }
+            },
+            "focus_count": 1
+          },
+          "list_1000": {
+            "preparation": {
+              "iterations_per_sample": 1000,
+              "samples_us": {
+                "handwritten": [
+                  0.11109999999999999,
+                  0.0858,
+                  0.1477,
+                  0.1413,
+                  0.1485,
+                  0.0857,
+                  0.0905
+                ],
+                "fast": [
+                  2.0846999999999998,
+                  2.062,
+                  3.0561,
+                  2.1012,
+                  2.9823000000000004,
+                  2.0911,
+                  2.1255
+                ],
+                "reference": [
+                  2.1182,
+                  2.1604,
+                  2.2201,
+                  2.2575,
+                  2.2288,
+                  2.1567,
+                  2.2254
+                ]
+              },
+              "median_us": {
+                "handwritten": 0.11109999999999999,
+                "fast": 2.1012,
+                "reference": 2.2201
+              },
+              "ratio_to_handwritten": {
+                "handwritten": 1.0,
+                "fast": 18.912691269126913,
+                "reference": 19.982898289828984
+              }
+            },
+            "execution": {
+              "iterations_per_sample": 120,
+              "samples_us": {
+                "handwritten": [
+                  1695.1408333333331,
+                  1778.7858333333334,
+                  2659.1516666666666,
+                  2086.2525,
+                  2763.1141666666667,
+                  1651.0416666666667,
+                  1752.9075
+                ],
+                "fast": [
+                  1628.4783333333332,
+                  1618.6358333333333,
+                  3096.6775,
+                  2250.5808333333334,
+                  2613.0816666666665,
+                  1804.5708333333332,
+                  1674.8408333333332
+                ],
+                "reference": [
+                  2434.9283333333333,
+                  2480.5816666666665,
+                  2649.3341666666665,
+                  3519.3833333333337,
+                  3471.3241666666663,
+                  2639.0866666666666,
+                  2516.2541666666666
+                ]
+              },
+              "median_us": {
+                "handwritten": 1778.7858333333334,
+                "fast": 1804.5708333333332,
+                "reference": 2639.0866666666666
+              },
+              "ratio_to_handwritten": {
+                "handwritten": 1.0,
+                "fast": 1.0144958429040782,
+                "reference": 1.4836449769341726
+              }
+            },
+            "focus_count": 1000
+          }
+        }
+      }
+    },
+    "effects-a5": {
+      "python": "3.12.16 (main, Nov 24 2026, 16:59:49) [MSC v.1944 64 bit (AMD64)]",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "lenspy_version": "0.1.0a5",
+      "method": "Identical checked callbacks, replacement structure and issue paths. Prepared execution and factory preparation timed separately. sleep(0) adds cooperative scheduling only.",
+      "parameters": {
+        "list_size": 1000,
+        "iterations": 80,
+        "repeats": 7,
+        "yield_once": false
+      },
+      "package_sha256": {
+        "__init__.py": "b29853f3fdd7068bc8725f2b9a859a27a1c5da68d6507f26503c6e25283cd889",
+        "_async.py": "3a96c44b66b8c959eccb3cdcfe2d6686139f4482090298d17d74a13334f85de4",
+        "_checked.py": "26bfec40024449e6c9bf06958c7159e557cdf8301d8089bed337f68980912081",
+        "_display.py": "65408663eda0a31127952025027516983b6526eaa07b56b15881983149615560",
+        "_engine.py": "06bca6ff0eabb65f8ec0adb39762ed92ea3d83d821024777a64064b67576a8ed",
+        "_patches.py": "fae6049e9e201de49fa194d6994028b0e561f7707d4b81e75b30f187194f94eb",
+        "fields.py": "a62364686a3466a6d8c4e53808e638036606dba0bcd5521edb1c4da0a3b000d6",
+        "operations.py": "0bb8d86e9f5ffb226c055d860254fd01bf6db5b38923b493863878e1f812342d",
+        "optics.py": "e845e868f413f59e7a2144bb4a893efbc7f301035bc39974edd0b9df4e8e08ec",
+        "pydantic.py": "746e43476ed3ad3ffaef1fbc69fe422ca46a3c7c7a1349bcf2d6355c4e784243",
+        "results.py": "6ba1ef828242f336727e3d165a35fecafc6eefd92b79dce96c3fe23d1dc1089a"
+      },
+      "results": {
+        "result_success": {
+          "preparation": {
+            "iterations_per_sample": 1000,
+            "samples_us": {
+              "handwritten": [
+                0.086,
+                0.0836,
+                0.0814,
+                0.0847,
+                0.083,
+                0.0854,
+                0.0833
+              ],
+              "lenspy": [
+                2.4473000000000003,
+                2.474,
+                2.4671,
+                2.4941999999999998,
+                2.4777,
+                2.5888,
+                2.4352
+              ]
+            },
+            "median_us": {
+              "handwritten": 0.0836,
+              "lenspy": 2.474
+            },
+            "ratio_to_handwritten": {
+              "handwritten": 1.0,
+              "lenspy": 29.593301435406705
+            }
+          },
+          "execution": {
+            "iterations_per_sample": 80,
+            "samples_us": {
+              "handwritten": [
+                263.2875,
+                261.8925,
+                264.29375,
+                262.34625,
+                266.11375,
+                263.66,
+                267.165
+              ],
+              "lenspy": [
+                595.55375,
+                590.41125,
+                595.12625,
+                592.52125,
+                639.05875,
+                598.87,
+                594.63125
+              ]
+            },
+            "median_us": {
+              "handwritten": 263.66,
+              "lenspy": 595.12625
+            },
+            "ratio_to_handwritten": {
+              "handwritten": 1.0,
+              "lenspy": 2.2571730637942804
+            }
+          }
+        },
+        "result_second_focus_rejects": {
+          "preparation": {
+            "iterations_per_sample": 1000,
+            "samples_us": {
+              "handwritten": [
+                0.0844,
+                0.0855,
+                0.0854,
+                0.0835,
+                0.0819,
+                0.09540000000000001,
+                0.08009999999999999
+              ],
+              "lenspy": [
+                2.4439,
+                2.4598,
+                2.5173,
+                2.4843,
+                2.4685,
+                2.4208000000000003,
+                2.4625
+              ]
+            },
+            "median_us": {
+              "handwritten": 0.0844,
+              "lenspy": 2.4625
+            },
+            "ratio_to_handwritten": {
+              "handwritten": 1.0,
+              "lenspy": 29.176540284360186
+            }
+          },
+          "execution": {
+            "iterations_per_sample": 1600,
+            "samples_us": {
+              "handwritten": [
+                1.7064375,
+                1.693625,
+                1.708875,
+                1.713375,
+                1.67725,
+                1.695375,
+                1.7335625
+              ],
+              "lenspy": [
+                3.3868125,
+                3.3395,
+                3.2220625,
+                3.255625,
+                3.2741875,
+                3.3065,
+                3.2104375
+              ]
+            },
+            "median_us": {
+              "handwritten": 1.7064375,
+              "lenspy": 3.2741875
+            },
+            "ratio_to_handwritten": {
+              "handwritten": 1.0,
+              "lenspy": 1.9187268798300552
+            }
+          }
+        },
+        "validated_success": {
+          "preparation": {
+            "iterations_per_sample": 1000,
+            "samples_us": {
+              "handwritten": [
+                0.0858,
+                0.09029999999999999,
+                0.0855,
+                0.0873,
+                0.1731,
+                0.0858,
+                0.0858
+              ],
+              "lenspy": [
+                3.2263,
+                2.6852,
+                2.4513000000000003,
+                2.4804,
+                3.4798,
+                2.7679,
+                2.4451
+              ]
+            },
+            "median_us": {
+              "handwritten": 0.0858,
+              "lenspy": 2.6852
+            },
+            "ratio_to_handwritten": {
+              "handwritten": 1.0,
+              "lenspy": 31.296037296037294
+            }
+          },
+          "execution": {
+            "iterations_per_sample": 80,
+            "samples_us": {
+              "handwritten": [
+                265.63375,
+                266.7625,
+                262.1125,
+                297.895,
+                277.16375,
+                264.54625,
+                262.725
+              ],
+              "lenspy": [
+                606.91,
+                613.07875,
+                587.80625,
+                611.745,
+                641.76,
+                586.85875,
+                592.8
+              ]
+            },
+            "median_us": {
+              "handwritten": 265.63375,
+              "lenspy": 606.91
+            },
+            "ratio_to_handwritten": {
+              "handwritten": 1.0,
+              "lenspy": 2.2847623842979288
+            }
+          }
+        },
+        "validated_one_issue_per_16": {
+          "preparation": {
+            "iterations_per_sample": 1000,
+            "samples_us": {
+              "handwritten": [
+                0.0849,
+                0.0878,
+                0.0886,
+                0.0877,
+                0.0858,
+                0.0871,
+                0.0873
+              ],
+              "lenspy": [
+                2.4781,
+                2.4665,
+                2.4717,
+                2.5099,
+                2.5191,
+                2.4926999999999997,
+                4.0297
+              ]
+            },
+            "median_us": {
+              "handwritten": 0.0873,
+              "lenspy": 2.4926999999999997
+            },
+            "ratio_to_handwritten": {
+              "handwritten": 1.0,
+              "lenspy": 28.55326460481099
+            }
+          },
+          "execution": {
+            "iterations_per_sample": 80,
+            "samples_us": {
+              "handwritten": [
+                355.41125,
+                347.615,
+                352.38625,
+                356.67,
+                353.05875,
+                351.055,
+                362.69
+              ],
+              "lenspy": [
+                678.55875,
+                672.615,
+                675.1275,
+                694.3375,
+                673.5425,
+                675.10375,
+                693.0875
+              ]
+            },
+            "median_us": {
+              "handwritten": 353.05875,
+              "lenspy": 675.1275
+            },
+            "ratio_to_handwritten": {
+              "handwritten": 1.0,
+              "lenspy": 1.9122242402999503
+            }
+          }
+        }
+      }
+    },
+    "effects-scheduling-a5": {
+      "python": "3.12.16 (main, Nov 24 2026, 16:59:49) [MSC v.1944 64 bit (AMD64)]",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "lenspy_version": "0.1.0a5",
+      "method": "Identical checked callbacks, replacement structure and issue paths. Prepared execution and factory preparation timed separately. sleep(0) adds cooperative scheduling only.",
+      "parameters": {
+        "list_size": 1000,
+        "iterations": 80,
+        "repeats": 7,
+        "yield_once": true
+      },
+      "package_sha256": {
+        "__init__.py": "b29853f3fdd7068bc8725f2b9a859a27a1c5da68d6507f26503c6e25283cd889",
+        "_async.py": "3a96c44b66b8c959eccb3cdcfe2d6686139f4482090298d17d74a13334f85de4",
+        "_checked.py": "26bfec40024449e6c9bf06958c7159e557cdf8301d8089bed337f68980912081",
+        "_display.py": "65408663eda0a31127952025027516983b6526eaa07b56b15881983149615560",
+        "_engine.py": "06bca6ff0eabb65f8ec0adb39762ed92ea3d83d821024777a64064b67576a8ed",
+        "_patches.py": "fae6049e9e201de49fa194d6994028b0e561f7707d4b81e75b30f187194f94eb",
+        "fields.py": "a62364686a3466a6d8c4e53808e638036606dba0bcd5521edb1c4da0a3b000d6",
+        "operations.py": "0bb8d86e9f5ffb226c055d860254fd01bf6db5b38923b493863878e1f812342d",
+        "optics.py": "e845e868f413f59e7a2144bb4a893efbc7f301035bc39974edd0b9df4e8e08ec",
+        "pydantic.py": "746e43476ed3ad3ffaef1fbc69fe422ca46a3c7c7a1349bcf2d6355c4e784243",
+        "results.py": "6ba1ef828242f336727e3d165a35fecafc6eefd92b79dce96c3fe23d1dc1089a"
+      },
+      "results": {
+        "result_success": {
+          "preparation": {
+            "iterations_per_sample": 1000,
+            "samples_us": {
+              "handwritten": [
+                0.0845,
+                0.0858,
+                0.087,
+                0.0849,
+                0.0853,
+                0.0891,
+                0.0843
+              ],
+              "lenspy": [
+                2.7460999999999998,
+                2.4412,
+                2.5117,
+                2.4436,
+                2.496,
+                2.5383,
+                2.5133
+              ]
+            },
+            "median_us": {
+              "handwritten": 0.0853,
+              "lenspy": 2.5117
+            },
+            "ratio_to_handwritten": {
+              "handwritten": 1.0,
+              "lenspy": 29.44548651817116
+            }
+          },
+          "execution": {
+            "iterations_per_sample": 80,
+            "samples_us": {
+              "handwritten": [
+                1870.6125,
+                1899.8325,
+                1846.47875,
+                1845.41875,
+                1849.73375,
+                1857.27375,
+                1846.0775
+              ],
+              "lenspy": [
+                2354.8625,
+                2252.195,
+                2281.86125,
+                2298.49375,
+                2265.715,
+                2276.2475,
+                2256.13875
+              ]
+            },
+            "median_us": {
+              "handwritten": 1849.73375,
+              "lenspy": 2276.2475
+            },
+            "ratio_to_handwritten": {
+              "handwritten": 1.0,
+              "lenspy": 1.23058115796395
+            }
+          }
+        },
+        "result_second_focus_rejects": {
+          "preparation": {
+            "iterations_per_sample": 1000,
+            "samples_us": {
+              "handwritten": [
+                0.0818,
+                0.08070000000000001,
+                0.0835,
+                0.0839,
+                0.0815,
+                0.08270000000000001,
+                0.0804
+              ],
+              "lenspy": [
+                2.4164,
+                2.4297,
+                2.4612,
+                2.4226,
+                2.4574000000000003,
+                2.6717,
+                2.415
+              ]
+            },
+            "median_us": {
+              "handwritten": 0.0818,
+              "lenspy": 2.4297
+            },
+            "ratio_to_handwritten": {
+              "handwritten": 1.0,
+              "lenspy": 29.702933985330073
+            }
+          },
+          "execution": {
+            "iterations_per_sample": 1600,
+            "samples_us": {
+              "handwritten": [
+                5.007375,
+                5.0883125,
+                5.2765625,
+                5.041625,
+                5.1139375,
+                4.8895625,
+                5.118875
+              ],
+              "lenspy": [
+                6.8899375,
+                6.9030625,
+                6.8909375,
+                6.9021875,
+                6.9055,
+                6.932125,
+                6.91775
+              ]
+            },
+            "median_us": {
+              "handwritten": 5.0883125,
+              "lenspy": 6.9030625
+            },
+            "ratio_to_handwritten": {
+              "handwritten": 1.0,
+              "lenspy": 1.3566506577573607
+            }
+          }
+        },
+        "validated_success": {
+          "preparation": {
+            "iterations_per_sample": 1000,
+            "samples_us": {
+              "handwritten": [
+                0.085,
+                0.0879,
+                0.08259999999999999,
+                0.0836,
+                0.08209999999999999,
+                0.0842,
+                0.0901
+              ],
+              "lenspy": [
+                2.4707,
+                3.2112,
+                2.4623000000000004,
+                2.4842,
+                2.4898000000000002,
+                2.5745999999999998,
+                2.4778000000000002
+              ]
+            },
+            "median_us": {
+              "handwritten": 0.0842,
+              "lenspy": 2.4842
+            },
+            "ratio_to_handwritten": {
+              "handwritten": 1.0,
+              "lenspy": 29.50356294536817
+            }
+          },
+          "execution": {
+            "iterations_per_sample": 80,
+            "samples_us": {
+              "handwritten": [
+                1843.41,
+                1853.9625,
+                1959.58875,
+                2151.3625,
+                2478.4725,
+                1877.4625,
+                1900.0875
+              ],
+              "lenspy": [
+                2624.96625,
+                2639.345,
+                2335.1025,
+                2316.81125,
+                2583.615,
+                2291.94375,
+                2373.0775
+              ]
+            },
+            "median_us": {
+              "handwritten": 1900.0875,
+              "lenspy": 2373.0775
+            },
+            "ratio_to_handwritten": {
+              "handwritten": 1.0,
+              "lenspy": 1.248930641352043
+            }
+          }
+        },
+        "validated_one_issue_per_16": {
+          "preparation": {
+            "iterations_per_sample": 1000,
+            "samples_us": {
+              "handwritten": [
+                0.08270000000000001,
+                0.0828,
+                0.0808,
+                0.0836,
+                0.0813,
+                0.0824,
+                0.0848
+              ],
+              "lenspy": [
+                2.8518000000000003,
+                2.6957,
+                2.4191,
+                2.4523,
+                2.4894000000000003,
+                2.4528000000000003,
+                2.7433
+              ]
+            },
+            "median_us": {
+              "handwritten": 0.08270000000000001,
+              "lenspy": 2.4894000000000003
+            },
+            "ratio_to_handwritten": {
+              "handwritten": 1.0,
+              "lenspy": 30.101571946795648
+            }
+          },
+          "execution": {
+            "iterations_per_sample": 80,
+            "samples_us": {
+              "handwritten": [
+                2078.14625,
+                2538.425,
+                2142.83625,
+                2114.645,
+                2027.6225,
+                2054.20375,
+                2064.265
+              ],
+              "lenspy": [
+                3365.79875,
+                3099.4175,
+                2534.125,
+                2592.90375,
+                2788.5425,
+                2797.765,
+                2475.435
+              ]
+            },
+            "median_us": {
+              "handwritten": 2078.14625,
+              "lenspy": 2788.5425
+            },
+            "ratio_to_handwritten": {
+              "handwritten": 1.0,
+              "lenspy": 1.3418413165098464
+            }
+          }
+        }
+      }
+    }
+  }
+}

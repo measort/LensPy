@@ -1,5 +1,13 @@
 # 变更记录
 
+## 0.1.0a5
+
+- 增加 `modify_result_async` 和 `modify_validated_async`。前者在首个带路径的 issue 处停止，后者按访问顺序累积独立验证错误。两者都返回可复用的 `AsyncUpdate`，绑定对象也提供对应便利方法。
+- 修复 `Invalid.errors` 引用可变容器后被清空的问题。空的显式拒绝在 checked 执行时会抛出 `ValueError`。
+- CI 使用同一个构建产物运行隔离的 Python 和 Pydantic 矩阵，并提供 wheel 与 sdist 下载。
+
+[a5 发布说明](docs/release-0.1.0a5.md) · [异步效果合同](docs/async-effects.md)
+
 ## 0.1.0a4
 
 - 新增 `modify_async`、绑定对象的异步更新和可复用的 `AsyncUpdate`；支持同步 `.then`、异步 `.then_async`、两种后端与描述性 `repr`。

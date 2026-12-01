@@ -78,6 +78,6 @@ for value in source:
 
 ## 当前范围
 
-本版实现普通顺序异步更新。`modify_result`、`modify_validated`、`patch` 保持同步。异步校验应在下一阶段分别定义短路、累积、路径和取消合同；并发进一步需要确定错误选择、任务关闭及重建顺序。序列化应继续通过外部模型和数据工具完成，`repr` 用于诊断，不承诺能还原任意 callback。
+`modify_async` 处理普通更新。a5 提供 `modify_result_async` 与 `modify_validated_async`，分别执行顺序短路与累积校验。源码中的同一套有限指令也用于执行 checked `wander`。 [异步效果合同](async-effects.md)
 
 行为证据见 [异步测试](../tests/test_async.py)，类型合同见 [正向样例](../tests/typing/positive.py) 和 [反向样例](../tests/typing/negative.py)。
