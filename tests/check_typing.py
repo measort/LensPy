@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TYPING = ROOT / "tests" / "typing"
-VERIFICATION = ROOT / "verification" / "a4"
+VERIFICATION = ROOT / "verification" / "a5"
 
 
 def checked_run(
@@ -209,6 +209,13 @@ def pyright_gate(
         },
     )
     print(f"Pyright {positive_log['version']} positive: {positive_log['summary']}")
+    if positive_log["generalDiagnostics"]:
+        print("Pyright positive diagnostics:")
+        for diagnostic in positive_log["generalDiagnostics"]:
+            print(
+                f"{diagnostic['file']}:{diagnostic['range']['start']['line'] + 1}: "
+                f"{diagnostic['severity']}: {diagnostic['message']}"
+            )
     print(f"Pyright negative lines: {sorted(actual)}")
     print(f"Pyright gate: {'PASS' if success else 'FAIL'}")
     return success
