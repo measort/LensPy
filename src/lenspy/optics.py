@@ -456,6 +456,28 @@ class Bound(Generic[S, T, A, B]):
     ) -> T:
         return await self._optic.modify_async(fn, backend=backend)(self._source)
 
+    async def modify_result_async(
+        self,
+        fn: Callable[[A], Awaitable[Result[B]]],
+        /,
+        *,
+        require_match: bool = False,
+    ) -> Result[T]:
+        return await self._optic.modify_result_async(
+            fn, require_match=require_match
+        )(self._source)
+
+    async def modify_validated_async(
+        self,
+        fn: Callable[[A], Awaitable[Validated[B]]],
+        /,
+        *,
+        require_match: bool = False,
+    ) -> Validated[T]:
+        return await self._optic.modify_validated_async(
+            fn, require_match=require_match
+        )(self._source)
+
     def __repr__(self) -> str:
         return f"Bound({self._optic!r}, source={safe_repr(self._source)})"
 

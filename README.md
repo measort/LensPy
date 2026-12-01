@@ -131,7 +131,7 @@ print(update)
 
 ### 异步短路与累积校验
 
-`modify_result_async(fn)` 等待返回 `Ok` 或 `Err` 的 callback，在第一个 issue 处停止。`modify_validated_async(fn)` 等待返回 `Valid` 或 `Invalid` 的 callback，按访问顺序收集独立分支的 issue。两者都沿用同步更新的路径与匹配规则，普通异常和取消沿当前调用传播。 [完整合同](docs/async-effects.md) · [可运行示例](examples/async_effects.py)
+`modify_result_async(fn)` 等待返回 `Ok` 或 `Err` 的 callback，在第一个 issue 处停止。`modify_validated_async(fn)` 等待返回 `Valid` 或 `Invalid` 的 callback，按访问顺序收集独立分支的 issue。绑定对象提供同名便利方法。两者都沿用同步更新的路径与匹配规则，普通异常和取消沿当前调用传播。 [完整合同](docs/async-effects.md) · [可运行示例](examples/async_effects.py)
 
 ## 接入已有 dataclass
 

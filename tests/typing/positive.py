@@ -226,6 +226,14 @@ async def check_first_async(value: int) -> Ok[float]:
     return Ok(float(value))
 
 
+async def check_age_async(value: int) -> Result[int]:
+    return Ok(value + 1)
+
+
+async def validate_age_async(value: int) -> Validated[int]:
+    return Valid(value + 1)
+
+
 async_age = age.modify_async(increment_async)
 async_texts = converted.modify_async(stringify_async)
 async_result = converted.modify_result_async(check_string_async)
@@ -256,6 +264,14 @@ async def async_contracts() -> None:
     assert_type(await async_age(person), Person)
     assert_type(await async_texts([1, 2]), list[str])
     assert_type(await age.bind(person).modify_async(increment_async), Person)
+    assert_type(
+        await age.bind(person).modify_result_async(check_age_async),
+        Result[Person],
+    )
+    assert_type(
+        await age.bind(person).modify_validated_async(validate_age_async),
+        Validated[Person],
+    )
     assert_type(await async_age.then_async(read_age_async)(person), str)
     task = asyncio.create_task(async_texts([1, 2]))
     assert_type(task, asyncio.Task[list[str]])

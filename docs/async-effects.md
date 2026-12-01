@@ -9,7 +9,7 @@
 
 准备阶段只解释 recipe 并生成描述。调用 `update(source)` 创建一个新的标准 coroutine，等待时才读取源和调用焦点函数。callback 可以是 `async def` 或返回 Future 等 awaitable 的普通函数。操作可重复使用，`.compile()` 返回自身，`repr` 描述 optic、callback 名称与匹配模式。
 
-`.then(fn)` 和 `.then_async(fn)` 接收完整的整体结果，包括 `Err` 或 `Invalid`。需要仅在成功时执行下一步的应用可以在后继函数中匹配 `Ok` 或 `Valid`。两个入口共用一个支持路径的解释器。已知 optic 使用直接闭包，通用 `wander` 使用延迟指令。 [可运行示例](../examples/async_effects.py)
+`.then(fn)` 和 `.then_async(fn)` 接收完整的整体结果，包括 `Err` 或 `Invalid`。需要仅在成功时执行下一步的应用可以在后继函数中匹配 `Ok` 或 `Valid`。两个入口共用一个支持路径的解释器。已知 optic 使用直接闭包，通用 `wander` 使用延迟指令。绑定对象也提供 `modify_result_async` 和 `modify_validated_async`，直接处理绑定的源。 [可运行示例](../examples/async_effects.py)
 
 ## 代数和执行顺序
 

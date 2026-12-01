@@ -488,6 +488,23 @@ class AsyncCheckedTests(unittest.IsolatedAsyncioTestCase):
         failed = prepared.then(lambda outcome: isinstance(outcome, Err))
         self.assertTrue(await failed({}))
 
+    async def test_bound_async_checked_methods(self):
+        optic = item("n", int)
+        source = {"n": 1}
+
+        async def result(value):
+            return Ok(value + 1)
+
+        async def validated(value):
+            return Valid(value + 1)
+
+        bound = optic.bind(source)
+        self.assertEqual(await bound.modify_result_async(result), Ok({"n": 2}))
+        self.assertEqual(
+            await bound.modify_validated_async(validated), Valid({"n": 2})
+        )
+        self.assertEqual(source, {"n": 1})
+
     @unittest.skipUnless(find_spec("pydantic") is not None, "optional Pydantic extra is absent")
     async def test_pydantic_revalidates_awaited_replacements_at_parent_paths(self):
         from pydantic import BaseModel, Field as ModelField
