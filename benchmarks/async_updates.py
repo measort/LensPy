@@ -195,19 +195,23 @@ async def benchmark(args: argparse.Namespace) -> dict[str, Any]:
     for name, factory, direct in (
         (
             "result",
-            lambda: checked_optic.modify_result_async(result_callback),
+            lambda backend: checked_optic.modify_result_async(
+                result_callback, backend=backend
+            ),
             handwritten_result,
         ),
         (
             "validated",
-            lambda: checked_optic.modify_validated_async(validation_callback),
+            lambda backend: checked_optic.modify_validated_async(
+                validation_callback, backend=backend
+            ),
             handwritten_validated,
         ),
     ):
         factories = {
             "handwritten": lambda: direct,
-            "fast": factory,
-            "reference": lambda f=factory: f().__class__ if False else f(),
+            "fast": lambda f=factory: f("fast"),
+            "reference": lambda f=factory: f("reference"),
         }
         operations = {key: value() for key, value in factories.items()}
         expected = await operations["handwritten"](checked_source)
