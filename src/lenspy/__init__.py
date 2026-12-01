@@ -1,9 +1,11 @@
 """LensPy: described, typed optics with staged sync and async execution."""
 
 from ._engine import Backend as Backend
+from ._patches import AsyncEdit as AsyncEdit
 from ._patches import Edit as Edit
 from ._patches import Patch as Patch
 from ._patches import patch as patch
+from ._patches import patch_async as patch_async
 from .fields import Field as Field
 from .fields import dataclass_field as dataclass_field
 from .fields import field as field
@@ -34,6 +36,7 @@ from .optics import custom_traversal as custom_traversal
 from .optics import each_list as each_list
 from .optics import edit as edit
 from .optics import edit_with as edit_with
+from .optics import edit_with_async as edit_with_async
 from .optics import folded as folded
 from .optics import getter as getter
 from .optics import item as item
@@ -61,4 +64,4 @@ from .results import Validated as Validated
 from .results import ValidationFailure as ValidationFailure
 from .results import ValidationRejected as ValidationRejected
 
-__version__ = "0.1.0a6"
+__version__ = "0.1.0a7"

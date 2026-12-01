@@ -11,9 +11,11 @@ from lenspy import (
     each_list,
     edit,
     edit_with,
+    edit_with_async,
     item,
     lens,
     patch,
+    patch_async,
     prism,
 )
 
@@ -123,7 +125,35 @@ age.select(str).modify_result_async(result_int)  # E: Getter is read-only
 each_list(int).select(str).modify_validated_async(validation_int)  # E: Fold is read-only
 age.modify_result(result_int)  # E: sync Result does not accept a coroutine
 age.modify_validated(validation_int)  # E: sync Validated does not accept a coroutine
-edit_with(age, increment_async)  # E: Patch edits are synchronous
+edit_with(age, increment_async)  # E: sync Patch edit cannot await a callback
+
+edit_with_async(age, identity)  # E: async edit must return an Awaitable
+edit_with_async(age, stringify_async)  # E: replacement must remain int
+edit_with_async(age, wrong_input)  # E: focus type must be int
+edit_with_async(each_list(int), increment_async)  # E: edit must address a single monomorphic lens
+edit_with_async(lens(get_age, put_float, name="type-changing"), increment_async)  # E: mono lens required
+async_age_edit = edit_with_async(age, increment_async)
+patch(async_age_edit)  # E: sync Patch does not accept AsyncEdit
+patch_async(async_age_edit, edit(item("n", int), 1))  # E: roots disagree
+patch_async(edit(item("n", int), 1), async_age_edit)  # E: roots disagree
+
+
+def sync_validate(value: Person) -> Valid[Person]:
+    return Valid(value)
+
+
+async def async_validate(value: Person) -> Valid[Person]:
+    return Valid(value)
+
+
+async def async_not_validated(value: Person) -> Person:
+    return value
+
+
+patch_async(async_age_edit, validate=async_validate)  # E: sync validator returns Validated
+patch_async(async_age_edit, validate_async=sync_validate)  # E: async validator must return Awaitable
+patch_async(async_age_edit, validate_async=async_not_validated)  # E: awaited validator returns Validated
+bad_patch_source = patch_async(async_age_edit)("bad")  # E: source remains Person
 
 
 async def invalid_bound_callbacks() -> None:

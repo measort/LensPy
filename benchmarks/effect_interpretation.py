@@ -1,4 +1,4 @@
-"""Same-interpreter a4/a5/current comparison, with a small runner experiment.
+"""Same-interpreter release comparison, with a small runner experiment.
 
 Pass named source trees (directories containing lenspy/) rather than importing
 different releases into one process. For example, after extracting git archives:
@@ -388,6 +388,88 @@ def make_cases(lp, size):
             "handwritten": direct_patch,
             "lenspy": lambda edits=edits: lp.patch(*edits),
         }, False)
+
+        if hasattr(lp, "patch_async"):
+            for pause in (False, True):
+                prefix = "async/sleep0" if pause else "async/no_sleep"
+                change = async_callback(bump, pause)
+                async_edits = tuple(lp.edit_with_async(lp.item(key, int), change) for key in keys)
+
+                def direct_async_patch(keys=keys, callback=change):
+                    async def run(source):
+                        original = [source[key] for key in keys]
+                        replacements = {
+                            key: await callback(value)
+                            for key, value in zip(keys, original, strict=True)
+                        }
+                        candidate = source.copy()
+                        candidate.update(replacements)
+                        return Valid(candidate)
+
+                    return run
+
+                cases[f"{prefix}/patch_{width}_8"] = (source, {
+                    "handwritten": direct_async_patch,
+                    "lenspy": lambda edits=async_edits: lp.patch_async(*edits),
+                }, True)
+
+                mixed_edits = tuple(
+                    async_edit if index % 2 == 0 else sync_edit
+                    for index, (async_edit, sync_edit) in enumerate(zip(async_edits, edits, strict=True))
+                )
+
+                def direct_mixed_patch(keys=keys, callback=change):
+                    async def run(source):
+                        original = [source[key] for key in keys]
+                        replacements = {}
+                        for index, (key, value) in enumerate(zip(keys, original, strict=True)):
+                            replacements[key] = await callback(value) if index % 2 == 0 else bump(value)
+                        candidate = source.copy()
+                        candidate.update(replacements)
+                        return Valid(candidate)
+
+                    return run
+
+                cases[f"{prefix}/patch_mixed_{width}_8"] = (source, {
+                    "handwritten": direct_mixed_patch,
+                    "lenspy": lambda edits=mixed_edits: lp.patch_async(*edits),
+                }, True)
+
+    if hasattr(lp, "patch_async"):
+        source = dict(enumerate(range(64)))
+        keys = tuple(range(0, 64, 8))
+        source[keys[1]] = -1
+
+        async def reject_negative(value):
+            if value < 0:
+                raise lp.ValidationRejected(failure)
+            return bump(value)
+
+        rejected_edits = tuple(lp.edit_with_async(lp.item(key, int), reject_negative) for key in keys)
+
+        def direct_rejected_patch():
+            async def run(source):
+                original = [source[key] for key in keys]
+                replacements = {}
+                for key, value in zip(keys, original, strict=True):
+                    try:
+                        replacements[key] = await reject_negative(value)
+                    except lp.ValidationRejected as error:
+                        prefix = (Segment("key", key),)
+                        return Invalid(tuple(
+                            Failure(issue.message, prefix + issue.path, issue.code)
+                            for issue in error.failures
+                        ))
+                candidate = source.copy()
+                candidate.update(replacements)
+                return Valid(candidate)
+
+            return run
+
+        cases["async/no_sleep/patch_rejected_64_8"] = (source, {
+            "handwritten": direct_rejected_patch,
+            "lenspy": lambda: lp.patch_async(*rejected_edits),
+        }, True)
 
     for pause in (False, True):
         prefix = "async/sleep0" if pause else "async/no_sleep"

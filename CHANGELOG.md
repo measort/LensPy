@@ -1,5 +1,14 @@
 # 变更记录
 
+## 0.1.0a7
+
+- 新增 `edit_with_async` / `AsyncEdit[S]` 和 `patch_async`，支持混合同步与顺序等待的批量编辑，并返回现有 `AsyncUpdate[S, Validated[S]]`。所有地址先解析，编辑读取原焦点、按声明次序等待，父级只重建一次。
+- 复用同步 Patch 的地址树、读取计划、checked 拒绝与重建。支持可选同步 `validate` 或异步 `validate_async`，不探测或自动等待普通载荷；原同步 Patch 合同不变。
+- 补齐混合编辑、路径、短路、取消/重用、Pydantic 最终候选、纯 disjoint patch 等式和正负类型合同；明确累积 issue 的结合律不能任意重排可拒绝的重建。
+- 核实 a6 实际 main 合并与 CI，从精确 a5/a6 源码独立复测；增加原始 Async Patch 基准与同步 Patch 比较。
+
+[a7 发布说明](docs/release-0.1.0a7.md) · [Async Patch 合同](docs/async-patch.md) · [a6 审阅](docs/review-0.1.0a6.md) · [原始基准](verification/a7/patch-benchmark.json)
+
 ## 0.1.0a6
 
 - 普通、visitor、checked 与 async 解释在准备阶段共享参数化 Profunctor / Applicative 代数；同步和异步继续使用独立直达 runner，不引入动态 awaitable 分派或全局 AST。

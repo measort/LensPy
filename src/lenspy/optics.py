@@ -20,6 +20,7 @@ from ._checked import prepare_async_checked, prepare_checked
 from ._display import Description, callable_name, safe_repr, type_name
 from ._engine import Backend, Recipe, Visit, Visitor
 from ._patches import (
+    AsyncEdit,
     Edit,
     Slot,
     SlotPlan,
@@ -368,13 +369,17 @@ type AffineTraversal[S, A] = PAffineTraversal[S, S, A, A]
 type Traversal[S, A] = PTraversal[S, S, A, A]
 
 
+def _edit_slots[S, A](optic: Lens[S, A]) -> tuple[Slot, ...]:
+    if not isinstance(optic, PLens) or optic._slot_plan is None:  # pyright: ignore[reportUnnecessaryIsInstance]
+        raise TypeError("patch edits require item, at_index, or an adapter field")
+    return flatten_slots(optic._slot_plan)
+
+
 def _edit[S, A](
     optic: Lens[S, A], apply: Callable[[A], A], description: str
 ) -> Edit[S]:
-    if not isinstance(optic, PLens) or optic._slot_plan is None:  # pyright: ignore[reportUnnecessaryIsInstance]
-        raise TypeError("patch edits require item, at_index, or an adapter field")
     return Edit(
-        flatten_slots(optic._slot_plan),
+        _edit_slots(optic),
         apply,
         f"{optic._description.render()}, {description}",
     )
@@ -388,6 +393,17 @@ def edit[S, A](optic: Lens[S, A], value: A, /) -> Edit[S]:
 def edit_with[S, A](optic: Lens[S, A], operation: Callable[[A], A], /) -> Edit[S]:
     """Prepare a callback that will observe the original focus."""
     return _edit(optic, operation, f"modify={callable_name(operation)}")
+
+
+def edit_with_async[S, A](
+    optic: Lens[S, A], operation: Callable[[A], Awaitable[A]], /
+) -> AsyncEdit[S]:
+    """Prepare an explicitly awaited callback on an original Patch focus."""
+    return AsyncEdit(
+        _edit_slots(optic),
+        operation,
+        f"{optic._description.render()}, modify_async={callable_name(operation)}",
+    )
 
 
 def _compose[S, T, A, B, C, D](

@@ -82,4 +82,6 @@ a6 将普通、异步、visitor 与 checked 的准备合同表达为同一个参
 
 `modify_async` 处理普通更新。a5 提供 `modify_result_async` 与 `modify_validated_async`，分别执行顺序短路与累积校验。源码中的同一套有限指令也用于执行 checked `wander`。 [异步效果合同](async-effects.md)
 
+a7 提供 `edit_with_async` / `patch_async`，顺序等待多个现有可寻址焦点后合并父级重建；用于跨字段最终候选校验而非逐次重建。[异步 Patch 合同](async-patch.md)
+
 行为证据见 [异步测试](../tests/test_async.py)，类型合同见 [正向样例](../tests/typing/positive.py) 和 [反向样例](../tests/typing/negative.py)。
