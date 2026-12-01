@@ -1,0 +1,2030 @@
+{
+  "schema": 1,
+  "started_at": "2026-12-01T18:18:24.988791+00:00",
+  "completed_at": "2026-12-01T18:19:42.866957+00:00",
+  "metadata": {
+    "python": "3.14.10 (main, Nov 11 2026, 00:18:44) [Clang 23.1.3 ]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "implementation": "CPython",
+    "clock": {
+      "implementation": "clock_gettime(CLOCK_MONOTONIC)",
+      "monotonic": true,
+      "adjustable": false,
+      "resolution": 1e-09
+    },
+    "packages": {
+      "lenspy": "0.1.0a7",
+      "fastapi": "0.141.1",
+      "sqlmodel": "0.0.47",
+      "pydantic": "2.13.5",
+      "pydantic-core": "2.46.5",
+      "starlette": "1.3.1",
+      "httpx": "0.28.1",
+      "sqlalchemy": "2.0.51",
+      "pyjwt": "2.15.0"
+    },
+    "upstream": {
+      "url": "https://github.com/fastapi/full-stack-fastapi-template",
+      "commit": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+      "source_sha256": {
+        "backend/app/api/routes/items.py": "7f0fa55d1f7b02188c4abd4f88aa6db92fe03de38258b765ed050ec72032b410",
+        "backend/pyproject.toml": "a4fdc75ae9c47e77dd70c3460a4a3a83545def601650786df386976b49da892e",
+        "backend/app/models.py": "4696396c84832a50ca9d60337c2b6ba24e961f2ee5b5e660d8081fb929ebf459",
+        "backend/app/api/deps.py": "84c30966b3b862c643009c14146d1924dec50be5b0efb9f56798e2fda5189daa",
+        "uv.lock": "d907e51372ce7294350fe92fca464ee70962035bbf9a2f6e1c67af5eea80ced2"
+      }
+    },
+    "lenspy_source_sha256": {
+      "__init__.py": "5fd7c041dcf92eb3d5d08f6a42419554d44f7cb270311d0990e623855e74b779",
+      "_async.py": "9edeaa933f86eb78ae55f0c052071f02d01c2748577e4ebaa2a279dba20f4440",
+      "_checked.py": "9e89b5e6478f78a7c2656053490ea5bdcf89b23d0a9f68a39994b90d72388b4e",
+      "_display.py": "24f422eb5a398680be8c07f8733fda8e612a1296311d36d919712347ce9db163",
+      "_engine.py": "d3b089dd6f9c1a6f5c058ef060fcc1aa518b466e7e6b35ab148d824dbbff4d2f",
+      "_patches.py": "8370c15ab77096ab6dd9b12fbecb770a3dad9ef14656f753c102501be061d0b6",
+      "fields.py": "a62364686a3466a6d8c4e53808e638036606dba0bcd5521edb1c4da0a3b000d6",
+      "operations.py": "064a2eaf1017d9644c88de87a15fe525ddb6a2f4847fc0f46669faf3fc76e0f0",
+      "optics.py": "7e43c077db55292ed66dd6425d6e8d29080d2fd30bc7631fdb951cb7679f0e06",
+      "pydantic.py": "746e43476ed3ad3ffaef1fbc69fe422ca46a3c7c7a1349bcf2d6355c4e784243",
+      "results.py": "6ba1ef828242f336727e3d165a35fecafc6eefd92b79dce96c3fe23d1dc1089a"
+    },
+    "experiment_source_sha256": {
+      "patches/handwritten.patch": "85cbb02ed5613828726c72d53b4190fcc7aaf19f42a298f7253ac79048fd1f54",
+      "patches/lenspy.patch": "2716969e7648bb94bdfa5a4fc6b5d646e5c433872b01af289fd54d27b6c990e9",
+      "run.py": "fe9a2bd5d1587096e241448df378ca79ca5e4d5f342afe81a408952fbe0564c3",
+      "variants/handwritten.py": "54405d1928ebab9ec59b65f7bf70646f1b16deabedb6d3700f6775d8b1f90be6",
+      "variants/lenspy.py": "1ce4856b2a56be386bbd439248633e8823a6fd7494a2ebd85f842a5f215e133f"
+    }
+  },
+  "settings": {
+    "samples": 12,
+    "requests": 120,
+    "hotpath_iterations": 6000,
+    "warmup_requests": 24,
+    "warmup_hotpath": 600,
+    "seed": 20261202
+  },
+  "diff_numstat": {
+    "native": {
+      "added": 0,
+      "removed": 0,
+      "total_changed": 0,
+      "files": [],
+      "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "application_source_sha256": {
+        "backend/app/api/routes/items.py": "7f0fa55d1f7b02188c4abd4f88aa6db92fe03de38258b765ed050ec72032b410",
+        "backend/pyproject.toml": "a4fdc75ae9c47e77dd70c3460a4a3a83545def601650786df386976b49da892e"
+      }
+    },
+    "handwritten": {
+      "added": 26,
+      "removed": 1,
+      "total_changed": 27,
+      "files": [
+        {
+          "path": "backend/app/api/routes/items.py",
+          "added": 2,
+          "removed": 1
+        },
+        {
+          "path": "backend/app/benchmark_update_handwritten.py",
+          "added": 24,
+          "removed": 0
+        }
+      ],
+      "patch_sha256": "85cbb02ed5613828726c72d53b4190fcc7aaf19f42a298f7253ac79048fd1f54",
+      "application_source_sha256": {
+        "backend/app/api/routes/items.py": "1770478a3afd4ab158983399ab62d97d54ba8f81fd4e486492247bbed2e2febb",
+        "backend/app/benchmark_update_handwritten.py": "54405d1928ebab9ec59b65f7bf70646f1b16deabedb6d3700f6775d8b1f90be6",
+        "backend/pyproject.toml": "a4fdc75ae9c47e77dd70c3460a4a3a83545def601650786df386976b49da892e"
+      }
+    },
+    "lenspy": {
+      "added": 35,
+      "removed": 1,
+      "total_changed": 36,
+      "files": [
+        {
+          "path": "backend/app/api/routes/items.py",
+          "added": 2,
+          "removed": 1
+        },
+        {
+          "path": "backend/app/benchmark_update_lenspy.py",
+          "added": 32,
+          "removed": 0
+        },
+        {
+          "path": "backend/pyproject.toml",
+          "added": 1,
+          "removed": 0
+        }
+      ],
+      "patch_sha256": "2716969e7648bb94bdfa5a4fc6b5d646e5c433872b01af289fd54d27b6c990e9",
+      "application_source_sha256": {
+        "backend/app/api/routes/items.py": "c78a22726fcdfb0ba6bc9d90556f0696bb2328c06fce425987d3dffcf25ae9b8",
+        "backend/app/benchmark_update_lenspy.py": "1ce4856b2a56be386bbd439248633e8823a6fd7494a2ebd85f842a5f215e133f",
+        "backend/pyproject.toml": "056680d2ff012d70a521179c03ed15b119962aff966c805fd5bc0abc181d9072"
+      }
+    }
+  },
+  "limits": [
+    "Route-level ASGI roundtrip; no TCP, reverse proxy, frontend, password login, or deployment load.",
+    "SQLite in-memory real transactions replace upstream PostgreSQL; not a PostgreSQL performance prediction.",
+    "The common SQLite Session fixture converts User string UUID lookups to UUID objects; original JWT auth and DB lookups remain active.",
+    "Native SQLModel mutation is a separate semantic reference; checked arms validate before any ORM field mutation.",
+    "No nested artificial payload. Exact upstream scalar Item/ItemUpdate/ItemPublic models and authentication dependencies.",
+    "Two LensPy optic tokens are prepared at module load; per-request edits, patch planning, copying, validation, and ORM mutation are timed.",
+    "Original upstream dependency lock is retained. LensPy is installed locally without deps, not resolved from PyPI.",
+    "Timers cover batches; samples are batch-mean service times, not individual request percentiles."
+  ],
+  "correctness": {
+    "both": {
+      "native": {
+        "status": 200,
+        "body": {
+          "title": "Updated title",
+          "description": "Updated description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "created_at": "2026-01-01T00:00:00Z"
+        },
+        "stored": {
+          "description": "Updated description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Updated title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      },
+      "handwritten": {
+        "status": 200,
+        "body": {
+          "title": "Updated title",
+          "description": "Updated description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "created_at": "2026-01-01T00:00:00Z"
+        },
+        "stored": {
+          "description": "Updated description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Updated title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      },
+      "lenspy": {
+        "status": 200,
+        "body": {
+          "title": "Updated title",
+          "description": "Updated description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "created_at": "2026-01-01T00:00:00Z"
+        },
+        "stored": {
+          "description": "Updated description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Updated title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      }
+    },
+    "title_only": {
+      "native": {
+        "status": 200,
+        "body": {
+          "title": "Updated title",
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "created_at": "2026-01-01T00:00:00Z"
+        },
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Updated title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      },
+      "handwritten": {
+        "status": 200,
+        "body": {
+          "title": "Updated title",
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "created_at": "2026-01-01T00:00:00Z"
+        },
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Updated title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      },
+      "lenspy": {
+        "status": 200,
+        "body": {
+          "title": "Updated title",
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "created_at": "2026-01-01T00:00:00Z"
+        },
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Updated title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      }
+    },
+    "description_only": {
+      "native": {
+        "status": 200,
+        "body": {
+          "title": "Original title",
+          "description": "Updated description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "created_at": "2026-01-01T00:00:00Z"
+        },
+        "stored": {
+          "description": "Updated description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      },
+      "handwritten": {
+        "status": 200,
+        "body": {
+          "title": "Original title",
+          "description": "Updated description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "created_at": "2026-01-01T00:00:00Z"
+        },
+        "stored": {
+          "description": "Updated description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      },
+      "lenspy": {
+        "status": 200,
+        "body": {
+          "title": "Original title",
+          "description": "Updated description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "created_at": "2026-01-01T00:00:00Z"
+        },
+        "stored": {
+          "description": "Updated description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      }
+    },
+    "description_null": {
+      "native": {
+        "status": 200,
+        "body": {
+          "title": "Original title",
+          "description": null,
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "created_at": "2026-01-01T00:00:00Z"
+        },
+        "stored": {
+          "description": null,
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      },
+      "handwritten": {
+        "status": 200,
+        "body": {
+          "title": "Original title",
+          "description": null,
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "created_at": "2026-01-01T00:00:00Z"
+        },
+        "stored": {
+          "description": null,
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      },
+      "lenspy": {
+        "status": 200,
+        "body": {
+          "title": "Original title",
+          "description": null,
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "created_at": "2026-01-01T00:00:00Z"
+        },
+        "stored": {
+          "description": null,
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      }
+    },
+    "empty_patch": {
+      "native": {
+        "status": 200,
+        "body": {
+          "title": "Original title",
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "created_at": "2026-01-01T00:00:00Z"
+        },
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      },
+      "handwritten": {
+        "status": 200,
+        "body": {
+          "title": "Original title",
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "created_at": "2026-01-01T00:00:00Z"
+        },
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      },
+      "lenspy": {
+        "status": 200,
+        "body": {
+          "title": "Original title",
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "created_at": "2026-01-01T00:00:00Z"
+        },
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      }
+    },
+    "extra_ignored": {
+      "native": {
+        "status": 200,
+        "body": {
+          "title": "Original title",
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "created_at": "2026-01-01T00:00:00Z"
+        },
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      },
+      "handwritten": {
+        "status": 200,
+        "body": {
+          "title": "Original title",
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "created_at": "2026-01-01T00:00:00Z"
+        },
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      },
+      "lenspy": {
+        "status": 200,
+        "body": {
+          "title": "Original title",
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "created_at": "2026-01-01T00:00:00Z"
+        },
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      }
+    },
+    "missing_item": {
+      "native": {
+        "status": 404,
+        "body": {
+          "detail": "Item not found"
+        },
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      },
+      "handwritten": {
+        "status": 404,
+        "body": {
+          "detail": "Item not found"
+        },
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      },
+      "lenspy": {
+        "status": 404,
+        "body": {
+          "detail": "Item not found"
+        },
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      }
+    },
+    "wrong_owner": {
+      "native": {
+        "status": 403,
+        "body": {
+          "detail": "Not enough permissions"
+        },
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      },
+      "handwritten": {
+        "status": 403,
+        "body": {
+          "detail": "Not enough permissions"
+        },
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      },
+      "lenspy": {
+        "status": 403,
+        "body": {
+          "detail": "Not enough permissions"
+        },
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      }
+    },
+    "invalid_token": {
+      "native": {
+        "status": 403,
+        "body": {
+          "detail": "Could not validate credentials"
+        },
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      },
+      "handwritten": {
+        "status": 403,
+        "body": {
+          "detail": "Could not validate credentials"
+        },
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      },
+      "lenspy": {
+        "status": 403,
+        "body": {
+          "detail": "Could not validate credentials"
+        },
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      }
+    },
+    "missing_token": {
+      "native": {
+        "status": 401,
+        "body": {
+          "detail": "Not authenticated"
+        },
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      },
+      "handwritten": {
+        "status": 401,
+        "body": {
+          "detail": "Not authenticated"
+        },
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      },
+      "lenspy": {
+        "status": 401,
+        "body": {
+          "detail": "Not authenticated"
+        },
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      }
+    },
+    "empty_title": {
+      "native": {
+        "status": 422,
+        "body": {
+          "detail": [
+            {
+              "type": "string_too_short",
+              "loc": [
+                "body",
+                "title"
+              ],
+              "msg": "String should have at least 1 character",
+              "input": "",
+              "ctx": {
+                "min_length": 1
+              }
+            }
+          ]
+        },
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      },
+      "handwritten": {
+        "status": 422,
+        "body": {
+          "detail": [
+            {
+              "type": "string_too_short",
+              "loc": [
+                "body",
+                "title"
+              ],
+              "msg": "String should have at least 1 character",
+              "input": "",
+              "ctx": {
+                "min_length": 1
+              }
+            }
+          ]
+        },
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      },
+      "lenspy": {
+        "status": 422,
+        "body": {
+          "detail": [
+            {
+              "type": "string_too_short",
+              "loc": [
+                "body",
+                "title"
+              ],
+              "msg": "String should have at least 1 character",
+              "input": "",
+              "ctx": {
+                "min_length": 1
+              }
+            }
+          ]
+        },
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      }
+    },
+    "long_title": {
+      "native": {
+        "status": 422,
+        "body": {
+          "detail": [
+            {
+              "type": "string_too_long",
+              "loc": [
+                "body",
+                "title"
+              ],
+              "msg": "String should have at most 255 characters",
+              "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "ctx": {
+                "max_length": 255
+              }
+            }
+          ]
+        },
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      },
+      "handwritten": {
+        "status": 422,
+        "body": {
+          "detail": [
+            {
+              "type": "string_too_long",
+              "loc": [
+                "body",
+                "title"
+              ],
+              "msg": "String should have at most 255 characters",
+              "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "ctx": {
+                "max_length": 255
+              }
+            }
+          ]
+        },
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      },
+      "lenspy": {
+        "status": 422,
+        "body": {
+          "detail": [
+            {
+              "type": "string_too_long",
+              "loc": [
+                "body",
+                "title"
+              ],
+              "msg": "String should have at most 255 characters",
+              "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "ctx": {
+                "max_length": 255
+              }
+            }
+          ]
+        },
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      }
+    },
+    "wrong_title_type": {
+      "native": {
+        "status": 422,
+        "body": {
+          "detail": [
+            {
+              "type": "string_type",
+              "loc": [
+                "body",
+                "title"
+              ],
+              "msg": "Input should be a valid string",
+              "input": 123
+            }
+          ]
+        },
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      },
+      "handwritten": {
+        "status": 422,
+        "body": {
+          "detail": [
+            {
+              "type": "string_type",
+              "loc": [
+                "body",
+                "title"
+              ],
+              "msg": "Input should be a valid string",
+              "input": 123
+            }
+          ]
+        },
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      },
+      "lenspy": {
+        "status": 422,
+        "body": {
+          "detail": [
+            {
+              "type": "string_type",
+              "loc": [
+                "body",
+                "title"
+              ],
+              "msg": "Input should be a valid string",
+              "input": 123
+            }
+          ]
+        },
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      }
+    },
+    "wrong_description_type": {
+      "native": {
+        "status": 422,
+        "body": {
+          "detail": [
+            {
+              "type": "string_type",
+              "loc": [
+                "body",
+                "description"
+              ],
+              "msg": "Input should be a valid string",
+              "input": []
+            }
+          ]
+        },
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      },
+      "handwritten": {
+        "status": 422,
+        "body": {
+          "detail": [
+            {
+              "type": "string_type",
+              "loc": [
+                "body",
+                "description"
+              ],
+              "msg": "Input should be a valid string",
+              "input": []
+            }
+          ]
+        },
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      },
+      "lenspy": {
+        "status": 422,
+        "body": {
+          "detail": [
+            {
+              "type": "string_type",
+              "loc": [
+                "body",
+                "description"
+              ],
+              "msg": "Input should be a valid string",
+              "input": []
+            }
+          ]
+        },
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      }
+    },
+    "missing_body": {
+      "native": {
+        "status": 422,
+        "body": {
+          "detail": [
+            {
+              "type": "missing",
+              "loc": [
+                "body"
+              ],
+              "msg": "Field required",
+              "input": null
+            }
+          ]
+        },
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      },
+      "handwritten": {
+        "status": 422,
+        "body": {
+          "detail": [
+            {
+              "type": "missing",
+              "loc": [
+                "body"
+              ],
+              "msg": "Field required",
+              "input": null
+            }
+          ]
+        },
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      },
+      "lenspy": {
+        "status": 422,
+        "body": {
+          "detail": [
+            {
+              "type": "missing",
+              "loc": [
+                "body"
+              ],
+              "msg": "Field required",
+              "input": null
+            }
+          ]
+        },
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        }
+      }
+    },
+    "null_title": {
+      "native": {
+        "status": 500,
+        "body": "Internal Server Error",
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        },
+        "next_request_recovered": true
+      },
+      "handwritten": {
+        "status": 422,
+        "body": {
+          "detail": [
+            {
+              "loc": [
+                "body",
+                "title"
+              ],
+              "msg": "Input should be a valid string",
+              "type": "string_type"
+            }
+          ]
+        },
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        },
+        "next_request_recovered": true
+      },
+      "lenspy": {
+        "status": 422,
+        "body": {
+          "detail": [
+            {
+              "loc": [
+                "body",
+                "title"
+              ],
+              "msg": "Input should be a valid string",
+              "type": "string_type"
+            }
+          ]
+        },
+        "stored": {
+          "description": "Original description",
+          "id": "00000000-0000-4000-8000-000000000003",
+          "owner_id": "00000000-0000-4000-8000-000000000001",
+          "title": "Original title",
+          "created_at": "2026-01-01T00:00:00Z"
+        },
+        "next_request_recovered": true
+      }
+    }
+  },
+  "identity": {
+    "native": {
+      "same_orm_identity": true,
+      "request_unchanged": true
+    },
+    "handwritten": {
+      "same_orm_identity": true,
+      "request_unchanged": true,
+      "rejection_before_orm_mutation": true
+    },
+    "lenspy": {
+      "same_orm_identity": true,
+      "request_unchanged": true,
+      "rejection_before_orm_mutation": true
+    }
+  },
+  "sql_probes": {
+    "native": {
+      "alternating_requests": 3,
+      "sql_updates": 3,
+      "empty_requests": 3,
+      "empty_sql_updates": 0
+    },
+    "handwritten": {
+      "alternating_requests": 3,
+      "sql_updates": 3,
+      "empty_requests": 3,
+      "empty_sql_updates": 0
+    },
+    "lenspy": {
+      "alternating_requests": 3,
+      "sql_updates": 3,
+      "empty_requests": 3,
+      "empty_sql_updates": 0
+    }
+  },
+  "measurements": {
+    "title_only": {
+      "hotpath": {
+        "native": {
+          "samples_us": [
+            6.073397833333334,
+            5.7767100000000005,
+            4.729274833333333,
+            7.7799785,
+            5.261994166666667,
+            4.468773833333334,
+            4.806883166666666,
+            4.332279499999999,
+            5.581219833333334,
+            4.150635666666667,
+            4.3285855,
+            4.184591833333333
+          ],
+          "median_us": 4.768079,
+          "min_us": 4.150635666666667,
+          "max_us": 7.7799785,
+          "mad_us": 0.5387011666666668
+        },
+        "handwritten": {
+          "samples_us": [
+            11.910013833333332,
+            11.952109,
+            15.051571,
+            14.205487666666667,
+            11.660158833333332,
+            15.506973666666667,
+            12.021767833333334,
+            13.985042666666667,
+            11.489035,
+            11.482096333333333,
+            11.531824166666667,
+            10.986132
+          ],
+          "median_us": 11.931061416666665,
+          "min_us": 10.986132,
+          "max_us": 15.506973666666667,
+          "mad_us": 0.4454957499999992
+        },
+        "lenspy": {
+          "samples_us": [
+            23.800056833333333,
+            20.542934833333334,
+            19.41325,
+            21.302613,
+            27.727892666666666,
+            17.641753333333334,
+            26.366374666666665,
+            21.23951716666667,
+            18.765571166666668,
+            18.217011,
+            17.3242925,
+            18.61478
+          ],
+          "median_us": 19.97809241666667,
+          "min_us": 17.3242925,
+          "max_us": 27.727892666666666,
+          "mad_us": 1.5621969166666698
+        }
+      },
+      "asgi": {
+        "native": {
+          "samples_us": [
+            3876.920183333333,
+            3128.9623916666665,
+            3625.464225,
+            3417.357216666667,
+            3578.6836583333334,
+            3819.1170416666664,
+            3396.525475,
+            3255.822925,
+            2758.498341666667,
+            2811.3098333333337,
+            2856.0882666666666,
+            2978.0933666666665
+          ],
+          "median_us": 3326.1742,
+          "min_us": 2758.498341666667,
+          "max_us": 3876.920183333333,
+          "mad_us": 323.68542916666684
+        },
+        "handwritten": {
+          "samples_us": [
+            3814.1958833333333,
+            3061.3515166666666,
+            5478.267691666666,
+            4045.0848833333334,
+            4618.445366666666,
+            3566.417591666667,
+            3300.5259833333334,
+            3232.884308333333,
+            2567.0573333333336,
+            2836.844308333333,
+            2859.6593666666668,
+            2861.7262833333334
+          ],
+          "median_us": 3266.7051458333335,
+          "min_us": 2567.0573333333336,
+          "max_us": 5478.267691666666,
+          "mad_us": 418.45330833333355
+        },
+        "lenspy": {
+          "samples_us": [
+            4155.17115,
+            3581.1357583333333,
+            5559.494791666667,
+            4172.7306,
+            3905.998675,
+            3083.2080416666663,
+            3809.737441666667,
+            4326.200983333333,
+            2832.592525,
+            2910.2890666666667,
+            3079.8352666666665,
+            2892.3384833333334
+          ],
+          "median_us": 3695.4366,
+          "min_us": 2832.592525,
+          "max_us": 5559.494791666667,
+          "mad_us": 613.9149458333336
+        }
+      }
+    },
+    "description_only": {
+      "hotpath": {
+        "native": {
+          "samples_us": [
+            4.214503666666666,
+            4.190851333333333,
+            4.322760000000001,
+            4.2882115,
+            4.676027,
+            6.69354,
+            4.604422333333333,
+            5.278272666666667,
+            4.496983166666667,
+            6.262499166666666,
+            5.368904499999999,
+            5.497333833333333
+          ],
+          "median_us": 4.640224666666667,
+          "min_us": 4.190851333333333,
+          "max_us": 6.69354,
+          "mad_us": 0.43754716666666704
+        },
+        "handwritten": {
+          "samples_us": [
+            11.464334166666667,
+            12.293333333333335,
+            12.1206615,
+            16.170288,
+            11.177247166666666,
+            14.528588333333333,
+            15.516661333333333,
+            15.938292333333333,
+            11.952384666666667,
+            15.223496166666665,
+            15.170115666666666,
+            14.313627
+          ],
+          "median_us": 14.421107666666668,
+          "min_us": 11.177247166666666,
+          "max_us": 16.170288,
+          "mad_us": 1.6331824999999984
+        },
+        "lenspy": {
+          "samples_us": [
+            36.4167445,
+            18.131084666666666,
+            21.365266,
+            17.209267166666667,
+            20.155104833333336,
+            17.729105500000003,
+            22.766081333333332,
+            20.565885666666667,
+            23.273587,
+            25.235781833333334,
+            23.572535,
+            23.4590155
+          ],
+          "median_us": 22.065673666666665,
+          "min_us": 17.209267166666667,
+          "max_us": 36.4167445,
+          "mad_us": 1.708715083333331
+        }
+      },
+      "asgi": {
+        "native": {
+          "samples_us": [
+            2915.1071749999996,
+            2925.130225,
+            3433.245308333333,
+            3188.30845,
+            2743.1636666666664,
+            4079.4042916666667,
+            3890.9100833333337,
+            3459.8478999999998,
+            3017.5499166666664,
+            3854.4671166666667,
+            3677.800175,
+            3811.3388833333333
+          ],
+          "median_us": 3446.5466041666664,
+          "min_us": 2743.1636666666664,
+          "max_us": 4079.4042916666667,
+          "mad_us": 418.45860000000016
+        },
+        "handwritten": {
+          "samples_us": [
+            2883.495625,
+            3272.5407833333334,
+            2867.441433333333,
+            4089.2895249999997,
+            2976.095783333333,
+            3112.283566666667,
+            3305.5056833333333,
+            3439.625058333333,
+            4374.388008333333,
+            3163.1160166666664,
+            4114.44635,
+            3825.8820499999997
+          ],
+          "median_us": 3289.0232333333333,
+          "min_us": 2867.441433333333,
+          "max_us": 4374.388008333333,
+          "mad_us": 359.2275291666667
+        },
+        "lenspy": {
+          "samples_us": [
+            3330.5647999999997,
+            3068.0897999999997,
+            3009.9021749999997,
+            2934.861725,
+            3107.1198333333336,
+            3969.4838416666666,
+            4108.635041666666,
+            3343.971191666667,
+            3397.095158333333,
+            3543.0869583333333,
+            3899.7062416666668,
+            3877.247441666667
+          ],
+          "median_us": 3370.533175,
+          "min_us": 2934.861725,
+          "max_us": 4108.635041666666,
+          "mad_us": 331.5371875000003
+        }
+      }
+    },
+    "both": {
+      "hotpath": {
+        "native": {
+          "samples_us": [
+            8.967879833333333,
+            6.156352166666666,
+            6.273001166666667,
+            5.836293333333333,
+            5.968407833333334,
+            5.932965833333333,
+            7.042178833333334,
+            5.955137666666666,
+            5.886604500000001,
+            5.758174333333334,
+            5.778897333333333,
+            5.752285666666666
+          ],
+          "median_us": 5.94405175,
+          "min_us": 5.752285666666666,
+          "max_us": 8.967879833333333,
+          "mad_us": 0.17551591666666644
+        },
+        "handwritten": {
+          "samples_us": [
+            18.652446,
+            13.936343833333332,
+            13.423679833333333,
+            13.291844333333332,
+            17.141973,
+            13.082423166666667,
+            12.543576166666666,
+            14.149544333333333,
+            13.189831666666667,
+            12.8469315,
+            12.462048333333334,
+            12.837394166666668
+          ],
+          "median_us": 13.240838,
+          "min_us": 12.462048333333334,
+          "max_us": 18.652446,
+          "mad_us": 0.5494748333333321
+        },
+        "lenspy": {
+          "samples_us": [
+            28.798854666666667,
+            25.446567166666668,
+            21.765257666666667,
+            22.215168833333333,
+            21.490944,
+            21.809574166666664,
+            22.251077666666667,
+            21.971599833333332,
+            21.651090333333332,
+            22.221653333333332,
+            23.398371333333333,
+            23.522842333333333
+          ],
+          "median_us": 22.218411083333333,
+          "min_us": 21.490944,
+          "max_us": 28.798854666666667,
+          "mad_us": 0.5102370833333332
+        }
+      },
+      "asgi": {
+        "native": {
+          "samples_us": [
+            3791.8183083333333,
+            3575.731616666667,
+            2690.092191666667,
+            2820.5731083333335,
+            2955.057933333333,
+            2653.1267416666665,
+            2830.174591666667,
+            2789.0066,
+            2737.5883833333332,
+            2709.7254,
+            2753.805066666667,
+            2889.9057166666666
+          ],
+          "median_us": 2804.789854166667,
+          "min_us": 2653.1267416666665,
+          "max_us": 3791.8183083333333,
+          "mad_us": 90.09015833333342
+        },
+        "handwritten": {
+          "samples_us": [
+            3068.547683333333,
+            2985.1123,
+            3076.6280166666666,
+            2830.9262083333333,
+            2856.870858333333,
+            2788.9625833333334,
+            2829.4029333333333,
+            2971.8194249999997,
+            2442.9252,
+            2825.1435166666665,
+            2807.5262666666667,
+            2821.767808333333
+          ],
+          "median_us": 2830.1645708333335,
+          "min_us": 2442.9252,
+          "max_us": 3076.6280166666666,
+          "mad_us": 33.95413749999989
+        },
+        "lenspy": {
+          "samples_us": [
+            3655.597158333333,
+            3171.434033333333,
+            3088.767558333333,
+            3203.997116666667,
+            3042.528558333333,
+            2795.0073500000003,
+            2854.6197583333333,
+            2817.7305833333335,
+            2859.306775,
+            2849.195258333333,
+            2969.641308333333,
+            3073.401033333333
+          ],
+          "median_us": 3006.084933333333,
+          "min_us": 2795.0073500000003,
+          "max_us": 3655.597158333333,
+          "mad_us": 154.17742499999986
+        }
+      }
+    },
+    "empty_patch": {
+      "hotpath": {
+        "native": {
+          "samples_us": [
+            2.4958038333333334,
+            2.391812333333333,
+            2.1807791666666665,
+            2.2347989999999998,
+            2.2161491666666664,
+            2.231363,
+            2.2863541666666665,
+            2.1657075,
+            3.3993298333333333,
+            2.2189616666666665,
+            2.349425,
+            2.3162801666666666
+          ],
+          "median_us": 2.260576583333333,
+          "min_us": 2.1657075,
+          "max_us": 3.3993298333333333,
+          "mad_us": 0.06775050000000005
+        },
+        "handwritten": {
+          "samples_us": [
+            2.038606833333333,
+            1.9221846666666669,
+            1.8821358333333333,
+            2.008230833333333,
+            2.1360485,
+            1.9901495,
+            2.0402533333333333,
+            2.303076,
+            2.0873893333333333,
+            4.0076835,
+            2.3454055,
+            2.0466569999999997
+          ],
+          "median_us": 2.0434551666666665,
+          "min_us": 1.8821358333333333,
+          "max_us": 4.0076835,
+          "mad_us": 0.07294949999999989
+        },
+        "lenspy": {
+          "samples_us": [
+            2.5197065,
+            2.0919051666666664,
+            1.9193135,
+            1.9166076666666667,
+            1.9890603333333334,
+            2.8337458333333334,
+            2.4764023333333336,
+            2.136099333333333,
+            2.060497,
+            1.9829286666666668,
+            2.0226224999999998,
+            2.883722333333333
+          ],
+          "median_us": 2.0762010833333333,
+          "min_us": 1.9166076666666667,
+          "max_us": 2.883722333333333,
+          "mad_us": 0.12507999999999997
+        }
+      },
+      "asgi": {
+        "native": {
+          "samples_us": [
+            2517.394025,
+            2444.032075,
+            2633.362775,
+            2823.8100083333334,
+            2666.1178583333335,
+            2778.2853666666665,
+            2483.4758833333335,
+            2792.7390750000004,
+            2735.201275,
+            2711.771525,
+            2932.415433333333,
+            3246.262075
+          ],
+          "median_us": 2723.4864,
+          "min_us": 2444.032075,
+          "max_us": 3246.262075,
+          "mad_us": 95.22361666666666
+        },
+        "handwritten": {
+          "samples_us": [
+            2702.0821083333335,
+            2800.283733333333,
+            2538.1935,
+            3248.7173666666667,
+            2541.9720583333333,
+            2795.544308333333,
+            2587.636033333333,
+            2786.519491666667,
+            2657.6130833333336,
+            2687.654066666667,
+            3161.7417250000003,
+            2712.9736166666667
+          ],
+          "median_us": 2707.5278625,
+          "min_us": 2538.1935,
+          "max_us": 3248.7173666666667,
+          "mad_us": 90.38615833333301
+        },
+        "lenspy": {
+          "samples_us": [
+            2591.1124833333333,
+            2641.376475,
+            2612.0199500000003,
+            2893.07825,
+            2369.18635,
+            3113.558183333333,
+            2260.1959916666665,
+            2771.435966666667,
+            2551.08315,
+            2630.2828999999997,
+            2790.6656583333333,
+            3123.5706083333334
+          ],
+          "median_us": 2635.8296874999996,
+          "min_us": 2260.1959916666665,
+          "max_us": 3123.5706083333334,
+          "mad_us": 145.22112500000048
+        }
+      }
+    }
+  },
+  "orders": [
+    {
+      "scenario": "title_only",
+      "round": 0,
+      "arms": [
+        "lenspy",
+        "handwritten",
+        "native"
+      ]
+    },
+    {
+      "scenario": "title_only",
+      "round": 1,
+      "arms": [
+        "handwritten",
+        "native",
+        "lenspy"
+      ]
+    },
+    {
+      "scenario": "title_only",
+      "round": 2,
+      "arms": [
+        "native",
+        "lenspy",
+        "handwritten"
+      ]
+    },
+    {
+      "scenario": "title_only",
+      "round": 3,
+      "arms": [
+        "handwritten",
+        "lenspy",
+        "native"
+      ]
+    },
+    {
+      "scenario": "title_only",
+      "round": 4,
+      "arms": [
+        "lenspy",
+        "native",
+        "handwritten"
+      ]
+    },
+    {
+      "scenario": "title_only",
+      "round": 5,
+      "arms": [
+        "native",
+        "handwritten",
+        "lenspy"
+      ]
+    },
+    {
+      "scenario": "title_only",
+      "round": 6,
+      "arms": [
+        "handwritten",
+        "native",
+        "lenspy"
+      ]
+    },
+    {
+      "scenario": "title_only",
+      "round": 7,
+      "arms": [
+        "native",
+        "lenspy",
+        "handwritten"
+      ]
+    },
+    {
+      "scenario": "title_only",
+      "round": 8,
+      "arms": [
+        "lenspy",
+        "handwritten",
+        "native"
+      ]
+    },
+    {
+      "scenario": "title_only",
+      "round": 9,
+      "arms": [
+        "handwritten",
+        "native",
+        "lenspy"
+      ]
+    },
+    {
+      "scenario": "title_only",
+      "round": 10,
+      "arms": [
+        "native",
+        "lenspy",
+        "handwritten"
+      ]
+    },
+    {
+      "scenario": "title_only",
+      "round": 11,
+      "arms": [
+        "lenspy",
+        "handwritten",
+        "native"
+      ]
+    },
+    {
+      "scenario": "description_only",
+      "round": 0,
+      "arms": [
+        "lenspy",
+        "handwritten",
+        "native"
+      ]
+    },
+    {
+      "scenario": "description_only",
+      "round": 1,
+      "arms": [
+        "handwritten",
+        "native",
+        "lenspy"
+      ]
+    },
+    {
+      "scenario": "description_only",
+      "round": 2,
+      "arms": [
+        "native",
+        "lenspy",
+        "handwritten"
+      ]
+    },
+    {
+      "scenario": "description_only",
+      "round": 3,
+      "arms": [
+        "lenspy",
+        "native",
+        "handwritten"
+      ]
+    },
+    {
+      "scenario": "description_only",
+      "round": 4,
+      "arms": [
+        "native",
+        "handwritten",
+        "lenspy"
+      ]
+    },
+    {
+      "scenario": "description_only",
+      "round": 5,
+      "arms": [
+        "handwritten",
+        "lenspy",
+        "native"
+      ]
+    },
+    {
+      "scenario": "description_only",
+      "round": 6,
+      "arms": [
+        "lenspy",
+        "native",
+        "handwritten"
+      ]
+    },
+    {
+      "scenario": "description_only",
+      "round": 7,
+      "arms": [
+        "native",
+        "handwritten",
+        "lenspy"
+      ]
+    },
+    {
+      "scenario": "description_only",
+      "round": 8,
+      "arms": [
+        "handwritten",
+        "lenspy",
+        "native"
+      ]
+    },
+    {
+      "scenario": "description_only",
+      "round": 9,
+      "arms": [
+        "handwritten",
+        "lenspy",
+        "native"
+      ]
+    },
+    {
+      "scenario": "description_only",
+      "round": 10,
+      "arms": [
+        "lenspy",
+        "native",
+        "handwritten"
+      ]
+    },
+    {
+      "scenario": "description_only",
+      "round": 11,
+      "arms": [
+        "native",
+        "handwritten",
+        "lenspy"
+      ]
+    },
+    {
+      "scenario": "both",
+      "round": 0,
+      "arms": [
+        "handwritten",
+        "native",
+        "lenspy"
+      ]
+    },
+    {
+      "scenario": "both",
+      "round": 1,
+      "arms": [
+        "native",
+        "lenspy",
+        "handwritten"
+      ]
+    },
+    {
+      "scenario": "both",
+      "round": 2,
+      "arms": [
+        "lenspy",
+        "handwritten",
+        "native"
+      ]
+    },
+    {
+      "scenario": "both",
+      "round": 3,
+      "arms": [
+        "native",
+        "handwritten",
+        "lenspy"
+      ]
+    },
+    {
+      "scenario": "both",
+      "round": 4,
+      "arms": [
+        "handwritten",
+        "lenspy",
+        "native"
+      ]
+    },
+    {
+      "scenario": "both",
+      "round": 5,
+      "arms": [
+        "lenspy",
+        "native",
+        "handwritten"
+      ]
+    },
+    {
+      "scenario": "both",
+      "round": 6,
+      "arms": [
+        "native",
+        "lenspy",
+        "handwritten"
+      ]
+    },
+    {
+      "scenario": "both",
+      "round": 7,
+      "arms": [
+        "lenspy",
+        "handwritten",
+        "native"
+      ]
+    },
+    {
+      "scenario": "both",
+      "round": 8,
+      "arms": [
+        "handwritten",
+        "native",
+        "lenspy"
+      ]
+    },
+    {
+      "scenario": "both",
+      "round": 9,
+      "arms": [
+        "native",
+        "lenspy",
+        "handwritten"
+      ]
+    },
+    {
+      "scenario": "both",
+      "round": 10,
+      "arms": [
+        "lenspy",
+        "handwritten",
+        "native"
+      ]
+    },
+    {
+      "scenario": "both",
+      "round": 11,
+      "arms": [
+        "handwritten",
+        "native",
+        "lenspy"
+      ]
+    },
+    {
+      "scenario": "empty_patch",
+      "round": 0,
+      "arms": [
+        "lenspy",
+        "handwritten",
+        "native"
+      ]
+    },
+    {
+      "scenario": "empty_patch",
+      "round": 1,
+      "arms": [
+        "handwritten",
+        "native",
+        "lenspy"
+      ]
+    },
+    {
+      "scenario": "empty_patch",
+      "round": 2,
+      "arms": [
+        "native",
+        "lenspy",
+        "handwritten"
+      ]
+    },
+    {
+      "scenario": "empty_patch",
+      "round": 3,
+      "arms": [
+        "native",
+        "handwritten",
+        "lenspy"
+      ]
+    },
+    {
+      "scenario": "empty_patch",
+      "round": 4,
+      "arms": [
+        "handwritten",
+        "lenspy",
+        "native"
+      ]
+    },
+    {
+      "scenario": "empty_patch",
+      "round": 5,
+      "arms": [
+        "lenspy",
+        "native",
+        "handwritten"
+      ]
+    },
+    {
+      "scenario": "empty_patch",
+      "round": 6,
+      "arms": [
+        "lenspy",
+        "native",
+        "handwritten"
+      ]
+    },
+    {
+      "scenario": "empty_patch",
+      "round": 7,
+      "arms": [
+        "native",
+        "handwritten",
+        "lenspy"
+      ]
+    },
+    {
+      "scenario": "empty_patch",
+      "round": 8,
+      "arms": [
+        "handwritten",
+        "lenspy",
+        "native"
+      ]
+    },
+    {
+      "scenario": "empty_patch",
+      "round": 9,
+      "arms": [
+        "lenspy",
+        "native",
+        "handwritten"
+      ]
+    },
+    {
+      "scenario": "empty_patch",
+      "round": 10,
+      "arms": [
+        "native",
+        "handwritten",
+        "lenspy"
+      ]
+    },
+    {
+      "scenario": "empty_patch",
+      "round": 11,
+      "arms": [
+        "handwritten",
+        "lenspy",
+        "native"
+      ]
+    }
+  ]
+}

@@ -1,2 +1,6 @@
 # Keep the verified source and report bytes on every platform.
 * -text
+
+# Unified-diff context for an empty source line is a single space.
+# The executable helper sources are checked separately with normal rules.
+benchmarks/realworld/patches/*.patch whitespace=-blank-at-eol

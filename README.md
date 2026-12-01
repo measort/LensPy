@@ -256,6 +256,7 @@ assert left.view((1, "tag")) == 1
 ## 行为合同
 
 - 创建 optic、准备操作和 `repr` 不执行焦点上的用户 callback，也不读取业务源；高级 recipe 在准备阶段被解释，`dataclass_field` 构造时解析模型注解。
+- `Read` / `Update` / `CheckedUpdate` / `AsyncUpdate` 保存的描述最多 2,048 字符，截断保留 `...`；长 `.then` 链不会继续复制不断增长的描述。执行仍是普通嵌套调用，这个表示上限不保证任意深度调用栈安全。
 - 默认更新采用重建，保留原输入；用户 callback 自己修改可变焦点时，框架不提供隔离。
 - 未修改的分支可以共享；不会自动保持任意对象图的全部别名关系。
 - callback 按遍历顺序运行，异常向上传播；先前发生的外部副作用不回滚。
@@ -265,6 +266,12 @@ assert left.view((1, "tag")) == 1
 
 ## 当前阶段
 
-`0.1.0a7` 完成顺序 Async Patch，解决逐次异步 Lens 更新使中间模型违反跨字段不变量的问题；不改普通、checked 或 async traversal 热路径。a6 的 1,000 元素 checked 性能收益已从精确 a5/a6 提交独立复测（sync 成功约 52%、async 无 sleep 约 41%、sleep(0) 约 13% 的执行时间下降）。继续保持共享准备与失败代数、独立 runner，有界并发和全局计划缓存 / codegen 未引入。
+`0.1.0a7` 完成顺序 Async Patch，解决逐次异步 Lens 更新使中间模型违反跨字段不变量的问题；继续保持共享准备与失败代数、独立 runner。此次审阅补齐被动、有界的操作描述、MIT 许可与 issue 模板，并将验收推进到真实 FastAPI 项目的更新接口。
+
+性能对照区分保留 callback 协议的手写、内联当前业务规则的手写，以及项目原生实现。历史 a5/a6 的 checked 微基准衡量库内部改进，不表示真实应用应引入 LensPy。真实项目实验保留原生 ORM 更新，另将 LensPy 与相同候选校验合同的 `dict` 合并直接比较；完整改动量和每请求准备成本均计入。参见 [a7 审阅与端到端结果](docs/review-0.1.0a7.md) 和 [复现实验](benchmarks/realworld/README.md)。
 
 [a7 发布说明](docs/release-0.1.0a7.md) · [a6 合并后源码审阅与复测](docs/review-0.1.0a6.md) · [a6 解释器研究](docs/effect-interpreters-a6.md) · [变更记录](CHANGELOG.md) · [架构说明](docs/architecture.md)
+
+## 许可与反馈
+
+LensPy 使用 [MIT License](LICENSE)。错误报告、功能建议和性能比较分别提供 issue 表单；性能问题请同时提供真实使用场景、最简合理手写方案、完整改动量和原始测量数据。

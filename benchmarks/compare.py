@@ -1,4 +1,10 @@
-"""Compare prepared a1 and a2 operations on the same Python interpreter."""
+"""Historical a1/a2 comparison; the wide-dict row changes algorithms.
+
+The eight-edit row compares eight sequential a1 modifications with one a2 Patch.
+It measures the benefit of batching reconstruction, not isolated interpreter
+overhead. For current callback-controlled and inlined handwritten baselines use
+effect_interpretation.py; this script is retained to reproduce the a2 report.
+"""
 
 from __future__ import annotations
 

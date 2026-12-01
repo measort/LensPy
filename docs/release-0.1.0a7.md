@@ -1,5 +1,7 @@
 # LensPy 0.1.0a7：顺序 Async Patch
 
+下面的原始功能、124 项测试与 Windows 微基准记录对应首次推送的 `79a25d9`。推送后的描述边界修复、许可/issue 模板及真实 FastAPI 项目对比见 [a7 审阅](review-0.1.0a7.md)。本页旧表中的“手写”保留 LensPy 的 callback / 结果包装协议，不能代表应用中内联业务规则的最简手写成本；原始 JSON 保留，新的比较单独记录。
+
 基于已核实的 main 合并提交 [`9d6ccd68`](https://github.com/measort/LensPy/commit/9d6ccd68eea70ceea39f7bdb53bec4b2273a7950)。先完成 [a6 源码审阅](review-0.1.0a6.md) 与独立复测，再确定此阶段：普通和 checked 直达 runner 已获得充分的针对性优化，但异步修改多个受同一跨字段不变量约束的焦点仍缺少类型安全的一次重建入口。
 
 ## 变化

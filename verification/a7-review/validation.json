@@ -1,0 +1,118 @@
+{
+  "baseline_commit": "79a25d9dfa87c518034799cdd92dd756ddca7ab8",
+  "runtime": {
+    "python": "3.12.14",
+    "pydantic": "2.14.4",
+    "tests_total": 135,
+    "tests_passed": 135,
+    "tests_skipped": 0,
+    "command": ".venv/bin/python -W error::RuntimeWarning -m unittest discover -s tests -q"
+  },
+  "typing": {
+    "mypy": "mypy 2.4.1 (compiled: yes)",
+    "pyright": "1.1.414",
+    "positive_assertions": 88,
+    "required_negative_positions": 54,
+    "mypy_passed": true,
+    "pyright_passed": true,
+    "checked_file_sha256": {
+      "src/lenspy/__init__.py": "5fd7c041dcf92eb3d5d08f6a42419554d44f7cb270311d0990e623855e74b779",
+      "src/lenspy/_async.py": "9edeaa933f86eb78ae55f0c052071f02d01c2748577e4ebaa2a279dba20f4440",
+      "src/lenspy/_checked.py": "9e89b5e6478f78a7c2656053490ea5bdcf89b23d0a9f68a39994b90d72388b4e",
+      "src/lenspy/_display.py": "24f422eb5a398680be8c07f8733fda8e612a1296311d36d919712347ce9db163",
+      "src/lenspy/_engine.py": "d3b089dd6f9c1a6f5c058ef060fcc1aa518b466e7e6b35ab148d824dbbff4d2f",
+      "src/lenspy/_patches.py": "8370c15ab77096ab6dd9b12fbecb770a3dad9ef14656f753c102501be061d0b6",
+      "src/lenspy/fields.py": "a62364686a3466a6d8c4e53808e638036606dba0bcd5521edb1c4da0a3b000d6",
+      "src/lenspy/operations.py": "064a2eaf1017d9644c88de87a15fe525ddb6a2f4847fc0f46669faf3fc76e0f0",
+      "src/lenspy/optics.py": "7e43c077db55292ed66dd6425d6e8d29080d2fd30bc7631fdb951cb7679f0e06",
+      "src/lenspy/pydantic.py": "746e43476ed3ad3ffaef1fbc69fe422ca46a3c7c7a1349bcf2d6355c4e784243",
+      "src/lenspy/results.py": "6ba1ef828242f336727e3d165a35fecafc6eefd92b79dce96c3fe23d1dc1089a",
+      "tests/typing/negative.py": "e2922ef56c05be2378e5716d5b48a4673497f6283493431ed111e21c6af9e333",
+      "tests/typing/positive.py": "0423c8ac5bfb4acf8397976d17d6ac6eaaa9469a9367a84f45f0d705511f2692"
+    }
+  },
+  "isolated_wheel": {
+    "version": "0.1.0a7",
+    "tests_total": 135,
+    "tests_passed": 122,
+    "tests_skipped": 13,
+    "checks": {
+      "isolated_mode": true,
+      "virtual_environment": true,
+      "import_from_environment": true,
+      "metadata_version_matches": true,
+      "no_core_dependencies": true,
+      "pydantic_absent": true,
+      "checkout_src_excluded": true,
+      "mit_license_expression": true,
+      "license_file_declared": true,
+      "license_in_wheel_and_install": true,
+      "wheel_bytes_match_installed": true,
+      "contains_py_typed": true,
+      "all_imports_from_environment": true
+    },
+    "package_sha256": {
+      "lenspy/__init__.py": "5fd7c041dcf92eb3d5d08f6a42419554d44f7cb270311d0990e623855e74b779",
+      "lenspy/_async.py": "9edeaa933f86eb78ae55f0c052071f02d01c2748577e4ebaa2a279dba20f4440",
+      "lenspy/_checked.py": "9e89b5e6478f78a7c2656053490ea5bdcf89b23d0a9f68a39994b90d72388b4e",
+      "lenspy/_display.py": "24f422eb5a398680be8c07f8733fda8e612a1296311d36d919712347ce9db163",
+      "lenspy/_engine.py": "d3b089dd6f9c1a6f5c058ef060fcc1aa518b466e7e6b35ab148d824dbbff4d2f",
+      "lenspy/_patches.py": "8370c15ab77096ab6dd9b12fbecb770a3dad9ef14656f753c102501be061d0b6",
+      "lenspy/fields.py": "a62364686a3466a6d8c4e53808e638036606dba0bcd5521edb1c4da0a3b000d6",
+      "lenspy/operations.py": "064a2eaf1017d9644c88de87a15fe525ddb6a2f4847fc0f46669faf3fc76e0f0",
+      "lenspy/optics.py": "7e43c077db55292ed66dd6425d6e8d29080d2fd30bc7631fdb951cb7679f0e06",
+      "lenspy/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lenspy/pydantic.py": "746e43476ed3ad3ffaef1fbc69fe422ca46a3c7c7a1349bcf2d6355c4e784243",
+      "lenspy/results.py": "6ba1ef828242f336727e3d165a35fecafc6eefd92b79dce96c3fe23d1dc1089a"
+    },
+    "passed": true,
+    "note": "Checks apply to installed package/license bytes; rebuilt archive hashes depend on ZIP timestamps and are reported by CI artifact metadata."
+  },
+  "examples": [
+    "examples/records.py",
+    "examples/async_records.py",
+    "examples/async_effects.py"
+  ],
+  "realworld": {
+    "report": "realworld.json",
+    "correctness_cases": 16,
+    "implementations": 3,
+    "all_observed_contracts_passed": true,
+    "upstream_commit": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+    "python": "3.14.10",
+    "wheel_integration_ci_job": "realworld",
+    "remote_ci": "See PR Checks for the current commit; original a7 CI is not evidence for this revision."
+  },
+  "test_source_sha256": {
+    "tests/check_typing.py": "08ab1bdd002585bae4370716d6712fa4d3e4aad79fe5295d9fa28d7c927a046c",
+    "tests/check_wheel.py": "1cd7d92b5f38076ed523787d610bf8b16ceecd357befe507bdb626e2a6b1e316",
+    "tests/test_async.py": "b7832c0fbafa170e3986c99c109278f95d820f355fa782c7eadf492507b49726",
+    "tests/test_async_checked.py": "f38d17602ebc54e5bd183a982843d2a2064cff2da1479874c99bf87e98c818d2",
+    "tests/test_async_patches.py": "b141df2a4dbbb0ca5fd1bf166c1b6b6ba10af9be6dd53c56909d7e871f0131b3",
+    "tests/test_benchmark_contracts.py": "1ac9a8751c3356efa475ae88a47b91802cf31dd3843ee36592783a2681295350",
+    "tests/test_checked.py": "55c6b7a8458eb64aa62b9e243370771ddcf914b207d06c139f09f6298db68738",
+    "tests/test_effect_algebra.py": "a775293d5f9eb1c6364795015bf3fa7df1100bf61273f3350834b14b994cc356",
+    "tests/test_fields.py": "c2cdadd4c916a0feb4cb99deacbf3333d2383300e3d604062ce3fdf567e0be92",
+    "tests/test_optics.py": "d553dc18fde13f4f513280d505be80a6b098535bd94b0f1c7025a7eca0319945",
+    "tests/test_patches.py": "6ce55f42b60f5a787811e78fba83816b3b7cfa96555595b8a321571bfef2f9ee",
+    "tests/test_pydantic.py": "cd0553467f48aee7093dca148b5eeab3e1e9a80edeb74e7dc42798a9c7efbe85",
+    "tests/test_repr_boundaries.py": "2af47882d5396e4d56bd5addefacbbbb2b4c0e70dbf022093155eeaec6e9117e",
+    "tests/typing/negative.py": "e2922ef56c05be2378e5716d5b48a4673497f6283493431ed111e21c6af9e333",
+    "tests/typing/positive.py": "0423c8ac5bfb4acf8397976d17d6ac6eaaa9469a9367a84f45f0d705511f2692"
+  },
+  "experiment_file_sha256": {
+    "benchmarks/realworld/README.md": "5ad22b224b6ed7ac8ba6bfaa669ec417a94392f9f90a1e6874376967433f0b31",
+    "benchmarks/realworld/UPSTREAM_LICENSE.txt": "0bd4e76cdd06ab24cce2de5e74f490920897f90a22ad35e8403ed006d4560f48",
+    "benchmarks/realworld/patches/handwritten.patch": "85cbb02ed5613828726c72d53b4190fcc7aaf19f42a298f7253ac79048fd1f54",
+    "benchmarks/realworld/patches/lenspy.patch": "2716969e7648bb94bdfa5a4fc6b5d646e5c433872b01af289fd54d27b6c990e9",
+    "benchmarks/realworld/run.py": "fe9a2bd5d1587096e241448df378ca79ca5e4d5f342afe81a408952fbe0564c3",
+    "benchmarks/realworld/variants/handwritten.py": "54405d1928ebab9ec59b65f7bf70646f1b16deabedb6d3700f6775d8b1f90be6",
+    "benchmarks/realworld/variants/lenspy.py": "1ce4856b2a56be386bbd439248633e8823a6fd7494a2ebd85f842a5f215e133f"
+  },
+  "checks": {
+    "three_examples_passed": true,
+    "uv_lock_check_offline_passed": true,
+    "issue_form_yaml_and_required_fields_passed": true,
+    "git_diff_check_passed": true
+  }
+}

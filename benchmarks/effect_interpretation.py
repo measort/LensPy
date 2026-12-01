@@ -6,9 +6,12 @@ different releases into one process. For example, after extracting git archives:
     python benchmarks/effect_interpretation.py --source a4=.../src \
         --source a5=.../src --source a6=src --output verification/a6/benchmark.json
 
-All implementations of a case use the same callback and equal inputs/results.
-Handwritten implementations assume the stated input shape; they need not be
-general optics. Neither sleep(0) nor the generator probe models real I/O.
+Two handwritten baselines answer different questions. ``handwritten_callback``
+keeps the supplied callback/effect protocol; ``handwritten_fused`` inlines the
+known increment/range rule and avoids per-focus wrappers and callback dispatch.
+The latter is a useful application-specific lower bound, not a replacement for
+arbitrary user callbacks. Both keep the input unchanged and return equal results
+on the stated input family. Neither sleep(0) nor the generator probe models I/O.
 """
 
 from __future__ import annotations
@@ -25,7 +28,207 @@ import statistics
 import subprocess
 import sys
 import time
+from dataclasses import replace
 from pathlib import Path
+
+
+BASELINE_CONTRACTS = {
+    "handwritten_callback": (
+        "Known shape; same callback and ordered effects as LensPy. Checked errors "
+        "preserve issue kind/fields and relative paths. Patch reads all selected "
+        "original values before any callback, then copies the parent once."
+    ),
+    "handwritten_fused": (
+        "Known shape and known pure increment/range rule inlined into application "
+        "code; no per-focus callback or success wrapper. Equal result and source "
+        "preservation on the benchmark inputs, not a general callback protocol. "
+        "sleep(0) cases retain one suspension per visited focus."
+    ),
+    "lenspy": "Reusable prepared operation with LensPy's documented public contract.",
+    "generator_probe": "Experimental suspend/resume kernel, not a full interpreter.",
+}
+
+
+def handwritten_patch(lp, keys, actions, *, asynchronous=False, addresses=None):
+    """Known disjoint dict addresses; retain Patch's read/edit/commit ordering.
+
+    ``actions`` contains (is_async, callback) pairs. Address preparation is
+    hoisted just as it is in LensPy; the execution path creates no temporary
+    replacement dict before copying the parent.
+    """
+    slots = addresses if addresses is not None else tuple((key, lp.Segment("key", key)) for key in keys)
+    actions = tuple(actions)
+
+    def rejection(error, segment):
+        return lp.Invalid(tuple(
+            replace(issue, path=(segment,) + issue.path) for issue in error.failures
+        ))
+
+    if asynchronous:
+        async def run_async(source):
+            if type(source) is not dict:
+                raise TypeError("handwritten Patch requires an exact dict")
+            original = []
+            for key, segment in slots:
+                try:
+                    original.append(source[key])
+                except KeyError:
+                    return lp.Invalid((lp.MissingStructure((segment,)),))
+                except lp.ValidationRejected as error:
+                    return rejection(error, segment)
+            replacements = []
+            for (_, segment), (awaited, callback), value in zip(slots, actions, original, strict=True):
+                try:
+                    replacements.append(await callback(value) if awaited else callback(value))
+                except lp.ValidationRejected as error:
+                    return rejection(error, segment)
+            try:
+                candidate = source.copy()
+                candidate.update(zip(keys, replacements, strict=True))
+            except lp.ValidationRejected as error:
+                return lp.Invalid(error.failures)
+            return lp.Valid(candidate)
+
+        return run_async
+
+    if any(awaited for awaited, _ in actions):
+        raise TypeError("async callbacks need an async Patch runner")
+
+    def run_sync(source):
+        if type(source) is not dict:
+            raise TypeError("handwritten Patch requires an exact dict")
+        original = []
+        for key, segment in slots:
+            try:
+                original.append(source[key])
+            except KeyError:
+                return lp.Invalid((lp.MissingStructure((segment,)),))
+            except lp.ValidationRejected as error:
+                return rejection(error, segment)
+        replacements = []
+        for (_, segment), (_, callback), value in zip(slots, actions, original, strict=True):
+            try:
+                replacements.append(callback(value))
+            except lp.ValidationRejected as error:
+                return rejection(error, segment)
+        try:
+            candidate = source.copy()
+            candidate.update(zip(keys, replacements, strict=True))
+        except lp.ValidationRejected as error:
+            return lp.Invalid(error.failures)
+        return lp.Valid(candidate)
+
+    return run_sync
+
+
+def fused_list(lp, effect="plain", *, asynchronous=False, pause=False, kind="index", relative_path=None):
+    """Inline the benchmark's known rule, including only the final result wrapper."""
+    if effect == "plain":
+        if not asynchronous:
+            def plain(source):
+                return [value + 1 for value in source] if source else source
+            return plain
+
+        async def plain_async(source):
+            if not source:
+                return source
+            updated = []
+            for value in source:
+                if pause:
+                    await asyncio.sleep(0)
+                updated.append(value + 1)
+            return updated
+        return plain_async
+
+    path = relative_path if relative_path is not None else (lp.Segment("validation", "range"),)
+
+    def failure(index):
+        return lp.ValidationFailure("negative", (lp.Segment(kind, index),) + path)
+
+    if not asynchronous:
+        if effect == "result":
+            def result(source):
+                if not source:
+                    return lp.Ok(source)
+                updated = []
+                for index, value in enumerate(source):
+                    if value < 0:
+                        return lp.Err(failure(index))
+                    updated.append(value + 1)
+                return lp.Ok(updated)
+            return result
+
+        def validated(source):
+            if not source:
+                return lp.Valid(source)
+            updated, issues = [], []
+            for index, value in enumerate(source):
+                if value < 0:
+                    issues.append(failure(index))
+                else:
+                    updated.append(value + 1)
+            return lp.Invalid(tuple(issues)) if issues else lp.Valid(updated)
+        return validated
+
+    if effect == "result":
+        async def result_async(source):
+            if not source:
+                return lp.Ok(source)
+            updated = []
+            for index, value in enumerate(source):
+                if pause:
+                    await asyncio.sleep(0)
+                if value < 0:
+                    return lp.Err(failure(index))
+                updated.append(value + 1)
+            return lp.Ok(updated)
+        return result_async
+
+    async def validated_async(source):
+        if not source:
+            return lp.Valid(source)
+        updated, issues = [], []
+        for index, value in enumerate(source):
+            if pause:
+                await asyncio.sleep(0)
+            if value < 0:
+                issues.append(failure(index))
+            else:
+                updated.append(value + 1)
+        return lp.Invalid(tuple(issues)) if issues else lp.Valid(updated)
+    return validated_async
+
+
+def fused_patch(lp, keys, *, asynchronous=False, pause=False, mixed=False):
+    """Application-specific known successful int edits, without callback dispatch.
+
+    The callback protocol guarantees are deliberately not claimed for this lane.
+    For known pure increments a private candidate can be updated immediately.
+    """
+    if not asynchronous:
+        def run(source):
+            candidate = source.copy()
+            for key in keys:
+                candidate[key] += 1
+            return lp.Valid(candidate)
+        return run
+
+    if not pause:
+        async def run_no_sleep(source):
+            candidate = source.copy()
+            for key in keys:
+                candidate[key] += 1
+            return lp.Valid(candidate)
+        return run_no_sleep
+
+    async def run_async(source):
+        candidate = source.copy()
+        for index, key in enumerate(keys):
+            if not mixed or index % 2 == 0:
+                await asyncio.sleep(0)
+            candidate[key] += 1
+        return lp.Valid(candidate)
+    return run_async
 
 
 def generated_list(source):
@@ -78,7 +281,7 @@ def generator_async(callback):
     return run
 
 
-def make_cases(lp, size):
+def make_cases(lp, size, *, callbacks=None):
     Ok, Err, Valid, Invalid = lp.Ok, lp.Err, lp.Valid, lp.Invalid
     Segment, Failure = lp.Segment, lp.ValidationFailure
     failure = Failure("negative", (Segment("validation", "range"),))
@@ -91,6 +294,16 @@ def make_cases(lp, size):
 
     def validated(value):
         return Invalid((failure,)) if value < 0 else Valid(bump(value))
+
+    # Test-only injection lets contract probes observe callback counts, order,
+    # ordinary exceptions and explicit rejection without timing a trace wrapper.
+    if callbacks is not None:
+        bump = callbacks.get("bump", bump)
+        result = callbacks.get("result", result)
+        validated = callbacks.get("validated", validated)
+
+    def located(issue, *segments):
+        return replace(issue, path=segments + issue.path)
 
     def async_callback(callback, pause):
         async def run(value):
@@ -187,12 +400,15 @@ def make_cases(lp, size):
                 return Ok(source)
             updated = []
             for index, value in enumerate(source):
-                outcome = callback(value)
+                try:
+                    outcome = callback(value)
+                except lp.ValidationRejected as error:
+                    return Err(located(error.failures[0], Segment("index", index)))
                 if isinstance(outcome, Ok):
                     updated.append(outcome.value)
                 else:
                     issue = outcome.error
-                    return Err(Failure(issue.message, (Segment("index", index),) + issue.path, issue.code))
+                    return Err(located(issue, Segment("index", index)))
             return Ok(updated)
 
         return run
@@ -203,12 +419,15 @@ def make_cases(lp, size):
                 return Ok(source)
             updated = []
             for index, value in enumerate(source):
-                outcome = await callback(value)
+                try:
+                    outcome = await callback(value)
+                except lp.ValidationRejected as error:
+                    return Err(located(error.failures[0], Segment("index", index)))
                 if isinstance(outcome, Ok):
                     updated.append(outcome.value)
                 else:
                     issue = outcome.error
-                    return Err(Failure(issue.message, (Segment("index", index),) + issue.path, issue.code))
+                    return Err(located(issue, Segment("index", index)))
             return Ok(updated)
 
         return run
@@ -219,13 +438,18 @@ def make_cases(lp, size):
                 return Valid(source)
             updated, issues = [], []
             for index, value in enumerate(source):
-                outcome = callback(value)
+                try:
+                    outcome = callback(value)
+                except lp.ValidationRejected as error:
+                    prefix = Segment(kind, index)
+                    issues.extend(located(issue, prefix) for issue in error.failures)
+                    continue
                 if isinstance(outcome, Valid):
                     updated.append(outcome.value)
                 else:
                     prefix = (Segment(kind, index),)
                     for issue in outcome.errors:
-                        issues.append(Failure(issue.message, prefix + issue.path, issue.code))
+                        issues.append(located(issue, *prefix))
             return Invalid(tuple(issues)) if issues else Valid(updated)
 
         return run
@@ -236,13 +460,18 @@ def make_cases(lp, size):
                 return Valid(source)
             updated, issues = [], []
             for index, value in enumerate(source):
-                outcome = await callback(value)
+                try:
+                    outcome = await callback(value)
+                except lp.ValidationRejected as error:
+                    prefix = Segment(kind, index)
+                    issues.extend(located(issue, prefix) for issue in error.failures)
+                    continue
                 if isinstance(outcome, Valid):
                     updated.append(outcome.value)
                 else:
                     prefix = (Segment(kind, index),)
                     for issue in outcome.errors:
-                        issues.append(Failure(issue.message, prefix + issue.path, issue.code))
+                        issues.append(located(issue, *prefix))
             return Invalid(tuple(issues)) if issues else Valid(updated)
 
         return run
@@ -251,10 +480,13 @@ def make_cases(lp, size):
         segment = Segment("key", "n")
 
         def run(source):
-            outcome = callback(source["n"])
+            try:
+                outcome = callback(source["n"])
+            except lp.ValidationRejected as error:
+                return Err(located(error.failures[0], segment))
             if isinstance(outcome, Err):
                 issue = outcome.error
-                return Err(Failure(issue.message, (segment,) + issue.path, issue.code))
+                return Err(located(issue, segment))
             candidate = source.copy()
             candidate["n"] = outcome.value
             return Ok(candidate)
@@ -265,10 +497,13 @@ def make_cases(lp, size):
         segment = Segment("key", "n")
 
         async def run(source):
-            outcome = await callback(source["n"])
+            try:
+                outcome = await callback(source["n"])
+            except lp.ValidationRejected as error:
+                return Err(located(error.failures[0], segment))
             if isinstance(outcome, Err):
                 issue = outcome.error
-                return Err(Failure(issue.message, (segment,) + issue.path, issue.code))
+                return Err(located(issue, segment))
             candidate = source.copy()
             candidate["n"] = outcome.value
             return Ok(candidate)
@@ -283,7 +518,12 @@ def make_cases(lp, size):
                 return Valid(source)
             updated, issues = [], []
             for index, row in enumerate(source):
-                outcome = callback(row["n"])
+                try:
+                    outcome = callback(row["n"])
+                except lp.ValidationRejected as error:
+                    prefix = (Segment("index", index), key)
+                    issues.extend(located(issue, *prefix) for issue in error.failures)
+                    continue
                 if isinstance(outcome, Valid):
                     candidate = row.copy()
                     candidate["n"] = outcome.value
@@ -291,7 +531,7 @@ def make_cases(lp, size):
                 else:
                     prefix = (Segment("index", index), key)
                     for issue in outcome.errors:
-                        issues.append(Failure(issue.message, prefix + issue.path, issue.code))
+                        issues.append(located(issue, *prefix))
             return Invalid(tuple(issues)) if issues else Valid(updated)
 
         return run
@@ -304,7 +544,12 @@ def make_cases(lp, size):
                 return Valid(source)
             updated, issues = [], []
             for index, row in enumerate(source):
-                outcome = await callback(row["n"])
+                try:
+                    outcome = await callback(row["n"])
+                except lp.ValidationRejected as error:
+                    prefix = (Segment("index", index), key)
+                    issues.extend(located(issue, *prefix) for issue in error.failures)
+                    continue
                 if isinstance(outcome, Valid):
                     candidate = row.copy()
                     candidate["n"] = outcome.value
@@ -312,7 +557,7 @@ def make_cases(lp, size):
                 else:
                     prefix = (Segment("index", index), key)
                     for issue in outcome.errors:
-                        issues.append(Failure(issue.message, prefix + issue.path, issue.code))
+                        issues.append(located(issue, *prefix))
             return Invalid(tuple(issues)) if issues else Valid(updated)
 
         return run
@@ -350,7 +595,7 @@ def make_cases(lp, size):
     cases = {}
 
     def add(name, source, prepare, handwritten, action, *, asynchronous=False, probe=None):
-        factories = {"handwritten": lambda: handwritten(action), "lenspy": lambda: prepare(action)}
+        factories = {"handwritten_callback": lambda: handwritten(action), "lenspy": lambda: prepare(action)}
         if probe is not None:
             factories["generator_probe"] = lambda: probe(action)
         cases[name] = (source, factories, asynchronous)
@@ -359,11 +604,14 @@ def make_cases(lp, size):
     add("sync/depth4", tree, nested.modify, deep, bump)
     add("sync/index", [1, 2, 3], lp.at_index(1, int).modify, index_lens, bump)
     add("sync/list", clean, numbers.modify, plain_list, bump, probe=generator_sync)
+    add("sync/list_empty", [], numbers.modify, plain_list, bump, probe=generator_sync)
     add("sync/list_reference", clean, lambda fn: numbers.modify(fn, backend="reference"), plain_list, bump)
     add("sync/result_item", small, scalar.modify_result, result_single, result)
     add("sync/result_list", clean, numbers.modify_result, result_list, result)
+    add("sync/result_empty", [], numbers.modify_result, result_list, result)
     add("sync/result_early", early, numbers.modify_result, result_list, result)
     add("sync/validated_list", clean, numbers.modify_validated, validation_list, validated)
+    add("sync/validated_empty", [], numbers.modify_validated, validation_list, validated)
     add("sync/validated_mixed", mixed, numbers.modify_validated, validation_list, validated)
     add("sync/validated_all_errors", all_bad, numbers.modify_validated, validation_list, validated)
     add("sync/validated_rows", dictionary_rows, rows.modify_validated, validated_rows, validated)
@@ -373,19 +621,15 @@ def make_cases(lp, size):
         source = dict(enumerate(range(width)))
         keys = tuple(range(0, width, width // 8))
         edits = tuple(lp.edit_with(lp.item(key, int), bump) for key in keys)
+        addresses = tuple((key, Segment("key", key)) for key in keys)
+        actions = tuple((False, bump) for _ in keys)
 
-        def direct_patch(keys=keys):
-            def run(source):
-                original = [source[key] for key in keys]
-                replacements = {key: bump(value) for key, value in zip(keys, original, strict=True)}
-                candidate = source.copy()
-                candidate.update(replacements)
-                return Valid(candidate)
-
-            return run
+        def direct_patch(keys=keys, actions=actions, addresses=addresses):
+            return handwritten_patch(lp, keys, actions, addresses=addresses)
 
         cases[f"sync/patch_{width}_8"] = (source, {
-            "handwritten": direct_patch,
+            "handwritten_callback": direct_patch,
+            "handwritten_fused": lambda keys=keys: fused_patch(lp, keys),
             "lenspy": lambda edits=edits: lp.patch(*edits),
         }, False)
 
@@ -394,22 +638,14 @@ def make_cases(lp, size):
                 prefix = "async/sleep0" if pause else "async/no_sleep"
                 change = async_callback(bump, pause)
                 async_edits = tuple(lp.edit_with_async(lp.item(key, int), change) for key in keys)
+                async_actions = tuple((True, change) for _ in keys)
 
-                def direct_async_patch(keys=keys, callback=change):
-                    async def run(source):
-                        original = [source[key] for key in keys]
-                        replacements = {
-                            key: await callback(value)
-                            for key, value in zip(keys, original, strict=True)
-                        }
-                        candidate = source.copy()
-                        candidate.update(replacements)
-                        return Valid(candidate)
-
-                    return run
+                def direct_async_patch(keys=keys, actions=async_actions, addresses=addresses):
+                    return handwritten_patch(lp, keys, actions, asynchronous=True, addresses=addresses)
 
                 cases[f"{prefix}/patch_{width}_8"] = (source, {
-                    "handwritten": direct_async_patch,
+                    "handwritten_callback": direct_async_patch,
+                    "handwritten_fused": lambda keys=keys, pause=pause: fused_patch(lp, keys, asynchronous=True, pause=pause),
                     "lenspy": lambda edits=async_edits: lp.patch_async(*edits),
                 }, True)
 
@@ -417,21 +653,15 @@ def make_cases(lp, size):
                     async_edit if index % 2 == 0 else sync_edit
                     for index, (async_edit, sync_edit) in enumerate(zip(async_edits, edits, strict=True))
                 )
+                mixed_actions = tuple((True, change) if index % 2 == 0 else (False, bump)
+                                      for index in range(len(keys)))
 
-                def direct_mixed_patch(keys=keys, callback=change):
-                    async def run(source):
-                        original = [source[key] for key in keys]
-                        replacements = {}
-                        for index, (key, value) in enumerate(zip(keys, original, strict=True)):
-                            replacements[key] = await callback(value) if index % 2 == 0 else bump(value)
-                        candidate = source.copy()
-                        candidate.update(replacements)
-                        return Valid(candidate)
-
-                    return run
+                def direct_mixed_patch(keys=keys, actions=mixed_actions, addresses=addresses):
+                    return handwritten_patch(lp, keys, actions, asynchronous=True, addresses=addresses)
 
                 cases[f"{prefix}/patch_mixed_{width}_8"] = (source, {
-                    "handwritten": direct_mixed_patch,
+                    "handwritten_callback": direct_mixed_patch,
+                    "handwritten_fused": lambda keys=keys, pause=pause: fused_patch(lp, keys, asynchronous=True, pause=pause, mixed=True),
                     "lenspy": lambda edits=mixed_edits: lp.patch_async(*edits),
                 }, True)
 
@@ -446,28 +676,14 @@ def make_cases(lp, size):
             return bump(value)
 
         rejected_edits = tuple(lp.edit_with_async(lp.item(key, int), reject_negative) for key in keys)
+        rejected_actions = tuple((True, reject_negative) for _ in keys)
+        rejected_addresses = tuple((key, Segment("key", key)) for key in keys)
 
         def direct_rejected_patch():
-            async def run(source):
-                original = [source[key] for key in keys]
-                replacements = {}
-                for key, value in zip(keys, original, strict=True):
-                    try:
-                        replacements[key] = await reject_negative(value)
-                    except lp.ValidationRejected as error:
-                        prefix = (Segment("key", key),)
-                        return Invalid(tuple(
-                            Failure(issue.message, prefix + issue.path, issue.code)
-                            for issue in error.failures
-                        ))
-                candidate = source.copy()
-                candidate.update(replacements)
-                return Valid(candidate)
-
-            return run
+            return handwritten_patch(lp, keys, rejected_actions, asynchronous=True, addresses=rejected_addresses)
 
         cases["async/no_sleep/patch_rejected_64_8"] = (source, {
-            "handwritten": direct_rejected_patch,
+            "handwritten_callback": direct_rejected_patch,
             "lenspy": lambda: lp.patch_async(*rejected_edits),
         }, True)
 
@@ -482,16 +698,35 @@ def make_cases(lp, size):
         asynchronous("depth4", tree, nested.modify_async, deep_async, change)
         asynchronous("index", [1, 2, 3], lp.at_index(1, int).modify_async, index_async, change)
         asynchronous("list", clean, numbers.modify_async, plain_list_async, change, generator_async)
+        asynchronous("list_empty", [], numbers.modify_async, plain_list_async, change, generator_async)
         asynchronous("list_reference", clean, lambda fn: numbers.modify_async(fn, backend="reference"), plain_list_async, change)
         if hasattr(numbers, "modify_result_async"):
             asynchronous("result_item", small, scalar.modify_result_async, result_single_async, check)
             asynchronous("result_list", clean, numbers.modify_result_async, result_list_async, check)
+            asynchronous("result_empty", [], numbers.modify_result_async, result_list_async, check)
             asynchronous("result_early", early, numbers.modify_result_async, result_list_async, check)
             asynchronous("validated_list", clean, numbers.modify_validated_async, validation_list_async, validate)
+            asynchronous("validated_empty", [], numbers.modify_validated_async, validation_list_async, validate)
             asynchronous("validated_mixed", mixed, numbers.modify_validated_async, validation_list_async, validate)
             asynchronous("validated_all_errors", all_bad, numbers.modify_validated_async, validation_list_async, validate)
             asynchronous("validated_rows", dictionary_rows, rows.modify_validated_async, validated_rows_async, validate)
             asynchronous("validated_wander", mixed, custom.modify_validated_async, lambda fn: validation_list_async(fn, "visit"), validate)
+
+    for name, (_, factories, asynchronous) in cases.items():
+        suffix = name.rsplit("/", 1)[-1]
+        if suffix in ("list", "list_reference", "list_empty"):
+            effect = "plain"
+        elif suffix in ("result_list", "result_early", "result_empty"):
+            effect = "result"
+        elif suffix in ("validated_list", "validated_mixed", "validated_all_errors", "validated_empty", "validated_wander"):
+            effect = "validated"
+        else:
+            continue
+        pause, kind = "/sleep0/" in name, "visit" if suffix == "validated_wander" else "index"
+        factories["handwritten_fused"] = (
+            lambda effect=effect, asynchronous=asynchronous, pause=pause, kind=kind:
+            fused_list(lp, effect, asynchronous=asynchronous, pause=pause, kind=kind, relative_path=failure.path)
+        )
     return cases
 
 
@@ -524,9 +759,12 @@ async def measure(source, factories, asynchronous, args):
             run(source)
         return (time.perf_counter_ns() - start) / 1e9
 
-    expected = await invoke(operations["handwritten"])
+    expected = await invoke(operations["handwritten_callback"])
     for run in operations.values():
-        assert await invoke(run) == expected
+        outcome = await invoke(run)
+        assert outcome == expected
+        if type(source) is list and not source:
+            assert (outcome if type(outcome) is list else outcome.value) is source
         assert source == original
         for _ in range(10):
             await invoke(run)
@@ -550,7 +788,8 @@ async def measure(source, factories, asynchronous, args):
             samples["preparation"][name].append(elapsed_sync(factories[name], prep_count) * 1e6 / prep_count)
             samples["execution"][name].append(await execute(operations[name], count) * 1e6 / count)
     assert source == original
-    return {"iterations": counts, "samples_us": samples}
+    return {"iterations": counts, "samples_us": samples,
+            "contracts": {name: BASELINE_CONTRACTS[name] for name in factories}}
 
 
 async def profile_case(source, run, asynchronous):
@@ -644,7 +883,8 @@ def main():
                     medians.setdefault(case, {}).setdefault(phase, {})[f"{name}/{implementation}"] = statistics.median(observations)
     report = {"python": sys.version, "platform": platform.platform(), "processor": platform.processor(),
               "benchmark_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-              "method": "Microseconds per operation; independent processes per release; alternating release and implementation order; preparation excludes optic construction; execution excludes preparation and event-loop startup. Same callback and equal result checked before timing; handwritten code specializes the known shapes and exact ValidationFailure constructor. sleep(0) only schedules. cProfile counts are separate from timed loops. Missing cases are unsupported by that release.",
+              "method": "Microseconds per operation; independent processes per release; alternating release and rotating implementation order; preparation excludes optic/edit/address/callback construction for every lane; execution excludes preparation and event-loop startup. handwritten_callback preserves callback/effect protocol on known shapes, including Patch original reads and rejection paths. handwritten_fused inlines the fixed business rule and is a distinct application-specific lower bound, not a generic callback implementation. Equal results, empty-list identity and source preservation checked before timing. sleep(0) only schedules. cProfile counts are separate from timed loops. Missing cases are unsupported by that release.",
+              "baseline_contracts": BASELINE_CONTRACTS,
               "parameters": {key: getattr(args, key) for key in ("list_size", "samples", "rounds", "target_ms", "profile", "match")},
               "run_order": run_order, "median_us": medians, "runs": runs}
     args.output.parent.mkdir(parents=True, exist_ok=True)

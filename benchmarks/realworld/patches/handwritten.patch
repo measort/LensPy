@@ -1,0 +1,49 @@
+diff --git a/backend/app/api/routes/items.py b/backend/app/api/routes/items.py
+--- a/backend/app/api/routes/items.py
++++ b/backend/app/api/routes/items.py
+@@ -5,6 +5,7 @@
+ from sqlmodel import col, func, select
+ 
+ from app.api.deps import CurrentUser, SessionDep
++from app.benchmark_update_handwritten import apply_candidate
+ from app.models import Item, ItemCreate, ItemPublic, ItemsPublic, ItemUpdate, Message
+ 
+ router = APIRouter(prefix="/items", tags=["items"])
+@@ -89,7 +90,7 @@
+     if not current_user.is_superuser and (item.owner_id != current_user.id):
+         raise HTTPException(status_code=403, detail="Not enough permissions")
+     update_dict = item_in.model_dump(exclude_unset=True)
+-    item.sqlmodel_update(update_dict)
++    apply_candidate(item, update_dict)
+     session.add(item)
+     session.commit()
+     session.refresh(item)
+diff --git a/backend/app/benchmark_update_handwritten.py b/backend/app/benchmark_update_handwritten.py
+new file mode 100644
+--- /dev/null
++++ b/backend/app/benchmark_update_handwritten.py
+@@ -0,0 +1,24 @@
++"""Validate a candidate before mutating the existing ORM identity."""
++
++from typing import Any
++
++from fastapi import HTTPException
++from pydantic import ValidationError
++
++from app.models import Item, ItemPublic
++
++
++def apply_candidate(row: Item, changes: dict[str, Any]) -> None:
++    if not changes:
++        return
++    source = row.model_dump()
++    candidate = source | changes
++    try:
++        checked = ItemPublic.model_validate(candidate)
++    except ValidationError as error:
++        detail = [
++            {"loc": ["body", *entry["loc"]], "msg": entry["msg"], "type": entry["type"]}
++            for entry in error.errors(include_url=False, include_context=False, include_input=False)
++        ]
++        raise HTTPException(status_code=422, detail=detail) from error
++    row.sqlmodel_update({name: getattr(checked, name) for name in changes})
