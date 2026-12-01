@@ -1,4 +1,4 @@
-"""LensPy: described, typed optics with staged synchronous execution."""
+"""LensPy: described, typed optics with staged sync and async execution."""
 
 from ._engine import Backend as Backend
 from ._patches import Edit as Edit
@@ -7,6 +7,7 @@ from ._patches import patch as patch
 from .fields import Field as Field
 from .fields import dataclass_field as dataclass_field
 from .fields import field as field
+from .operations import AsyncUpdate as AsyncUpdate
 from .operations import CheckedUpdate as CheckedUpdate
 from .operations import Read as Read
 from .operations import Update as Update
@@ -60,4 +61,4 @@ from .results import Validated as Validated
 from .results import ValidationFailure as ValidationFailure
 from .results import ValidationRejected as ValidationRejected
 
-__version__ = "0.1.0a3"
+__version__ = "0.1.0a4"

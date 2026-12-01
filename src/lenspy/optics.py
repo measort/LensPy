@@ -9,12 +9,13 @@ from __future__ import annotations
 
 # The composition dispatcher owns the private state of all optic kinds here.
 # pyright: reportPrivateUsage=false
-from collections.abc import Callable, Hashable, Iterable
+from collections.abc import Awaitable, Callable, Hashable, Iterable
 from dataclasses import dataclass
 from dataclasses import field as data_field
 from typing import TYPE_CHECKING, Any, ClassVar, Generic, TypeVar, cast, overload
 
 from . import _engine
+from ._async import prepare_async
 from ._checked import prepare_checked
 from ._display import Description, callable_name, safe_repr, type_name
 from ._engine import Backend, Recipe, Visit, Visitor
@@ -26,7 +27,7 @@ from ._patches import (
     replace_indices,
     replace_items,
 )
-from .operations import CheckedUpdate, Read, Update
+from .operations import AsyncUpdate, CheckedUpdate, Read, Update
 from .results import (
     MISSING,
     Found,
@@ -113,6 +114,21 @@ class _Writable(Generic[S, T, A, B]):
         return Update(
             cast(Callable[[S], T], run),
             f"{self._description.render()}, set={safe_repr(value)}",
+            backend,
+        )
+
+    def modify_async(
+        self,
+        operation: Callable[[A], Awaitable[B]],
+        /,
+        *,
+        backend: Backend = "fast",
+    ) -> AsyncUpdate[S, T]:
+        """Prepare sequential awaiting; source access starts when awaited."""
+        run = prepare_async(self._recipe, operation, backend)
+        return AsyncUpdate(
+            cast(Callable[[S], Awaitable[T]], run),
+            f"{self._description.render()}, modify_async={callable_name(operation)}",
             backend,
         )
 
@@ -396,6 +412,15 @@ class Bound(Generic[S, T, A, B]):
 
     def modify(self, fn: Callable[[A], B], /, *, backend: Backend = "fast") -> T:
         return self._optic.modify(fn, backend=backend)(self._source)
+
+    async def modify_async(
+        self,
+        fn: Callable[[A], Awaitable[B]],
+        /,
+        *,
+        backend: Backend = "fast",
+    ) -> T:
+        return await self._optic.modify_async(fn, backend=backend)(self._source)
 
     def __repr__(self) -> str:
         return f"Bound({self._optic!r}, source={safe_repr(self._source)})"

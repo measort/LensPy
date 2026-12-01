@@ -26,6 +26,7 @@ from lenspy import (
     lens,
     prism,
 )
+from lenspy._checked import Run, _Abort, _CheckedApp, _CheckedP
 
 
 def success(value):
@@ -33,6 +34,29 @@ def success(value):
 
 
 class CheckedTests(unittest.TestCase):
+    def test_interpreter_diagnostics_are_passive_and_bounded(self):
+        class Key:
+            def __repr__(self):
+                raise AssertionError("called business key repr")
+
+        path = (Segment("key", Key()),) * 100
+        issue = ValidationFailure("failure" * 1000, path)
+        state = Run(accumulate=True)
+        state.issues.extend([issue] * 100)
+        diagnostics = (
+            repr(state),
+            repr(_CheckedApp(state, path)),
+            repr(_CheckedP(require_match=True)),
+            repr(_Abort(issue)),
+        )
+        self.assertIn("accumulate=True", diagnostics[0])
+        self.assertIn("issues=100", diagnostics[0])
+        self.assertIn("...", diagnostics[1])
+        self.assertIn("require_match=True", diagnostics[2])
+        for description in diagnostics:
+            self.assertLess(len(description), 1500)
+            self.assertNotIn("object at 0x", description)
+
     def test_short_circuit_skips_later_lookup_callback_and_rebuild(self):
         calls = []
 

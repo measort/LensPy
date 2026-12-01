@@ -1,11 +1,15 @@
 """Static contracts: checked with mypy --strict, not executed as a test."""
 
+import asyncio
+from collections.abc import Awaitable, Callable, Coroutine
 from dataclasses import dataclass, replace
+from typing import Any
 from typing import assert_type
 
 from pydantic import BaseModel
 
 from lenspy import (
+    AsyncUpdate,
     CheckedUpdate,
     Edit,
     Err,
@@ -188,3 +192,50 @@ assert_type(
     ),
     Patch[Roster],
 )
+
+
+async def increment_async(value: int) -> int:
+    return value + 1
+
+
+async def stringify_async(value: int) -> str:
+    return str(value)
+
+
+async def read_age_async(value: Person) -> str:
+    return str(value.age)
+
+
+def increment_future(value: int) -> asyncio.Future[int]:
+    result: asyncio.Future[int] = asyncio.get_running_loop().create_future()
+    result.set_result(value + 1)
+    return result
+
+
+async_age = age.modify_async(increment_async)
+async_texts = converted.modify_async(stringify_async)
+assert_type(async_age, AsyncUpdate[Person, Person])
+assert_type(async_texts, AsyncUpdate[list[int], list[str]])
+assert_type(async_age.compile(), AsyncUpdate[Person, Person])
+assert_type(async_age.then(age.reader()), AsyncUpdate[Person, int])
+assert_type(async_age.then_async(read_age_async), AsyncUpdate[Person, str])
+assert_type(age.modify_async(increment_future), AsyncUpdate[Person, Person])
+assert_type(positive.modify_async(increment_async), AsyncUpdate[int, int])
+assert_type(optional.modify_async(increment_async), AsyncUpdate[int, int])
+# Check assignability: checkers spell the native coroutine implementation
+# differently (Coroutine versus CoroutineType), but both retain list[str].
+pending: Coroutine[Any, Any, list[str]] = async_texts([1, 2])
+pending.close()
+
+# Ordinary callable interoperability retains the result type.
+async_callable: Callable[[list[int]], Awaitable[list[str]]] = async_texts
+
+
+async def async_contracts() -> None:
+    assert_type(await async_age(person), Person)
+    assert_type(await async_texts([1, 2]), list[str])
+    assert_type(await age.bind(person).modify_async(increment_async), Person)
+    assert_type(await async_age.then_async(read_age_async)(person), str)
+    task = asyncio.create_task(async_texts([1, 2]))
+    assert_type(task, asyncio.Task[list[str]])
+    assert_type(await task, list[str])

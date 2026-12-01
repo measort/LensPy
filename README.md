@@ -1,6 +1,6 @@
 # LensPy
 
-LensPy 是一个以分阶段 Profunctor 解释为核心的 Python optics 框架，提供同步访问、不可变更新、带路径的短路与累积校验、批量修改，以及可选的 Pydantic v2 接入。`0.1.0a3` 修复 Pydantic 候选数据隔离、批量地址判断和操作表示的边界问题。核心包只依赖 Python 标准库，要求 Python 3.12 或更高版本。
+LensPy 是一个以分阶段 Profunctor 解释为核心的 Python optics 框架，提供同步访问、不可变更新、顺序异步更新、带路径的短路与累积校验、批量修改，以及可选的 Pydantic v2 接入。`0.1.0a4` 增加可复用的 `AsyncUpdate`，并补齐对象表示与自动验证。核心包只依赖 Python 标准库，要求 Python 3.12 或更高版本。
 
 Optic 描述访问与重建；生成 `Read` / `Update` 操作时完成解释。重复处理数据时运行已准备好的 callable。默认 `fast` 后端为常见字段与列表遍历使用直接闭包，`reference` 后端保留基本组合语义，供扩展和差分验证使用。
 
@@ -20,10 +20,19 @@ python examples/records.py
 
 ```bash
 python -m pip install -e ".[dev,pydantic]"
-python tests/check_typing.py
+python tests/check_typing.py --pyright
 ```
 
-类型门槛使用 mypy 2.4.1，检查包实现、正向 `assert_type` 样例和应当被拒绝的调用。可传入 `--pyright-cli /path/to/pyright/index.js`，用 Node 和 Pyright 复验同一组合同。运行 Pydantic 行为测试和适配器类型检查需要安装 `pydantic` extra。[a3 验证记录](verification/a3/)
+类型门槛使用 mypy 2.4.1 和 Pyright 1.1.414，检查全部包实现、正向 `assert_type` 样例和应当被拒绝的调用。只运行 mypy 时可省略 `--pyright`；已有 Node 安装也可使用 `--pyright-cli /path/to/pyright/index.js`。运行 Pydantic 行为测试和适配器类型检查需要安装 `pydantic` extra。[a4 验证记录](verification/a4/)
+
+分发验证可以复用同一套命令：
+
+```bash
+python -m build
+python tests/check_wheel.py dist/lenspy-0.1.0a4-py3-none-any.whl
+```
+
+第二条命令在新的纯核心环境中安装 wheel，从源码目录之外运行测试，并核对实际导入位置、包文件、版本及 `py.typed`。两种验证脚本都支持 `--report-dir`，供 CI 保存本次结果。
 
 ## 访问和更新字典
 
@@ -90,6 +99,35 @@ assert [issue.path for issue in outcome.errors] == [
 `modify_result` 接收返回 `Ok` 或 `Err` 的函数，在第一个问题处停止。`modify_validated` 接收返回 `Valid` 或 `Invalid` 的函数，按遍历顺序收集独立分支的问题。Prism 默认跳过不匹配分支，`require_match=True` 将不匹配报告为 `NonMatch`。
 
 `patch(edit(lower, 20), edit(upper, 30))` 将两个位置的修改准备成一个可复用的 callable。同一父对象的字段在一次重建中写入，父级校验看到的是最终组合。`edit_with` 的函数读取原始焦点。内置位置支持字典键、列表下标、`dataclass_field` 和可选的 Pydantic 字段。[a2 API 与示例](docs/a2-api.md)
+
+## 顺序异步更新
+
+同一个 optic 可以解释成接收异步 callback 的可复用操作：
+
+```python
+import asyncio
+from lenspy import each_list, item
+
+
+async def increment(value: int) -> int:
+    await asyncio.sleep(0)
+    return value + 1
+
+
+counts = each_list(dict[str, int]) >> item("count", int)
+update = counts.modify_async(increment)
+assert update.compile() is update
+
+changed = asyncio.run(update([{"count": 1}, {"count": 2}]))
+assert changed == [{"count": 2}, {"count": 3}]
+print(update)
+```
+
+在已有的 async 函数中使用 `await update(source)`，也可以将它产生的 coroutine 交给 `asyncio.create_task`。`AsyncUpdate` 本身可以复用，每次调用都创建新的 coroutine。`bound.modify_async(fn)` 提供同样的绑定便利入口。callback 可以是 `async def`，也可以是返回 `Awaitable[B]` 的普通函数。
+
+焦点按遍历顺序逐个等待。异常或取消会停止后续 callback，当前 callback 自己管理的 `async with` 会沿普通取消路径清理。同步 `.then(fn)` 在更新完成后计算下一步，`.then_async(fn)` 等待下一步。`modify_async` 返回普通更新结果，`modify_result` / `modify_validated` / `patch` 继续使用各自的同步合同。
+
+默认快路径直接逐项等待；不透明的同步 `wander` 与参考遍历需要先记录有限的执行指令，因此可能提前枚举源结构。两种后端都在执行到焦点时才创建其 awaitable。等待期间调用方应保持借用的输入结构稳定。[完整异步合同](docs/async.md) · [可运行示例](examples/async_records.py)
 
 ## 接入已有 dataclass
 
@@ -185,6 +223,7 @@ assert left.view((1, "tag")) == 1
 | `PTraversal[S,T,A,B]` | 有限多焦点访问与更新 |
 | `Getter[S,A]` / `Fold[S,A]` | 只读计算与多焦点观察 |
 | `Read[S,A]` / `Update[S,T]` | 可复用的普通 callable 操作 |
+| `AsyncUpdate[S,T]` | 可复用的顺序异步操作，每次调用产生 `Coroutine[...,T]` |
 | `Field[S,A]` | 外部模型的类型化访问与重建描述 |
 
 `Lens[S,A]`、`Prism[S,A]`、`AffineTraversal[S,A]`、`Traversal[S,A]` 是源与目标类型相同的常用别名。改变整个列表的元素类型通过四参数接口表达；普通模型字段的写入保持模型声明的字段类型。
@@ -201,4 +240,4 @@ assert left.view((1, "tag")) == 1
 
 ## 当前阶段
 
-`0.1.0a3` 先修复同步执行审阅中发现的问题。Pydantic 适配器在验证前复制候选值，对同名 extra 冲突返回结构化错误。发布说明记录这些行为及其适用边界。顺序异步更新、并发调度及其他结构扩展留待后续阶段。[a3 发布说明](docs/release-0.1.0a3.md) · [变更记录](CHANGELOG.md) · [架构说明](docs/architecture.md)
+`0.1.0a4` 完成顺序异步更新、对象表示修复与可重复运行的类型和分发门槛。下一阶段优先为异步 Result / Validated 明确失败路径与停止规则，再设计显式有界并发。流、资源管理和 schema 生成继续以各自的输入及所有权合同推进。[a4 发布说明](docs/release-0.1.0a4.md) · [a3 审阅](docs/review-0.1.0a3.md) · [变更记录](CHANGELOG.md) · [架构说明](docs/architecture.md)

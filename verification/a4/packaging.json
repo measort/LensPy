@@ -1,0 +1,45 @@
+{
+  "version": "0.1.0a4",
+  "artifacts": {
+    "lenspy-0.1.0a4-py3-none-any.whl": {
+      "bytes": 31076,
+      "sha256": "cd490ea22213c997a4cf56f9615a6207b7175a659c1f58852d3475849ee38e2a"
+    },
+    "lenspy-0.1.0a4.tar.gz": {
+      "bytes": 114055,
+      "sha256": "95d8d9c84e5bb983c0e0c899c15ca2d683afab2dbc6f5373b2f18f422e0dd485"
+    }
+  },
+  "wheel_package_members": [
+    "lenspy/__init__.py",
+    "lenspy/_async.py",
+    "lenspy/_checked.py",
+    "lenspy/_display.py",
+    "lenspy/_engine.py",
+    "lenspy/_patches.py",
+    "lenspy/fields.py",
+    "lenspy/operations.py",
+    "lenspy/optics.py",
+    "lenspy/py.typed",
+    "lenspy/pydantic.py",
+    "lenspy/results.py"
+  ],
+  "wheel_matches_source": true,
+  "sdist_includes_source_tests_examples_docs_benchmarks": true,
+  "source_sha256": {
+    "operations.py": "0bb8d86e9f5ffb226c055d860254fd01bf6db5b38923b493863878e1f812342d",
+    "__init__.py": "870c6a5c69a7d3488be58e72a49eaf90bcbe2920adefb6034778ea5165ddffa7",
+    "_display.py": "65408663eda0a31127952025027516983b6526eaa07b56b15881983149615560",
+    "optics.py": "0587a6b24e152c81ece40b0afb826fcabd30a5300f07f0937cd2a354af29da25",
+    "_checked.py": "c0516d8a65a145e0b7e5c22d69d1cbd8f52949e04c416bde27d14da8775dbe64",
+    "_patches.py": "fae6049e9e201de49fa194d6994028b0e561f7707d4b81e75b30f187194f94eb",
+    "results.py": "e2f673025141bea579e1b91eeebf156d3e65949faf9503a77b828261dc458652",
+    "pydantic.py": "746e43476ed3ad3ffaef1fbc69fe422ca46a3c7c7a1349bcf2d6355c4e784243",
+    "_engine.py": "06bca6ff0eabb65f8ec0adb39762ed92ea3d83d821024777a64064b67576a8ed",
+    "fields.py": "a62364686a3466a6d8c4e53808e638036606dba0bcd5521edb1c4da0a3b000d6",
+    "_async.py": "02e81767cd3412b12730528ce839a337e5c36639059d0263c35b7f9661e677f4"
+  },
+  "type_reports_match_source": true,
+  "benchmark_matches_source": true,
+  "passed": true
+}

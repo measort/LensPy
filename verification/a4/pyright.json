@@ -1,0 +1,583 @@
+{
+  "strict": true,
+  "positive_returncode": 0,
+  "positive": {
+    "version": "1.1.414",
+    "time": "1796135788886",
+    "generalDiagnostics": [],
+    "summary": {
+      "filesAnalyzed": 12,
+      "errorCount": 0,
+      "warningCount": 0,
+      "informationCount": 0,
+      "timeInSec": 1.871
+    }
+  },
+  "positive_stderr": "",
+  "negative_returncode": 1,
+  "negative": {
+    "version": "1.1.414",
+    "time": "1796135789662",
+    "generalDiagnostics": [
+      {
+        "file": "/workspace/scratch/0da20fa7b9c3/lenspy-github/tests/typing/negative.py",
+        "severity": "error",
+        "message": "Argument of type \"Literal['thirty']\" cannot be assigned to parameter \"value\" of type \"int\" in function \"set\"\n  \"Literal['thirty']\" is not assignable to \"int\"",
+        "range": {
+          "start": {
+            "line": 41,
+            "character": 8
+          },
+          "end": {
+            "line": 41,
+            "character": 16
+          }
+        },
+        "rule": "reportArgumentType"
+      },
+      {
+        "file": "/workspace/scratch/0da20fa7b9c3/lenspy-github/tests/typing/negative.py",
+        "severity": "error",
+        "message": "Argument of type \"type[str]\" cannot be assigned to parameter \"operation\" of type \"(int) -> int\" in function \"modify\"\n  No overloaded function matches type \"(int) -> int\"",
+        "range": {
+          "start": {
+            "line": 42,
+            "character": 11
+          },
+          "end": {
+            "line": 42,
+            "character": 14
+          }
+        },
+        "rule": "reportArgumentType"
+      },
+      {
+        "file": "/workspace/scratch/0da20fa7b9c3/lenspy-github/tests/typing/negative.py",
+        "severity": "error",
+        "message": "Argument of type \"Literal['not a Person']\" cannot be assigned to parameter \"source\" of type \"Person\" in function \"view\"\n  \"Literal['not a Person']\" is not assignable to \"Person\"",
+        "range": {
+          "start": {
+            "line": 43,
+            "character": 9
+          },
+          "end": {
+            "line": 43,
+            "character": 23
+          }
+        },
+        "rule": "reportArgumentType"
+      },
+      {
+        "file": "/workspace/scratch/0da20fa7b9c3/lenspy-github/tests/typing/negative.py",
+        "severity": "error",
+        "message": "Operator \"+\" not supported for types \"int\" and \"Literal['one']\"",
+        "range": {
+          "start": {
+            "line": 44,
+            "character": 25
+          },
+          "end": {
+            "line": 44,
+            "character": 38
+          }
+        },
+        "rule": "reportOperatorIssue"
+      },
+      {
+        "file": "/workspace/scratch/0da20fa7b9c3/lenspy-github/tests/typing/negative.py",
+        "severity": "error",
+        "message": "Return type of lambda is unknown",
+        "range": {
+          "start": {
+            "line": 44,
+            "character": 25
+          },
+          "end": {
+            "line": 44,
+            "character": 38
+          }
+        },
+        "rule": "reportUnknownLambdaType"
+      },
+      {
+        "file": "/workspace/scratch/0da20fa7b9c3/lenspy-github/tests/typing/negative.py",
+        "severity": "error",
+        "message": "No overloads for \"then\" match the provided arguments",
+        "range": {
+          "start": {
+            "line": 45,
+            "character": 0
+          },
+          "end": {
+            "line": 45,
+            "character": 24
+          }
+        },
+        "rule": "reportCallIssue"
+      },
+      {
+        "file": "/workspace/scratch/0da20fa7b9c3/lenspy-github/tests/typing/negative.py",
+        "severity": "error",
+        "message": "Argument of type \"Lens[dict[str, int], int]\" cannot be assigned to parameter \"inner\" of type \"PTraversal[int, int, C@then, D@then]\" in function \"then\"\n  \"PLens[dict[str, int], dict[str, int], int, int]\" is not assignable to \"PTraversal[int, int, C@then, D@then]\"",
+        "range": {
+          "start": {
+            "line": 45,
+            "character": 9
+          },
+          "end": {
+            "line": 45,
+            "character": 23
+          }
+        },
+        "rule": "reportArgumentType"
+      },
+      {
+        "file": "/workspace/scratch/0da20fa7b9c3/lenspy-github/tests/typing/negative.py",
+        "severity": "error",
+        "message": "Argument of type \"(value: int) -> int\" cannot be assigned to parameter \"operation\" of type \"(int) -> str\" in function \"modify\"\n  Type \"(value: int) -> int\" is not assignable to type \"(int) -> str\"\n    Function return type \"int\" is incompatible with type \"str\"\n      \"int\" is not assignable to \"str\"",
+        "range": {
+          "start": {
+            "line": 47,
+            "character": 27
+          },
+          "end": {
+            "line": 47,
+            "character": 50
+          }
+        },
+        "rule": "reportArgumentType"
+      },
+      {
+        "file": "/workspace/scratch/0da20fa7b9c3/lenspy-github/tests/typing/negative.py",
+        "severity": "error",
+        "message": "Type of \"reader\" is unknown",
+        "range": {
+          "start": {
+            "line": 48,
+            "character": 0
+          },
+          "end": {
+            "line": 48,
+            "character": 21
+          }
+        },
+        "rule": "reportUnknownMemberType"
+      },
+      {
+        "file": "/workspace/scratch/0da20fa7b9c3/lenspy-github/tests/typing/negative.py",
+        "severity": "error",
+        "message": "Cannot access attribute \"reader\" for class \"Traversal[list[int], int]\"\n  Attribute \"reader\" is unknown",
+        "range": {
+          "start": {
+            "line": 48,
+            "character": 15
+          },
+          "end": {
+            "line": 48,
+            "character": 21
+          }
+        },
+        "rule": "reportAttributeAccessIssue"
+      },
+      {
+        "file": "/workspace/scratch/0da20fa7b9c3/lenspy-github/tests/typing/negative.py",
+        "severity": "error",
+        "message": "Type of \"view\" is unknown",
+        "range": {
+          "start": {
+            "line": 51,
+            "character": 0
+          },
+          "end": {
+            "line": 51,
+            "character": 13
+          }
+        },
+        "rule": "reportUnknownMemberType"
+      },
+      {
+        "file": "/workspace/scratch/0da20fa7b9c3/lenspy-github/tests/typing/negative.py",
+        "severity": "error",
+        "message": "Cannot access attribute \"view\" for class \"PPrism[int, int, int, int]\"\n  Attribute \"view\" is unknown",
+        "range": {
+          "start": {
+            "line": 51,
+            "character": 9
+          },
+          "end": {
+            "line": 51,
+            "character": 13
+          }
+        },
+        "rule": "reportAttributeAccessIssue"
+      },
+      {
+        "file": "/workspace/scratch/0da20fa7b9c3/lenspy-github/tests/typing/negative.py",
+        "severity": "error",
+        "message": "Type of \"set\" is unknown",
+        "range": {
+          "start": {
+            "line": 52,
+            "character": 0
+          },
+          "end": {
+            "line": 52,
+            "character": 19
+          }
+        },
+        "rule": "reportUnknownMemberType"
+      },
+      {
+        "file": "/workspace/scratch/0da20fa7b9c3/lenspy-github/tests/typing/negative.py",
+        "severity": "error",
+        "message": "Cannot access attribute \"set\" for class \"Getter[Person, str]\"\n  Attribute \"set\" is unknown",
+        "range": {
+          "start": {
+            "line": 52,
+            "character": 16
+          },
+          "end": {
+            "line": 52,
+            "character": 19
+          }
+        },
+        "rule": "reportAttributeAccessIssue"
+      },
+      {
+        "file": "/workspace/scratch/0da20fa7b9c3/lenspy-github/tests/typing/negative.py",
+        "severity": "error",
+        "message": "Argument of type \"(value: int) -> Ok[str]\" cannot be assigned to parameter \"operation\" of type \"(int) -> Result[int]\" in function \"modify_result\"\n  Type \"(value: int) -> Ok[str]\" is not assignable to type \"(int) -> Result[int]\"\n    Function return type \"Ok[str]\" is incompatible with type \"Result[int]\"\n      Type \"Ok[str]\" is not assignable to type \"Result[int]\"\n        \"Ok[str]\" is not assignable to \"Ok[int]\"\n          Type parameter \"A@Ok\" is covariant, but \"str\" is not a subtype of \"int\"\n        \"Ok[str]\" is not assignable to \"Err\"",
+        "range": {
+          "start": {
+            "line": 54,
+            "character": 18
+          },
+          "end": {
+            "line": 54,
+            "character": 46
+          }
+        },
+        "rule": "reportArgumentType"
+      },
+      {
+        "file": "/workspace/scratch/0da20fa7b9c3/lenspy-github/tests/typing/negative.py",
+        "severity": "error",
+        "message": "Argument of type \"(value: int) -> Valid[int]\" cannot be assigned to parameter \"operation\" of type \"(int) -> Result[int]\" in function \"modify_result\"\n  Type \"(value: int) -> Valid[int]\" is not assignable to type \"(int) -> Result[int]\"\n    Function return type \"Valid[int]\" is incompatible with type \"Result[int]\"\n      Type \"Valid[int]\" is not assignable to type \"Result[int]\"\n        \"Valid[int]\" is not assignable to \"Ok[int]\"\n        \"Valid[int]\" is not assignable to \"Err\"",
+        "range": {
+          "start": {
+            "line": 55,
+            "character": 18
+          },
+          "end": {
+            "line": 55,
+            "character": 44
+          }
+        },
+        "rule": "reportArgumentType"
+      },
+      {
+        "file": "/workspace/scratch/0da20fa7b9c3/lenspy-github/tests/typing/negative.py",
+        "severity": "error",
+        "message": "Argument of type \"(value: int) -> Ok[int]\" cannot be assigned to parameter \"operation\" of type \"(int) -> Validated[int]\" in function \"modify_validated\"\n  Type \"(value: int) -> Ok[int]\" is not assignable to type \"(int) -> Validated[int]\"\n    Function return type \"Ok[int]\" is incompatible with type \"Validated[int]\"\n      Type \"Ok[int]\" is not assignable to type \"Validated[int]\"\n        \"Ok[int]\" is not assignable to \"Valid[int]\"\n        \"Ok[int]\" is not assignable to \"Invalid\"",
+        "range": {
+          "start": {
+            "line": 56,
+            "character": 21
+          },
+          "end": {
+            "line": 56,
+            "character": 44
+          }
+        },
+        "rule": "reportArgumentType"
+      },
+      {
+        "file": "/workspace/scratch/0da20fa7b9c3/lenspy-github/tests/typing/negative.py",
+        "severity": "error",
+        "message": "Argument of type \"(value: int) -> Valid[int]\" cannot be assigned to parameter \"operation\" of type \"(int) -> Validated[str]\" in function \"modify_validated\"\n  Type \"(value: int) -> Valid[int]\" is not assignable to type \"(int) -> Validated[str]\"\n    Function return type \"Valid[int]\" is incompatible with type \"Validated[str]\"\n      Type \"Valid[int]\" is not assignable to type \"Validated[str]\"\n        \"Valid[int]\" is not assignable to \"Valid[str]\"\n          Type parameter \"A@Valid\" is covariant, but \"int\" is not a subtype of \"str\"\n        \"Valid[int]\" is not assignable to \"Invalid\"",
+        "range": {
+          "start": {
+            "line": 58,
+            "character": 28
+          },
+          "end": {
+            "line": 58,
+            "character": 54
+          }
+        },
+        "rule": "reportArgumentType"
+      },
+      {
+        "file": "/workspace/scratch/0da20fa7b9c3/lenspy-github/tests/typing/negative.py",
+        "severity": "error",
+        "message": "Argument of type \"Traversal[list[int], int]\" cannot be assigned to parameter \"optic\" of type \"Lens[S@edit, A@edit]\" in function \"edit\"\n  \"PTraversal[list[int], list[int], int, int]\" is not assignable to \"PLens[S@edit, S@edit, int, int]\"",
+        "range": {
+          "start": {
+            "line": 59,
+            "character": 5
+          },
+          "end": {
+            "line": 59,
+            "character": 19
+          }
+        },
+        "rule": "reportArgumentType"
+      },
+      {
+        "file": "/workspace/scratch/0da20fa7b9c3/lenspy-github/tests/typing/negative.py",
+        "severity": "error",
+        "message": "Argument of type \"Literal['bad']\" cannot be assigned to parameter \"value\" of type \"A@edit\" in function \"edit\"\n  \"Literal['bad']\" is not assignable to \"int\"",
+        "range": {
+          "start": {
+            "line": 60,
+            "character": 23
+          },
+          "end": {
+            "line": 60,
+            "character": 28
+          }
+        },
+        "rule": "reportArgumentType"
+      },
+      {
+        "file": "/workspace/scratch/0da20fa7b9c3/lenspy-github/tests/typing/negative.py",
+        "severity": "error",
+        "message": "Argument of type \"Edit[list[int]]\" cannot be assigned to parameter \"edits\" of type \"Edit[S@patch]\" in function \"patch\"\n  \"Edit[list[int]]\" is not assignable to \"Edit[dict[str, int]]\"\n    Type parameter \"S@Edit\" is invariant, but \"list[int]\" is not the same as \"dict[str, int]\"",
+        "range": {
+          "start": {
+            "line": 61,
+            "character": 31
+          },
+          "end": {
+            "line": 61,
+            "character": 56
+          }
+        },
+        "rule": "reportArgumentType"
+      },
+      {
+        "file": "/workspace/scratch/0da20fa7b9c3/lenspy-github/tests/typing/negative.py",
+        "severity": "error",
+        "message": "Argument of type \"(value: dict[str, int]) -> dict[str, int]\" cannot be assigned to parameter \"validate\" of type \"((S@patch) -> Validated[S@patch]) | None\" in function \"patch\"\n  Type \"(value: dict[str, int]) -> dict[str, int]\" is not assignable to type \"((dict[str, int]) -> Validated[dict[str, int]]) | None\"\n    Type \"(value: dict[str, int]) -> dict[str, int]\" is not assignable to type \"(dict[str, int]) -> Validated[dict[str, int]]\"\n      Function return type \"dict[str, int]\" is incompatible with type \"Validated[dict[str, int]]\"\n        Type \"dict[str, int]\" is not assignable to type \"Validated[dict[str, int]]\"\n          \"dict[str, int]\" is not assignable to \"Valid[dict[str, int]]\"\n          \"dict[str, int]\" is not assignable to \"Invalid\"\n    \"FunctionType\" is not assignable to \"None\"",
+        "range": {
+          "start": {
+            "line": 68,
+            "character": 40
+          },
+          "end": {
+            "line": 68,
+            "character": 45
+          }
+        },
+        "rule": "reportArgumentType"
+      },
+      {
+        "file": "/workspace/scratch/0da20fa7b9c3/lenspy-github/tests/typing/negative.py",
+        "severity": "error",
+        "message": "Argument of type \"PLens[Person, str, int, float]\" cannot be assigned to parameter \"optic\" of type \"Lens[S@edit, A@edit]\" in function \"edit\"\n  \"PLens[Person, str, int, float]\" is not assignable to \"PLens[Person, Person, int, int]\"\n    Type parameter \"T@PLens\" is invariant, but \"str\" is not the same as \"Person\"\n    Type parameter \"B@PLens\" is invariant, but \"float\" is not the same as \"int\"",
+        "range": {
+          "start": {
+            "line": 75,
+            "character": 5
+          },
+          "end": {
+            "line": 75,
+            "character": 51
+          }
+        },
+        "rule": "reportArgumentType"
+      },
+      {
+        "file": "/workspace/scratch/0da20fa7b9c3/lenspy-github/tests/typing/negative.py",
+        "severity": "error",
+        "message": "Argument of type \"(value: int) -> int\" cannot be assigned to parameter \"operation\" of type \"(int) -> Awaitable[int]\" in function \"modify_async\"\n  Type \"(value: int) -> int\" is not assignable to type \"(int) -> Awaitable[int]\"\n    Function return type \"int\" is incompatible with type \"Awaitable[int]\"\n      \"int\" is incompatible with protocol \"Awaitable[int]\"\n        \"__await__\" is not present",
+        "range": {
+          "start": {
+            "line": 90,
+            "character": 17
+          },
+          "end": {
+            "line": 90,
+            "character": 25
+          }
+        },
+        "rule": "reportArgumentType"
+      },
+      {
+        "file": "/workspace/scratch/0da20fa7b9c3/lenspy-github/tests/typing/negative.py",
+        "severity": "error",
+        "message": "Argument of type \"(value: int) -> CoroutineType[Any, Any, str]\" cannot be assigned to parameter \"operation\" of type \"(int) -> Awaitable[int]\" in function \"modify_async\"\n  Type \"(value: int) -> CoroutineType[Any, Any, str]\" is not assignable to type \"(int) -> Awaitable[int]\"\n    Function return type \"CoroutineType[Any, Any, str]\" is incompatible with type \"Awaitable[int]\"\n      \"CoroutineType[Any, Any, str]\" is not assignable to \"Awaitable[int]\"\n        Type parameter \"_T_co@Awaitable\" is covariant, but \"str\" is not a subtype of \"int\"\n          \"str\" is not assignable to \"int\"",
+        "range": {
+          "start": {
+            "line": 91,
+            "character": 17
+          },
+          "end": {
+            "line": 91,
+            "character": 32
+          }
+        },
+        "rule": "reportArgumentType"
+      },
+      {
+        "file": "/workspace/scratch/0da20fa7b9c3/lenspy-github/tests/typing/negative.py",
+        "severity": "error",
+        "message": "Argument of type \"(value: str) -> CoroutineType[Any, Any, int]\" cannot be assigned to parameter \"operation\" of type \"(int) -> Awaitable[int]\" in function \"modify_async\"\n  Type \"(value: str) -> CoroutineType[Any, Any, int]\" is not assignable to type \"(int) -> Awaitable[int]\"\n    Parameter 1: type \"int\" is incompatible with type \"str\"\n      \"int\" is not assignable to \"str\"",
+        "range": {
+          "start": {
+            "line": 92,
+            "character": 17
+          },
+          "end": {
+            "line": 92,
+            "character": 28
+          }
+        },
+        "rule": "reportArgumentType"
+      },
+      {
+        "file": "/workspace/scratch/0da20fa7b9c3/lenspy-github/tests/typing/negative.py",
+        "severity": "error",
+        "message": "Argument of type \"(value: int) -> CoroutineType[Any, Any, int]\" cannot be assigned to parameter \"operation\" of type \"(int) -> Awaitable[str]\" in function \"modify_async\"\n  Type \"(value: int) -> CoroutineType[Any, Any, int]\" is not assignable to type \"(int) -> Awaitable[str]\"\n    Function return type \"CoroutineType[Any, Any, int]\" is incompatible with type \"Awaitable[str]\"\n      \"CoroutineType[Any, Any, int]\" is not assignable to \"Awaitable[str]\"\n        Type parameter \"_T_co@Awaitable\" is covariant, but \"int\" is not a subtype of \"str\"\n          \"int\" is not assignable to \"str\"",
+        "range": {
+          "start": {
+            "line": 93,
+            "character": 24
+          },
+          "end": {
+            "line": 93,
+            "character": 39
+          }
+        },
+        "rule": "reportArgumentType"
+      },
+      {
+        "file": "/workspace/scratch/0da20fa7b9c3/lenspy-github/tests/typing/negative.py",
+        "severity": "error",
+        "message": "Argument of type \"Literal['bad root']\" cannot be assigned to parameter \"source\" of type \"Person\" in function \"__call__\"\n  \"Literal['bad root']\" is not assignable to \"Person\"",
+        "range": {
+          "start": {
+            "line": 94,
+            "character": 45
+          },
+          "end": {
+            "line": 94,
+            "character": 55
+          }
+        },
+        "rule": "reportArgumentType"
+      },
+      {
+        "file": "/workspace/scratch/0da20fa7b9c3/lenspy-github/tests/typing/negative.py",
+        "severity": "error",
+        "message": "Argument of type \"type[str]\" cannot be assigned to parameter \"operation\" of type \"(Person) -> Awaitable[U@then_async]\" in function \"then_async\"\n  No overloaded function matches type \"(Person) -> Awaitable[U@then_async]\"",
+        "range": {
+          "start": {
+            "line": 95,
+            "character": 45
+          },
+          "end": {
+            "line": 95,
+            "character": 48
+          }
+        },
+        "rule": "reportArgumentType"
+      },
+      {
+        "file": "/workspace/scratch/0da20fa7b9c3/lenspy-github/tests/typing/negative.py",
+        "severity": "error",
+        "message": "Type of \"modify_async\" is unknown",
+        "range": {
+          "start": {
+            "line": 96,
+            "character": 0
+          },
+          "end": {
+            "line": 96,
+            "character": 28
+          }
+        },
+        "rule": "reportUnknownMemberType"
+      },
+      {
+        "file": "/workspace/scratch/0da20fa7b9c3/lenspy-github/tests/typing/negative.py",
+        "severity": "error",
+        "message": "Cannot access attribute \"modify_async\" for class \"Getter[Person, str]\"\n  Attribute \"modify_async\" is unknown",
+        "range": {
+          "start": {
+            "line": 96,
+            "character": 16
+          },
+          "end": {
+            "line": 96,
+            "character": 28
+          }
+        },
+        "rule": "reportAttributeAccessIssue"
+      }
+    ],
+    "summary": {
+      "filesAnalyzed": 1,
+      "errorCount": 31,
+      "warningCount": 0,
+      "informationCount": 0,
+      "timeInSec": 0.478
+    }
+  },
+  "negative_stderr": "",
+  "expected_error_lines": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    48,
+    49,
+    52,
+    53,
+    55,
+    56,
+    57,
+    59,
+    60,
+    61,
+    62,
+    69,
+    76,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97
+  ],
+  "observed_error_lines": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    48,
+    49,
+    52,
+    53,
+    55,
+    56,
+    57,
+    59,
+    60,
+    61,
+    62,
+    69,
+    76,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97
+  ],
+  "passed": true
+}

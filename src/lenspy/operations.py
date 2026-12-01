@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
 
 from ._display import callable_name
@@ -61,6 +61,52 @@ class Update[S, T]:
 
     def __repr__(self) -> str:
         return f"Update({self._description}, backend={self.backend!r})"
+
+
+@dataclass(frozen=True, slots=True, repr=False, eq=False)
+class AsyncUpdate[S, T]:
+    """A reusable sequential update; each call creates a fresh coroutine."""
+
+    _run: Callable[[S], Awaitable[T]] = field(repr=False)
+    _description: str
+    backend: Backend = "fast"
+
+    async def __call__(self, source: S, /) -> T:
+        return await self._run(source)
+
+    def then[U](self, operation: Callable[[T], U], /) -> AsyncUpdate[S, U]:
+        """Apply a synchronous operation after this update completes."""
+        run = self._run
+
+        async def chained(source: S) -> U:
+            return operation(await run(source))
+
+        return AsyncUpdate(
+            chained,
+            f"{self._description} >> {callable_name(operation)}",
+            self.backend,
+        )
+
+    def then_async[U](
+        self, operation: Callable[[T], Awaitable[U]], /
+    ) -> AsyncUpdate[S, U]:
+        """Await another operation after this update completes."""
+        run = self._run
+
+        async def chained(source: S) -> U:
+            return await operation(await run(source))
+
+        return AsyncUpdate(
+            chained,
+            f"{self._description} >> await {callable_name(operation)}",
+            self.backend,
+        )
+
+    def compile(self) -> AsyncUpdate[S, T]:
+        return self
+
+    def __repr__(self) -> str:
+        return f"AsyncUpdate({self._description}, backend={self.backend!r})"
 
 
 @dataclass(frozen=True, slots=True, repr=False, eq=False)
