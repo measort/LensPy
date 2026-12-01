@@ -112,7 +112,10 @@ class _AsyncCheckedApp:
             if kind == "pure":
                 value = operation
             elif kind == "effect":
-                value = await operation(first, second, self._state)
+                if not self._state.accumulate and self._state.issues:
+                    value = FAILED
+                else:
+                    value = await operation(first, second, self._state)
             elif kind == "map":
                 previous = values[first]
                 value = (
@@ -320,6 +323,8 @@ class _AsyncCheckedFastP(_AsyncCheckedP):
                     value, (*path, Segment("index", index)), state
                 )
                 if replacement is FAILED:
+                    if not state.accumulate:
+                        return FAILED
                     failed = True
                 else:
                     updated.append(replacement)
