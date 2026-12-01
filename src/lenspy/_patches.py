@@ -22,11 +22,14 @@ from .results import (
 type Rebuild = Callable[[Any, dict[Hashable, Any]], Any]
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(frozen=True, slots=True, repr=False)
 class Slot:
     segment: Segment
     lookup: Action
     rebuild: Rebuild
+
+    def __repr__(self) -> str:
+        return f"Slot(path={_path_repr((self.segment,))})"
 
 
 type SlotPlan = Slot | tuple[SlotPlan, SlotPlan]
@@ -90,7 +93,7 @@ class Patch[S]:
         return f"Patch({self._description})"
 
 
-@dataclass(slots=True, eq=False)
+@dataclass(slots=True, eq=False, repr=False)
 class _Node:
     index: int
     path: Path
@@ -99,6 +102,12 @@ class _Node:
     )
     rebuild: Rebuild | None = None
     edited: bool = False
+
+    def __repr__(self) -> str:
+        return (
+            f"PatchNode(index={self.index}, path={_path_repr(self.path)}, "
+            f"children={len(self.children)}, edited={self.edited!r})"
+        )
 
 
 type _ReadSlot = tuple[int, Slot, Path]

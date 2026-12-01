@@ -74,3 +74,24 @@ def put_float(source: Person, value: float) -> str:
 
 
 edit(lens(get_age, put_float, name="type-changing"), 1)  # E: monomorphic lens required
+
+
+async def increment_async(value: int) -> int:
+    return value + 1
+
+
+async def stringify_async(value: int) -> str:
+    return str(value)
+
+
+async def wrong_input(value: str) -> int:
+    return len(value)
+
+
+age.modify_async(identity)  # E: callback must return an Awaitable
+age.modify_async(stringify_async)  # E: field write type remains int
+age.modify_async(wrong_input)  # E: focus type is int
+text_items.modify_async(increment_async)  # E: traversal target is str
+bad_root = age.modify_async(increment_async)("bad root")  # E: source remains Person
+age.modify_async(increment_async).then_async(str)  # E: chaining requires Awaitable
+age.select(str).modify_async(stringify_async)  # E: Getter is read-only

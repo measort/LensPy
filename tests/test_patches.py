@@ -22,6 +22,7 @@ from lenspy import (
     lens,
     patch,
 )
+from lenspy._patches import Slot, _Node
 
 
 @dataclass(frozen=True, slots=True)
@@ -61,6 +62,28 @@ class PatchTests(unittest.TestCase):
     def setUp(self):
         Window.constructions.clear()
         Record.constructions.clear()
+
+    def test_plan_diagnostics_do_not_expand_keys_callbacks_or_child_trees(self):
+        class BusinessObject:
+            def __repr__(self):
+                raise AssertionError("called business repr")
+
+            def __call__(self, *_):
+                raise AssertionError("called business callback")
+
+        key, callback = BusinessObject(), BusinessObject()
+        segment = Segment("key", key)
+        slot = Slot(segment, callback, callback)
+        node = _Node(0, (segment,) * 100, rebuild=callback)
+        for _ in range(100):
+            node.children[BusinessObject()] = node
+        descriptions = (repr(slot), repr(node))
+        self.assertIn("Segment(", descriptions[0])
+        self.assertIn("children=100", descriptions[1])
+        self.assertIn("...", descriptions[1])
+        for description in descriptions:
+            self.assertLess(len(description), 1500)
+            self.assertNotIn("object at 0x", description)
 
     def test_siblings_validate_only_final_candidate(self):
         source = Window(10, 20)

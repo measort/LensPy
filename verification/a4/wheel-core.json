@@ -1,0 +1,117 @@
+{
+  "wheel": "lenspy-0.1.0a4-py3-none-any.whl",
+  "wheel_sha256": "cd490ea22213c997a4cf56f9615a6207b7175a659c1f58852d3475849ee38e2a",
+  "runtime_test_sha256": {
+    "tests/test_async.py": "b7832c0fbafa170e3986c99c109278f95d820f355fa782c7eadf492507b49726",
+    "tests/test_checked.py": "cce0d5e13babec4d501e947fc4172afa59f0ebce5908597109644f2cff608377",
+    "tests/test_fields.py": "c2cdadd4c916a0feb4cb99deacbf3333d2383300e3d604062ce3fdf567e0be92",
+    "tests/test_optics.py": "d553dc18fde13f4f513280d505be80a6b098535bd94b0f1c7025a7eca0319945",
+    "tests/test_patches.py": "6ce55f42b60f5a787811e78fba83816b3b7cfa96555595b8a321571bfef2f9ee",
+    "tests/test_pydantic.py": "cd0553467f48aee7093dca148b5eeab3e1e9a80edeb74e7dc42798a9c7efbe85"
+  },
+  "passed": true,
+  "interpreter": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "isolated_mode": true,
+  "version": "0.1.0a4",
+  "module_version": "0.1.0a4",
+  "import_origin": "/tmp/lenspy-wheel-ryeevb_t/venv/lib/python3.12/site-packages/lenspy/__init__.py",
+  "environment": "/tmp/lenspy-wheel-ryeevb_t/venv",
+  "requires_dist": [
+    "mypy==2.4.1; extra == \"dev\"",
+    "pyright==1.1.414; extra == \"dev\"",
+    "build<2,>=1.2; extra == \"dev\"",
+    "pydantic<3,>=2.11; extra == \"pydantic\""
+  ],
+  "non_extra_requires_dist": [],
+  "pydantic_available": false,
+  "checks": {
+    "isolated_mode": true,
+    "virtual_environment": true,
+    "import_from_environment": true,
+    "metadata_version_matches": true,
+    "no_core_dependencies": true,
+    "pydantic_absent": true,
+    "checkout_src_excluded": true,
+    "wheel_bytes_match_installed": true,
+    "contains_py_typed": true,
+    "all_imports_from_environment": true
+  },
+  "package_sha256": {
+    "lenspy/__init__.py": "870c6a5c69a7d3488be58e72a49eaf90bcbe2920adefb6034778ea5165ddffa7",
+    "lenspy/_async.py": "02e81767cd3412b12730528ce839a337e5c36639059d0263c35b7f9661e677f4",
+    "lenspy/_checked.py": "c0516d8a65a145e0b7e5c22d69d1cbd8f52949e04c416bde27d14da8775dbe64",
+    "lenspy/_display.py": "65408663eda0a31127952025027516983b6526eaa07b56b15881983149615560",
+    "lenspy/_engine.py": "06bca6ff0eabb65f8ec0adb39762ed92ea3d83d821024777a64064b67576a8ed",
+    "lenspy/_patches.py": "fae6049e9e201de49fa194d6994028b0e561f7707d4b81e75b30f187194f94eb",
+    "lenspy/fields.py": "a62364686a3466a6d8c4e53808e638036606dba0bcd5521edb1c4da0a3b000d6",
+    "lenspy/operations.py": "0bb8d86e9f5ffb226c055d860254fd01bf6db5b38923b493863878e1f812342d",
+    "lenspy/optics.py": "0587a6b24e152c81ece40b0afb826fcabd30a5300f07f0937cd2a354af29da25",
+    "lenspy/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lenspy/pydantic.py": "746e43476ed3ad3ffaef1fbc69fe422ca46a3c7c7a1349bcf2d6355c4e784243",
+    "lenspy/results.py": "e2f673025141bea579e1b91eeebf156d3e65949faf9503a77b828261dc458652"
+  },
+  "mismatched_files": [],
+  "tests_total": 82,
+  "tests_passed": 71,
+  "tests_skipped": 11,
+  "skipped": [
+    {
+      "test": "test_async.AsyncTests.test_pydantic_validates_the_awaited_replacement",
+      "reason": "optional Pydantic extra is absent"
+    },
+    {
+      "test": "test_pydantic.PydanticTests.test_existing_invalid_fields_are_revalidated_and_keep_error_paths",
+      "reason": "optional Pydantic extra is absent"
+    },
+    {
+      "test": "test_pydantic.PydanticTests.test_extra_cannot_stand_in_for_a_missing_declared_field",
+      "reason": "optional Pydantic extra is absent"
+    },
+    {
+      "test": "test_pydantic.PydanticTests.test_missing_pydantic_field_is_structural_and_no_validator_runs",
+      "reason": "optional Pydantic extra is absent"
+    },
+    {
+      "test": "test_pydantic.PydanticTests.test_model_validation_uses_final_candidate_and_preserves_python_values",
+      "reason": "optional Pydantic extra is absent"
+    },
+    {
+      "test": "test_pydantic.PydanticTests.test_native_nested_locations_and_root_models_are_supported",
+      "reason": "optional Pydantic extra is absent"
+    },
+    {
+      "test": "test_pydantic.PydanticTests.test_nested_adapter_uses_final_models_and_prefixes_parent_paths",
+      "reason": "optional Pydantic extra is absent"
+    },
+    {
+      "test": "test_pydantic.PydanticTests.test_nested_validator_isolates_source_and_supplied_values",
+      "reason": "optional Pydantic extra is absent"
+    },
+    {
+      "test": "test_pydantic.PydanticTests.test_root_model_validator_cannot_mutate_supplied_value_on_rejection",
+      "reason": "optional Pydantic extra is absent"
+    },
+    {
+      "test": "test_pydantic.PydanticTests.test_schema_contract_and_unexpected_validator_exceptions",
+      "reason": "optional Pydantic extra is absent"
+    },
+    {
+      "test": "test_pydantic.PydanticTests.test_shadowed_extra_rejects_write_without_losing_value",
+      "reason": "optional Pydantic extra is absent"
+    }
+  ],
+  "failures": 0,
+  "errors": 0,
+  "loaded_package_modules": {
+    "lenspy._display": "/tmp/lenspy-wheel-ryeevb_t/venv/lib/python3.12/site-packages/lenspy/_display.py",
+    "lenspy.results": "/tmp/lenspy-wheel-ryeevb_t/venv/lib/python3.12/site-packages/lenspy/results.py",
+    "lenspy._engine": "/tmp/lenspy-wheel-ryeevb_t/venv/lib/python3.12/site-packages/lenspy/_engine.py",
+    "lenspy._checked": "/tmp/lenspy-wheel-ryeevb_t/venv/lib/python3.12/site-packages/lenspy/_checked.py",
+    "lenspy._patches": "/tmp/lenspy-wheel-ryeevb_t/venv/lib/python3.12/site-packages/lenspy/_patches.py",
+    "lenspy._async": "/tmp/lenspy-wheel-ryeevb_t/venv/lib/python3.12/site-packages/lenspy/_async.py",
+    "lenspy.operations": "/tmp/lenspy-wheel-ryeevb_t/venv/lib/python3.12/site-packages/lenspy/operations.py",
+    "lenspy.optics": "/tmp/lenspy-wheel-ryeevb_t/venv/lib/python3.12/site-packages/lenspy/optics.py",
+    "lenspy.fields": "/tmp/lenspy-wheel-ryeevb_t/venv/lib/python3.12/site-packages/lenspy/fields.py",
+    "lenspy": "/tmp/lenspy-wheel-ryeevb_t/venv/lib/python3.12/site-packages/lenspy/__init__.py"
+  }
+}

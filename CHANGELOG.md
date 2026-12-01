@@ -1,5 +1,14 @@
 # 变更记录
 
+## 0.1.0a4
+
+- 新增 `modify_async`、绑定对象的异步更新和可复用的 `AsyncUpdate`；支持同步 `.then`、异步 `.then_async`、两种后端与描述性 `repr`。
+- 默认派生操作按焦点顺序直接 `await`；通用同步 `wander` 通过执行局部的有限 Applicative 指令表接入，保持 callback 顺序并避免提前创建协程。异常和取消向调用方传播。
+- 限制函数名称元数据长度；为 checked 执行器与 Patch 内部计划补齐被动、有界的诊断表示。
+- 增加异步正负类型合同、分发安装检查、可复现异步基准和 GitHub CI。开发 extra 现在包含两个类型检查器和 `build`。
+
+[a4 发布说明](docs/release-0.1.0a4.md) · [异步合同](docs/async.md) · [a3 源码审阅](docs/review-0.1.0a3.md)
+
 ## 0.1.0a3
 
 - Pydantic 重建在 schema 验证前深拷贝候选输入，隔离验证器对嵌套数据的就地归一化。普通模型与 RootModel 都适用。

@@ -1,0 +1,18 @@
+Creating an isolated environment...
+
+
+Installing the wheel without indexes or dependencies...
+Processing /workspace/scratch/0da20fa7b9c3/lenspy-github/dist/lenspy-0.1.0a4-py3-none-any.whl
+Installing collected packages: lenspy
+Successfully installed lenspy-0.1.0a4
+
+
+Checking the installed package and runtime tests...
+
+.............s..........................................................ssssssssss
+----------------------------------------------------------------------
+Ran 82 tests in 0.049s
+
+OK (skipped=11)
+
+PASS: 71 tests passed, 11 skipped; Pydantic absent; wheel bytes verified.

@@ -1,0 +1,164 @@
+* Creating isolated environment: venv+pip...
+* Installing packages in isolated environment:
+  - setuptools>=68
+* Getting build dependencies for sdist...
+running egg_info
+writing src/lenspy.egg-info/PKG-INFO
+writing dependency_links to src/lenspy.egg-info/dependency_links.txt
+writing requirements to src/lenspy.egg-info/requires.txt
+writing top-level names to src/lenspy.egg-info/top_level.txt
+reading manifest file 'src/lenspy.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+writing manifest file 'src/lenspy.egg-info/SOURCES.txt'
+* Installed build dependency versions:
+  - setuptools==84.2.1
+* Building sdist...
+running sdist
+running egg_info
+writing src/lenspy.egg-info/PKG-INFO
+writing dependency_links to src/lenspy.egg-info/dependency_links.txt
+writing requirements to src/lenspy.egg-info/requires.txt
+writing top-level names to src/lenspy.egg-info/top_level.txt
+reading manifest file 'src/lenspy.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+writing manifest file 'src/lenspy.egg-info/SOURCES.txt'
+running check
+creating lenspy-0.1.0a4
+creating lenspy-0.1.0a4/benchmarks
+creating lenspy-0.1.0a4/docs
+creating lenspy-0.1.0a4/examples
+creating lenspy-0.1.0a4/src/lenspy
+creating lenspy-0.1.0a4/src/lenspy.egg-info
+creating lenspy-0.1.0a4/tests
+creating lenspy-0.1.0a4/tests/typing
+copying files to lenspy-0.1.0a4...
+copying CHANGELOG.md -> lenspy-0.1.0a4
+copying MANIFEST.in -> lenspy-0.1.0a4
+copying README.md -> lenspy-0.1.0a4
+copying pyproject.toml -> lenspy-0.1.0a4
+copying uv.lock -> lenspy-0.1.0a4
+copying benchmarks/against_handwritten.py -> lenspy-0.1.0a4/benchmarks
+copying benchmarks/async_updates.py -> lenspy-0.1.0a4/benchmarks
+copying benchmarks/compare.py -> lenspy-0.1.0a4/benchmarks
+copying docs/a2-api.md -> lenspy-0.1.0a4/docs
+copying docs/a2-design.md -> lenspy-0.1.0a4/docs
+copying docs/architecture.md -> lenspy-0.1.0a4/docs
+copying docs/async.md -> lenspy-0.1.0a4/docs
+copying docs/milestone-0.1.md -> lenspy-0.1.0a4/docs
+copying docs/release-0.1.0a2.md -> lenspy-0.1.0a4/docs
+copying docs/release-0.1.0a3.md -> lenspy-0.1.0a4/docs
+copying docs/release-0.1.0a4.md -> lenspy-0.1.0a4/docs
+copying docs/review-0.1.0a3.md -> lenspy-0.1.0a4/docs
+copying examples/async_records.py -> lenspy-0.1.0a4/examples
+copying examples/records.py -> lenspy-0.1.0a4/examples
+copying src/lenspy/__init__.py -> lenspy-0.1.0a4/src/lenspy
+copying src/lenspy/_async.py -> lenspy-0.1.0a4/src/lenspy
+copying src/lenspy/_checked.py -> lenspy-0.1.0a4/src/lenspy
+copying src/lenspy/_display.py -> lenspy-0.1.0a4/src/lenspy
+copying src/lenspy/_engine.py -> lenspy-0.1.0a4/src/lenspy
+copying src/lenspy/_patches.py -> lenspy-0.1.0a4/src/lenspy
+copying src/lenspy/fields.py -> lenspy-0.1.0a4/src/lenspy
+copying src/lenspy/operations.py -> lenspy-0.1.0a4/src/lenspy
+copying src/lenspy/optics.py -> lenspy-0.1.0a4/src/lenspy
+copying src/lenspy/py.typed -> lenspy-0.1.0a4/src/lenspy
+copying src/lenspy/pydantic.py -> lenspy-0.1.0a4/src/lenspy
+copying src/lenspy/results.py -> lenspy-0.1.0a4/src/lenspy
+copying src/lenspy.egg-info/PKG-INFO -> lenspy-0.1.0a4/src/lenspy.egg-info
+copying src/lenspy.egg-info/SOURCES.txt -> lenspy-0.1.0a4/src/lenspy.egg-info
+copying src/lenspy.egg-info/dependency_links.txt -> lenspy-0.1.0a4/src/lenspy.egg-info
+copying src/lenspy.egg-info/requires.txt -> lenspy-0.1.0a4/src/lenspy.egg-info
+copying src/lenspy.egg-info/top_level.txt -> lenspy-0.1.0a4/src/lenspy.egg-info
+copying tests/check_typing.py -> lenspy-0.1.0a4/tests
+copying tests/check_wheel.py -> lenspy-0.1.0a4/tests
+copying tests/test_async.py -> lenspy-0.1.0a4/tests
+copying tests/test_checked.py -> lenspy-0.1.0a4/tests
+copying tests/test_fields.py -> lenspy-0.1.0a4/tests
+copying tests/test_optics.py -> lenspy-0.1.0a4/tests
+copying tests/test_patches.py -> lenspy-0.1.0a4/tests
+copying tests/test_pydantic.py -> lenspy-0.1.0a4/tests
+copying tests/typing/negative.py -> lenspy-0.1.0a4/tests/typing
+copying tests/typing/positive.py -> lenspy-0.1.0a4/tests/typing
+copying tests/typing/pyrightconfig.json -> lenspy-0.1.0a4/tests/typing
+Writing lenspy-0.1.0a4/setup.cfg
+Creating tar archive
+removing 'lenspy-0.1.0a4' (and everything under it)
+* Building wheel from sdist
+* Creating isolated environment: venv+pip...
+* Installing packages in isolated environment:
+  - setuptools>=68
+* Getting build dependencies for wheel...
+running egg_info
+writing src/lenspy.egg-info/PKG-INFO
+writing dependency_links to src/lenspy.egg-info/dependency_links.txt
+writing requirements to src/lenspy.egg-info/requires.txt
+writing top-level names to src/lenspy.egg-info/top_level.txt
+reading manifest file 'src/lenspy.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+writing manifest file 'src/lenspy.egg-info/SOURCES.txt'
+* Installed build dependency versions:
+  - setuptools==84.2.1
+* Building wheel...
+running bdist_wheel
+running build
+running build_py
+creating build/lib/lenspy
+copying src/lenspy/results.py -> build/lib/lenspy
+copying src/lenspy/pydantic.py -> build/lib/lenspy
+copying src/lenspy/optics.py -> build/lib/lenspy
+copying src/lenspy/operations.py -> build/lib/lenspy
+copying src/lenspy/fields.py -> build/lib/lenspy
+copying src/lenspy/_patches.py -> build/lib/lenspy
+copying src/lenspy/_engine.py -> build/lib/lenspy
+copying src/lenspy/_display.py -> build/lib/lenspy
+copying src/lenspy/_checked.py -> build/lib/lenspy
+copying src/lenspy/_async.py -> build/lib/lenspy
+copying src/lenspy/__init__.py -> build/lib/lenspy
+running egg_info
+writing src/lenspy.egg-info/PKG-INFO
+writing dependency_links to src/lenspy.egg-info/dependency_links.txt
+writing requirements to src/lenspy.egg-info/requires.txt
+writing top-level names to src/lenspy.egg-info/top_level.txt
+reading manifest file 'src/lenspy.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+writing manifest file 'src/lenspy.egg-info/SOURCES.txt'
+copying src/lenspy/py.typed -> build/lib/lenspy
+installing to build/bdist.linux-x86_64/wheel
+running install
+running install_lib
+creating build/bdist.linux-x86_64/wheel
+creating build/bdist.linux-x86_64/wheel/lenspy
+copying build/lib/lenspy/py.typed -> build/bdist.linux-x86_64/wheel/./lenspy
+copying build/lib/lenspy/__init__.py -> build/bdist.linux-x86_64/wheel/./lenspy
+copying build/lib/lenspy/_async.py -> build/bdist.linux-x86_64/wheel/./lenspy
+copying build/lib/lenspy/_checked.py -> build/bdist.linux-x86_64/wheel/./lenspy
+copying build/lib/lenspy/_display.py -> build/bdist.linux-x86_64/wheel/./lenspy
+copying build/lib/lenspy/_engine.py -> build/bdist.linux-x86_64/wheel/./lenspy
+copying build/lib/lenspy/_patches.py -> build/bdist.linux-x86_64/wheel/./lenspy
+copying build/lib/lenspy/fields.py -> build/bdist.linux-x86_64/wheel/./lenspy
+copying build/lib/lenspy/operations.py -> build/bdist.linux-x86_64/wheel/./lenspy
+copying build/lib/lenspy/optics.py -> build/bdist.linux-x86_64/wheel/./lenspy
+copying build/lib/lenspy/pydantic.py -> build/bdist.linux-x86_64/wheel/./lenspy
+copying build/lib/lenspy/results.py -> build/bdist.linux-x86_64/wheel/./lenspy
+running install_egg_info
+Copying src/lenspy.egg-info to build/bdist.linux-x86_64/wheel/./lenspy-0.1.0a4-py3.12.egg-info
+running install_scripts
+creating build/bdist.linux-x86_64/wheel/lenspy-0.1.0a4.dist-info/WHEEL
+creating '/workspace/scratch/0da20fa7b9c3/lenspy-github/dist/.tmp-fsqyyjqr/lenspy-0.1.0a4-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+adding 'lenspy/__init__.py'
+adding 'lenspy/_async.py'
+adding 'lenspy/_checked.py'
+adding 'lenspy/_display.py'
+adding 'lenspy/_engine.py'
+adding 'lenspy/_patches.py'
+adding 'lenspy/fields.py'
+adding 'lenspy/operations.py'
+adding 'lenspy/optics.py'
+adding 'lenspy/py.typed'
+adding 'lenspy/pydantic.py'
+adding 'lenspy/results.py'
+adding 'lenspy-0.1.0a4.dist-info/METADATA'
+adding 'lenspy-0.1.0a4.dist-info/WHEEL'
+adding 'lenspy-0.1.0a4.dist-info/top_level.txt'
+adding 'lenspy-0.1.0a4.dist-info/RECORD'
+removing build/bdist.linux-x86_64/wheel
+Successfully built lenspy-0.1.0a4.tar.gz and lenspy-0.1.0a4-py3-none-any.whl

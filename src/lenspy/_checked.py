@@ -29,6 +29,8 @@ from .results import (
     Segment,
     Valid,
     ValidationRejected,
+    _issue_repr,  # pyright: ignore[reportPrivateUsage]
+    _path_repr,  # pyright: ignore[reportPrivateUsage]
 )
 
 FAILED = object()
@@ -39,6 +41,9 @@ class _Abort(BaseException):
 
     def __init__(self, issue: Issue) -> None:
         self.issue = issue
+
+    def __repr__(self) -> str:
+        return f"CheckedAbort({_issue_repr(self.issue)})"
 
 
 def _prefix(path: Path, issue: Issue) -> Issue:
@@ -63,6 +68,9 @@ class Run:
             return fn(*args)
         except ValidationRejected as error:
             return self.reject(path, *error.failures)
+
+    def __repr__(self) -> str:
+        return f"CheckedRun(accumulate={self.accumulate!r}, issues={len(self.issues)})"
 
 
 type _Program = Callable[[Any, Path, Run], Any]
@@ -93,10 +101,19 @@ class _CheckedApp:
             return FAILED
         return self._run.call(self._path, fn, left, right)
 
+    def __repr__(self) -> str:
+        return (
+            f"CheckedApplicative(path={_path_repr(self._path)}, "
+            f"accumulate={self._run.accumulate!r})"
+        )
+
 
 class _CheckedP:
     def __init__(self, *, require_match: bool) -> None:
         self._require_match = require_match
+
+    def __repr__(self) -> str:
+        return f"CheckedP(require_match={self._require_match!r})"
 
     def dimap(self, before: Action, after: Action, body: _Program) -> _Program:
         def run(source: Any, path: Path, state: Run) -> Any:

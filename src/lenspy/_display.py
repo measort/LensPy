@@ -14,14 +14,24 @@ def _plain_string(value: object) -> str | None:
     return None
 
 
+def _qualified_name(module: str | None, name: str) -> str:
+    """Bound metadata before joining it, keeping ordinary names unchanged."""
+    if module is not None and module != "builtins":
+        length = len(module) + len(name) + 1
+        text = f"{module[:120]}.{name[:120]}"
+    else:
+        length = len(name)
+        text = name[:120]
+    return text if length <= 120 else text[:117] + "..."
+
+
 def type_name(cls: type[object]) -> str:
     """Use the built-in descriptors directly to bypass custom metaclasses."""
     name = _plain_string(type.__dict__["__qualname__"].__get__(cls))
     module = _plain_string(type.__dict__["__module__"].__get__(cls))
     if name is None:
         name = "object"
-    qualified = name if module is None or module == "builtins" else f"{module}.{name}"
-    return qualified if len(qualified) <= 120 else qualified[:117] + "..."
+    return _qualified_name(module, name)
 
 
 def safe_repr(value: object, *, depth: int = 2, limit: int = 5) -> str:
@@ -93,9 +103,7 @@ def callable_name(fn: object, *, _remaining: int = 8) -> str:
         name = _plain_string(getattr(fn, "__qualname__", None))
         if name is None:
             name = fallback
-        return (
-            f"{module}.{name}" if module is not None and module != "builtins" else name
-        )
+        return _qualified_name(module, name)
     if cls is partial:
         assert isinstance(fn, partial)
         return f"partial({callable_name(fn.func, _remaining=_remaining - 1)})"

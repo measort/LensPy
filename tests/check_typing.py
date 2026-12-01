@@ -1,7 +1,7 @@
 """Run strict source/positive checks and require every negative example to fail.
 
-Install the dev and pydantic extras. Pass --pyright-cli with Pyright's index.js
-to check the same contract with Node and Pyright.
+Install the dev and pydantic extras. Pass --pyright to check the same contract
+with the installed Pyright package, or --pyright-cli with its index.js.
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TYPING = ROOT / "tests" / "typing"
-VERIFICATION = ROOT / "verification" / "a3"
+VERIFICATION = ROOT / "verification" / "a4"
 
 
 def checked_run(
@@ -51,14 +51,14 @@ def checked_run(
         )
 
 
-def write_report(name: str, report: dict[str, object]) -> None:
-    VERIFICATION.mkdir(parents=True, exist_ok=True)
-    (VERIFICATION / name).write_text(
+def write_report(directory: Path, name: str, report: dict[str, object]) -> None:
+    directory.mkdir(parents=True, exist_ok=True)
+    (directory / name).write_text(
         json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
 
 
-def mypy_gate(env: dict[str, str], expected: set[int]) -> bool:
+def mypy_gate(env: dict[str, str], expected: set[int], report_dir: Path) -> bool:
     with tempfile.TemporaryDirectory(prefix="lenspy-mypy-") as cache:
         options = [
             sys.executable,
@@ -143,7 +143,7 @@ def mypy_gate(env: dict[str, str], expected: set[int]) -> bool:
         "observed_error_lines": sorted(actual),
         "passed": success,
     }
-    write_report("mypy.json", report)
+    write_report(report_dir, "mypy.json", report)
     print(version.stdout.strip())
     if positive.stdout or positive.stderr:
         print(positive.stdout + positive.stderr)
@@ -154,10 +154,11 @@ def mypy_gate(env: dict[str, str], expected: set[int]) -> bool:
     return success
 
 
-def pyright_gate(cli: Path, env: dict[str, str], expected: set[int]) -> bool:
+def pyright_gate(
+    launcher: list[str], env: dict[str, str], expected: set[int], report_dir: Path
+) -> bool:
     command = [
-        "node",
-        str(cli),
+        *launcher,
         "--project",
         str(TYPING / "pyrightconfig.json"),
         "--pythonpath",
@@ -192,6 +193,7 @@ def pyright_gate(cli: Path, env: dict[str, str], expected: set[int]) -> bool:
         and all(Path(diagnostic["file"]).name == "negative.py" for diagnostic in errors)
     )
     write_report(
+        report_dir,
         "pyright.json",
         {
             "strict": True,
@@ -214,7 +216,10 @@ def pyright_gate(cli: Path, env: dict[str, str], expected: set[int]) -> bool:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pyright-cli", type=Path, help="path to Pyright's index.js")
+    pyright = parser.add_mutually_exclusive_group()
+    pyright.add_argument("--pyright", action="store_true", help="run installed Pyright")
+    pyright.add_argument("--pyright-cli", type=Path, help="path to Pyright's index.js")
+    parser.add_argument("--report-dir", type=Path, default=VERIFICATION)
     args = parser.parse_args()
 
     env = os.environ.copy()
@@ -226,9 +231,15 @@ def main() -> int:
         )
         if "# E:" in line
     }
-    mypy_passed = mypy_gate(env, expected)
-    pyright_passed = args.pyright_cli is None or pyright_gate(
-        args.pyright_cli.resolve(), env, expected
+    report_dir = args.report_dir.resolve()
+    mypy_passed = mypy_gate(env, expected, report_dir)
+    launcher = (
+        ["node", str(args.pyright_cli.resolve())]
+        if args.pyright_cli is not None
+        else [sys.executable, "-m", "pyright"]
+    )
+    pyright_passed = not (args.pyright or args.pyright_cli) or pyright_gate(
+        launcher, env, expected, report_dir
     )
     return 0 if mypy_passed and pyright_passed else 1
 

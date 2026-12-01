@@ -11,6 +11,7 @@ import random
 import unittest
 from dataclasses import dataclass, replace
 from functools import partial
+from types import MethodType
 
 from lenspy import (
     Found,
@@ -24,12 +25,15 @@ from lenspy import (
     PTraversal,
     Read,
     Update,
+    Valid,
     affine,
     custom_lens,
     custom_traversal,
     each_list,
+    edit_with,
     item,
     lens,
+    patch,
     prism,
 )
 
@@ -464,6 +468,61 @@ class OpticsTests(unittest.TestCase):
             self.assertIn("partial(", description)
             self.assertIn("...", description)
             self.assertLess(len(description), 180)
+        self.assertEqual(seen, [])
+
+    def test_function_metadata_is_bounded_without_running_callbacks(self) -> None:
+        seen: list[int] = []
+
+        def increment(value: int) -> int:
+            seen.append(value)
+            return value + 1
+
+        def checked(value: int) -> Ok[int]:
+            return Ok(increment(value))
+
+        def validated(value: int) -> Valid[int]:
+            return Valid(increment(value))
+
+        def bound_increment(_owner: object, value: int) -> int:
+            return increment(value)
+
+        def bound_checked(_owner: object, value: int) -> Ok[int]:
+            return checked(value)
+
+        def bound_validated(_owner: object, value: int) -> Valid[int]:
+            return validated(value)
+
+        functions = (
+            increment, checked, validated,
+            bound_increment, bound_checked, bound_validated,
+        )
+        owner = object()
+        callbacks = (
+            (increment, checked, validated),
+            (
+                MethodType(bound_increment, owner),
+                MethodType(bound_checked, owner),
+                MethodType(bound_validated, owner),
+            ),
+        )
+        count = item("count", int)
+        for module, name in (("m" * 100_000, "callback"), ("tests", "q" * 100_000)):
+            for function in functions:
+                function.__module__ = module
+                function.__qualname__ = name
+            for plain, result, validation in callbacks:
+                change = edit_with(count, plain)
+                for prepared in (
+                    count.modify(plain),
+                    count.modify_result(result),
+                    count.modify_validated(validation),
+                    change,
+                    patch(change),
+                    count.reader().then(plain),
+                ):
+                    description = repr(prepared)
+                    self.assertIn("...", description)
+                    self.assertLess(len(description), 220)
         self.assertEqual(seen, [])
 
 

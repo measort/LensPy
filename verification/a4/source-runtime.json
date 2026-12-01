@@ -1,0 +1,32 @@
+{
+  "base_commit": "33a5ca3ad464463cbe1c23132443a3d349bedecb",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "lenspy_version": "0.1.0a4",
+  "lenspy_origin": "/workspace/scratch/0da20fa7b9c3/lenspy-github/src/lenspy/__init__.py",
+  "pydantic_version": "2.14.4",
+  "tests_total": 82,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "passed": true,
+  "checked_file_sha256": {
+    "src/lenspy/__init__.py": "870c6a5c69a7d3488be58e72a49eaf90bcbe2920adefb6034778ea5165ddffa7",
+    "src/lenspy/_async.py": "02e81767cd3412b12730528ce839a337e5c36639059d0263c35b7f9661e677f4",
+    "src/lenspy/_checked.py": "c0516d8a65a145e0b7e5c22d69d1cbd8f52949e04c416bde27d14da8775dbe64",
+    "src/lenspy/_display.py": "65408663eda0a31127952025027516983b6526eaa07b56b15881983149615560",
+    "src/lenspy/_engine.py": "06bca6ff0eabb65f8ec0adb39762ed92ea3d83d821024777a64064b67576a8ed",
+    "src/lenspy/_patches.py": "fae6049e9e201de49fa194d6994028b0e561f7707d4b81e75b30f187194f94eb",
+    "src/lenspy/fields.py": "a62364686a3466a6d8c4e53808e638036606dba0bcd5521edb1c4da0a3b000d6",
+    "src/lenspy/operations.py": "0bb8d86e9f5ffb226c055d860254fd01bf6db5b38923b493863878e1f812342d",
+    "src/lenspy/optics.py": "0587a6b24e152c81ece40b0afb826fcabd30a5300f07f0937cd2a354af29da25",
+    "src/lenspy/pydantic.py": "746e43476ed3ad3ffaef1fbc69fe422ca46a3c7c7a1349bcf2d6355c4e784243",
+    "src/lenspy/results.py": "e2f673025141bea579e1b91eeebf156d3e65949faf9503a77b828261dc458652",
+    "tests/test_async.py": "b7832c0fbafa170e3986c99c109278f95d820f355fa782c7eadf492507b49726",
+    "tests/test_checked.py": "cce0d5e13babec4d501e947fc4172afa59f0ebce5908597109644f2cff608377",
+    "tests/test_fields.py": "c2cdadd4c916a0feb4cb99deacbf3333d2383300e3d604062ce3fdf567e0be92",
+    "tests/test_optics.py": "d553dc18fde13f4f513280d505be80a6b098535bd94b0f1c7025a7eca0319945",
+    "tests/test_patches.py": "6ce55f42b60f5a787811e78fba83816b3b7cfa96555595b8a321571bfef2f9ee",
+    "tests/test_pydantic.py": "cd0553467f48aee7093dca148b5eeab3e1e9a80edeb74e7dc42798a9c7efbe85"
+  }
+}
