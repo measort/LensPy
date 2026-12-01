@@ -1,0 +1,25 @@
+Python 3.12.13
+P2 same-key overlap rejected: overlapping patch edit at (Segment('key', nan),)
+P3 modify: RecursionError before execution
+P3 modify_result: RecursionError before execution
+Pydantic 2.14.4
+P1 rejected patch changed source leaf: 2 -> 3
+P2 nested normalization for replacement 10: 12
+P2 shadowed extra: {'number': 99} -> {}
+P2 missing declared field was read via extra, callback values: [99]
+
+Python 3.12.13
+P2 same-key overlap rejected: overlapping patch edit at (Segment('key', nan),)
+P3 modify: RecursionError before execution
+P3 modify_result: RecursionError before execution
+Pydantic 2.11.0
+P1 rejected patch changed source leaf: 2 -> 3
+P2 nested normalization for replacement 10: 12
+P2 shadowed extra: {'number': 99} -> {}
+P2 missing declared field was read via extra, callback values: [99]
+
+Python 3.15.2
+P2 same-key overlap accepted, callbacks and result: [1, 1] Valid({nan: 3})
+P3 modify: RecursionError before execution
+P3 modify_result: RecursionError before execution
+

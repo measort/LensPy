@@ -1,0 +1,13 @@
+{
+  "archive": "lenspy-0.1.0a3-source.zip",
+  "archive_bytes": 170394,
+  "archive_sha256": "24bf9609b557317497e030385b7eadabb16ec58df74ca957b1cc7b8f890b6f31",
+  "archive_member_count": 88,
+  "all_archive_members_match_project_and_extraction": true,
+  "extracted_source_tests_passed": 63,
+  "built_wheel": "lenspy-0.1.0a3-py3-none-any.whl",
+  "built_wheel_sha256": "e949463099b55a976325fb3b638638b716241bb3c05c7ffc8ad93d7aea0073a1",
+  "rebuilt_wheel_sha256": "e949463099b55a976325fb3b638638b716241bb3c05c7ffc8ad93d7aea0073a1",
+  "rebuilt_wheel_is_byte_identical": true,
+  "passed": true
+}

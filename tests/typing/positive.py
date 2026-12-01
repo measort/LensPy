@@ -1,0 +1,190 @@
+"""Static contracts: checked with mypy --strict, not executed as a test."""
+
+from dataclasses import dataclass, replace
+from typing import assert_type
+
+from pydantic import BaseModel
+
+from lenspy import (
+    CheckedUpdate,
+    Edit,
+    Err,
+    Field,
+    Found,
+    Getter,
+    Hit,
+    Miss,
+    Missing,
+    Ok,
+    PAffineTraversal,
+    Patch,
+    PLens,
+    PPrism,
+    PTraversal,
+    Read,
+    Result,
+    Update,
+    Valid,
+    Validated,
+    ValidationFailure,
+    affine,
+    at_index,
+    dataclass_field,
+    each_list,
+    edit,
+    edit_with,
+    field,
+    item,
+    lens,
+    patch,
+    prism,
+)
+from lenspy.pydantic import pydantic_field
+
+
+@dataclass(frozen=True)
+class Person:
+    age: int
+    scores: list[int]
+
+
+def get_age(source: Person) -> int:
+    return source.age
+
+
+def put_age(source: Person, value: int) -> Person:
+    return replace(source, age=value)
+
+
+def get_scores(source: Person) -> list[int]:
+    return source.scores
+
+
+def put_scores(source: Person, values: list[int]) -> Person:
+    return replace(source, scores=values)
+
+
+def match_positive(value: int) -> Hit[int] | Miss[int]:
+    return Hit(value) if value > 0 else Miss(value)
+
+
+def identity(value: int) -> int:
+    return value
+
+
+def replace_number(source: int, replacement: int) -> int:
+    return replacement
+
+
+def match_person(person: Person) -> Hit[Person] | Miss[Person]:
+    return Hit(person) if person.age > 0 else Miss(person)
+
+
+def keep_person(person: Person) -> Person:
+    return person
+
+
+age = lens(get_age, put_age, name="Person.age")
+scores = lens(get_scores, put_scores, name="Person.scores")
+positive = prism(match_positive, identity, name="positive")
+optional = affine(match_positive, replace_number, name="optional")
+positive_person = prism(match_person, keep_person, name="positive-person")
+numbers = each_list(int)
+converted = each_list(int, str)
+person = Person(21, [1, 2, 3])
+
+assert_type(age, PLens[Person, Person, int, int])
+assert_type(age.view(person), int)
+assert_type(age.modify(lambda value: value + 1), Update[Person, Person])
+assert_type(age.set(30), Update[Person, Person])
+assert_type(age.reader(), Read[Person, int])
+assert_type(age.collector(), Read[Person, list[int]])
+assert_type(age.previewer(), Read[Person, Found[int] | Missing])
+assert_type(age.bind(person).view(), int)
+assert_type(age.bind(person).set(30), Person)
+assert_type(age.select(str), Getter[Person, str])
+
+assert_type(positive, PPrism[int, int, int, int])
+assert_type(positive.review(3), int)
+assert_type(positive >> positive, PPrism[int, int, int, int])
+assert_type(age.then(positive), PAffineTraversal[Person, Person, int, int])
+assert_type(positive_person >> age, PAffineTraversal[Person, Person, int, int])
+assert_type(age >> optional, PAffineTraversal[Person, Person, int, int])
+assert_type(optional >> positive, PAffineTraversal[int, int, int, int])
+
+assert_type(numbers, PTraversal[list[int], list[int], int, int])
+assert_type(scores >> numbers, PTraversal[Person, Person, int, int])
+assert_type(numbers >> positive, PTraversal[list[int], list[int], int, int])
+assert_type(converted, PTraversal[list[int], list[str], int, str])
+assert_type(converted.modify(str), Update[list[int], list[str]])
+assert_type(converted.modify(str)([1, 2]), list[str])
+assert_type(item("age", int), PLens[dict[str, int], dict[str, int], int, int])
+
+age_token = Field("Person.age", get_age, put_age)
+assert_type(age_token, Field[Person, int])
+assert_type(field(age_token), PLens[Person, Person, int, int])
+assert_type(dataclass_field(Person, "age", int), Field[Person, int])
+
+
+def get_first(source: tuple[int, str]) -> int:
+    return source[0]
+
+
+def put_first(source: tuple[int, str], value: float) -> tuple[float, str]:
+    return value, source[1]
+
+
+first = lens(get_first, put_first, name="first")
+assert_type(first, PLens[tuple[int, str], tuple[float, str], int, float])
+assert_type(first.modify(float)((1, "keep")), tuple[float, str])
+
+
+def checked_string(value: int) -> Result[str]:
+    return Ok(str(value)) if value else Err(ValidationFailure("expected nonzero"))
+
+
+assert_type(
+    converted.modify_result(checked_string), CheckedUpdate[list[int], Result[list[str]]]
+)
+assert_type(converted.modify_result(checked_string)([2]), Result[list[str]])
+assert_type(
+    converted.modify_validated(lambda value: Valid(str(value)), require_match=True),
+    CheckedUpdate[list[int], Validated[list[str]]],
+)
+assert_type(
+    first.modify_result(lambda value: Ok(float(value)))((1, "keep")),
+    Result[tuple[float, str]],
+)
+assert_type(at_index(0, int), PLens[list[int], list[int], int, int])
+assert_type((scores >> at_index(1, int)).modify_result(Ok)(person), Result[Person])
+
+dataclass_age = field(dataclass_field(Person, "age", int))
+assert_type(edit(dataclass_age, 12), Edit[Person])
+assert_type(
+    edit_with(item("score", int), lambda score: score + 1), Edit[dict[str, int]]
+)
+
+
+def final_candidate(candidate: Person) -> Validated[Person]:
+    return Valid(candidate)
+
+
+typed_patch = patch(edit(dataclass_age, 12), validate=final_candidate)
+assert_type(typed_patch, Patch[Person])
+assert_type(typed_patch(person), Validated[Person])
+
+
+class Roster(BaseModel):
+    scores: list[int]
+
+
+roster_scores = pydantic_field(Roster, "scores", list[int])
+assert_type(roster_scores, Field[Roster, list[int]])
+assert_type(edit(field(roster_scores) >> at_index(0, int), 1), Edit[Roster])
+assert_type(
+    patch(
+        edit(field(roster_scores) >> at_index(0, int), 1),
+        edit(field(roster_scores) >> at_index(1, int), 2),
+    ),
+    Patch[Roster],
+)

@@ -1,0 +1,50 @@
+{
+  "checker": "mypy 2.4.1 (compiled: yes)",
+  "python_target": "3.12",
+  "strict": true,
+  "incremental": false,
+  "positive_assert_type_count": 29,
+  "positive_seconds": 1.1135059150001325,
+  "negative_seconds": 0.6479831520000516,
+  "checked_file_sha256": {
+    "src/lenspy/__init__.py": "202329085efbae605039d61c00b5612c39c7065f12b50d206c7c4f982c98b87a",
+    "src/lenspy/_display.py": "5e16274d962da62cf123ac74b7eec02eb1dde0f2a36c22d9e0cba76bf7995cf5",
+    "src/lenspy/_engine.py": "f25bfbad2e144e65fedb3c855a5fb76fd3371c044c1069d9d5d900f53521078a",
+    "src/lenspy/fields.py": "6a8bf7c3bb6c1e69aea1de6115d113291f03ad4f8f3a7071dc0d9ab7fdb4cce9",
+    "src/lenspy/operations.py": "00927491559bdbae8a694889a9bcf5dbce0a9a9cd0f4cbdb68addef014852804",
+    "src/lenspy/optics.py": "414afdbfa1db2567254f11581eb951d2c73ba3e75ae15483e56a0dada32bfcc0",
+    "src/lenspy/results.py": "0609bfc9add909ba241cbd95f84541579da7956c427b89c1bacb1c67eab054a0",
+    "tests/typing/negative.py": "911b29223532d4b16ba79695b2be7c217f0893cc6e38d1de1c6bfdb222649c79",
+    "tests/typing/positive.py": "e67d70f545aff71168515779ea288cfc3dc2d2acb98ec3424c36edec1f59c847"
+  },
+  "positive_returncode": 0,
+  "positive_stdout": "",
+  "positive_stderr": "",
+  "negative_returncode": 1,
+  "negative_stdout": "tests/typing/negative.py:30: error: Argument 1 to \"set\" of \"_Writable\" has incompatible type \"str\"; expected \"int\"  [arg-type]\ntests/typing/negative.py:31: error: Argument 1 to \"modify\" of \"_Writable\" has incompatible type \"type[str]\"; expected \"Callable[[int], int]\"  [arg-type]\ntests/typing/negative.py:32: error: Argument 1 to \"view\" of \"PLens\" has incompatible type \"str\"; expected \"Person\"  [arg-type]\ntests/typing/negative.py:33: error: Unsupported operand types for + (\"int\" and \"str\")  [operator]\ntests/typing/negative.py:34: error: Argument 1 to \"then\" of \"PLens\" has incompatible type \"PLens[dict[str, int], dict[str, int], int, int]\"; expected \"PLens[int, int, int, int]\"  [arg-type]\ntests/typing/negative.py:36: error: Argument 1 to \"modify\" of \"_Writable\" has incompatible type \"Callable[[int], int]\"; expected \"Callable[[int], str]\"  [arg-type]\ntests/typing/negative.py:36: error: Incompatible return value type (got \"int\", expected \"str\")  [return-value]\ntests/typing/negative.py:37: error: \"PTraversal[list[int], list[int], int, int]\" has no attribute \"reader\"  [attr-defined]\ntests/typing/negative.py:40: error: \"PPrism[int, int, int, int]\" has no attribute \"view\"; maybe \"review\"?  [attr-defined]\ntests/typing/negative.py:41: error: \"Getter[Person, str]\" has no attribute \"set\"  [attr-defined]\n",
+  "negative_stderr": "",
+  "expected_error_lines": [
+    30,
+    31,
+    32,
+    33,
+    34,
+    36,
+    37,
+    40,
+    41
+  ],
+  "observed_error_lines": [
+    30,
+    31,
+    32,
+    33,
+    34,
+    36,
+    37,
+    40,
+    41
+  ],
+  "passed": true,
+  "python_hash_seed": "1"
+}

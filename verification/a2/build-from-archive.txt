@@ -1,0 +1,70 @@
+Building wheel...
+running egg_info
+creating src\lenspy.egg-info
+writing src\lenspy.egg-info\PKG-INFO
+writing dependency_links to src\lenspy.egg-info\dependency_links.txt
+writing requirements to src\lenspy.egg-info\requires.txt
+writing top-level names to src\lenspy.egg-info\top_level.txt
+writing manifest file 'src\lenspy.egg-info\SOURCES.txt'
+reading manifest file 'src\lenspy.egg-info\SOURCES.txt'
+writing manifest file 'src\lenspy.egg-info\SOURCES.txt'
+running bdist_wheel
+running build
+running build_py
+creating build\lib\lenspy
+copying src\lenspy\fields.py -> build\lib\lenspy
+copying src\lenspy\operations.py -> build\lib\lenspy
+copying src\lenspy\optics.py -> build\lib\lenspy
+copying src\lenspy\pydantic.py -> build\lib\lenspy
+copying src\lenspy\results.py -> build\lib\lenspy
+copying src\lenspy\_checked.py -> build\lib\lenspy
+copying src\lenspy\_display.py -> build\lib\lenspy
+copying src\lenspy\_engine.py -> build\lib\lenspy
+copying src\lenspy\_patches.py -> build\lib\lenspy
+copying src\lenspy\__init__.py -> build\lib\lenspy
+running egg_info
+writing src\lenspy.egg-info\PKG-INFO
+writing dependency_links to src\lenspy.egg-info\dependency_links.txt
+writing requirements to src\lenspy.egg-info\requires.txt
+writing top-level names to src\lenspy.egg-info\top_level.txt
+reading manifest file 'src\lenspy.egg-info\SOURCES.txt'
+writing manifest file 'src\lenspy.egg-info\SOURCES.txt'
+copying src\lenspy\py.typed -> build\lib\lenspy
+installing to build\bdist.win-amd64\wheel
+running install
+running install_lib
+creating build\bdist.win-amd64\wheel
+creating build\bdist.win-amd64\wheel\lenspy
+copying build\lib\lenspy\fields.py -> build\bdist.win-amd64\wheel\.\lenspy
+copying build\lib\lenspy\operations.py -> build\bdist.win-amd64\wheel\.\lenspy
+copying build\lib\lenspy\optics.py -> build\bdist.win-amd64\wheel\.\lenspy
+copying build\lib\lenspy\py.typed -> build\bdist.win-amd64\wheel\.\lenspy
+copying build\lib\lenspy\pydantic.py -> build\bdist.win-amd64\wheel\.\lenspy
+copying build\lib\lenspy\results.py -> build\bdist.win-amd64\wheel\.\lenspy
+copying build\lib\lenspy\_checked.py -> build\bdist.win-amd64\wheel\.\lenspy
+copying build\lib\lenspy\_display.py -> build\bdist.win-amd64\wheel\.\lenspy
+copying build\lib\lenspy\_engine.py -> build\bdist.win-amd64\wheel\.\lenspy
+copying build\lib\lenspy\_patches.py -> build\bdist.win-amd64\wheel\.\lenspy
+copying build\lib\lenspy\__init__.py -> build\bdist.win-amd64\wheel\.\lenspy
+running install_egg_info
+Copying src\lenspy.egg-info to build\bdist.win-amd64\wheel\.\lenspy-0.1.0a2-py3.15.egg-info
+running install_scripts
+creating build\bdist.win-amd64\wheel\lenspy-0.1.0a2.dist-info\WHEEL
+creating 'C:\\Users\\zlgcs\\Documents\\ChatGPT\\LensPy\\lenspy\\.work-a2\\archive-wheel\\.tmp-bw_qnhw7\\lenspy-0.1.0a2-py3-none-any.whl' and adding 'build\\bdist.win-amd64\\wheel' to it
+adding 'lenspy/__init__.py'
+adding 'lenspy/_checked.py'
+adding 'lenspy/_display.py'
+adding 'lenspy/_engine.py'
+adding 'lenspy/_patches.py'
+adding 'lenspy/fields.py'
+adding 'lenspy/operations.py'
+adding 'lenspy/optics.py'
+adding 'lenspy/py.typed'
+adding 'lenspy/pydantic.py'
+adding 'lenspy/results.py'
+adding 'lenspy-0.1.0a2.dist-info/METADATA'
+adding 'lenspy-0.1.0a2.dist-info/WHEEL'
+adding 'lenspy-0.1.0a2.dist-info/top_level.txt'
+adding 'lenspy-0.1.0a2.dist-info/RECORD'
+removing build\bdist.win-amd64\wheel
+Successfully built .work-a2\archive-wheel\lenspy-0.1.0a2-py3-none-any.whl

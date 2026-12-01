@@ -1,0 +1,35 @@
+test_dataclass_adapter_rejects_wrong_model_and_non_dataclasses (test_fields.FieldTests.test_dataclass_adapter_rejects_wrong_model_and_non_dataclasses) ... ok
+test_dataclass_field_integrates_without_model_base_class (test_fields.FieldTests.test_dataclass_field_integrates_without_model_base_class) ... ok
+test_dataclass_schema_errors_fail_at_token_construction (test_fields.FieldTests.test_dataclass_schema_errors_fail_at_token_construction) ... ok
+test_explicit_token_prepares_without_access_and_rebuilds_once (test_fields.FieldTests.test_explicit_token_prepares_without_access_and_rebuilds_once) ... ok
+test_invalid_explicit_token_reports_contract_error (test_fields.FieldTests.test_invalid_explicit_token_reports_contract_error) ... ok
+test_affine_retains_context_and_miss (test_optics.OpticsTests.test_affine_retains_context_and_miss) ... ok
+test_bound_access_and_prepared_read_operations (test_optics.OpticsTests.test_bound_access_and_prepared_read_operations) ... ok
+test_callable_description_does_not_read_custom_class_property (test_optics.OpticsTests.test_callable_description_does_not_read_custom_class_property) ... ok
+test_compile_preserves_descriptive_callable (test_optics.OpticsTests.test_compile_preserves_descriptive_callable) ... ok
+test_composed_prism_preserves_review_and_residual_target (test_optics.OpticsTests.test_composed_prism_preserves_review_and_residual_target) ... ok
+test_composition_preserves_optic_capabilities (test_optics.OpticsTests.test_composition_preserves_optic_capabilities) ... ok
+test_custom_lens_uses_existing_algebra_in_all_interpreters (test_optics.OpticsTests.test_custom_lens_uses_existing_algebra_in_all_interpreters) ... ok
+test_custom_wander_preserves_order_and_read_short_circuit (test_optics.OpticsTests.test_custom_wander_preserves_order_and_read_short_circuit) ... ok
+test_data_description_does_not_compare_metaclasses (test_optics.OpticsTests.test_data_description_does_not_compare_metaclasses) ... ok
+test_empty_traversal_preserves_identity_and_skips_action (test_optics.OpticsTests.test_empty_traversal_preserves_identity_and_skips_action) ... ok
+test_exception_stops_callbacks_and_does_not_modify_source (test_optics.OpticsTests.test_exception_stops_callbacks_and_does_not_modify_source) ... ok
+test_item_and_each_reject_unsupported_subclasses_before_action (test_optics.OpticsTests.test_item_and_each_reject_unsupported_subclasses_before_action) ... ok
+test_lens_laws_for_dataclass_and_strict_existing_key (test_optics.OpticsTests.test_lens_laws_for_dataclass_and_strict_existing_key) ... ok
+test_lens_updates_share_unselected_branches (test_optics.OpticsTests.test_lens_updates_share_unselected_branches) ... ok
+test_missing_key_never_runs_action (test_optics.OpticsTests.test_missing_key_never_runs_action) ... ok
+test_nested_random_updates_match_python_and_preserve_order (test_optics.OpticsTests.test_nested_random_updates_match_python_and_preserve_order) ... ok
+test_operations_are_reusable_callables (test_optics.OpticsTests.test_operations_are_reusable_callables) ... ok
+test_preview_short_circuits_before_later_getters (test_optics.OpticsTests.test_preview_short_circuits_before_later_getters) ... ok
+test_prism_miss_returns_residual_target_without_action_or_build (test_optics.OpticsTests.test_prism_miss_returns_residual_target_without_action_or_build) ... ok
+test_prism_review_and_laws_on_matching_domain (test_optics.OpticsTests.test_prism_review_and_laws_on_matching_domain) ... ok
+test_reader_never_calls_rebuilder (test_optics.OpticsTests.test_reader_never_calls_rebuilder) ... ok
+test_repr_bounds_large_builtin_values (test_optics.OpticsTests.test_repr_bounds_large_builtin_values) ... ok
+test_repr_does_not_execute_or_consume (test_optics.OpticsTests.test_repr_does_not_execute_or_consume) ... ok
+test_select_is_read_only_and_supports_folds (test_optics.OpticsTests.test_select_is_read_only_and_supports_folds) ... ok
+test_type_changing_list_traversal (test_optics.OpticsTests.test_type_changing_list_traversal) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.008s
+
+OK

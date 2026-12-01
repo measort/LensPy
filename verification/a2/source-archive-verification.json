@@ -1,0 +1,12 @@
+{
+  "source_archive": "C:\\Users\\zlgcs\\Documents\\ChatGPT\\LensPy\\lenspy\\dist\\lenspy-0.1.0a2-source.zip",
+  "archive_sha256": "b39cab3ebc07b656b48b397d744da9d4aeea3d79b1f0809d7ad2cc8549dcfb63",
+  "archive_size_bytes": 123945,
+  "member_count": 57,
+  "all_members_match_workspace": true,
+  "rebuilt_wheel": "C:\\Users\\zlgcs\\Documents\\ChatGPT\\LensPy\\lenspy\\.work-a2\\archive-wheel\\lenspy-0.1.0a2-py3-none-any.whl",
+  "rebuilt_wheel_sha256": "97ae6b36443ba5458eb98b1da647443dedff0079e35f1d8c8abd06b5251f01af",
+  "wheel_sha256": "97ae6b36443ba5458eb98b1da647443dedff0079e35f1d8c8abd06b5251f01af",
+  "rebuilt_wheel_is_byte_identical": true,
+  "passed": true
+}

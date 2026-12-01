@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lenspy"
+version = "0.1.0a3"
+description = "Typed, staged profunctor optics for Python"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+dev = ["mypy==2.4.1"]
+pydantic = ["pydantic>=2.11,<3"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["lenspy*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+lenspy = ["py.typed"]

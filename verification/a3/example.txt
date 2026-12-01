@@ -1,0 +1,5 @@
+Lens(User.address >> Address.city)
+Update(User.address >> Address.city, modify=str.strip, backend='fast')
+User(name='Louis', age=25, address=Address(city='Shanghai'))
+Found(25)
+Update(each_list(), modify=str, backend='fast')

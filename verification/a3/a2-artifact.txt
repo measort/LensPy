@@ -1,0 +1,9 @@
+a1 Library ZIP SHA-256: 9ffa2f0b383bb0b714be4c9abe5cea18b9e77e4a51dc658c3033c97da6a43517
+a1 members: {'README.md': 1, 'docs': 2, 'examples': 1, 'pyproject.toml': 1, 'src': 8, 'tests': 6, 'verification': 8} (27 files)
+a2 Library ZIP SHA-256: b39cab3ebc07b656b48b397d744da9d4aeea3d79b1f0809d7ad2cc8549dcfb63
+a2 members: {'CHANGELOG.md': 1, 'README.md': 1, 'benchmarks': 1, 'docs': 5, 'examples': 1, 'pyproject.toml': 1, 'src': 11, 'tests': 9, 'uv.lock': 1, 'verification': 26} (57 files)
+a2 pre-existing baseline extraction differences: ['lenspy/verification/a2/mypy.json', 'lenspy/verification/a2/pyright.json']
+a2 original vs starting workspace differences: ['lenspy/pyproject.toml', 'lenspy/src/lenspy/__init__.py', 'lenspy/src/lenspy/_display.py', 'lenspy/src/lenspy/pydantic.py', 'lenspy/tests/check_typing.py', 'lenspy/tests/test_optics.py', 'lenspy/uv.lock']
+a2 local wheel SHA-256: 97ae6b36443ba5458eb98b1da647443dedff0079e35f1d8c8abd06b5251f01af
+a2 wheel METADATA: lenspy 0.1.0a2 >=3.12 ['mypy==2.4.1; extra == "dev"', 'pydantic<3,>=2.11; extra == "pydantic"'] py3-none-any
+a2 wheel package bytes match Library ZIP, RECORD verified

@@ -1,0 +1,16 @@
+{
+  "interpreter": "3.12.13 (main, Apr 14 2026, 14:31:26) [MSC v.1944 64 bit (AMD64)]",
+  "virtual_environment": "C:\\Users\\zlgcs\\Documents\\ChatGPT\\LensPy\\lenspy\\.work-a2\\wheel-pydantic-min",
+  "package_origin": "C:\\Users\\zlgcs\\Documents\\ChatGPT\\LensPy\\lenspy\\.work-a2\\wheel-pydantic-min\\Lib\\site-packages\\lenspy",
+  "package_version": "0.1.0a2",
+  "pydantic_version": "2.11.0",
+  "tested_from_wheel": "C:\\Users\\zlgcs\\Documents\\ChatGPT\\LensPy\\lenspy\\dist\\lenspy-0.1.0a2-py3-none-any.whl",
+  "wheel_bytes_match_installed_package": true,
+  "checkout_src_absent_from_sys_path": true,
+  "working_directory": "C:\\Users\\zlgcs\\Documents\\ChatGPT\\LensPy\\lenspy\\.work-a2\\isolation",
+  "tests_run": 57,
+  "skipped": 0,
+  "failures": 0,
+  "errors": 0,
+  "passed": true
+}

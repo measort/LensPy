@@ -1,0 +1,273 @@
+"""A path-aware interpretation of the existing writable optic algebra."""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from dataclasses import replace
+from typing import Any, cast
+
+from ._engine import (
+    ABSENT,
+    Action,
+    Put,
+    Recipe,
+    Walk,
+    lookup_item,
+    plain_list,
+    put_item,
+)
+from .results import (
+    Err,
+    Hit,
+    Invalid,
+    Issue,
+    Miss,
+    MissingStructure,
+    NonMatch,
+    Ok,
+    Path,
+    Segment,
+    Valid,
+    ValidationRejected,
+)
+
+FAILED = object()
+
+
+class _Abort(BaseException):
+    """Unwind even an eager custom walk before it visits the next focus."""
+
+    def __init__(self, issue: Issue) -> None:
+        self.issue = issue
+
+
+def _prefix(path: Path, issue: Issue) -> Issue:
+    return replace(issue, path=path + issue.path) if path else issue
+
+
+class Run:
+    def __init__(self, *, accumulate: bool) -> None:
+        self.accumulate = accumulate
+        self.issues: list[Issue] = []
+
+    def reject(self, path: Path, *issues: Issue) -> object:
+        for issue in issues:
+            error = _prefix(path, issue)
+            if not self.accumulate:
+                raise _Abort(error)
+            self.issues.append(error)
+        return FAILED
+
+    def call(self, path: Path, fn: Callable[..., Any], *args: Any) -> Any:
+        try:
+            return fn(*args)
+        except ValidationRejected as error:
+            return self.reject(path, *error.failures)
+
+
+type _Program = Callable[[Any, Path, Run], Any]
+
+
+class _CheckedApp:
+    """Carry a value or a failure bit; collect issues once per execution.
+
+    The local error list keeps a left-associated lift2 fold linear. A failure
+    suppresses the reconstruction associated with that applicative value.
+    """
+
+    def __init__(self, run: Run, path: Path) -> None:
+        self._run = run
+        self._path = path
+
+    @staticmethod
+    def pure(value: Any) -> Any:
+        return value
+
+    def map(self, fn: Action, value: Any) -> Any:
+        if value is FAILED:
+            return FAILED
+        return self._run.call(self._path, fn, value)
+
+    def lift2(self, fn: Put, left: Any, right: Any) -> Any:
+        if left is FAILED or right is FAILED:
+            return FAILED
+        return self._run.call(self._path, fn, left, right)
+
+
+class _CheckedP:
+    def __init__(self, *, require_match: bool) -> None:
+        self._require_match = require_match
+
+    def dimap(self, before: Action, after: Action, body: _Program) -> _Program:
+        def run(source: Any, path: Path, state: Run) -> Any:
+            focus = state.call(path, before, source)
+            if focus is FAILED:
+                return FAILED
+            replacement = body(focus, path, state)
+            if replacement is FAILED:
+                return FAILED
+            return state.call(path, after, replacement)
+
+        return run
+
+    def first(self, body: _Program) -> _Program:
+        def run(pair: Any, path: Path, state: Run) -> Any:
+            replacement = body(pair[0], path, state)
+            return FAILED if replacement is FAILED else (replacement, pair[1])
+
+        return run
+
+    def right(self, body: _Program) -> _Program:
+        def run(choice: Any, path: Path, state: Run) -> Any:
+            if isinstance(choice, Miss):
+                if self._require_match:
+                    return state.reject(path, NonMatch(()))
+                return cast("Miss[object]", choice)
+            if isinstance(choice, Hit):
+                replacement = body(cast("Hit[object]", choice).value, path, state)
+                return FAILED if replacement is FAILED else Hit(replacement)
+            raise TypeError("a matcher must return Hit(focus) or Miss(target)")
+
+        return run
+
+    def wander(self, walk: Walk, body: _Program) -> _Program:
+        def run(source: Any, path: Path, state: Run) -> Any:
+            ordinal = 0
+
+            def effect(value: Any) -> Any:
+                nonlocal ordinal
+                position = ordinal
+                ordinal += 1
+                return body(value, (*path, Segment("visit", position)), state)
+
+            return state.call(path, walk, _CheckedApp(state, path), effect, source)
+
+        return run
+
+    def lens(
+        self,
+        get: Action,
+        put: Put,
+        body: _Program,
+        *,
+        segment: Segment | None = None,
+        lookup: Action | None = None,
+    ) -> _Program:
+        read = get if lookup is None else lookup
+
+        def run(source: Any, path: Path, state: Run) -> Any:
+            focus_path = path if segment is None else (*path, segment)
+            value = state.call(focus_path, read, source)
+            if value is ABSENT:
+                return state.reject(focus_path, MissingStructure(()))
+            if value is FAILED:
+                return FAILED
+            replacement = body(value, focus_path, state)
+            if replacement is FAILED:
+                return FAILED
+            return state.call(path, put, source, replacement)
+
+        return run
+
+    def _choice(
+        self, match: Action, put: Put, body: _Program, segment: Segment | None
+    ) -> _Program:
+        def run(source: Any, path: Path, state: Run) -> Any:
+            focus_path = path if segment is None else (*path, segment)
+            matched = state.call(focus_path, match, source)
+            if matched is FAILED:
+                return FAILED
+            if isinstance(matched, Miss):
+                if self._require_match:
+                    return state.reject(focus_path, NonMatch(()))
+                return cast("Miss[object]", matched).value
+            if isinstance(matched, Hit):
+                replacement = body(
+                    cast("Hit[object]", matched).value, focus_path, state
+                )
+                if replacement is FAILED:
+                    return FAILED
+                return state.call(path, put, source, replacement)
+            raise TypeError("a matcher must return Hit(focus) or Miss(target)")
+
+        return run
+
+    def prism(
+        self,
+        match: Action,
+        build: Action,
+        body: _Program,
+        *,
+        segment: Segment | None = None,
+    ) -> _Program:
+        return self._choice(match, lambda _, value: build(value), body, segment)
+
+    def affine(
+        self, match: Action, put: Put, body: _Program, *, segment: Segment | None = None
+    ) -> _Program:
+        return self._choice(match, put, body, segment)
+
+    def item(self, key: Any, body: _Program) -> _Program:
+        def lookup(source: Any) -> Any:
+            return lookup_item(source, key)
+
+        return self.lens(
+            lookup,
+            lambda source, value: put_item(source, key, value),
+            body,
+            segment=Segment("key", key),
+        )
+
+    def each_list(self, body: _Program) -> _Program:
+        def run(source: Any, path: Path, state: Run) -> Any:
+            values = plain_list(source)
+            if not values:
+                return values
+            updated: list[Any] = []
+            failed = False
+            for index, value in enumerate(values):
+                replacement = body(value, (*path, Segment("index", index)), state)
+                if replacement is FAILED:
+                    failed = True
+                else:
+                    updated.append(replacement)
+            return FAILED if failed else updated
+
+        return run
+
+
+def prepare_checked(
+    recipe: Recipe, action: Action, *, accumulate: bool, require_match: bool
+) -> Action:
+    def focus(value: Any, path: Path, state: Run) -> Any:
+        outcome = state.call(path, action, value)
+        if outcome is FAILED:
+            return FAILED
+        if accumulate:
+            if isinstance(outcome, Valid):
+                return cast("Valid[object]", outcome).value
+            if isinstance(outcome, Invalid):
+                return state.reject(path, *outcome.errors)
+            raise TypeError("validation callback must return Valid or Invalid")
+        if isinstance(outcome, Ok):
+            return cast("Ok[object]", outcome).value
+        if isinstance(outcome, Err):
+            return state.reject(path, outcome.error)
+        raise TypeError("Result callback must return Ok or Err")
+
+    program = recipe(_CheckedP(require_match=require_match), focus)
+    if not callable(program):
+        raise TypeError("an optic recipe must produce a callable program")
+    checked = cast(_Program, program)
+
+    def run(source: Any) -> Any:
+        state = Run(accumulate=accumulate)
+        try:
+            candidate = checked(source, (), state)
+        except _Abort as error:
+            return Err(error.issue)
+        if not accumulate:
+            return Ok(candidate)
+        return Invalid(tuple(state.issues)) if state.issues else Valid(candidate)
+
+    return run

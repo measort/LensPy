@@ -1,0 +1,76 @@
+"""Intentionally invalid public API usages. Every E line must be rejected."""
+
+from dataclasses import dataclass, replace
+
+from lenspy import (
+    Hit,
+    Miss,
+    Ok,
+    Valid,
+    at_index,
+    each_list,
+    edit,
+    item,
+    lens,
+    patch,
+    prism,
+)
+
+
+@dataclass(frozen=True)
+class Person:
+    age: int
+
+
+def get_age(source: Person) -> int:
+    return source.age
+
+
+def put_age(source: Person, value: int) -> Person:
+    return replace(source, age=value)
+
+
+def match_positive(value: int) -> Hit[int] | Miss[int]:
+    return Hit(value) if value > 0 else Miss(value)
+
+
+def identity(value: int) -> int:
+    return value
+
+
+age = lens(get_age, put_age, name="Person.age")
+age.set("thirty")  # E: replacement must be int
+age.modify(str)  # E: monomorphic User field cannot become str
+age.view("not a Person")  # E: source type must match
+age.modify(lambda value: value + "one")  # E: lambda receives int, not Any
+age.then(item("x", int))  # E: focused int is not dict[str, int]
+
+each_list(int, str).modify(lambda value: value + 1)  # E: target type must be str
+each_list(int).reader()  # E: many foci do not provide single-focus reader
+
+positive = prism(match_positive, identity, name="positive")
+positive.view(1)  # E: a prism is not a total single-focus lens
+age.select(str).set("bad")  # E: Getter is read-only
+
+age.modify_result(lambda value: Ok(str(value)))  # E: Ok must contain the write type
+age.modify_result(lambda value: Valid(value))  # E: the two effects are distinct
+age.modify_validated(lambda value: Ok(value))  # E: the two effects are distinct
+text_items = each_list(int, str)
+text_items.modify_validated(lambda value: Valid(value))  # E: target is str
+edit(each_list(int), 1)  # E: patches address a single slot
+edit(at_index(0, int), "bad")  # E: slot requires int
+patch(edit(item("n", int), 1), edit(at_index(1, int), 2))  # E: roots disagree
+
+
+def plain(value: dict[str, int]) -> dict[str, int]:
+    return value
+
+
+patch(edit(item("n", int), 1), validate=plain)  # E: validator returns Validated
+
+
+def put_float(source: Person, value: float) -> str:
+    return str(value)
+
+
+edit(lens(get_age, put_float, name="type-changing"), 1)  # E: monomorphic lens required

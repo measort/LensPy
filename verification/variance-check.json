@@ -1,0 +1,61 @@
+{
+  "probe": "/workspace/scratch/0da20fa7b9c3/lenspy-variance-probe-5_1cszz5",
+  "source_sha256": "84d7976c4a8526852b0a0b6dc528eb3b79e8f08c4f1d4dbdaf6dac7897a75064",
+  "classes_changed": [
+    "_Writable",
+    "PLens",
+    "PPrism",
+    "PAffineTraversal",
+    "PTraversal",
+    "Bound",
+    "BoundLens",
+    "Fold",
+    "Getter",
+    "BoundFold",
+    "BoundGetter",
+    "Root"
+  ],
+  "results": [
+    {
+      "variant": "original",
+      "seed": "1",
+      "returncode": 124,
+      "seconds": 8.013,
+      "output": "\nTIMEOUT at 8 seconds\n"
+    },
+    {
+      "variant": "explicit",
+      "seed": "0",
+      "returncode": 0,
+      "seconds": 0.695,
+      "output": "Success: no issues found in 8 source files\n"
+    },
+    {
+      "variant": "explicit",
+      "seed": "1",
+      "returncode": 0,
+      "seconds": 0.8,
+      "output": "Success: no issues found in 8 source files\n"
+    },
+    {
+      "variant": "explicit",
+      "seed": "2",
+      "returncode": 0,
+      "seconds": 0.681,
+      "output": "Success: no issues found in 8 source files\n"
+    },
+    {
+      "variant": "explicit",
+      "seed": "42",
+      "returncode": 0,
+      "seconds": 0.674,
+      "output": "Success: no issues found in 8 source files\n"
+    }
+  ],
+  "scope": "Temporary-copy isolation experiment; the explicit-invariance change was subsequently applied to the delivered main source.",
+  "main_source_verification": {
+    "seed_1_full_gate": true,
+    "seed_42_source_and_positive": "Success: no issues found in 8 source files",
+    "optics_sha256": "414afdbfa1db2567254f11581eb951d2c73ba3e75ae15483e56a0dada32bfcc0"
+  }
+}

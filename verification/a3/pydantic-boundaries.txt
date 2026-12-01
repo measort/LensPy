@@ -1,0 +1,3 @@
+Python 3.12.13 Pydantic 2.14.4
+Deferred Pydantic schema validator count: requested=10, result=12, source=2
+Non-deepcopyable resource: copy exception propagated: cannot pickle '_thread.lock' object

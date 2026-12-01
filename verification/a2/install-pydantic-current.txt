@@ -1,0 +1,9 @@
+Using Python 3.12.13 environment at: .work-a2\wheel-pydantic-current
+Resolved 6 packages in 1.66s
+Installed 6 packages in 48ms
+ + annotated-types==0.8.0
+ + lenspy==0.1.0a2 (from file:///C:/Users/zlgcs/Documents/ChatGPT/LensPy/lenspy/dist/lenspy-0.1.0a2-py3-none-any.whl)
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5

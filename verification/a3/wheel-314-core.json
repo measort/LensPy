@@ -1,0 +1,16 @@
+{
+  "interpreter": "3.14.4",
+  "import_origin": "C:\\Users\\zlgcs\\Documents\\ChatGPT\\LensPy\\lenspy\\.work-a3\\isolated\\env-314-core\\Lib\\site-packages\\lenspy",
+  "version": "0.1.0a3",
+  "pydantic": null,
+  "wheel_sha256": "e949463099b55a976325fb3b638638b716241bb3c05c7ffc8ad93d7aea0073a1",
+  "wheel_bytes_match_installed": true,
+  "checkout_src_excluded": true,
+  "isolated_mode": true,
+  "tests_total": 63,
+  "tests_passed": 53,
+  "tests_skipped": 10,
+  "failures": 0,
+  "errors": 0,
+  "passed": true
+}

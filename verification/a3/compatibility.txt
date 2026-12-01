@@ -1,0 +1,40 @@
+CPython 3.12.13
+a1 imported from C:\Users\zlgcs\Documents\ChatGPT\LensPy\lenspy\.work-a3\a1-original\lenspy\src\lenspy\__init__.py
+a2 imported from C:\Users\zlgcs\Documents\ChatGPT\LensPy\lenspy\.work-a3\a2-original\lenspy\src\lenspy\__init__.py
+a3 imported from C:\Users\zlgcs\Documents\ChatGPT\LensPy\lenspy\src\lenspy\__init__.py
+0.1.0a1 to 0.1.0a2: 39 explicit exports, 31 inspectable signatures
+  missing exports: []
+  unchanged raw signatures: 27
+  changed raw signatures: {'PAffineTraversal': ["(_recipe: 'Recipe', _description: 'Description') -> None", "(_recipe: 'Recipe', _description: 'Description', *, _slot_plan: 'SlotPlan | None' = None) -> None"], 'PLens': ["(_recipe: 'Recipe', _description: 'Description') -> None", "(_recipe: 'Recipe', _description: 'Description', *, _slot_plan: 'SlotPlan | None' = None) -> None"], 'PPrism': ["(_recipe: 'Recipe', _description: 'Description', _match: 'Callable[[S], Hit[A] | Miss[T]]', _build: 'Callable[[B], T]') -> None", "(_recipe: 'Recipe', _description: 'Description', _match: 'Callable[[S], Hit[A] | Miss[T]]', _build: 'Callable[[B], T]', *, _slot_plan: 'SlotPlan | None' = None) -> None"], 'PTraversal': ["(_recipe: 'Recipe', _description: 'Description') -> None", "(_recipe: 'Recipe', _description: 'Description', *, _slot_plan: 'SlotPlan | None' = None) -> None"]}
+0.1.0a1 to 0.1.0a3: 39 explicit exports, 31 inspectable signatures
+  missing exports: []
+  unchanged raw signatures: 27
+  changed raw signatures: {'PAffineTraversal': ["(_recipe: 'Recipe', _description: 'Description') -> None", "(_recipe: 'Recipe', _description: 'Description', *, _slot_plan: 'SlotPlan | None' = None) -> None"], 'PLens': ["(_recipe: 'Recipe', _description: 'Description') -> None", "(_recipe: 'Recipe', _description: 'Description', *, _slot_plan: 'SlotPlan | None' = None) -> None"], 'PPrism': ["(_recipe: 'Recipe', _description: 'Description', _match: 'Callable[[S], Hit[A] | Miss[T]]', _build: 'Callable[[B], T]') -> None", "(_recipe: 'Recipe', _description: 'Description', _match: 'Callable[[S], Hit[A] | Miss[T]]', _build: 'Callable[[B], T]', *, _slot_plan: 'SlotPlan | None' = None) -> None"], 'PTraversal': ["(_recipe: 'Recipe', _description: 'Description') -> None", "(_recipe: 'Recipe', _description: 'Description', *, _slot_plan: 'SlotPlan | None' = None) -> None"]}
+0.1.0a2 to 0.1.0a3: 59 explicit exports, 48 inspectable signatures
+  missing exports: []
+  unchanged raw signatures: 48
+  changed raw signatures: {}
+a1 tests against a1:
+..............................
+----------------------------------------------------------------------
+Ran 30 tests in 0.009s
+
+OK
+a1 tests against a2:
+..............................
+----------------------------------------------------------------------
+Ran 30 tests in 0.013s
+
+OK
+a1 tests against a3:
+..............................
+----------------------------------------------------------------------
+Ran 30 tests in 0.012s
+
+OK
+a2 tests against a3:
+.........................................................
+----------------------------------------------------------------------
+Ran 57 tests in 0.021s
+
+OK

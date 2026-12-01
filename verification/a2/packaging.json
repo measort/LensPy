@@ -1,0 +1,93 @@
+{
+  "wheel": "C:\\Users\\zlgcs\\Documents\\ChatGPT\\LensPy\\lenspy\\dist\\lenspy-0.1.0a2-py3-none-any.whl",
+  "wheel_sha256": "97ae6b36443ba5458eb98b1da647443dedff0079e35f1d8c8abd06b5251f01af",
+  "wheel_size_bytes": 26963,
+  "platform_tag": "py3-none-any",
+  "build_generator": "setuptools (84.2.1)",
+  "package_version": "0.1.0a2",
+  "requires_python": ">=3.12",
+  "requires_dist": [
+    "mypy==2.4.1; extra == \"dev\"",
+    "pydantic<3,>=2.11; extra == \"pydantic\""
+  ],
+  "wheel_modules_match_checkout": true,
+  "wheel_record_verified": true,
+  "wheel_modules": [
+    "lenspy/__init__.py",
+    "lenspy/_checked.py",
+    "lenspy/_display.py",
+    "lenspy/_engine.py",
+    "lenspy/_patches.py",
+    "lenspy/fields.py",
+    "lenspy/operations.py",
+    "lenspy/optics.py",
+    "lenspy/py.typed",
+    "lenspy/pydantic.py",
+    "lenspy/results.py"
+  ],
+  "py_typed_included": true,
+  "source_sha256": {
+    "src/lenspy/__init__.py": "c1473d9a365eb9f55fdcab117b450efff638f1d25fe0caed50c7b48dd712159e",
+    "src/lenspy/_checked.py": "7b4215894ec38ab9510396f887b7bcd8ac6e9601f9536729aecacdb86ac03645",
+    "src/lenspy/_display.py": "c0f5a86dd9d3b08c250d8253a5bb79adbad9012b2ad2856434ad30f9af3b6076",
+    "src/lenspy/_engine.py": "06bca6ff0eabb65f8ec0adb39762ed92ea3d83d821024777a64064b67576a8ed",
+    "src/lenspy/_patches.py": "8f7bbea9725558481376a7a8b6f6bc42e7aa964c264fe033f9af1502985f78c9",
+    "src/lenspy/fields.py": "53290b6b647ce0a9483135dd8ff01ef7e333c359fa427af6084295dd9108044a",
+    "src/lenspy/operations.py": "2f0a2b2d676e6137f3241d6072821e461f09f92de030fce113fd889f4ecf68af",
+    "src/lenspy/optics.py": "d9e3fcddaa4d93c2c57e46652234ab6a10a70496e80cf0f48d681909ce131551",
+    "src/lenspy/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/lenspy/pydantic.py": "0df2c08b165775af95c8bbd77f00f7280c6f9e232bc3850b0e8b3ff791d9c15c",
+    "src/lenspy/results.py": "e2f673025141bea579e1b91eeebf156d3e65949faf9503a77b828261dc458652"
+  },
+  "isolated_installs": [
+    {
+      "interpreter": "3.12.13 (main, Apr 14 2026, 14:31:26) [MSC v.1944 64 bit (AMD64)]",
+      "virtual_environment": "C:\\Users\\zlgcs\\Documents\\ChatGPT\\LensPy\\lenspy\\.work-a2\\wheel-core",
+      "package_origin": "C:\\Users\\zlgcs\\Documents\\ChatGPT\\LensPy\\lenspy\\.work-a2\\wheel-core\\Lib\\site-packages\\lenspy",
+      "package_version": "0.1.0a2",
+      "pydantic_version": null,
+      "tested_from_wheel": "C:\\Users\\zlgcs\\Documents\\ChatGPT\\LensPy\\lenspy\\dist\\lenspy-0.1.0a2-py3-none-any.whl",
+      "wheel_bytes_match_installed_package": true,
+      "checkout_src_absent_from_sys_path": true,
+      "working_directory": "C:\\Users\\zlgcs\\Documents\\ChatGPT\\LensPy\\lenspy\\.work-a2\\isolation",
+      "tests_run": 57,
+      "skipped": 6,
+      "failures": 0,
+      "errors": 0,
+      "passed": true
+    },
+    {
+      "interpreter": "3.12.13 (main, Apr 14 2026, 14:31:26) [MSC v.1944 64 bit (AMD64)]",
+      "virtual_environment": "C:\\Users\\zlgcs\\Documents\\ChatGPT\\LensPy\\lenspy\\.work-a2\\wheel-pydantic-min",
+      "package_origin": "C:\\Users\\zlgcs\\Documents\\ChatGPT\\LensPy\\lenspy\\.work-a2\\wheel-pydantic-min\\Lib\\site-packages\\lenspy",
+      "package_version": "0.1.0a2",
+      "pydantic_version": "2.11.0",
+      "tested_from_wheel": "C:\\Users\\zlgcs\\Documents\\ChatGPT\\LensPy\\lenspy\\dist\\lenspy-0.1.0a2-py3-none-any.whl",
+      "wheel_bytes_match_installed_package": true,
+      "checkout_src_absent_from_sys_path": true,
+      "working_directory": "C:\\Users\\zlgcs\\Documents\\ChatGPT\\LensPy\\lenspy\\.work-a2\\isolation",
+      "tests_run": 57,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "passed": true
+    },
+    {
+      "interpreter": "3.12.13 (main, Apr 14 2026, 14:31:26) [MSC v.1944 64 bit (AMD64)]",
+      "virtual_environment": "C:\\Users\\zlgcs\\Documents\\ChatGPT\\LensPy\\lenspy\\.work-a2\\wheel-pydantic-current",
+      "package_origin": "C:\\Users\\zlgcs\\Documents\\ChatGPT\\LensPy\\lenspy\\.work-a2\\wheel-pydantic-current\\Lib\\site-packages\\lenspy",
+      "package_version": "0.1.0a2",
+      "pydantic_version": "2.14.4",
+      "tested_from_wheel": "C:\\Users\\zlgcs\\Documents\\ChatGPT\\LensPy\\lenspy\\dist\\lenspy-0.1.0a2-py3-none-any.whl",
+      "wheel_bytes_match_installed_package": true,
+      "checkout_src_absent_from_sys_path": true,
+      "working_directory": "C:\\Users\\zlgcs\\Documents\\ChatGPT\\LensPy\\lenspy\\.work-a2\\isolation",
+      "tests_run": 57,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "passed": true
+    }
+  ],
+  "passed": true
+}
