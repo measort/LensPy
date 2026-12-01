@@ -95,3 +95,17 @@ text_items.modify_async(increment_async)  # E: traversal target is str
 bad_root = age.modify_async(increment_async)("bad root")  # E: source remains Person
 age.modify_async(increment_async).then_async(str)  # E: chaining requires Awaitable
 age.select(str).modify_async(stringify_async)  # E: Getter is read-only
+
+ 
+async def wrong_checked_result(value: int) -> Result[str]:
+    return Ok(str(value))
+
+
+async def wrong_validated_result(value: int) -> Result[int]:
+    return Ok(value)
+
+
+age.modify_result_async(identity)  # E: callback must return Awaitable[Result[int]]
+age.modify_result_async(wrong_checked_result)  # E: replacement type must remain int
+age.modify_validated_async(wrong_validated_result)  # E: Validated is not Result
+age.modify_result_async(wrong_input)  # E: callback focus must be int

@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Any
 
 import lenspy
-from lenspy import each_list, item
+from lenspy import Err, Invalid, Ok, Valid, each_list, item
 
 type Action = Callable[[Any], Awaitable[Any]]
 type Factory = Callable[[], Action]
@@ -159,6 +159,81 @@ async def benchmark(args: argparse.Namespace) -> dict[str, Any]:
             )
             row["focus_count"] = foci
             results[mode][name] = row
+
+    # Async checked paths use the same awaitable callback and input. This
+    # isolates the result/validation interpreter overhead from scheduling.
+    checked_optic = each_list(int)
+    checked_source = list(range(args.list_size))
+
+    async def result_callback(value):
+        return Ok(value + 1)
+
+    async def validation_callback(value):
+        return Valid(value + 1)
+
+    async def handwritten_result(source):
+        output = []
+        for value in source:
+            outcome = await result_callback(value)
+            if isinstance(outcome, Err):
+                return outcome
+            output.append(outcome.value)
+        return Ok(output) if source else Ok(source)
+
+    async def handwritten_validated(source):
+        output = []
+        errors = []
+        for value in source:
+            outcome = await validation_callback(value)
+            if isinstance(outcome, Invalid):
+                errors.extend(outcome.errors)
+            else:
+                output.append(outcome.value)
+        return Invalid(tuple(errors)) if errors else Valid(output if source else source)
+
+    results["async_checked"] = {}
+    for name, factory, direct in (
+        (
+            "result",
+            lambda: checked_optic.modify_result_async(result_callback),
+            handwritten_result,
+        ),
+        (
+            "validated",
+            lambda: checked_optic.modify_validated_async(validation_callback),
+            handwritten_validated,
+        ),
+    ):
+        factories = {
+            "handwritten": lambda: direct,
+            "fast": factory,
+            "reference": lambda f=factory: f().__class__ if False else f(),
+        }
+        operations = {key: value() for key, value in factories.items()}
+        expected = await operations["handwritten"](checked_source)
+        for operation in operations.values():
+            assert await operation(checked_source) == expected
+        samples = {key: [] for key in operations}
+        names = list(operations)
+        for repeat in range(args.repeats):
+            offset = repeat % len(names)
+            for key in names[offset:] + names[:offset]:
+                start = time.perf_counter_ns()
+                for _ in range(args.list_iterations):
+                    await operations[key](checked_source)
+                samples[key].append(
+                    (time.perf_counter_ns() - start) / args.list_iterations / 1000
+                )
+        medians = {key: statistics.median(value) for key, value in samples.items()}
+        results["async_checked"][name] = {
+            "iterations_per_sample": args.list_iterations,
+            "samples_us": samples,
+            "median_us": medians,
+            "ratio_to_handwritten": {
+                key: value / medians["handwritten"] for key, value in medians.items()
+            },
+            "focus_count": args.list_size,
+        }
     return results
 
 

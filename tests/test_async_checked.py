@@ -109,5 +109,99 @@ class AsyncCheckedTests(unittest.IsolatedAsyncioTestCase):
         self.assertIs(caught.exception, error)
 
 
+    async def test_nested_optics_have_sync_async_result_and_validation_parity(self):
+        optic = each_list(dict[str, list[int]]) >> item("values", list) >> each_list(int)
+        source = [{"values": [1, -2]}, {"values": [3]}]
+        sync_result = optic.modify_result(
+            lambda n: Err(ValidationFailure("negative")) if n < 0 else Ok(n + 1)
+        )(source)
+
+        async def check(n):
+            await asyncio.sleep(0)
+            return Err(ValidationFailure("negative")) if n < 0 else Ok(n + 1)
+
+        async def validate(n):
+            await asyncio.sleep(0)
+            return Invalid((ValidationFailure("negative"),)) if n < 0 else Valid(n + 1)
+
+        for backend in ("fast", "reference"):
+            self.assertEqual(await optic.modify_result_async(check, backend=backend)(source), sync_result)
+            sync_validated = optic.modify_validated(
+                lambda n: Invalid((ValidationFailure("negative"),)) if n < 0 else Valid(n + 1)
+            )(source)
+            self.assertEqual(
+                await optic.modify_validated_async(validate, backend=backend)(source),
+                sync_validated,
+            )
+
+    async def test_callback_awaitables_are_created_only_when_effect_is_reached(self):
+        created = []
+        async def check(value):
+            return Err(ValidationFailure("stop")) if value == 1 else Ok(value)
+
+        def callback(value):
+            created.append(value)
+            return check(value)
+
+        optic = custom_traversal(
+            lambda p, body: p.wander(
+                lambda app, effect, source: app.lift2(
+                    lambda left, right: (left, right),
+                    effect(source[0]),
+                    effect(source[1]),
+                ),
+                body,
+            ),
+            name="deferred-effects",
+        )
+        result = await optic.modify_result_async(callback, backend="reference")((1, 2))
+        self.assertEqual(result, Err(ValidationFailure("stop", (Segment("visit", 0),))))
+        self.assertEqual(created, [1])
+
+    async def test_validation_rejected_is_domain_error_but_cancelled_error_is_not(self):
+        rejected = ValidationFailure("domain")
+        async def reject(value):
+            raise ValidationRejected(rejected)
+
+        self.assertEqual(
+            await each_list(int).modify_result_async(reject)([1, 2]),
+            Err(ValidationFailure("domain", (Segment("index", 0),))),
+        )
+
+        cancelled = asyncio.CancelledError()
+        async def cancel(value):
+            raise cancelled
+
+        with self.assertRaises(asyncio.CancelledError) as caught:
+            await each_list(int).modify_validated_async(cancel)([1])
+        self.assertIs(caught.exception, cancelled)
+
+    async def test_reference_backend_cancellation_closes_active_resource(self):
+        entered = asyncio.Event()
+        events = []
+        @asynccontextmanager
+        async def resource():
+            events.append("enter")
+            try:
+                yield
+            finally:
+                await asyncio.sleep(0)
+                events.append("exit")
+        async def check(value):
+            async with resource():
+                entered.set()
+                await asyncio.Future()
+            return Valid(value)
+        task = asyncio.create_task(
+            each_list(int).modify_validated_async(check, backend="reference")([1, 2])
+        )
+        await asyncio.wait_for(entered.wait(), 5)
+        task.cancel()
+        with self.assertRaises(asyncio.CancelledError):
+            await task
+        self.assertEqual(events, ["enter", "exit"])
+
+
+
 if __name__ == "__main__":
     unittest.main()

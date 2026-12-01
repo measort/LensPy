@@ -9,6 +9,7 @@ from typing import assert_type
 from pydantic import BaseModel
 
 from lenspy import (
+    AsyncCheckedUpdate,
     AsyncUpdate,
     CheckedUpdate,
     Edit,
@@ -214,6 +215,29 @@ def increment_future(value: int) -> asyncio.Future[int]:
 
 async_age = age.modify_async(increment_async)
 async_texts = converted.modify_async(stringify_async)
+
+async def checked_age(value: int) -> Result[int]:
+    return Ok(value + 1)
+
+
+async def validated_age(value: int) -> Validated[int]:
+    return Valid(value + 1)
+
+
+async def checked_text(value: int) -> Result[str]:
+    return Ok(str(value))
+
+
+async_checked_age = age.modify_result_async(checked_age)
+async_validated_age = age.modify_validated_async(validated_age)
+async_checked_texts = converted.modify_result_async(checked_text)
+assert_type(async_checked_age, AsyncCheckedUpdate[Person, Result[Person]])
+assert_type(async_validated_age, AsyncCheckedUpdate[Person, Validated[Person]])
+assert_type(
+    async_checked_texts,
+    AsyncCheckedUpdate[list[int], Result[list[str]]],
+)
+assert_type(async_checked_age.compile(), AsyncCheckedUpdate[Person, Result[Person]])
 assert_type(async_age, AsyncUpdate[Person, Person])
 assert_type(async_texts, AsyncUpdate[list[int], list[str]])
 assert_type(async_age.compile(), AsyncUpdate[Person, Person])
@@ -239,3 +263,14 @@ async def async_contracts() -> None:
     task = asyncio.create_task(async_texts([1, 2]))
     assert_type(task, asyncio.Task[list[str]])
     assert_type(await task, list[str])
+    assert_type(await async_checked_age(person), Result[Person])
+    assert_type(await async_validated_age(person), Validated[Person])
+    assert_type(await async_checked_texts([1, 2]), Result[list[str]])
+    assert_type(
+        await age.bind(person).modify_result_async(checked_age),
+        Result[Person],
+    )
+    assert_type(
+        await age.bind(person).modify_validated_async(validated_age),
+        Validated[Person],
+    )

@@ -12,3 +12,9 @@ fast 内置列表后端逐项 await。reference 和自定义同步 `wander` 使�
 两个方法返回可复用的 `AsyncCheckedUpdate`；每次调用创建新 coroutine。Bound 对象提供相同便利方法。repr 不读取 source、不调用 callback。
 
 本阶段不包含有界并发、Async Patch、异步 getter/setter、AsyncIterable 背压或异步模型 validator。并发需要单独定义错误排序、任务上限、取消清理和借用输入的稳定性。
+
+ 
+## Sync/async parity
+
+The result and validation wrappers preserve the same output algebra and issue paths as their synchronous counterparts. For a finite optic, use the same pure validation rule to compare `modify_result` with `modify_result_async`, and `modify_validated` with `modify_validated_async`. Async execution adds awaiting but does not reinterpret a missing focus, a Prism residual, or a domain rejection as an arbitrary callback exception.
+
