@@ -10,6 +10,7 @@ from lenspy import (
     at_index,
     each_list,
     edit,
+    edit_with,
     item,
     lens,
     patch,
@@ -120,3 +121,12 @@ age.modify_result_async(increment_async)  # E: awaited value must wrap the repla
 bad_checked_source = age.modify_validated_async(validation_int)("bad")  # E: source remains Person
 age.select(str).modify_result_async(result_int)  # E: Getter is read-only
 each_list(int).select(str).modify_validated_async(validation_int)  # E: Fold is read-only
+age.modify_result(result_int)  # E: sync Result does not accept a coroutine
+age.modify_validated(validation_int)  # E: sync Validated does not accept a coroutine
+edit_with(age, increment_async)  # E: Patch edits are synchronous
+
+
+async def invalid_bound_callbacks() -> None:
+    await age.bind(Person(1)).modify_result_async(validation_int)  # E: bound Result still rejects Validated
+    await age.bind(Person(1)).modify_validated_async(result_int)  # E: bound Validated still rejects Result
+    await age.bind(Person(1)).modify_result_async(lambda value: Ok(value))  # E: bound async still requires Awaitable

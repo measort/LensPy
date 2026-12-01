@@ -1,6 +1,6 @@
 # LensPy
 
-LensPy 是一个以分阶段 Profunctor 解释为核心的 Python optics 框架，提供同步访问、不可变更新、带路径的同步和顺序异步校验、批量修改，以及可选的 Pydantic v2 接入。`0.1.0a5` 增加异步 Result 短路和 Validated 累积。核心包只依赖 Python 标准库，要求 Python 3.12 或更高版本。
+LensPy 是一个以分阶段 Profunctor 解释为核心的 Python optics 框架，提供同步访问、不可变更新、带路径的同步和顺序异步校验、批量修改，以及可选的 Pydantic v2 接入。`0.1.0a6` 统一同步与异步的准备代数和 checked 效果策略，保留独立直达执行路径。核心包只依赖 Python 标准库，要求 Python 3.12 或更高版本。
 
 Optic 描述访问与重建；生成 `Read` / `Update` 操作时完成解释。重复处理数据时运行已准备好的 callable。默认 `fast` 后端为常见字段与列表遍历使用直接闭包，`reference` 后端保留基本组合语义，供扩展和差分验证使用。
 
@@ -29,7 +29,7 @@ python tests/check_typing.py --pyright
 
 ```bash
 python -m build
-python tests/check_wheel.py dist/lenspy-0.1.0a5-py3-none-any.whl
+python tests/check_wheel.py dist/lenspy-0.1.0a6-py3-none-any.whl
 ```
 
 第二条命令在新的纯核心环境中安装 wheel，从源码目录之外运行测试，并核对实际导入位置、包文件、版本及 `py.typed`。两种验证脚本都支持 `--report-dir`，供 CI 保存本次结果。
@@ -244,4 +244,6 @@ assert left.view((1, "tag")) == 1
 
 ## 当前阶段
 
-`0.1.0a5` 完成顺序异步的路径感知短路和累积校验。有界并发延期，具体条件见异步效果合同。 [a5 发布说明](docs/release-0.1.0a5.md) · [变更记录](CHANGELOG.md) · [架构说明](docs/architecture.md)
+`0.1.0a6` 复用同一 optic recipe、Profunctor / Applicative 合同与 Result / Validated 效果规则，执行仍分为同步和顺序异步 runner。checked 已知列表路径只在拒绝时转换为公开错误路径；同步代码不创建 coroutine，不为纯 fast 更新增加效果分派。API、类型、错误路径、重建与取消合同不变。异步 Patch 与有界并发延期。
+
+同机 CPython 3.12.16 的 1,000 元素基准中，已准备的成功 checked list 相对 a5 执行时间减少约 51–52%（sync）、41–42%（async 无 sleep）、13–14%（async 每焦点 `sleep(0)`）。准备时间单独测量；不是实际 IO 或通用吞吐承诺。 [a6 发布说明](docs/release-0.1.0a6.md) · [效果解释设计与完整基准](docs/effect-interpreters-a6.md) · [变更记录](CHANGELOG.md) · [架构说明](docs/architecture.md)

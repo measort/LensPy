@@ -61,4 +61,4 @@ from .results import Validated as Validated
 from .results import ValidationFailure as ValidationFailure
 from .results import ValidationRejected as ValidationRejected
 
-__version__ = "0.1.0a5"
+__version__ = "0.1.0a6"

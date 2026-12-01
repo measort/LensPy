@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from abc import abstractmethod
 from collections.abc import Awaitable, Callable
 from dataclasses import replace
 from typing import Any, cast
@@ -10,11 +11,13 @@ from ._async import AsyncAction, _AsyncApp  # pyright: ignore[reportPrivateUsage
 from ._engine import (
     ABSENT,
     Action,
+    ProfunctorP,
     Put,
     Recipe,
     Walk,
     lookup_item,
     plain_list,
+    prepare_program,
     put_item,
 )
 from .results import (
@@ -31,12 +34,29 @@ from .results import (
     Segment,
     Valid,
     Validated,
+    ValidationFailure,
     ValidationRejected,
     _issue_repr,  # pyright: ignore[reportPrivateUsage]
     _path_repr,  # pyright: ignore[reportPrivateUsage]
 )
 
 FAILED = object()
+
+# Static addresses are prepared Segment objects. An int here is an internal
+# each_list index (never a user key), materialized only when reporting an issue.
+type _Location = tuple[Segment | int, ...]
+
+
+def _materialize(location: _Location) -> Path:
+    if not location:
+        return ()
+    if len(location) == 1:
+        part = location[0]
+        return (Segment("index", part),) if isinstance(part, int) else (part,)
+    return tuple(
+        Segment("index", part) if isinstance(part, int) else part
+        for part in location
+    )
 
 
 class _Abort(BaseException):
@@ -50,44 +70,61 @@ class _Abort(BaseException):
 
 
 def _prefix(path: Path, issue: Issue) -> Issue:
-    return replace(issue, path=path + issue.path) if path else issue
+    if not path:
+        return issue
+    address = path + issue.path
+    # The common frozen issue types have a fixed constructor. Retain replace
+    # for extensions (including any additional dataclass fields).
+    if type(issue) is ValidationFailure:
+        return ValidationFailure(issue.message, address, issue.code)
+    if type(issue) is MissingStructure:
+        return MissingStructure(address)
+    if type(issue) is NonMatch:
+        return NonMatch(address)
+    return replace(issue, path=address)
 
 
 class Run:
+    """Execution-local checked value algebra, shared by both runners and Patch."""
+
+    __slots__ = ("accumulate", "issues")
+
     def __init__(self, *, accumulate: bool) -> None:
         self.accumulate = accumulate
         self.issues: list[Issue] = []
 
-    def reject(self, path: Path, *issues: Issue) -> object:
+    def reject(self, location: _Location, issues: tuple[Issue, ...]) -> object:
         if not issues:
             raise ValueError("checked rejection requires at least one issue")
-        for issue in issues:
-            error = _prefix(path, issue)
-            if not self.accumulate:
-                raise _Abort(error)
-            self.issues.append(error)
+        path = _materialize(location)
+        if not self.accumulate:
+            raise _Abort(_prefix(path, issues[0]))
+        if not path:
+            self.issues.extend(issues)
+        else:
+            append = self.issues.append
+            for issue in issues:
+                append(_prefix(path, issue))
         return FAILED
 
-    def call(self, path: Path, fn: Callable[..., Any], *args: Any) -> Any:
+    def call(self, path: _Location, fn: Callable[..., Any], *args: Any) -> Any:
         try:
             return fn(*args)
         except ValidationRejected as error:
-            return self.reject(path, *error.failures)
+            return self.reject(path, tuple(error.failures))
 
-    def unwrap(self, path: Path, outcome: Any) -> Any:
-        if outcome is FAILED:
-            return FAILED
-        if self.accumulate:
-            if isinstance(outcome, Valid):
-                return cast("Valid[object]", outcome).value
-            if isinstance(outcome, Invalid):
-                return self.reject(path, *outcome.errors)
-            raise TypeError("validation callback must return Valid or Invalid")
-        if isinstance(outcome, Ok):
-            return cast("Ok[object]", outcome).value
-        if isinstance(outcome, Err):
-            return self.reject(path, outcome.error)
-        raise TypeError("Result callback must return Ok or Err")
+    def call1(self, path: _Location, fn: Action, value: Any) -> Any:
+        """Unary and binary operations need no argument packing on success."""
+        try:
+            return fn(value)
+        except ValidationRejected as error:
+            return self.reject(path, tuple(error.failures))
+
+    def call2(self, path: _Location, fn: Put, left: Any, right: Any) -> Any:
+        try:
+            return fn(left, right)
+        except ValidationRejected as error:
+            return self.reject(path, tuple(error.failures))
 
     def finish(self, candidate: Any) -> Result[Any] | Validated[Any]:
         if not self.accumulate:
@@ -98,7 +135,34 @@ class Run:
         return f"CheckedRun(accumulate={self.accumulate!r}, issues={len(self.issues)})"
 
 
-type _Program = Callable[[Any, Path, Run], Any]
+type _Outcome = Result[Any] | Validated[Any]
+type _Success = type[Ok[Any]] | type[Valid[Any]]
+type _RejectOutcome = Callable[[Run, _Location, Any], Any]
+
+
+def _reject_result(state: Run, path: _Location, outcome: Any) -> Any:
+    if isinstance(outcome, Err):
+        return state.reject(path, (outcome.error,))
+    if outcome is FAILED:
+        return FAILED
+    raise TypeError("Result callback must return Ok or Err")
+
+
+def _reject_validated(state: Run, path: _Location, outcome: Any) -> Any:
+    if isinstance(outcome, Invalid):
+        return state.reject(path, outcome.errors)
+    if outcome is FAILED:
+        return FAILED
+    raise TypeError("validation callback must return Valid or Invalid")
+
+
+def _checked_effect(accumulate: bool) -> tuple[_Success, _RejectOutcome]:
+    """Select the outcome algebra once, independently of synchronous/async IO."""
+    return (Valid, _reject_validated) if accumulate else (Ok, _reject_result)
+
+
+type _Program = Callable[[Any, _Location, Run], Any]
+type _AsyncProgram = Callable[[Any, _Location, Run], Awaitable[Any]]
 
 
 class _CheckedApp:
@@ -108,7 +172,9 @@ class _CheckedApp:
     suppresses the reconstruction associated with that applicative value.
     """
 
-    def __init__(self, run: Run, path: Path) -> None:
+    __slots__ = ("_run", "_path")
+
+    def __init__(self, run: Run, path: _Location) -> None:
         self._run = run
         self._path = path
 
@@ -119,51 +185,100 @@ class _CheckedApp:
     def map(self, fn: Action, value: Any) -> Any:
         if value is FAILED:
             return FAILED
-        return self._run.call(self._path, fn, value)
+        return self._run.call1(self._path, fn, value)
 
     def lift2(self, fn: Put, left: Any, right: Any) -> Any:
         if left is FAILED or right is FAILED:
             return FAILED
-        return self._run.call(self._path, fn, left, right)
+        return self._run.call2(self._path, fn, left, right)
 
     def __repr__(self) -> str:
         return (
-            f"CheckedApplicative(path={_path_repr(self._path)}, "
+            f"CheckedApplicative(path={_path_repr(_materialize(self._path[:9]))}, "
             f"accumulate={self._run.accumulate!r})"
         )
 
 
-class _CheckedP:
+class _CheckedAlgebra[P](ProfunctorP[P]):
+    """Prepare path-bearing derived operations for either checked runner.
+
+    Their runners differ in when the child is called/awaited, not in how
+    primitive optics describe addresses or adapt a Prism's rebuild function.
+    """
+
+    __slots__ = ("_require_match",)
+
     def __init__(self, *, require_match: bool) -> None:
         self._require_match = require_match
 
     def __repr__(self) -> str:
-        return f"CheckedP(require_match={self._require_match!r})"
+        return f"{type(self).__name__.removeprefix('_')}(require_match={self._require_match!r})"
+
+    @abstractmethod
+    def lens(
+        self, get: Action, put: Put, body: P, *,
+        segment: Segment | None = None, lookup: Action | None = None,
+    ) -> P: ...
+
+    @abstractmethod
+    def _choice(self, match: Action, put: Put, body: P, segment: Segment | None) -> P: ...
+
+    def prism(
+        self, match: Action, build: Action, body: P, *, segment: Segment | None = None
+    ) -> P:
+        return self._choice(match, lambda _, value: build(value), body, segment)
+
+    def affine(
+        self, match: Action, put: Put, body: P, *, segment: Segment | None = None
+    ) -> P:
+        return self._choice(match, put, body, segment)
+
+    def item(self, key: Any, body: P) -> P:
+        def lookup(source: Any) -> Any:
+            return lookup_item(source, key)
+
+        return self.lens(
+            lookup,
+            lambda source, value: put_item(source, key, value),
+            body,
+            segment=Segment("key", key),
+        )
+
+    @abstractmethod
+    def each_list(self, body: P) -> P: ...
+
+
+class _CheckedP(_CheckedAlgebra[_Program]):
+    __slots__ = ()
 
     def dimap(self, before: Action, after: Action, body: _Program) -> _Program:
-        def run(source: Any, path: Path, state: Run) -> Any:
-            focus = state.call(path, before, source)
+        call = Run.call1
+
+        def run(source: Any, path: _Location, state: Run) -> Any:
+            focus = call(state, path, before, source)
             if focus is FAILED:
                 return FAILED
             replacement = body(focus, path, state)
             if replacement is FAILED:
                 return FAILED
-            return state.call(path, after, replacement)
+            return call(state, path, after, replacement)
 
         return run
 
     def first(self, body: _Program) -> _Program:
-        def run(pair: Any, path: Path, state: Run) -> Any:
+        def run(pair: Any, path: _Location, state: Run) -> Any:
             replacement = body(pair[0], path, state)
             return FAILED if replacement is FAILED else (replacement, pair[1])
 
         return run
 
     def right(self, body: _Program) -> _Program:
-        def run(choice: Any, path: Path, state: Run) -> Any:
+        require_match = self._require_match
+
+        def run(choice: Any, path: _Location, state: Run) -> Any:
             if isinstance(choice, Miss):
-                if self._require_match:
-                    return state.reject(path, NonMatch(()))
+                if require_match:
+                    return state.reject(path, (NonMatch(()),))
                 return cast("Miss[object]", choice)
             if isinstance(choice, Hit):
                 replacement = body(cast("Hit[object]", choice).value, path, state)
@@ -173,14 +288,14 @@ class _CheckedP:
         return run
 
     def wander(self, walk: Walk, body: _Program) -> _Program:
-        def run(source: Any, path: Path, state: Run) -> Any:
+        def run(source: Any, path: _Location, state: Run) -> Any:
             ordinal = 0
 
             def effect(value: Any) -> Any:
                 nonlocal ordinal
                 position = ordinal
                 ordinal += 1
-                return body(value, (*path, Segment("visit", position)), state)
+                return body(value, path + (Segment("visit", position),), state)
 
             return state.call(path, walk, _CheckedApp(state, path), effect, source)
 
@@ -196,32 +311,38 @@ class _CheckedP:
         lookup: Action | None = None,
     ) -> _Program:
         read = get if lookup is None else lookup
+        suffix = () if segment is None else (segment,)
+        call1, call2 = Run.call1, Run.call2
 
-        def run(source: Any, path: Path, state: Run) -> Any:
-            focus_path = path if segment is None else (*path, segment)
-            value = state.call(focus_path, read, source)
+        def run(source: Any, path: _Location, state: Run) -> Any:
+            focus_path = path + suffix
+            value = call1(state, focus_path, read, source)
             if value is ABSENT:
-                return state.reject(focus_path, MissingStructure(()))
+                return state.reject(focus_path, (MissingStructure(()),))
             if value is FAILED:
                 return FAILED
             replacement = body(value, focus_path, state)
             if replacement is FAILED:
                 return FAILED
-            return state.call(path, put, source, replacement)
+            return call2(state, path, put, source, replacement)
 
         return run
 
     def _choice(
         self, match: Action, put: Put, body: _Program, segment: Segment | None
     ) -> _Program:
-        def run(source: Any, path: Path, state: Run) -> Any:
-            focus_path = path if segment is None else (*path, segment)
-            matched = state.call(focus_path, match, source)
+        suffix = () if segment is None else (segment,)
+        require_match = self._require_match
+        call1, call2 = Run.call1, Run.call2
+
+        def run(source: Any, path: _Location, state: Run) -> Any:
+            focus_path = path + suffix
+            matched = call1(state, focus_path, match, source)
             if matched is FAILED:
                 return FAILED
             if isinstance(matched, Miss):
-                if self._require_match:
-                    return state.reject(focus_path, NonMatch(()))
+                if require_match:
+                    return state.reject(focus_path, (NonMatch(()),))
                 return cast("Miss[object]", matched).value
             if isinstance(matched, Hit):
                 replacement = body(
@@ -229,46 +350,20 @@ class _CheckedP:
                 )
                 if replacement is FAILED:
                     return FAILED
-                return state.call(path, put, source, replacement)
+                return call2(state, path, put, source, replacement)
             raise TypeError("a matcher must return Hit(focus) or Miss(target)")
 
         return run
 
-    def prism(
-        self,
-        match: Action,
-        build: Action,
-        body: _Program,
-        *,
-        segment: Segment | None = None,
-    ) -> _Program:
-        return self._choice(match, lambda _, value: build(value), body, segment)
-
-    def affine(
-        self, match: Action, put: Put, body: _Program, *, segment: Segment | None = None
-    ) -> _Program:
-        return self._choice(match, put, body, segment)
-
-    def item(self, key: Any, body: _Program) -> _Program:
-        def lookup(source: Any) -> Any:
-            return lookup_item(source, key)
-
-        return self.lens(
-            lookup,
-            lambda source, value: put_item(source, key, value),
-            body,
-            segment=Segment("key", key),
-        )
-
     def each_list(self, body: _Program) -> _Program:
-        def run(source: Any, path: Path, state: Run) -> Any:
+        def run(source: Any, path: _Location, state: Run) -> Any:
             values = plain_list(source)
             if not values:
                 return values
             updated: list[Any] = []
             failed = False
             for index, value in enumerate(values):
-                replacement = body(value, (*path, Segment("index", index)), state)
+                replacement = body(value, path + (index,), state)
                 if replacement is FAILED:
                     failed = True
                 else:
@@ -281,13 +376,19 @@ class _CheckedP:
 def prepare_checked(
     recipe: Recipe, action: Action, *, accumulate: bool, require_match: bool
 ) -> Action:
-    def focus(value: Any, path: Path, state: Run) -> Any:
-        return state.unwrap(path, state.call(path, action, value))
+    success, reject_outcome = _checked_effect(accumulate)
+    reject = Run.reject
 
-    program = recipe(_CheckedP(require_match=require_match), focus)
-    if not callable(program):
-        raise TypeError("an optic recipe must produce a callable program")
-    checked = cast(_Program, program)
+    def focus(value: Any, path: _Location, state: Run) -> Any:
+        try:
+            outcome: _Outcome = action(value)
+        except ValidationRejected as error:
+            return reject(state, path, tuple(error.failures))
+        if isinstance(outcome, success):
+            return outcome.value
+        return reject_outcome(state, path, outcome)
+
+    checked = prepare_program(recipe, _CheckedP(require_match=require_match), focus)
 
     def run(source: Any) -> Any:
         state = Run(accumulate=accumulate)
@@ -300,42 +401,39 @@ def prepare_checked(
     return run
 
 
-type _AsyncProgram = Callable[[Any, Path, Run], Awaitable[Any]]
-
-
-class _AsyncCheckedP:
+class _AsyncCheckedP(_CheckedAlgebra[_AsyncProgram]):
     """Checked path semantics with one awaited effect at a time."""
 
-    def __init__(self, *, require_match: bool) -> None:
-        self._require_match = require_match
-
-    def __repr__(self) -> str:
-        return f"AsyncCheckedP(require_match={self._require_match!r})"
+    __slots__ = ()
 
     def dimap(self, before: Action, after: Action, body: _AsyncProgram) -> _AsyncProgram:
-        async def run(source: Any, path: Path, state: Run) -> Any:
-            focus = state.call(path, before, source)
+        call = Run.call1
+
+        async def run(source: Any, path: _Location, state: Run) -> Any:
+            focus = call(state, path, before, source)
             if focus is FAILED:
                 return FAILED
             replacement = await body(focus, path, state)
             if replacement is FAILED:
                 return FAILED
-            return state.call(path, after, replacement)
+            return call(state, path, after, replacement)
 
         return run
 
     def first(self, body: _AsyncProgram) -> _AsyncProgram:
-        async def run(pair: Any, path: Path, state: Run) -> Any:
+        async def run(pair: Any, path: _Location, state: Run) -> Any:
             replacement = await body(pair[0], path, state)
             return FAILED if replacement is FAILED else (replacement, pair[1])
 
         return run
 
     def right(self, body: _AsyncProgram) -> _AsyncProgram:
-        async def run(choice: Any, path: Path, state: Run) -> Any:
+        require_match = self._require_match
+
+        async def run(choice: Any, path: _Location, state: Run) -> Any:
             if isinstance(choice, Miss):
-                if self._require_match:
-                    return state.reject(path, NonMatch(()))
+                if require_match:
+                    return state.reject(path, (NonMatch(()),))
                 return cast("Miss[object]", choice)
             if isinstance(choice, Hit):
                 replacement = await body(cast("Hit[object]", choice).value, path, state)
@@ -345,13 +443,13 @@ class _AsyncCheckedP:
         return run
 
     def wander(self, walk: Walk, body: _AsyncProgram) -> _AsyncProgram:
-        async def run(source: Any, path: Path, state: Run) -> Any:
+        async def run(source: Any, path: _Location, state: Run) -> Any:
             app = _AsyncApp()
             ordinal = 0
 
             async def visit(entry: tuple[int, Any]) -> Any:
                 position, value = entry
-                return await body(value, (*path, Segment("visit", position)), state)
+                return await body(value, path + (Segment("visit", position),), state)
 
             def effect(value: Any) -> Any:
                 nonlocal ordinal
@@ -360,7 +458,7 @@ class _AsyncCheckedP:
                 return pending
 
             async def reject(issues: tuple[Issue, ...]) -> object:
-                return state.reject(path, *issues)
+                return state.reject(path, tuple(issues))
 
             try:
                 output = walk(app, effect, source)
@@ -381,32 +479,38 @@ class _AsyncCheckedP:
         lookup: Action | None = None,
     ) -> _AsyncProgram:
         read = get if lookup is None else lookup
+        suffix = () if segment is None else (segment,)
+        call1, call2 = Run.call1, Run.call2
 
-        async def run(source: Any, path: Path, state: Run) -> Any:
-            focus_path = path if segment is None else (*path, segment)
-            value = state.call(focus_path, read, source)
+        async def run(source: Any, path: _Location, state: Run) -> Any:
+            focus_path = path + suffix
+            value = call1(state, focus_path, read, source)
             if value is ABSENT:
-                return state.reject(focus_path, MissingStructure(()))
+                return state.reject(focus_path, (MissingStructure(()),))
             if value is FAILED:
                 return FAILED
             replacement = await body(value, focus_path, state)
             if replacement is FAILED:
                 return FAILED
-            return state.call(path, put, source, replacement)
+            return call2(state, path, put, source, replacement)
 
         return run
 
     def _choice(
         self, match: Action, put: Put, body: _AsyncProgram, segment: Segment | None
     ) -> _AsyncProgram:
-        async def run(source: Any, path: Path, state: Run) -> Any:
-            focus_path = path if segment is None else (*path, segment)
-            matched = state.call(focus_path, match, source)
+        suffix = () if segment is None else (segment,)
+        require_match = self._require_match
+        call1, call2 = Run.call1, Run.call2
+
+        async def run(source: Any, path: _Location, state: Run) -> Any:
+            focus_path = path + suffix
+            matched = call1(state, focus_path, match, source)
             if matched is FAILED:
                 return FAILED
             if isinstance(matched, Miss):
-                if self._require_match:
-                    return state.reject(focus_path, NonMatch(()))
+                if require_match:
+                    return state.reject(focus_path, (NonMatch(()),))
                 return cast("Miss[object]", matched).value
             if isinstance(matched, Hit):
                 replacement = await body(
@@ -414,46 +518,20 @@ class _AsyncCheckedP:
                 )
                 if replacement is FAILED:
                     return FAILED
-                return state.call(path, put, source, replacement)
+                return call2(state, path, put, source, replacement)
             raise TypeError("a matcher must return Hit(focus) or Miss(target)")
 
         return run
 
-    def prism(
-        self,
-        match: Action,
-        build: Action,
-        body: _AsyncProgram,
-        *,
-        segment: Segment | None = None,
-    ) -> _AsyncProgram:
-        return self._choice(match, lambda _, value: build(value), body, segment)
-
-    def affine(
-        self, match: Action, put: Put, body: _AsyncProgram, *, segment: Segment | None = None
-    ) -> _AsyncProgram:
-        return self._choice(match, put, body, segment)
-
-    def item(self, key: Any, body: _AsyncProgram) -> _AsyncProgram:
-        def lookup(source: Any) -> Any:
-            return lookup_item(source, key)
-
-        return self.lens(
-            lookup,
-            lambda source, value: put_item(source, key, value),
-            body,
-            segment=Segment("key", key),
-        )
-
     def each_list(self, body: _AsyncProgram) -> _AsyncProgram:
-        async def run(source: Any, path: Path, state: Run) -> Any:
+        async def run(source: Any, path: _Location, state: Run) -> Any:
             values = plain_list(source)
             if not values:
                 return values
             updated: list[Any] = []
             failed = False
             for index, value in enumerate(values):
-                replacement = await body(value, (*path, Segment("index", index)), state)
+                replacement = await body(value, path + (index,), state)
                 if replacement is FAILED:
                     failed = True
                 else:
@@ -466,17 +544,19 @@ class _AsyncCheckedP:
 def prepare_async_checked(
     recipe: Recipe, action: AsyncAction, *, accumulate: bool, require_match: bool
 ) -> AsyncAction:
-    async def focus(value: Any, path: Path, state: Run) -> Any:
-        try:
-            outcome = await action(value)
-        except ValidationRejected as error:
-            return state.reject(path, *error.failures)
-        return state.unwrap(path, outcome)
+    success, reject_outcome = _checked_effect(accumulate)
+    reject = Run.reject
 
-    program = recipe(_AsyncCheckedP(require_match=require_match), focus)
-    if not callable(program):
-        raise TypeError("an optic recipe must produce a callable program")
-    checked = cast(_AsyncProgram, program)
+    async def focus(value: Any, path: _Location, state: Run) -> Any:
+        try:
+            outcome: _Outcome = await action(value)
+        except ValidationRejected as error:
+            return reject(state, path, tuple(error.failures))
+        if isinstance(outcome, success):
+            return outcome.value
+        return reject_outcome(state, path, outcome)
+
+    checked = prepare_program(recipe, _AsyncCheckedP(require_match=require_match), focus)
 
     async def run(source: Any) -> Result[Any] | Validated[Any]:
         state = Run(accumulate=accumulate)

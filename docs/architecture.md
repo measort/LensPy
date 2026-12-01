@@ -3,7 +3,7 @@
 ## 三个阶段
 
 1. **组合**：创建带类型关系和描述信息的 optic。这个阶段不访问业务数据。
-2. **准备**：选择解释器，将 focus callback 提升成整体程序，包装为可读的 `Read` / `Update`。
+2. **准备**：选择解释器与效果策略，将 focus callback 提升成整体程序，包装为可读的 `Read` / `Update` / `CheckedUpdate` / `AsyncUpdate`。Patch 另外准备地址树和读写计划。
 3. **执行**：将普通数据交给已准备好的 callable。同步操作直接返回结果，异步操作在 coroutine 被等待时访问数据、执行 callback 和重建。
 
 默认采用闭包专门化。基础解释器为优化提供可复核的默认语义；代码生成不是这个 alpha 的执行依赖。
@@ -52,6 +52,14 @@ a4 为同一开放 recipe 增加独立的 `AsyncFunctionP` / `AsyncFastP`。已�
 同步的自定义 `wander` 无法在自身的 Python 调用栈中直接 `await`。异步回退因此在每次执行时先记录 Applicative 指令，再按 Python walk 的构造次序迭代求值；指令值可以被复用，callback 只在到达对应 effect 时执行。这保留开放扩展能力，但需要与指令数成正比的暂存空间。内置 `each_list` 快路径直接循环，不使用该指令表。
 
 a5 增加路径感知的顺序异步解释器。Result 在首个 issue 处退出，Validated 使用执行局部的列表按访问顺序累积问题。两者共用同步 checked 执行的路径、结果拆箱和重建门槛，也复用 a4 的延迟指令表。对应的公开接口以不同结果类型约束 callback。 [异步效果合同](async-effects.md)
+
+## a6：共享结构和效果，分离执行表示
+
+准备层中，`ProfunctorP[P]` 记录同一套基本/派生操作合同，`P` 是具体后端产出的 callable 表示；`Applicative[V]` 约束通用 walk 的值组合。同步与异步参考后端共享派生操作，不再用同步解释器作为异步解释器父类。`_CheckedAlgebra` 为两种 checked runner 共同准备地址及派生操作，`Run` / `_CheckedApp` 共享失败语义。没有新增公开类型或运行时 HKT/Protocol 检查。
+
+效果策略在准备时选择。checked 成功焦点直接拆箱；内部路径复用静态后缀，以原始整数表示已知列表下标，只有错误发生时构造公开的 `Path`。已知 arity 调用避免临时参数元组；直接 runner 仍内联失败依赖的重建抑制。同步操作不承担 coroutine 创建、awaitable 检测或每焦点统一解释循环的成本。异步操作仍惰性执行、逐个 await，通用 walk 仍使用有限 tape；普通异常及取消传播不变。
+
+Patch 保留单父级重建树，复用 checked 拒绝处理而不变成逐焦点写入的 Traversal；异步 Patch 和有界并发不是本次改动。关于 generator 统一内核的实测代价、checked 性能、准备成本及后续计划，见 [a6 效果解释设计](effect-interpreters-a6.md)。
 
 ## 依据
 
