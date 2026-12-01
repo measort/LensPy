@@ -124,3 +124,25 @@ class CheckedUpdate[S, R]:
 
     def __repr__(self) -> str:
         return f"CheckedUpdate({self._description})"
+
+
+@dataclass(frozen=True, slots=True, repr=False, eq=False)
+class AsyncCheckedUpdate[S, R]:
+    """A reusable sequential async Result or Validated operation."""
+
+    _run: Callable[[S], Awaitable[R]] = field(repr=False)
+    _description: str
+    backend: Backend = "fast"
+
+    async def __call__(self, source: S, /) -> R:
+        return await self._run(source)
+
+    def compile(self) -> AsyncCheckedUpdate[S, R]:
+        """Already prepared; preserve the described callable object."""
+        return self
+
+    def __repr__(self) -> str:
+        return (
+            f"AsyncCheckedUpdate({self._description}, "
+            f"backend={self.backend!r})"
+        )

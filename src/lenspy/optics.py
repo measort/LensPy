@@ -16,6 +16,7 @@ from typing import TYPE_CHECKING, Any, ClassVar, Generic, TypeVar, cast, overloa
 
 from . import _engine
 from ._async import prepare_async
+from ._async_checked import prepare_async_checked
 from ._checked import prepare_checked
 from ._display import Description, callable_name, safe_repr, type_name
 from ._engine import Backend, Recipe, Visit, Visitor
@@ -27,7 +28,7 @@ from ._patches import (
     replace_indices,
     replace_items,
 )
-from .operations import AsyncUpdate, CheckedUpdate, Read, Update
+from .operations import AsyncCheckedUpdate, AsyncUpdate, CheckedUpdate, Read, Update
 from .results import (
     MISSING,
     Found,
@@ -129,6 +130,54 @@ class _Writable(Generic[S, T, A, B]):
         return AsyncUpdate(
             cast(Callable[[S], Awaitable[T]], run),
             f"{self._description.render()}, modify_async={callable_name(operation)}",
+            backend,
+        )
+
+    def modify_result_async(
+        self,
+        operation: Callable[[A], Awaitable[Result[B]]],
+        /,
+        *,
+        require_match: bool = False,
+        backend: Backend = "fast",
+    ) -> AsyncCheckedUpdate[S, Result[T]]:
+        """Await a Result callback and stop at the first located issue."""
+        run = prepare_async_checked(
+            self._recipe,
+            operation,
+            accumulate=False,
+            require_match=require_match,
+            backend=backend,
+        )
+        return AsyncCheckedUpdate(
+            cast(Callable[[S], Awaitable[Result[T]]], run),
+            f"{self._description.render()}, "
+            f"modify_result_async={callable_name(operation)}, "
+            f"require_match={safe_repr(require_match)}",
+            backend,
+        )
+
+    def modify_validated_async(
+        self,
+        operation: Callable[[A], Awaitable[Validated[B]]],
+        /,
+        *,
+        require_match: bool = False,
+        backend: Backend = "fast",
+    ) -> AsyncCheckedUpdate[S, Validated[T]]:
+        """Await every independent validation and accumulate located issues."""
+        run = prepare_async_checked(
+            self._recipe,
+            operation,
+            accumulate=True,
+            require_match=require_match,
+            backend=backend,
+        )
+        return AsyncCheckedUpdate(
+            cast(Callable[[S], Awaitable[Validated[T]]], run),
+            f"{self._description.render()}, "
+            f"modify_validated_async={callable_name(operation)}, "
+            f"require_match={safe_repr(require_match)}",
             backend,
         )
 
@@ -421,6 +470,30 @@ class Bound(Generic[S, T, A, B]):
         backend: Backend = "fast",
     ) -> T:
         return await self._optic.modify_async(fn, backend=backend)(self._source)
+
+    async def modify_result_async(
+        self,
+        fn: Callable[[A], Awaitable[Result[B]]],
+        /,
+        *,
+        require_match: bool = False,
+        backend: Backend = "fast",
+    ) -> Result[T]:
+        return await self._optic.modify_result_async(
+            fn, require_match=require_match, backend=backend
+        )(self._source)
+
+    async def modify_validated_async(
+        self,
+        fn: Callable[[A], Awaitable[Validated[B]]],
+        /,
+        *,
+        require_match: bool = False,
+        backend: Backend = "fast",
+    ) -> Validated[T]:
+        return await self._optic.modify_validated_async(
+            fn, require_match=require_match, backend=backend
+        )(self._source)
 
     def __repr__(self) -> str:
         return f"Bound({self._optic!r}, source={safe_repr(self._source)})"

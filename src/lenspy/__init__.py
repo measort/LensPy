@@ -7,6 +7,7 @@ from ._patches import patch as patch
 from .fields import Field as Field
 from .fields import dataclass_field as dataclass_field
 from .fields import field as field
+from .operations import AsyncCheckedUpdate as AsyncCheckedUpdate
 from .operations import AsyncUpdate as AsyncUpdate
 from .operations import CheckedUpdate as CheckedUpdate
 from .operations import Read as Read
@@ -61,4 +62,4 @@ from .results import Validated as Validated
 from .results import ValidationFailure as ValidationFailure
 from .results import ValidationRejected as ValidationRejected
 
-__version__ = "0.1.0a4"
+__version__ = "0.1.0a5"
