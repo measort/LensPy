@@ -19,5 +19,5 @@ jobs:
         run: python -m unittest discover -s experiments/structural_plan -v
       - name: Run benchmark smoke test and retain raw report in the job log
         run: |
-          python experiments/structural_plan/benchmark.py --samples 3 --iterations 3 --output "$RUNNER_TEMP/structural-plan.json"
+          python experiments/structural_plan/benchmark.py --samples 7 --iterations 10 --output "$RUNNER_TEMP/structural-plan.json"
           cat "$RUNNER_TEMP/structural-plan.json"
