@@ -1,0 +1,172 @@
+{
+  "python": "3.12.13",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+  "packages": {
+    "nbconvert": "7.17.2",
+    "nbformat": "5.10.4",
+    "fastjsonschema": "2.22.3",
+    "jsonschema": "4.26.0",
+    "traitlets": "5.16.1"
+  },
+  "module_sha256_lf": {
+    "nbconvert/exporters/exporter.py": "a88a18ae5f06dc5e002c1c0f586165df378d5e1fee023d37517ee21126221826",
+    "nbconvert/exporters/notebook.py": "4b3db396e3a3f6a609f0aba8d381c762026d108d1916c77140b84aab84342c7d",
+    "nbconvert/preprocessors/clearoutput.py": "81657dade38c5f82449157a07e24f43ff9a2518696720647423dbce647df0546"
+  },
+  "fixtures": {
+    "inject": {
+      "path": "tests/exporters/files/notebook_inject.ipynb",
+      "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+      "normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+      "default_warm_compiles": 11,
+      "empty_cache_pair": [
+        {
+          "lane": "default",
+          "elapsed_ns": 269909173
+        },
+        {
+          "lane": "reuse",
+          "elapsed_ns": 36603546
+        }
+      ],
+      "after_cold": {
+        "calls": 11,
+        "hits": 10,
+        "misses": 1,
+        "fallbacks": 0,
+        "entries": 1,
+        "schema_minor": 5,
+        "snapshot_bytes": 10862,
+        "generated_functions": 18,
+        "shallow_generated_code_bytes": 31648
+      },
+      "warm_samples": [
+        {
+          "lane": "default",
+          "elapsed_ns": 264875601
+        },
+        {
+          "lane": "reuse",
+          "elapsed_ns": 12769435
+        },
+        {
+          "lane": "reuse",
+          "elapsed_ns": 13461883
+        },
+        {
+          "lane": "default",
+          "elapsed_ns": 276157523
+        }
+      ],
+      "after_warm": {
+        "calls": 33,
+        "hits": 32,
+        "misses": 1,
+        "fallbacks": 0,
+        "entries": 1,
+        "schema_minor": 5,
+        "snapshot_bytes": 10862,
+        "generated_functions": 18,
+        "shallow_generated_code_bytes": 31648
+      },
+      "warm_median_ns": {
+        "default": 270516562.0,
+        "reuse": 13115659.0
+      },
+      "invalid_intermediate": [
+        "NotebookValidationError",
+        [
+          "cells",
+          0,
+          "execution_count"
+        ],
+        "'invalid' is not of type 'integer', 'null'",
+        [
+          "corrupt"
+        ]
+      ]
+    },
+    "library": {
+      "path": "docs/source/nbconvert_library.ipynb",
+      "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+      "normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+      "default_warm_compiles": 11,
+      "empty_cache_pair": [
+        {
+          "lane": "reuse",
+          "elapsed_ns": 39823865
+        },
+        {
+          "lane": "default",
+          "elapsed_ns": 262276324
+        }
+      ],
+      "after_cold": {
+        "calls": 11,
+        "hits": 10,
+        "misses": 1,
+        "fallbacks": 0,
+        "entries": 1,
+        "schema_minor": 4,
+        "snapshot_bytes": 10563,
+        "generated_functions": 17,
+        "shallow_generated_code_bytes": 30416
+      },
+      "warm_samples": [
+        {
+          "lane": "reuse",
+          "elapsed_ns": 17037938
+        },
+        {
+          "lane": "default",
+          "elapsed_ns": 259622558
+        },
+        {
+          "lane": "default",
+          "elapsed_ns": 260641464
+        },
+        {
+          "lane": "reuse",
+          "elapsed_ns": 16876714
+        }
+      ],
+      "after_warm": {
+        "calls": 33,
+        "hits": 32,
+        "misses": 1,
+        "fallbacks": 0,
+        "entries": 1,
+        "schema_minor": 4,
+        "snapshot_bytes": 10563,
+        "generated_functions": 17,
+        "shallow_generated_code_bytes": 30416
+      },
+      "warm_median_ns": {
+        "reuse": 16957326.0,
+        "default": 260132011.0
+      },
+      "invalid_intermediate": [
+        "NotebookValidationError",
+        [
+          "cells",
+          4,
+          "execution_count"
+        ],
+        "'invalid' is not of type 'integer', 'null'",
+        [
+          "corrupt"
+        ]
+      ]
+    }
+  },
+  "schema_checks": {
+    "valid": 2,
+    "invalid": 3,
+    "same_warnings_errors_and_input": true,
+    "distinct_wrappers": true,
+    "mutation_order_and_options_fall_back": true,
+    "eviction": "v4.5 -> v4.4 -> v4.5",
+    "cache_after_validation_trace": true
+  }
+}

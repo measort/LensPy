@@ -1,0 +1,5346 @@
+{
+  "lenspy": {
+    "commit": "becff4d7755fd21278a0d8d643e477cfae76e12c",
+    "package_git_tree": "8d05eb2682a8140ddf68822a15adcd25d6739476"
+  },
+  "harness": {
+    "checkout_head": "d84ea5b5d0bb94092763960047916a05e90ab8fe",
+    "sha256_lf": {
+      "experiments/update_hotpath/paired.py": "c36778457c744b5258a1ff3c642578df1458ed43d2a1dd64c9eb5c5124646c7c",
+      "experiments/update_hotpath/pydantic_ai_worker.py": "bff5215584977d8ac8edfeedc7be11292b932a6727284b5ef19c45abf4810d54",
+      "experiments/application_reuse/paired.py": "2a2af9a204b93aa446f1ef4ffda7bcb4afd3d0afc76630d371ae728a2670f354",
+      "experiments/application_reuse/lab_replay.py": "c77f596d99d1ea2f65b8b7df3ccf2efeafc1d88c4d2355a5e26948bf245adbd9",
+      "experiments/update_hotpath/history_checks.py": "e0bb3ce64ae6819fa8ae39cab8fa83345e2c45398d2805c905cd2e1dc2c65c85"
+    }
+  },
+  "runtime": {
+    "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.22000-SP0",
+    "architecture": "AMD64",
+    "clock": {
+      "implementation": "QueryPerformanceCounter()",
+      "monotonic": true,
+      "adjustable": false,
+      "resolution": 1e-07
+    },
+    "packages": {
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "ast_serialize": "0.13.1",
+      "colorama": "0.4.6",
+      "genai-prices": "0.2.5",
+      "griffelib": "2.4.1",
+      "h11": "0.16.0",
+      "httpcore2": "2.17.0",
+      "httpx2": "2.17.0",
+      "hypothesis": "6.170.27",
+      "idna": "3.20",
+      "iniconfig": "2.3.1",
+      "lenspy": "0.1.0a7",
+      "librt": "0.17.0",
+      "logfire-api": "6.1.0",
+      "mypy": "2.4.1",
+      "mypy_extensions": "1.2.0",
+      "opentelemetry-api": "1.45.3",
+      "packaging": "26.4",
+      "pathspec": "1.1.1",
+      "pluggy": "1.7.0",
+      "pydantic": "2.14.4",
+      "pydantic-ai-slim": "2.77.0",
+      "pydantic_core": "2.50.5",
+      "pydantic-graph": "2.77.0",
+      "Pygments": "2.21.0",
+      "pytest": "9.2.0",
+      "sortedcontainers": "2.4.0",
+      "truststore": "0.10.5",
+      "typing_extensions": "4.16.0",
+      "typing-inspection": "0.4.5"
+    }
+  },
+  "settings": {
+    "lanes": [
+      "public",
+      "residual",
+      "handwritten",
+      "native"
+    ],
+    "blocks": 12,
+    "hot_iterations": 4000,
+    "operations": 32,
+    "warmup": 2,
+    "seed": 20261202
+  },
+  "method": "One fresh process per lane per block, same workload seed within a block. Each complete cycle (one block per lane) places every lane once in each position. Intervals are pointwise binomial intervals for the median of 100*(alternative/base-1) across blocks. Nominal coverage assumes independent blocks with a common continuous median. The sign favors the alternative when negative. Compare directly measured boundaries.",
+  "summary": {
+    "e2e_long": {
+      "lane_median_ns_per_op": {
+        "public": 7234150.0,
+        "residual": 6917032.8125,
+        "handwritten": 7047431.25,
+        "native": 7311864.0625
+      },
+      "contrasts": {
+        "residual_vs_public": {
+          "median_delta_ns": -61440.625,
+          "median_delta_pct": -0.8451939573191958,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -9.241142981218465,
+              10.638341486538128
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 6
+        },
+        "handwritten_vs_public": {
+          "median_delta_ns": -260898.4375,
+          "median_delta_pct": -3.6170589745299297,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -12.141695974766941,
+              19.289725658657098
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 7
+        },
+        "native_vs_public": {
+          "median_delta_ns": 325632.8125,
+          "median_delta_pct": 4.667205661209017,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -12.309361300410304,
+              11.706546644343852
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 5
+        },
+        "handwritten_vs_residual": {
+          "median_delta_ns": -57445.3125,
+          "median_delta_pct": -0.7033363739764487,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -10.116349371032985,
+              16.76369972598959
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 7
+        },
+        "native_vs_residual": {
+          "median_delta_ns": 161235.9375,
+          "median_delta_pct": 2.3768790247541416,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -6.0020673757606,
+              13.37546216520311
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 5
+        },
+        "native_vs_handwritten": {
+          "median_delta_ns": 310809.375,
+          "median_delta_pct": 4.467964104945399,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -16.46478440171364,
+              18.24340577497756
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 5
+        }
+      }
+    },
+    "e2e_noop": {
+      "lane_median_ns_per_op": {
+        "public": 5221445.3125,
+        "residual": 5118862.5,
+        "handwritten": 5146520.3125,
+        "native": 5164187.5
+      },
+      "contrasts": {
+        "residual_vs_public": {
+          "median_delta_ns": -149459.375,
+          "median_delta_pct": -2.811495018584642,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -9.956341873412889,
+              9.104901971427992
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 7
+        },
+        "handwritten_vs_public": {
+          "median_delta_ns": 31673.4375,
+          "median_delta_pct": 0.6267961197458316,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -8.816338002872515,
+              6.265254707765289
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 6
+        },
+        "native_vs_public": {
+          "median_delta_ns": 131539.0625,
+          "median_delta_pct": 2.5024183998528295,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -10.133569101150275,
+              24.150147559195112
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 6
+        },
+        "handwritten_vs_residual": {
+          "median_delta_ns": 24000.0,
+          "median_delta_pct": 0.4568353113866719,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -13.074669803351668,
+              6.124125596757679
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 6
+        },
+        "native_vs_residual": {
+          "median_delta_ns": 67448.4375,
+          "median_delta_pct": 1.222985959325873,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -7.638607348435833,
+              25.022757149511655
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 5
+        },
+        "native_vs_handwritten": {
+          "median_delta_ns": -155032.8125,
+          "median_delta_pct": -3.1031989153260717,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -8.644701478685214,
+              20.51735145586415
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 7
+        }
+      }
+    },
+    "hot": {
+      "lane_median_ns_per_op": {
+        "public": 11074.4625,
+        "residual": 10559.725,
+        "handwritten": 9342.8,
+        "native": 9594.7
+      },
+      "contrasts": {
+        "residual_vs_public": {
+          "median_delta_ns": -573.8124999999991,
+          "median_delta_pct": -5.156357984485788,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -8.982186202373354,
+              0.39291244776049616
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 9
+        },
+        "handwritten_vs_public": {
+          "median_delta_ns": -1492.4249999999993,
+          "median_delta_pct": -13.788123742737174,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -21.226615041028474,
+              -2.9652737473399027
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 11
+        },
+        "native_vs_public": {
+          "median_delta_ns": -1636.25,
+          "median_delta_pct": -15.29601876745671,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -20.40361097989818,
+              -2.913522925130596
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 10
+        },
+        "handwritten_vs_residual": {
+          "median_delta_ns": -1198.4624999999987,
+          "median_delta_pct": -10.990813793067005,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -18.317677293328117,
+              -2.88569413919858
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 10
+        },
+        "native_vs_residual": {
+          "median_delta_ns": -886.3625000000002,
+          "median_delta_pct": -8.23674108041849,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -13.79601549013204,
+              1.6531368506048638
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 9
+        },
+        "native_vs_handwritten": {
+          "median_delta_ns": 311.09999999999854,
+          "median_delta_pct": 3.520608787562174,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -5.823308210348399,
+              14.586388057763378
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 4
+        }
+      }
+    },
+    "hot_noop": {
+      "lane_median_ns_per_op": {
+        "public": 3086.725,
+        "residual": 2579.6375,
+        "handwritten": 1958.8874999999998,
+        "native": 1188.9875000000002
+      },
+      "contrasts": {
+        "residual_vs_public": {
+          "median_delta_ns": -419.2499999999998,
+          "median_delta_pct": -14.002163232566833,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -18.283698416605144,
+              -10.8941674922875
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 12
+        },
+        "handwritten_vs_public": {
+          "median_delta_ns": -1107.2875000000001,
+          "median_delta_pct": -36.661280525413275,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -39.98959765204147,
+              -31.361979435331342
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 12
+        },
+        "native_vs_public": {
+          "median_delta_ns": -1862.675,
+          "median_delta_pct": -61.15418429616114,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -64.7619738517838,
+              -56.24048522340092
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 12
+        },
+        "handwritten_vs_residual": {
+          "median_delta_ns": -635.6625000000001,
+          "median_delta_pct": -25.24450939685498,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -28.83424528928128,
+              -21.79093144344808
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 12
+        },
+        "native_vs_residual": {
+          "median_delta_ns": -1402.6374999999998,
+          "median_delta_pct": -54.11125458051545,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -59.068062827225134,
+              -49.32851561457062
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 12
+        },
+        "native_vs_handwritten": {
+          "median_delta_ns": -804.2375,
+          "median_delta_pct": -40.71208646201198,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -43.083176606200325,
+              -37.20728634503803
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 12
+        }
+      }
+    },
+    "hot_long": {
+      "lane_median_ns_per_op": {
+        "public": 90425.82500000001,
+        "residual": 82344.975,
+        "handwritten": 73073.82500000001,
+        "native": 58032.4625
+      },
+      "contrasts": {
+        "residual_vs_public": {
+          "median_delta_ns": -11914.387500000004,
+          "median_delta_pct": -12.966464735825788,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -14.267413533426442,
+              -6.878052048409877
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 10
+        },
+        "handwritten_vs_public": {
+          "median_delta_ns": -18574.6875,
+          "median_delta_pct": -19.86422422298518,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -25.973964380494273,
+              -12.92912868620194
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 12
+        },
+        "native_vs_public": {
+          "median_delta_ns": -31302.024999999998,
+          "median_delta_pct": -35.15171695762819,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -39.489343174655836,
+              -31.687298591628178
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 12
+        },
+        "handwritten_vs_residual": {
+          "median_delta_ns": -9676.899999999994,
+          "median_delta_pct": -11.661299055759967,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -16.572270363011977,
+              -4.767569493531942
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 11
+        },
+        "native_vs_residual": {
+          "median_delta_ns": -21608.6625,
+          "median_delta_pct": -27.703705813831803,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -35.152203031183994,
+              -21.336133585529716
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 12
+        },
+        "native_vs_handwritten": {
+          "median_delta_ns": -13005.475000000006,
+          "median_delta_pct": -17.82755851259038,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -25.421614293219175,
+              -12.994433950665574
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 12
+        }
+      }
+    },
+    "e2e": {
+      "lane_median_ns_per_op": {
+        "public": 5291406.25,
+        "residual": 5388565.625,
+        "handwritten": 5192468.75,
+        "native": 5225987.5
+      },
+      "contrasts": {
+        "residual_vs_public": {
+          "median_delta_ns": -5915.625,
+          "median_delta_pct": -0.1305497976251735,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -9.330631007277034,
+              15.75145783364713
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 6
+        },
+        "handwritten_vs_public": {
+          "median_delta_ns": 7070.3125,
+          "median_delta_pct": 0.06911399695663234,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -9.092428270224717,
+              13.964506126977527
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 6
+        },
+        "native_vs_public": {
+          "median_delta_ns": -101862.5,
+          "median_delta_pct": -2.0258797956166976,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -8.2336534814462,
+              17.940406807354513
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 7
+        },
+        "handwritten_vs_residual": {
+          "median_delta_ns": -125992.1875,
+          "median_delta_pct": -2.5449753331570566,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -14.226026492544207,
+              12.820235788764322
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 8
+        },
+        "native_vs_residual": {
+          "median_delta_ns": -67979.6875,
+          "median_delta_pct": -1.260432230216729,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -17.14844322602127,
+              8.128215450133336
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 6
+        },
+        "native_vs_handwritten": {
+          "median_delta_ns": 101423.4375,
+          "median_delta_pct": 2.0011983829564706,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -14.065192589775632,
+              6.253552148988684
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 5
+        }
+      }
+    }
+  },
+  "blocks": [
+    {
+      "seed": 20261202,
+      "order": [
+        "handwritten",
+        "native",
+        "public",
+        "residual"
+      ],
+      "arms": {
+        "handwritten": {
+          "timings": {
+            "e2e_long": {
+              "elapsed_ns": 219074200,
+              "operations": 32
+            },
+            "e2e_noop": {
+              "elapsed_ns": 148769500,
+              "operations": 32
+            },
+            "hot": {
+              "elapsed_ns": 40186500,
+              "operations": 4000
+            },
+            "hot_noop": {
+              "elapsed_ns": 7687400,
+              "operations": 4000
+            },
+            "hot_long": {
+              "elapsed_ns": 300822000,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 245659300,
+              "operations": 32
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": true,
+            "timing_order": [
+              "e2e_long",
+              "e2e_noop",
+              "hot",
+              "hot_noop",
+              "hot_long",
+              "e2e"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 7391200,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 22967200,
+                "operations": 4000
+              }
+            }
+          }
+        },
+        "native": {
+          "timings": {
+            "e2e_long": {
+              "elapsed_ns": 333790400,
+              "operations": 32
+            },
+            "e2e_noop": {
+              "elapsed_ns": 226901100,
+              "operations": 32
+            },
+            "hot": {
+              "elapsed_ns": 42299700,
+              "operations": 4000
+            },
+            "hot_noop": {
+              "elapsed_ns": 5693600,
+              "operations": 4000
+            },
+            "hot_long": {
+              "elapsed_ns": 265710100,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 200379100,
+              "operations": 32
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": false,
+            "timing_order": [
+              "e2e_long",
+              "e2e_noop",
+              "hot",
+              "hot_noop",
+              "hot_long",
+              "e2e"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 8397900,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 23928300,
+                "operations": 4000
+              }
+            }
+          }
+        },
+        "public": {
+          "timings": {
+            "e2e_long": {
+              "elapsed_ns": 234927600,
+              "operations": 32
+            },
+            "e2e_noop": {
+              "elapsed_ns": 165798600,
+              "operations": 32
+            },
+            "hot": {
+              "elapsed_ns": 44444600,
+              "operations": 4000
+            },
+            "hot_noop": {
+              "elapsed_ns": 12729200,
+              "operations": 4000
+            },
+            "hot_long": {
+              "elapsed_ns": 362727700,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 169898600,
+              "operations": 32
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": true,
+            "timing_order": [
+              "e2e_long",
+              "e2e_noop",
+              "hot",
+              "hot_noop",
+              "hot_long",
+              "e2e"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 6988200,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 22320000,
+                "operations": 4000
+              }
+            }
+          }
+        },
+        "residual": {
+          "timings": {
+            "e2e_long": {
+              "elapsed_ns": 273526300,
+              "operations": 32
+            },
+            "e2e_noop": {
+              "elapsed_ns": 180894400,
+              "operations": 32
+            },
+            "hot": {
+              "elapsed_ns": 41611800,
+              "operations": 4000
+            },
+            "hot_noop": {
+              "elapsed_ns": 11236300,
+              "operations": 4000
+            },
+            "hot_long": {
+              "elapsed_ns": 337779100,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 185316200,
+              "operations": 32
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": true,
+            "timing_order": [
+              "e2e_long",
+              "e2e_noop",
+              "hot",
+              "hot_noop",
+              "hot_long",
+              "e2e"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 8642100,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 22171200,
+                "operations": 4000
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261203,
+      "order": [
+        "native",
+        "public",
+        "residual",
+        "handwritten"
+      ],
+      "arms": {
+        "native": {
+          "timings": {
+            "hot_long": {
+              "elapsed_ns": 229551600,
+              "operations": 4000
+            },
+            "hot_noop": {
+              "elapsed_ns": 4863900,
+              "operations": 4000
+            },
+            "e2e_noop": {
+              "elapsed_ns": 166352700,
+              "operations": 32
+            },
+            "e2e_long": {
+              "elapsed_ns": 215740100,
+              "operations": 32
+            },
+            "hot": {
+              "elapsed_ns": 37395300,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 178308100,
+              "operations": 32
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": false,
+            "timing_order": [
+              "hot_long",
+              "hot_noop",
+              "e2e_noop",
+              "e2e_long",
+              "hot",
+              "e2e"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 7289100,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 21428800,
+                "operations": 4000
+              }
+            }
+          }
+        },
+        "public": {
+          "timings": {
+            "hot_long": {
+              "elapsed_ns": 353504100,
+              "operations": 4000
+            },
+            "hot_noop": {
+              "elapsed_ns": 11631600,
+              "operations": 4000
+            },
+            "e2e_noop": {
+              "elapsed_ns": 151684900,
+              "operations": 32
+            },
+            "e2e_long": {
+              "elapsed_ns": 219872200,
+              "operations": 32
+            },
+            "hot": {
+              "elapsed_ns": 44016300,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 160275400,
+              "operations": 32
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": true,
+            "timing_order": [
+              "hot_long",
+              "hot_noop",
+              "e2e_noop",
+              "e2e_long",
+              "hot",
+              "e2e"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 7707800,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 20236800,
+                "operations": 4000
+              }
+            }
+          }
+        },
+        "residual": {
+          "timings": {
+            "hot_long": {
+              "elapsed_ns": 368941000,
+              "operations": 4000
+            },
+            "hot_noop": {
+              "elapsed_ns": 10437800,
+              "operations": 4000
+            },
+            "e2e_noop": {
+              "elapsed_ns": 201387300,
+              "operations": 32
+            },
+            "e2e_long": {
+              "elapsed_ns": 265879200,
+              "operations": 32
+            },
+            "hot": {
+              "elapsed_ns": 48048200,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 221820900,
+              "operations": 32
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": true,
+            "timing_order": [
+              "hot_long",
+              "hot_noop",
+              "e2e_noop",
+              "e2e_long",
+              "hot",
+              "e2e"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 7567100,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 22273600,
+                "operations": 4000
+              }
+            }
+          }
+        },
+        "handwritten": {
+          "timings": {
+            "hot_long": {
+              "elapsed_ns": 307799100,
+              "operations": 4000
+            },
+            "hot_noop": {
+              "elapsed_ns": 7983700,
+              "operations": 4000
+            },
+            "e2e_noop": {
+              "elapsed_ns": 182094200,
+              "operations": 32
+            },
+            "e2e_long": {
+              "elapsed_ns": 262504000,
+              "operations": 32
+            },
+            "hot": {
+              "elapsed_ns": 42879300,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 190264600,
+              "operations": 32
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": true,
+            "timing_order": [
+              "hot_long",
+              "hot_noop",
+              "e2e_noop",
+              "e2e_long",
+              "hot",
+              "e2e"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 8205600,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 24139000,
+                "operations": 4000
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261204,
+      "order": [
+        "residual",
+        "handwritten",
+        "native",
+        "public"
+      ],
+      "arms": {
+        "residual": {
+          "timings": {
+            "hot_noop": {
+              "elapsed_ns": 11062400,
+              "operations": 4000
+            },
+            "hot_long": {
+              "elapsed_ns": 334818500,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 175232700,
+              "operations": 32
+            },
+            "hot": {
+              "elapsed_ns": 41269100,
+              "operations": 4000
+            },
+            "e2e_noop": {
+              "elapsed_ns": 173332500,
+              "operations": 32
+            },
+            "e2e_long": {
+              "elapsed_ns": 216887800,
+              "operations": 32
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": true,
+            "timing_order": [
+              "hot_noop",
+              "hot_long",
+              "e2e",
+              "hot",
+              "e2e_noop",
+              "e2e_long"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 6845000,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 20223300,
+                "operations": 4000
+              }
+            }
+          }
+        },
+        "handwritten": {
+          "timings": {
+            "hot_noop": {
+              "elapsed_ns": 8651800,
+              "operations": 4000
+            },
+            "hot_long": {
+              "elapsed_ns": 316037500,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 198427100,
+              "operations": 32
+            },
+            "hot": {
+              "elapsed_ns": 40078200,
+              "operations": 4000
+            },
+            "e2e_noop": {
+              "elapsed_ns": 183947600,
+              "operations": 32
+            },
+            "e2e_long": {
+              "elapsed_ns": 269907100,
+              "operations": 32
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": true,
+            "timing_order": [
+              "hot_noop",
+              "hot_long",
+              "e2e",
+              "hot",
+              "e2e_noop",
+              "e2e_long"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 7883800,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 23483400,
+                "operations": 4000
+              }
+            }
+          }
+        },
+        "native": {
+          "timings": {
+            "hot_noop": {
+              "elapsed_ns": 5432700,
+              "operations": 4000
+            },
+            "hot_long": {
+              "elapsed_ns": 286192900,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 237045100,
+              "operations": 32
+            },
+            "hot": {
+              "elapsed_ns": 46794900,
+              "operations": 4000
+            },
+            "e2e_noop": {
+              "elapsed_ns": 287014200,
+              "operations": 32
+            },
+            "e2e_long": {
+              "elapsed_ns": 328410400,
+              "operations": 32
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": false,
+            "timing_order": [
+              "hot_noop",
+              "hot_long",
+              "e2e",
+              "hot",
+              "e2e_noop",
+              "e2e_long"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 11296400,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 30326700,
+                "operations": 4000
+              }
+            }
+          }
+        },
+        "public": {
+          "timings": {
+            "hot_noop": {
+              "elapsed_ns": 12414900,
+              "operations": 4000
+            },
+            "hot_long": {
+              "elapsed_ns": 390538200,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 193265600,
+              "operations": 32
+            },
+            "hot": {
+              "elapsed_ns": 44303500,
+              "operations": 4000
+            },
+            "e2e_noop": {
+              "elapsed_ns": 173102300,
+              "operations": 32
+            },
+            "e2e_long": {
+              "elapsed_ns": 235295300,
+              "operations": 32
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": true,
+            "timing_order": [
+              "hot_noop",
+              "hot_long",
+              "e2e",
+              "hot",
+              "e2e_noop",
+              "e2e_long"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 8088200,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 22512100,
+                "operations": 4000
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261205,
+      "order": [
+        "public",
+        "residual",
+        "handwritten",
+        "native"
+      ],
+      "arms": {
+        "public": {
+          "timings": {
+            "hot_noop": {
+              "elapsed_ns": 12299300,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 200155200,
+              "operations": 32
+            },
+            "hot_long": {
+              "elapsed_ns": 417249600,
+              "operations": 4000
+            },
+            "e2e_long": {
+              "elapsed_ns": 286954900,
+              "operations": 32
+            },
+            "e2e_noop": {
+              "elapsed_ns": 209697500,
+              "operations": 32
+            },
+            "hot": {
+              "elapsed_ns": 47593300,
+              "operations": 4000
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": true,
+            "timing_order": [
+              "hot_noop",
+              "e2e",
+              "hot_long",
+              "e2e_long",
+              "e2e_noop",
+              "hot"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 9113000,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 23300400,
+                "operations": 4000
+              }
+            }
+          }
+        },
+        "residual": {
+          "timings": {
+            "hot_noop": {
+              "elapsed_ns": 11460000,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 178386900,
+              "operations": 32
+            },
+            "hot_long": {
+              "elapsed_ns": 361734300,
+              "operations": 4000
+            },
+            "e2e_long": {
+              "elapsed_ns": 254552300,
+              "operations": 32
+            },
+            "e2e_noop": {
+              "elapsed_ns": 188819300,
+              "operations": 32
+            },
+            "hot": {
+              "elapsed_ns": 47780300,
+              "operations": 4000
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": true,
+            "timing_order": [
+              "hot_noop",
+              "e2e",
+              "hot_long",
+              "e2e_long",
+              "e2e_noop",
+              "hot"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 8296600,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 23323100,
+                "operations": 4000
+              }
+            }
+          }
+        },
+        "handwritten": {
+          "timings": {
+            "hot_noop": {
+              "elapsed_ns": 8241500,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 162566300,
+              "operations": 32
+            },
+            "hot_long": {
+              "elapsed_ns": 279989100,
+              "operations": 4000
+            },
+            "e2e_long": {
+              "elapsed_ns": 228800900,
+              "operations": 32
+            },
+            "e2e_noop": {
+              "elapsed_ns": 164131800,
+              "operations": 32
+            },
+            "hot": {
+              "elapsed_ns": 35562500,
+              "operations": 4000
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": true,
+            "timing_order": [
+              "hot_noop",
+              "e2e",
+              "hot_long",
+              "e2e_long",
+              "e2e_noop",
+              "hot"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 7274900,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 21564100,
+                "operations": 4000
+              }
+            }
+          }
+        },
+        "native": {
+          "timings": {
+            "hot_noop": {
+              "elapsed_ns": 4690800,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 168097000,
+              "operations": 32
+            },
+            "hot_long": {
+              "elapsed_ns": 226706800,
+              "operations": 4000
+            },
+            "e2e_long": {
+              "elapsed_ns": 229315700,
+              "operations": 32
+            },
+            "e2e_noop": {
+              "elapsed_ns": 159990700,
+              "operations": 32
+            },
+            "hot": {
+              "elapsed_ns": 35342600,
+              "operations": 4000
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": false,
+            "timing_order": [
+              "hot_noop",
+              "e2e",
+              "hot_long",
+              "e2e_long",
+              "e2e_noop",
+              "hot"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 7269600,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 22220800,
+                "operations": 4000
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261206,
+      "order": [
+        "handwritten",
+        "native",
+        "public",
+        "residual"
+      ],
+      "arms": {
+        "handwritten": {
+          "timings": {
+            "e2e_long": {
+              "elapsed_ns": 219266600,
+              "operations": 32
+            },
+            "e2e": {
+              "elapsed_ns": 156778700,
+              "operations": 32
+            },
+            "e2e_noop": {
+              "elapsed_ns": 156368400,
+              "operations": 32
+            },
+            "hot_noop": {
+              "elapsed_ns": 7550700,
+              "operations": 4000
+            },
+            "hot": {
+              "elapsed_ns": 37389400,
+              "operations": 4000
+            },
+            "hot_long": {
+              "elapsed_ns": 274897100,
+              "operations": 4000
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": true,
+            "timing_order": [
+              "e2e_long",
+              "e2e",
+              "e2e_noop",
+              "hot_noop",
+              "hot",
+              "hot_long"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 7312500,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 21011700,
+                "operations": 4000
+              }
+            }
+          }
+        },
+        "native": {
+          "timings": {
+            "e2e_long": {
+              "elapsed_ns": 238643600,
+              "operations": 32
+            },
+            "e2e": {
+              "elapsed_ns": 166366200,
+              "operations": 32
+            },
+            "e2e_noop": {
+              "elapsed_ns": 150587400,
+              "operations": 32
+            },
+            "hot_noop": {
+              "elapsed_ns": 4335900,
+              "operations": 4000
+            },
+            "hot": {
+              "elapsed_ns": 35212100,
+              "operations": 4000
+            },
+            "hot_long": {
+              "elapsed_ns": 229535100,
+              "operations": 4000
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": false,
+            "timing_order": [
+              "e2e_long",
+              "e2e",
+              "e2e_noop",
+              "hot_noop",
+              "hot",
+              "hot_long"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 7861000,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 21536300,
+                "operations": 4000
+              }
+            }
+          }
+        },
+        "public": {
+          "timings": {
+            "e2e_long": {
+              "elapsed_ns": 225812000,
+              "operations": 32
+            },
+            "e2e": {
+              "elapsed_ns": 160852200,
+              "operations": 32
+            },
+            "e2e_noop": {
+              "elapsed_ns": 171487300,
+              "operations": 32
+            },
+            "hot_noop": {
+              "elapsed_ns": 11869400,
+              "operations": 4000
+            },
+            "hot": {
+              "elapsed_ns": 44292200,
+              "operations": 4000
+            },
+            "hot_long": {
+              "elapsed_ns": 354436800,
+              "operations": 4000
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": true,
+            "timing_order": [
+              "e2e_long",
+              "e2e",
+              "e2e_noop",
+              "hot_noop",
+              "hot",
+              "hot_long"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 7952200,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 20682900,
+                "operations": 4000
+              }
+            }
+          }
+        },
+        "residual": {
+          "timings": {
+            "e2e_long": {
+              "elapsed_ns": 219567900,
+              "operations": 32
+            },
+            "e2e": {
+              "elapsed_ns": 159589500,
+              "operations": 32
+            },
+            "e2e_noop": {
+              "elapsed_ns": 163041500,
+              "operations": 32
+            },
+            "hot_noop": {
+              "elapsed_ns": 10073200,
+              "operations": 4000
+            },
+            "hot": {
+              "elapsed_ns": 40067000,
+              "operations": 4000
+            },
+            "hot_long": {
+              "elapsed_ns": 316363100,
+              "operations": 4000
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": true,
+            "timing_order": [
+              "e2e_long",
+              "e2e",
+              "e2e_noop",
+              "hot_noop",
+              "hot",
+              "hot_long"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 6321700,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 25276800,
+                "operations": 4000
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261207,
+      "order": [
+        "native",
+        "public",
+        "residual",
+        "handwritten"
+      ],
+      "arms": {
+        "native": {
+          "timings": {
+            "hot_noop": {
+              "elapsed_ns": 3914100,
+              "operations": 4000
+            },
+            "e2e_noop": {
+              "elapsed_ns": 199149500,
+              "operations": 32
+            },
+            "hot_long": {
+              "elapsed_ns": 246389500,
+              "operations": 4000
+            },
+            "e2e_long": {
+              "elapsed_ns": 247981500,
+              "operations": 32
+            },
+            "hot": {
+              "elapsed_ns": 36952200,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 157072400,
+              "operations": 32
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": false,
+            "timing_order": [
+              "hot_noop",
+              "e2e_noop",
+              "hot_long",
+              "e2e_long",
+              "hot",
+              "e2e"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 7289700,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 21254700,
+                "operations": 4000
+              }
+            }
+          }
+        },
+        "public": {
+          "timings": {
+            "hot_noop": {
+              "elapsed_ns": 13753000,
+              "operations": 4000
+            },
+            "e2e_noop": {
+              "elapsed_ns": 160410200,
+              "operations": 32
+            },
+            "hot_long": {
+              "elapsed_ns": 360678900,
+              "operations": 4000
+            },
+            "e2e_long": {
+              "elapsed_ns": 225639000,
+              "operations": 32
+            },
+            "hot": {
+              "elapsed_ns": 44623700,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 160256600,
+              "operations": 32
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": true,
+            "timing_order": [
+              "hot_noop",
+              "e2e_noop",
+              "hot_long",
+              "e2e_long",
+              "hot",
+              "e2e"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 7285100,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 21278000,
+                "operations": 4000
+              }
+            }
+          }
+        },
+        "residual": {
+          "timings": {
+            "hot_noop": {
+              "elapsed_ns": 10071000,
+              "operations": 4000
+            },
+            "e2e_noop": {
+              "elapsed_ns": 159290600,
+              "operations": 32
+            },
+            "hot_long": {
+              "elapsed_ns": 313216200,
+              "operations": 4000
+            },
+            "e2e_long": {
+              "elapsed_ns": 218725900,
+              "operations": 32
+            },
+            "hot": {
+              "elapsed_ns": 42866000,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 198621900,
+              "operations": 32
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": true,
+            "timing_order": [
+              "hot_noop",
+              "e2e_noop",
+              "hot_long",
+              "e2e_long",
+              "hot",
+              "e2e"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 6666000,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 24802500,
+                "operations": 4000
+              }
+            }
+          }
+        },
+        "handwritten": {
+          "timings": {
+            "hot_noop": {
+              "elapsed_ns": 7508200,
+              "operations": 4000
+            },
+            "e2e_noop": {
+              "elapsed_ns": 165245500,
+              "operations": 32
+            },
+            "hot_long": {
+              "elapsed_ns": 298283400,
+              "operations": 4000
+            },
+            "e2e_long": {
+              "elapsed_ns": 227026200,
+              "operations": 32
+            },
+            "hot": {
+              "elapsed_ns": 35909800,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 164782600,
+              "operations": 32
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": true,
+            "timing_order": [
+              "hot_noop",
+              "e2e_noop",
+              "hot_long",
+              "e2e_long",
+              "hot",
+              "e2e"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 6935000,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 21714400,
+                "operations": 4000
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261208,
+      "order": [
+        "public",
+        "residual",
+        "handwritten",
+        "native"
+      ],
+      "arms": {
+        "public": {
+          "timings": {
+            "e2e_noop": {
+              "elapsed_ns": 176897200,
+              "operations": 32
+            },
+            "e2e_long": {
+              "elapsed_ns": 215654700,
+              "operations": 32
+            },
+            "hot_noop": {
+              "elapsed_ns": 12406200,
+              "operations": 4000
+            },
+            "hot": {
+              "elapsed_ns": 41601600,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 167151800,
+              "operations": 32
+            },
+            "hot_long": {
+              "elapsed_ns": 357499500,
+              "operations": 4000
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": true,
+            "timing_order": [
+              "e2e_noop",
+              "e2e_long",
+              "hot_noop",
+              "hot",
+              "e2e",
+              "hot_long"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 7029300,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 21783200,
+                "operations": 4000
+              }
+            }
+          }
+        },
+        "residual": {
+          "timings": {
+            "e2e_noop": {
+              "elapsed_ns": 157460900,
+              "operations": 32
+            },
+            "e2e_long": {
+              "elapsed_ns": 220320100,
+              "operations": 32
+            },
+            "hot_noop": {
+              "elapsed_ns": 10852600,
+              "operations": 4000
+            },
+            "hot": {
+              "elapsed_ns": 40191200,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 163824600,
+              "operations": 32
+            },
+            "hot_long": {
+              "elapsed_ns": 331994500,
+              "operations": 4000
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": true,
+            "timing_order": [
+              "e2e_noop",
+              "e2e_long",
+              "hot_noop",
+              "hot",
+              "e2e",
+              "hot_long"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 6628000,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 21775900,
+                "operations": 4000
+              }
+            }
+          }
+        },
+        "handwritten": {
+          "timings": {
+            "e2e_noop": {
+              "elapsed_ns": 187047900,
+              "operations": 32
+            },
+            "e2e_long": {
+              "elapsed_ns": 257253900,
+              "operations": 32
+            },
+            "hot_noop": {
+              "elapsed_ns": 8050200,
+              "operations": 4000
+            },
+            "hot": {
+              "elapsed_ns": 47642700,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 184827300,
+              "operations": 32
+            },
+            "hot_long": {
+              "elapsed_ns": 325279900,
+              "operations": 4000
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": true,
+            "timing_order": [
+              "e2e_noop",
+              "e2e_long",
+              "hot_noop",
+              "hot",
+              "e2e",
+              "hot_long"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 9175700,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 29918400,
+                "operations": 4000
+              }
+            }
+          }
+        },
+        "native": {
+          "timings": {
+            "e2e_noop": {
+              "elapsed_ns": 158971200,
+              "operations": 32
+            },
+            "e2e_long": {
+              "elapsed_ns": 214897600,
+              "operations": 32
+            },
+            "hot_noop": {
+              "elapsed_ns": 4371700,
+              "operations": 4000
+            },
+            "hot": {
+              "elapsed_ns": 35132600,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 153389100,
+              "operations": 32
+            },
+            "hot_long": {
+              "elapsed_ns": 230775700,
+              "operations": 4000
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": false,
+            "timing_order": [
+              "e2e_noop",
+              "e2e_long",
+              "hot_noop",
+              "hot",
+              "e2e",
+              "hot_long"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 7632200,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 21988000,
+                "operations": 4000
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261209,
+      "order": [
+        "residual",
+        "handwritten",
+        "native",
+        "public"
+      ],
+      "arms": {
+        "residual": {
+          "timings": {
+            "hot": {
+              "elapsed_ns": 37737500,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 165786700,
+              "operations": 32
+            },
+            "hot_long": {
+              "elapsed_ns": 307710900,
+              "operations": 4000
+            },
+            "e2e_noop": {
+              "elapsed_ns": 148271800,
+              "operations": 32
+            },
+            "e2e_long": {
+              "elapsed_ns": 217414700,
+              "operations": 32
+            },
+            "hot_noop": {
+              "elapsed_ns": 9856600,
+              "operations": 4000
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": true,
+            "timing_order": [
+              "hot",
+              "e2e",
+              "hot_long",
+              "e2e_noop",
+              "e2e_long",
+              "hot_noop"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 7276100,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 21328600,
+                "operations": 4000
+              }
+            }
+          }
+        },
+        "handwritten": {
+          "timings": {
+            "hot": {
+              "elapsed_ns": 40125800,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 184070000,
+              "operations": 32
+            },
+            "hot_long": {
+              "elapsed_ns": 342169900,
+              "operations": 4000
+            },
+            "e2e_noop": {
+              "elapsed_ns": 190042100,
+              "operations": 32
+            },
+            "e2e_long": {
+              "elapsed_ns": 276110400,
+              "operations": 32
+            },
+            "hot_noop": {
+              "elapsed_ns": 9127000,
+              "operations": 4000
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": true,
+            "timing_order": [
+              "hot",
+              "e2e",
+              "hot_long",
+              "e2e_noop",
+              "e2e_long",
+              "hot_noop"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 7634800,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 22622900,
+                "operations": 4000
+              }
+            }
+          }
+        },
+        "native": {
+          "timings": {
+            "hot": {
+              "elapsed_ns": 40147200,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 158180200,
+              "operations": 32
+            },
+            "hot_long": {
+              "elapsed_ns": 221669600,
+              "operations": 4000
+            },
+            "e2e_noop": {
+              "elapsed_ns": 164155300,
+              "operations": 32
+            },
+            "e2e_long": {
+              "elapsed_ns": 226582100,
+              "operations": 32
+            },
+            "hot_noop": {
+              "elapsed_ns": 5300000,
+              "operations": 4000
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": false,
+            "timing_order": [
+              "hot",
+              "e2e",
+              "hot_long",
+              "e2e_noop",
+              "e2e_long",
+              "hot_noop"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 7363000,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 22297700,
+                "operations": 4000
+              }
+            }
+          }
+        },
+        "public": {
+          "timings": {
+            "hot": {
+              "elapsed_ns": 41352000,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 161515200,
+              "operations": 32
+            },
+            "hot_long": {
+              "elapsed_ns": 355978100,
+              "operations": 4000
+            },
+            "e2e_noop": {
+              "elapsed_ns": 166352500,
+              "operations": 32
+            },
+            "e2e_long": {
+              "elapsed_ns": 215102800,
+              "operations": 32
+            },
+            "hot_noop": {
+              "elapsed_ns": 11946300,
+              "operations": 4000
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": true,
+            "timing_order": [
+              "hot",
+              "e2e",
+              "hot_long",
+              "e2e_noop",
+              "e2e_long",
+              "hot_noop"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 7616100,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 22258100,
+                "operations": 4000
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261210,
+      "order": [
+        "native",
+        "residual",
+        "public",
+        "handwritten"
+      ],
+      "arms": {
+        "native": {
+          "timings": {
+            "e2e_long": {
+              "elapsed_ns": 255611500,
+              "operations": 32
+            },
+            "hot": {
+              "elapsed_ns": 39618700,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 199445900,
+              "operations": 32
+            },
+            "e2e_noop": {
+              "elapsed_ns": 178435700,
+              "operations": 32
+            },
+            "hot_noop": {
+              "elapsed_ns": 4821100,
+              "operations": 4000
+            },
+            "hot_long": {
+              "elapsed_ns": 249103200,
+              "operations": 4000
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": false,
+            "timing_order": [
+              "e2e_long",
+              "hot",
+              "e2e",
+              "e2e_noop",
+              "hot_noop",
+              "hot_long"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 6731800,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 23773100,
+                "operations": 4000
+              }
+            }
+          }
+        },
+        "residual": {
+          "timings": {
+            "e2e_long": {
+              "elapsed_ns": 232395800,
+              "operations": 32
+            },
+            "hot": {
+              "elapsed_ns": 42912800,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 169635500,
+              "operations": 32
+            },
+            "e2e_noop": {
+              "elapsed_ns": 158279600,
+              "operations": 32
+            },
+            "hot_noop": {
+              "elapsed_ns": 9960400,
+              "operations": 4000
+            },
+            "hot_long": {
+              "elapsed_ns": 326765300,
+              "operations": 4000
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": true,
+            "timing_order": [
+              "e2e_long",
+              "hot",
+              "e2e",
+              "e2e_noop",
+              "hot_noop",
+              "hot_long"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 7873900,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 24076300,
+                "operations": 4000
+              }
+            }
+          }
+        },
+        "public": {
+          "timings": {
+            "e2e_long": {
+              "elapsed_ns": 228824100,
+              "operations": 32
+            },
+            "hot": {
+              "elapsed_ns": 43699300,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 168751400,
+              "operations": 32
+            },
+            "e2e_noop": {
+              "elapsed_ns": 167820000,
+              "operations": 32
+            },
+            "hot_noop": {
+              "elapsed_ns": 12189000,
+              "operations": 4000
+            },
+            "hot_long": {
+              "elapsed_ns": 374617700,
+              "operations": 4000
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": true,
+            "timing_order": [
+              "e2e_long",
+              "hot",
+              "e2e",
+              "e2e_noop",
+              "hot_noop",
+              "hot_long"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 7894700,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 29228200,
+                "operations": 4000
+              }
+            }
+          }
+        },
+        "handwritten": {
+          "timings": {
+            "e2e_long": {
+              "elapsed_ns": 216174000,
+              "operations": 32
+            },
+            "hot": {
+              "elapsed_ns": 34434100,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 153407800,
+              "operations": 32
+            },
+            "e2e_noop": {
+              "elapsed_ns": 157463500,
+              "operations": 32
+            },
+            "hot_noop": {
+              "elapsed_ns": 7686700,
+              "operations": 4000
+            },
+            "hot_long": {
+              "elapsed_ns": 286307200,
+              "operations": 4000
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": true,
+            "timing_order": [
+              "e2e_long",
+              "hot",
+              "e2e",
+              "e2e_noop",
+              "hot_noop",
+              "hot_long"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 6910600,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 21843900,
+                "operations": 4000
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261211,
+      "order": [
+        "residual",
+        "public",
+        "handwritten",
+        "native"
+      ],
+      "arms": {
+        "residual": {
+          "timings": {
+            "e2e_long": {
+              "elapsed_ns": 214386300,
+              "operations": 32
+            },
+            "hot_noop": {
+              "elapsed_ns": 10199300,
+              "operations": 4000
+            },
+            "hot_long": {
+              "elapsed_ns": 306697800,
+              "operations": 4000
+            },
+            "hot": {
+              "elapsed_ns": 43159100,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 157801200,
+              "operations": 32
+            },
+            "e2e_noop": {
+              "elapsed_ns": 164565700,
+              "operations": 32
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": true,
+            "timing_order": [
+              "e2e_long",
+              "hot_noop",
+              "hot_long",
+              "hot",
+              "e2e",
+              "e2e_noop"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 7337300,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 20119600,
+                "operations": 4000
+              }
+            }
+          }
+        },
+        "public": {
+          "timings": {
+            "e2e_long": {
+              "elapsed_ns": 256678700,
+              "operations": 32
+            },
+            "hot_noop": {
+              "elapsed_ns": 13458500,
+              "operations": 4000
+            },
+            "hot_long": {
+              "elapsed_ns": 430685700,
+              "operations": 4000
+            },
+            "hot": {
+              "elapsed_ns": 47418300,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 200548600,
+              "operations": 32
+            },
+            "e2e_noop": {
+              "elapsed_ns": 163111500,
+              "operations": 32
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": true,
+            "timing_order": [
+              "e2e_long",
+              "hot_noop",
+              "hot_long",
+              "hot",
+              "e2e",
+              "e2e_noop"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 7236400,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 21765400,
+                "operations": 4000
+              }
+            }
+          }
+        },
+        "handwritten": {
+          "timings": {
+            "e2e_long": {
+              "elapsed_ns": 216355700,
+              "operations": 32
+            },
+            "hot_noop": {
+              "elapsed_ns": 8076500,
+              "operations": 4000
+            },
+            "hot_long": {
+              "elapsed_ns": 282926500,
+              "operations": 4000
+            },
+            "hot": {
+              "elapsed_ns": 37353000,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 152548500,
+              "operations": 32
+            },
+            "e2e_noop": {
+              "elapsed_ns": 166917800,
+              "operations": 32
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": true,
+            "timing_order": [
+              "e2e_long",
+              "hot_noop",
+              "hot_long",
+              "hot",
+              "e2e",
+              "e2e_noop"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 8335700,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 23613600,
+                "operations": 4000
+              }
+            }
+          }
+        },
+        "native": {
+          "timings": {
+            "e2e_long": {
+              "elapsed_ns": 215538000,
+              "operations": 32
+            },
+            "hot_noop": {
+              "elapsed_ns": 4607900,
+              "operations": 4000
+            },
+            "hot_long": {
+              "elapsed_ns": 228829400,
+              "operations": 4000
+            },
+            "hot": {
+              "elapsed_ns": 39362300,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 162088200,
+              "operations": 32
+            },
+            "e2e_noop": {
+              "elapsed_ns": 156781800,
+              "operations": 32
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": false,
+            "timing_order": [
+              "e2e_long",
+              "hot_noop",
+              "hot_long",
+              "hot",
+              "e2e",
+              "e2e_noop"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 7512200,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 21607400,
+                "operations": 4000
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261212,
+      "order": [
+        "handwritten",
+        "native",
+        "residual",
+        "public"
+      ],
+      "arms": {
+        "handwritten": {
+          "timings": {
+            "e2e": {
+              "elapsed_ns": 167535400,
+              "operations": 32
+            },
+            "e2e_noop": {
+              "elapsed_ns": 162966900,
+              "operations": 32
+            },
+            "hot": {
+              "elapsed_ns": 36964600,
+              "operations": 4000
+            },
+            "hot_long": {
+              "elapsed_ns": 284690200,
+              "operations": 4000
+            },
+            "e2e_long": {
+              "elapsed_ns": 224009400,
+              "operations": 32
+            },
+            "hot_noop": {
+              "elapsed_ns": 7504500,
+              "operations": 4000
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": true,
+            "timing_order": [
+              "e2e",
+              "e2e_noop",
+              "hot",
+              "hot_long",
+              "e2e_long",
+              "hot_noop"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 7455000,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 24158300,
+                "operations": 4000
+              }
+            }
+          }
+        },
+        "native": {
+          "timings": {
+            "e2e": {
+              "elapsed_ns": 170692600,
+              "operations": 32
+            },
+            "e2e_noop": {
+              "elapsed_ns": 191559100,
+              "operations": 32
+            },
+            "hot": {
+              "elapsed_ns": 42356400,
+              "operations": 4000
+            },
+            "hot_long": {
+              "elapsed_ns": 244250200,
+              "operations": 4000
+            },
+            "e2e_long": {
+              "elapsed_ns": 243522700,
+              "operations": 32
+            },
+            "hot_noop": {
+              "elapsed_ns": 4540700,
+              "operations": 4000
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": false,
+            "timing_order": [
+              "e2e",
+              "e2e_noop",
+              "hot",
+              "hot_long",
+              "e2e_long",
+              "hot_noop"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 7227000,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 25567400,
+                "operations": 4000
+              }
+            }
+          }
+        },
+        "residual": {
+          "timings": {
+            "e2e": {
+              "elapsed_ns": 206022200,
+              "operations": 32
+            },
+            "e2e_noop": {
+              "elapsed_ns": 188752700,
+              "operations": 32
+            },
+            "hot": {
+              "elapsed_ns": 45254100,
+              "operations": 4000
+            },
+            "hot_long": {
+              "elapsed_ns": 376651500,
+              "operations": 4000
+            },
+            "e2e_long": {
+              "elapsed_ns": 259072400,
+              "operations": 32
+            },
+            "hot_noop": {
+              "elapsed_ns": 10545100,
+              "operations": 4000
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": true,
+            "timing_order": [
+              "e2e",
+              "e2e_noop",
+              "hot",
+              "hot_long",
+              "e2e_long",
+              "hot_noop"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 8457500,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 25411600,
+                "operations": 4000
+              }
+            }
+          }
+        },
+        "public": {
+          "timings": {
+            "e2e": {
+              "elapsed_ns": 177986700,
+              "operations": 32
+            },
+            "e2e_noop": {
+              "elapsed_ns": 164746100,
+              "operations": 32
+            },
+            "hot": {
+              "elapsed_ns": 42001200,
+              "operations": 4000
+            },
+            "hot_long": {
+              "elapsed_ns": 358787000,
+              "operations": 4000
+            },
+            "e2e_long": {
+              "elapsed_ns": 234161500,
+              "operations": 32
+            },
+            "hot_noop": {
+              "elapsed_ns": 12102900,
+              "operations": 4000
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": true,
+            "timing_order": [
+              "e2e",
+              "e2e_noop",
+              "hot",
+              "hot_long",
+              "e2e_long",
+              "hot_noop"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 8062700,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 22473300,
+                "operations": 4000
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261213,
+      "order": [
+        "public",
+        "handwritten",
+        "native",
+        "residual"
+      ],
+      "arms": {
+        "public": {
+          "timings": {
+            "hot": {
+              "elapsed_ns": 45727200,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 170897700,
+              "operations": 32
+            },
+            "e2e_noop": {
+              "elapsed_ns": 173809700,
+              "operations": 32
+            },
+            "hot_long": {
+              "elapsed_ns": 385856000,
+              "operations": 4000
+            },
+            "e2e_long": {
+              "elapsed_ns": 245011900,
+              "operations": 32
+            },
+            "hot_noop": {
+              "elapsed_ns": 12394500,
+              "operations": 4000
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": true,
+            "timing_order": [
+              "hot",
+              "e2e",
+              "e2e_noop",
+              "hot_long",
+              "e2e_long",
+              "hot_noop"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 7912700,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 22746300,
+                "operations": 4000
+              }
+            }
+          }
+        },
+        "handwritten": {
+          "timings": {
+            "hot": {
+              "elapsed_ns": 34950800,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 157415400,
+              "operations": 32
+            },
+            "e2e_noop": {
+              "elapsed_ns": 163304500,
+              "operations": 32
+            },
+            "hot_long": {
+              "elapsed_ns": 285633900,
+              "operations": 4000
+            },
+            "e2e_long": {
+              "elapsed_ns": 215263300,
+              "operations": 32
+            },
+            "hot_noop": {
+              "elapsed_ns": 7052200,
+              "operations": 4000
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": true,
+            "timing_order": [
+              "hot",
+              "e2e",
+              "e2e_noop",
+              "hot_long",
+              "e2e_long",
+              "hot_noop"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 7523500,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 22400000,
+                "operations": 4000
+              }
+            }
+          }
+        },
+        "native": {
+          "timings": {
+            "hot": {
+              "elapsed_ns": 36397200,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 160749300,
+              "operations": 32
+            },
+            "e2e_noop": {
+              "elapsed_ns": 157289400,
+              "operations": 32
+            },
+            "hot_long": {
+              "elapsed_ns": 233484000,
+              "operations": 4000
+            },
+            "e2e_long": {
+              "elapsed_ns": 214852500,
+              "operations": 32
+            },
+            "hot_noop": {
+              "elapsed_ns": 5249200,
+              "operations": 4000
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": false,
+            "timing_order": [
+              "hot",
+              "e2e",
+              "e2e_noop",
+              "hot_long",
+              "e2e_long",
+              "hot_noop"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 7194300,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 21822600,
+                "operations": 4000
+              }
+            }
+          }
+        },
+        "residual": {
+          "timings": {
+            "hot": {
+              "elapsed_ns": 39369600,
+              "operations": 4000
+            },
+            "e2e": {
+              "elapsed_ns": 157493500,
+              "operations": 32
+            },
+            "e2e_noop": {
+              "elapsed_ns": 160723600,
+              "operations": 32
+            },
+            "hot_long": {
+              "elapsed_ns": 326678800,
+              "operations": 4000
+            },
+            "e2e_long": {
+              "elapsed_ns": 222370000,
+              "operations": 32
+            },
+            "hot_noop": {
+              "elapsed_ns": 10160700,
+              "operations": 4000
+            }
+          },
+          "checks": {
+            "input": {
+              "fixture": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 6,
+                "deltas": 2,
+                "rebuilt_messages": 2
+              },
+              "_noop": {
+                "messages": 4,
+                "requests": 3,
+                "parts": 4,
+                "deltas": 0,
+                "rebuilt_messages": 0
+              },
+              "_long": {
+                "messages": 50,
+                "requests": 26,
+                "parts": 85,
+                "deltas": 12,
+                "rebuilt_messages": 12
+              }
+            },
+            "output": "acknowledged",
+            "fixed_policy_oracle": true
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "manual.py": "a0741a227132801c731fc27cf06e667ab225ec247dd3571b80093002804d3a52",
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "provenance.json": "23074c0bc40eadf453fb3ab343c5d18ef43d1fc85c0ade2f3e23e86577dea1d8",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "pydantic_ai_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "packages": {
+              "pydantic-ai-slim": "2.77.0",
+              "pydantic": "2.14.4",
+              "pydantic_core": "2.50.5"
+            },
+            "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]"
+          },
+          "diagnostics": {
+            "generic_callback_contracts": true,
+            "timing_order": [
+              "hot",
+              "e2e",
+              "e2e_noop",
+              "hot_long",
+              "e2e_long",
+              "hot_noop"
+            ],
+            "fixture_stage_controls": {
+              "all_parts_rule_and_flat_map": {
+                "elapsed_ns": 7979500,
+                "operations": 4000
+              },
+              "replace_all_edited_messages": {
+                "elapsed_ns": 20897700,
+                "operations": 4000
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

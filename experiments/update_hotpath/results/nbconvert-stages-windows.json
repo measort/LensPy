@@ -1,0 +1,718 @@
+{
+  "provenance": {
+    "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+    "lab_sha256_lf": {
+      "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+      "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+      "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+      "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+    },
+    "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.22000-SP0",
+    "packages": {
+      "nbconvert": "7.17.2",
+      "nbformat": "5.10.4",
+      "fastjsonschema": "2.22.3"
+    },
+    "lenspy_tree": "8d05eb2682a8140ddf68822a15adcd25d6739476",
+    "nbconvert/exporters/exporter.py": "a88a18ae5f06dc5e002c1c0f586165df378d5e1fee023d37517ee21126221826",
+    "nbconvert/exporters/notebook.py": "4b3db396e3a3f6a609f0aba8d381c762026d108d1916c77140b84aab84342c7d",
+    "validator_backend": "fastjsonschema",
+    "nbformat.validator_sha256_lf": "e12625e709dcb0f1ed7cb3d5bcaa29e6d752b9ee62ad11c680925a97e5dc23d3",
+    "nbformat_sha256_lf": "6c9b408a8eec0cdf065c84c022214a693e8b7ab9853f1fab5b0b6a08bc5e29d9",
+    "fastjsonschema_sha256_lf": "23176d66f78c9a3823f391c1a992e453f871be63586ca19e14c4ffb57ed250ee",
+    "optimistic_validation": false,
+    "preprocessors": [
+      {
+        "class": "TagRemovePreprocessor",
+        "enabled": false
+      },
+      {
+        "class": "RegexRemovePreprocessor",
+        "enabled": false
+      },
+      {
+        "class": "ClearOutputPreprocessor",
+        "enabled": true
+      },
+      {
+        "class": "CoalesceStreamsPreprocessor",
+        "enabled": false
+      },
+      {
+        "class": "ExecutePreprocessor",
+        "enabled": false
+      },
+      {
+        "class": "SVG2PDFPreprocessor",
+        "enabled": false
+      },
+      {
+        "class": "LatexPreprocessor",
+        "enabled": false
+      },
+      {
+        "class": "HighlightMagicsPreprocessor",
+        "enabled": false
+      },
+      {
+        "class": "ExtractOutputPreprocessor",
+        "enabled": false
+      },
+      {
+        "class": "ExtractAttachmentsPreprocessor",
+        "enabled": false
+      },
+      {
+        "class": "ClearMetadataPreprocessor",
+        "enabled": false
+      }
+    ]
+  },
+  "operations": 6,
+  "warmup": 2,
+  "unit": "ns per observed call path summed within one export",
+  "fixtures": {
+    "inject": {
+      "path": "tests/exporters/files/notebook_inject.ipynb",
+      "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+      "normalized_output_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+      "code_cells": 13,
+      "samples": [
+        {
+          "export/read/get_validator": {
+            "calls": 1,
+            "inclusive_ns": 20700,
+            "self_ns": 20700
+          },
+          "export/read": {
+            "calls": 1,
+            "inclusive_ns": 1227500,
+            "self_ns": 1206800
+          },
+          "export": {
+            "calls": 1,
+            "inclusive_ns": 372094000,
+            "self_ns": 2571000
+          },
+          "export/preprocess/post_filter_validation/get_validator/compile_schema": {
+            "calls": 11,
+            "inclusive_ns": 350038900,
+            "self_ns": 350038900
+          },
+          "export/preprocess/post_filter_validation/get_validator": {
+            "calls": 11,
+            "inclusive_ns": 359793000,
+            "self_ns": 9754100
+          },
+          "export/preprocess/post_filter_validation": {
+            "calls": 11,
+            "inclusive_ns": 364956600,
+            "self_ns": 5163600
+          },
+          "export/preprocess": {
+            "calls": 1,
+            "inclusive_ns": 367322200,
+            "self_ns": 2263800
+          },
+          "export/preprocess/public_update": {
+            "calls": 13,
+            "inclusive_ns": 101800,
+            "self_ns": 101800
+          },
+          "export/write/get_validator": {
+            "calls": 1,
+            "inclusive_ns": 22700,
+            "self_ns": 22700
+          },
+          "export/write": {
+            "calls": 1,
+            "inclusive_ns": 973300,
+            "self_ns": 950600
+          }
+        },
+        {
+          "export/read/get_validator": {
+            "calls": 1,
+            "inclusive_ns": 43600,
+            "self_ns": 43600
+          },
+          "export/read": {
+            "calls": 1,
+            "inclusive_ns": 1336300,
+            "self_ns": 1292700
+          },
+          "export": {
+            "calls": 1,
+            "inclusive_ns": 382807000,
+            "self_ns": 1782400
+          },
+          "export/preprocess/post_filter_validation/get_validator/compile_schema": {
+            "calls": 11,
+            "inclusive_ns": 362181000,
+            "self_ns": 362181000
+          },
+          "export/preprocess/post_filter_validation/get_validator": {
+            "calls": 11,
+            "inclusive_ns": 371102500,
+            "self_ns": 8921500
+          },
+          "export/preprocess/post_filter_validation": {
+            "calls": 11,
+            "inclusive_ns": 376458400,
+            "self_ns": 5355900
+          },
+          "export/preprocess": {
+            "calls": 1,
+            "inclusive_ns": 378252500,
+            "self_ns": 1690800
+          },
+          "export/preprocess/public_update": {
+            "calls": 13,
+            "inclusive_ns": 103300,
+            "self_ns": 103300
+          },
+          "export/write/get_validator": {
+            "calls": 1,
+            "inclusive_ns": 21900,
+            "self_ns": 21900
+          },
+          "export/write": {
+            "calls": 1,
+            "inclusive_ns": 1435800,
+            "self_ns": 1413900
+          }
+        },
+        {
+          "export/read/get_validator": {
+            "calls": 1,
+            "inclusive_ns": 27000,
+            "self_ns": 27000
+          },
+          "export/read": {
+            "calls": 1,
+            "inclusive_ns": 1121600,
+            "self_ns": 1094600
+          },
+          "export": {
+            "calls": 1,
+            "inclusive_ns": 450013300,
+            "self_ns": 1985400
+          },
+          "export/preprocess/post_filter_validation/get_validator/compile_schema": {
+            "calls": 11,
+            "inclusive_ns": 428119000,
+            "self_ns": 428119000
+          },
+          "export/preprocess/post_filter_validation/get_validator": {
+            "calls": 11,
+            "inclusive_ns": 437219400,
+            "self_ns": 9100400
+          },
+          "export/preprocess/post_filter_validation": {
+            "calls": 11,
+            "inclusive_ns": 443416000,
+            "self_ns": 6196600
+          },
+          "export/preprocess": {
+            "calls": 1,
+            "inclusive_ns": 445732600,
+            "self_ns": 2167800
+          },
+          "export/preprocess/public_update": {
+            "calls": 13,
+            "inclusive_ns": 148800,
+            "self_ns": 148800
+          },
+          "export/write/get_validator": {
+            "calls": 1,
+            "inclusive_ns": 25900,
+            "self_ns": 25900
+          },
+          "export/write": {
+            "calls": 1,
+            "inclusive_ns": 1173700,
+            "self_ns": 1147800
+          }
+        },
+        {
+          "export/read/get_validator": {
+            "calls": 1,
+            "inclusive_ns": 55200,
+            "self_ns": 55200
+          },
+          "export/read": {
+            "calls": 1,
+            "inclusive_ns": 1773600,
+            "self_ns": 1718400
+          },
+          "export": {
+            "calls": 1,
+            "inclusive_ns": 475204200,
+            "self_ns": 1671800
+          },
+          "export/preprocess/post_filter_validation/get_validator/compile_schema": {
+            "calls": 11,
+            "inclusive_ns": 450982900,
+            "self_ns": 450982900
+          },
+          "export/preprocess/post_filter_validation/get_validator": {
+            "calls": 11,
+            "inclusive_ns": 461828900,
+            "self_ns": 10846000
+          },
+          "export/preprocess/post_filter_validation": {
+            "calls": 11,
+            "inclusive_ns": 468623300,
+            "self_ns": 6794400
+          },
+          "export/preprocess": {
+            "calls": 1,
+            "inclusive_ns": 470769300,
+            "self_ns": 2027500
+          },
+          "export/preprocess/public_update": {
+            "calls": 13,
+            "inclusive_ns": 118500,
+            "self_ns": 118500
+          },
+          "export/write/get_validator": {
+            "calls": 1,
+            "inclusive_ns": 18200,
+            "self_ns": 18200
+          },
+          "export/write": {
+            "calls": 1,
+            "inclusive_ns": 989500,
+            "self_ns": 971300
+          }
+        },
+        {
+          "export/read/get_validator": {
+            "calls": 1,
+            "inclusive_ns": 24400,
+            "self_ns": 24400
+          },
+          "export/read": {
+            "calls": 1,
+            "inclusive_ns": 1139400,
+            "self_ns": 1115000
+          },
+          "export": {
+            "calls": 1,
+            "inclusive_ns": 405109400,
+            "self_ns": 1680400
+          },
+          "export/preprocess/post_filter_validation/get_validator/compile_schema": {
+            "calls": 11,
+            "inclusive_ns": 383081800,
+            "self_ns": 383081800
+          },
+          "export/preprocess/post_filter_validation/get_validator": {
+            "calls": 11,
+            "inclusive_ns": 391751600,
+            "self_ns": 8669800
+          },
+          "export/preprocess/post_filter_validation": {
+            "calls": 11,
+            "inclusive_ns": 397633600,
+            "self_ns": 5882000
+          },
+          "export/preprocess": {
+            "calls": 1,
+            "inclusive_ns": 401093200,
+            "self_ns": 3332800
+          },
+          "export/preprocess/public_update": {
+            "calls": 13,
+            "inclusive_ns": 126800,
+            "self_ns": 126800
+          },
+          "export/write/get_validator": {
+            "calls": 1,
+            "inclusive_ns": 15900,
+            "self_ns": 15900
+          },
+          "export/write": {
+            "calls": 1,
+            "inclusive_ns": 1196400,
+            "self_ns": 1180500
+          }
+        },
+        {
+          "export/read/get_validator": {
+            "calls": 1,
+            "inclusive_ns": 14400,
+            "self_ns": 14400
+          },
+          "export/read": {
+            "calls": 1,
+            "inclusive_ns": 1011700,
+            "self_ns": 997300
+          },
+          "export": {
+            "calls": 1,
+            "inclusive_ns": 384226800,
+            "self_ns": 1575100
+          },
+          "export/preprocess/post_filter_validation/get_validator/compile_schema": {
+            "calls": 11,
+            "inclusive_ns": 367850900,
+            "self_ns": 367850900
+          },
+          "export/preprocess/post_filter_validation/get_validator": {
+            "calls": 11,
+            "inclusive_ns": 373779000,
+            "self_ns": 5928100
+          },
+          "export/preprocess/post_filter_validation": {
+            "calls": 11,
+            "inclusive_ns": 378317800,
+            "self_ns": 4538800
+          },
+          "export/preprocess": {
+            "calls": 1,
+            "inclusive_ns": 380580900,
+            "self_ns": 2173700
+          },
+          "export/preprocess/public_update": {
+            "calls": 13,
+            "inclusive_ns": 89400,
+            "self_ns": 89400
+          },
+          "export/write/get_validator": {
+            "calls": 1,
+            "inclusive_ns": 21400,
+            "self_ns": 21400
+          },
+          "export/write": {
+            "calls": 1,
+            "inclusive_ns": 1059100,
+            "self_ns": 1037700
+          }
+        }
+      ]
+    },
+    "library": {
+      "path": "docs/source/nbconvert_library.ipynb",
+      "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+      "normalized_output_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+      "code_cells": 13,
+      "samples": [
+        {
+          "export/read/get_validator": {
+            "calls": 1,
+            "inclusive_ns": 27600,
+            "self_ns": 27600
+          },
+          "export/read": {
+            "calls": 1,
+            "inclusive_ns": 1411500,
+            "self_ns": 1383900
+          },
+          "export": {
+            "calls": 1,
+            "inclusive_ns": 466301500,
+            "self_ns": 2394000
+          },
+          "export/preprocess/post_filter_validation/get_validator/compile_schema": {
+            "calls": 11,
+            "inclusive_ns": 429978000,
+            "self_ns": 429978000
+          },
+          "export/preprocess/post_filter_validation/get_validator": {
+            "calls": 11,
+            "inclusive_ns": 441879000,
+            "self_ns": 11901000
+          },
+          "export/preprocess/post_filter_validation": {
+            "calls": 11,
+            "inclusive_ns": 453375700,
+            "self_ns": 11496700
+          },
+          "export/preprocess": {
+            "calls": 1,
+            "inclusive_ns": 458326600,
+            "self_ns": 4874400
+          },
+          "export/preprocess/public_update": {
+            "calls": 13,
+            "inclusive_ns": 76500,
+            "self_ns": 76500
+          },
+          "export/write/get_validator": {
+            "calls": 1,
+            "inclusive_ns": 47200,
+            "self_ns": 47200
+          },
+          "export/write": {
+            "calls": 1,
+            "inclusive_ns": 4169400,
+            "self_ns": 4122200
+          }
+        },
+        {
+          "export/read/get_validator": {
+            "calls": 1,
+            "inclusive_ns": 31300,
+            "self_ns": 31300
+          },
+          "export/read": {
+            "calls": 1,
+            "inclusive_ns": 1993900,
+            "self_ns": 1962600
+          },
+          "export": {
+            "calls": 1,
+            "inclusive_ns": 392165200,
+            "self_ns": 3081900
+          },
+          "export/preprocess/post_filter_validation/get_validator/compile_schema": {
+            "calls": 11,
+            "inclusive_ns": 359523200,
+            "self_ns": 359523200
+          },
+          "export/preprocess/post_filter_validation/get_validator": {
+            "calls": 11,
+            "inclusive_ns": 370617700,
+            "self_ns": 11094500
+          },
+          "export/preprocess/post_filter_validation": {
+            "calls": 11,
+            "inclusive_ns": 380412300,
+            "self_ns": 9794600
+          },
+          "export/preprocess": {
+            "calls": 1,
+            "inclusive_ns": 384783600,
+            "self_ns": 4330300
+          },
+          "export/preprocess/public_update": {
+            "calls": 13,
+            "inclusive_ns": 41000,
+            "self_ns": 41000
+          },
+          "export/write/get_validator": {
+            "calls": 1,
+            "inclusive_ns": 16400,
+            "self_ns": 16400
+          },
+          "export/write": {
+            "calls": 1,
+            "inclusive_ns": 2305800,
+            "self_ns": 2289400
+          }
+        },
+        {
+          "export/read/get_validator": {
+            "calls": 1,
+            "inclusive_ns": 13800,
+            "self_ns": 13800
+          },
+          "export/read": {
+            "calls": 1,
+            "inclusive_ns": 962800,
+            "self_ns": 949000
+          },
+          "export": {
+            "calls": 1,
+            "inclusive_ns": 345131900,
+            "self_ns": 1786500
+          },
+          "export/preprocess/post_filter_validation/get_validator/compile_schema": {
+            "calls": 11,
+            "inclusive_ns": 317502600,
+            "self_ns": 317502600
+          },
+          "export/preprocess/post_filter_validation/get_validator": {
+            "calls": 11,
+            "inclusive_ns": 328254400,
+            "self_ns": 10751800
+          },
+          "export/preprocess/post_filter_validation": {
+            "calls": 11,
+            "inclusive_ns": 337726700,
+            "self_ns": 9472300
+          },
+          "export/preprocess": {
+            "calls": 1,
+            "inclusive_ns": 340179000,
+            "self_ns": 2405400
+          },
+          "export/preprocess/public_update": {
+            "calls": 13,
+            "inclusive_ns": 46900,
+            "self_ns": 46900
+          },
+          "export/write/get_validator": {
+            "calls": 1,
+            "inclusive_ns": 68800,
+            "self_ns": 68800
+          },
+          "export/write": {
+            "calls": 1,
+            "inclusive_ns": 2203600,
+            "self_ns": 2134800
+          }
+        },
+        {
+          "export/read/get_validator": {
+            "calls": 1,
+            "inclusive_ns": 17100,
+            "self_ns": 17100
+          },
+          "export/read": {
+            "calls": 1,
+            "inclusive_ns": 993200,
+            "self_ns": 976100
+          },
+          "export": {
+            "calls": 1,
+            "inclusive_ns": 348354900,
+            "self_ns": 1550800
+          },
+          "export/preprocess/post_filter_validation/get_validator/compile_schema": {
+            "calls": 11,
+            "inclusive_ns": 321393300,
+            "self_ns": 321393300
+          },
+          "export/preprocess/post_filter_validation/get_validator": {
+            "calls": 11,
+            "inclusive_ns": 330347900,
+            "self_ns": 8954600
+          },
+          "export/preprocess/post_filter_validation": {
+            "calls": 11,
+            "inclusive_ns": 339185000,
+            "self_ns": 8837100
+          },
+          "export/preprocess": {
+            "calls": 1,
+            "inclusive_ns": 343095700,
+            "self_ns": 3881000
+          },
+          "export/preprocess/public_update": {
+            "calls": 13,
+            "inclusive_ns": 29700,
+            "self_ns": 29700
+          },
+          "export/write/get_validator": {
+            "calls": 1,
+            "inclusive_ns": 17900,
+            "self_ns": 17900
+          },
+          "export/write": {
+            "calls": 1,
+            "inclusive_ns": 2715200,
+            "self_ns": 2697300
+          }
+        },
+        {
+          "export/read/get_validator": {
+            "calls": 1,
+            "inclusive_ns": 25500,
+            "self_ns": 25500
+          },
+          "export/read": {
+            "calls": 1,
+            "inclusive_ns": 1433500,
+            "self_ns": 1408000
+          },
+          "export": {
+            "calls": 1,
+            "inclusive_ns": 358370500,
+            "self_ns": 2011000
+          },
+          "export/preprocess/post_filter_validation/get_validator/compile_schema": {
+            "calls": 11,
+            "inclusive_ns": 329152900,
+            "self_ns": 329152900
+          },
+          "export/preprocess/post_filter_validation/get_validator": {
+            "calls": 11,
+            "inclusive_ns": 339219900,
+            "self_ns": 10067000
+          },
+          "export/preprocess/post_filter_validation": {
+            "calls": 11,
+            "inclusive_ns": 350206200,
+            "self_ns": 10986300
+          },
+          "export/preprocess": {
+            "calls": 1,
+            "inclusive_ns": 352556200,
+            "self_ns": 2319300
+          },
+          "export/preprocess/public_update": {
+            "calls": 13,
+            "inclusive_ns": 30700,
+            "self_ns": 30700
+          },
+          "export/write/get_validator": {
+            "calls": 1,
+            "inclusive_ns": 50600,
+            "self_ns": 50600
+          },
+          "export/write": {
+            "calls": 1,
+            "inclusive_ns": 2369800,
+            "self_ns": 2319200
+          }
+        },
+        {
+          "export/read/get_validator": {
+            "calls": 1,
+            "inclusive_ns": 21800,
+            "self_ns": 21800
+          },
+          "export/read": {
+            "calls": 1,
+            "inclusive_ns": 1196700,
+            "self_ns": 1174900
+          },
+          "export": {
+            "calls": 1,
+            "inclusive_ns": 380989000,
+            "self_ns": 1757100
+          },
+          "export/preprocess/post_filter_validation/get_validator/compile_schema": {
+            "calls": 11,
+            "inclusive_ns": 353039600,
+            "self_ns": 353039600
+          },
+          "export/preprocess/post_filter_validation/get_validator": {
+            "calls": 11,
+            "inclusive_ns": 363940900,
+            "self_ns": 10901300
+          },
+          "export/preprocess/post_filter_validation": {
+            "calls": 11,
+            "inclusive_ns": 373499600,
+            "self_ns": 9558700
+          },
+          "export/preprocess": {
+            "calls": 1,
+            "inclusive_ns": 375911900,
+            "self_ns": 2375500
+          },
+          "export/preprocess/public_update": {
+            "calls": 13,
+            "inclusive_ns": 36800,
+            "self_ns": 36800
+          },
+          "export/write/get_validator": {
+            "calls": 1,
+            "inclusive_ns": 15800,
+            "self_ns": 15800
+          },
+          "export/write": {
+            "calls": 1,
+            "inclusive_ns": 2123300,
+            "self_ns": 2107500
+          }
+        }
+      ]
+    }
+  }
+}

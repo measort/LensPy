@@ -1,0 +1,56 @@
+name: Retained Update evidence
+
+on:
+  pull_request:
+    paths:
+      - experiments/update_hotpath/**
+      - experiments/application_reuse/paired.py
+      - experiments/application_reuse/lab_replay.py
+      - .github/workflows/update-hotpath.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Recompute raw application results
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s experiments/update_hotpath -p test_controller.py -v
+      - run: python experiments/update_hotpath/audit.py
+
+  schema:
+    name: Replay native nbconvert schema validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: jupyter/nbconvert
+          ref: 3793bf8574408dc6c38266b8c9a80be015285386
+          path: nbconvert-upstream
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12.13'
+      - run: python -m pip install ./nbconvert-upstream 'nbformat==5.10.4' 'fastjsonschema==2.22.3'
+      - run: python -m unittest discover -s experiments/update_hotpath -p test_schema_compile.py -v
+      - name: Compare native export and validation outcomes
+        run: python experiments/update_hotpath/public_schema_replay.py --upstream nbconvert-upstream --output "$RUNNER_TEMP/public-schema-linux.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: public-nbconvert-schema-linux
+          path: ${{ runner.temp }}/public-schema-linux.json
+          if-no-files-found: error
