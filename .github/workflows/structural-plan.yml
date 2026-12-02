@@ -21,3 +21,10 @@ jobs:
         run: |
           python experiments/structural_plan/benchmark.py --samples 7 --iterations 10 --output "$RUNNER_TEMP/structural-plan.json"
           cat "$RUNNER_TEMP/structural-plan.json"
+      - name: Measure ST-2 preparation and hot execution
+        run: python experiments/structural_plan/benchmark_st2.py --samples 9 --iterations 10 --prepare-iterations 30 --output "$RUNNER_TEMP/st2.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: structural-plan-st2
+          path: ${{ runner.temp }}/st2.json
+          if-no-files-found: error
