@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Hashable
 from dataclasses import dataclass, field as dataclass_field
-from typing import TypeAlias
+from typing import Literal, TypeAlias
 
 
 @dataclass(frozen=True, slots=True)
@@ -24,8 +24,8 @@ EACH = Each()
 Step: TypeAlias = Field | Each
 Path: TypeAlias = tuple[Step, ...]
 Transform: TypeAlias = Callable[[object], object]
-Address: TypeAlias = tuple[tuple[str, Hashable], ...]
 FocusRef: TypeAlias = tuple[int, int]
+Strategy: TypeAlias = Literal["stage", "pure_fusion"]
 
 
 @dataclass(frozen=True, slots=True)
@@ -33,6 +33,7 @@ class Operation:
     path: Path
     transform: Transform
     label: str = "transform"
+    assume_pure_total: bool = False
 
 
 @dataclass(slots=True)
@@ -150,19 +151,86 @@ def _rebuild(
     return result
 
 
+def _pure_fuse(
+    node: _Node, source: object, operations: tuple[Operation, ...], stats: Stats
+) -> object:
+    """One-pass focus-major executor; only valid for declared pure, total edits."""
+    if node.operations:
+        stats.focuses += 1
+        value = source
+        for operation_index in node.operations:
+            value = operations[operation_index].transform(value)
+        return value
+    if not node.children:
+        return source
+
+    result = source
+    copied_dict = False
+    for step, child in node.children.items():
+        if isinstance(step, Field):
+            if type(source) is not dict:
+                raise TypeError("Field steps require an exact built-in dict")
+            if step.key not in source:
+                raise KeyError(step.key)
+            stats.dict_reads += 1
+            original = source[step.key]
+            updated = _pure_fuse(child, original, operations, stats)
+            if updated is not original:
+                if not copied_dict:
+                    result = source.copy()
+                    copied_dict = True
+                result[step.key] = updated
+        else:
+            if type(source) is not list:
+                raise TypeError("Each steps require an exact built-in list")
+            updated_items = None
+            for index, original in enumerate(source):
+                stats.list_visits += 1
+                updated = _pure_fuse(child, original, operations, stats)
+                if updated is not original:
+                    if updated_items is None:
+                        updated_items = source[:index]
+                    updated_items.append(updated)
+                elif updated_items is not None:
+                    updated_items.append(original)
+            if updated_items is not None:
+                result = updated_items
+                stats.list_rebuilds += 1
+
+    if copied_dict:
+        stats.dict_rebuilds += 1
+    return result
+
+
 class SharedPlan:
     """A source-free plan that shares common Field/Each prefixes.
 
-    Operations run in declaration order. Within one operation, callbacks run
-    in depth-first traversal order. Exact duplicate paths form a sequential
-    pipeline over the same focus. Prefix-overlapping paths are rejected.
+    The default stage strategy preflights focuses, then runs operations in
+    declaration order and focuses in depth-first order. Exact duplicate paths
+    form a sequential pipeline over the same focus.
+
+    pure_fusion traverses and rebuilds in one pass, changing callback scheduling
+    to focus-major order. It requires every operation to explicitly assert
+    assume_pure_total=True. This is a caller contract, not a property inferred
+    or verified by Python.
     """
 
-    __slots__ = ("operations", "_root", "_node_count")
+    __slots__ = ("operations", "strategy", "_root", "_node_count")
 
-    def __init__(self, operations: tuple[Operation, ...]) -> None:
+    def __init__(
+        self,
+        operations: tuple[Operation, ...],
+        *,
+        strategy: Strategy = "stage",
+    ) -> None:
         if not operations:
             raise ValueError("a shared plan requires at least one operation")
+        if strategy not in ("stage", "pure_fusion"):
+            raise ValueError(f"unknown execution strategy: {strategy!r}")
+        if strategy == "pure_fusion" and not all(
+            operation.assume_pure_total for operation in operations
+        ):
+            raise ValueError("pure_fusion requires assume_pure_total=True on every operation")
         root = _Node(0)
         next_index = 1
         for index, operation in enumerate(operations):
@@ -170,6 +238,7 @@ class SharedPlan:
                 raise ValueError("root replacement is outside this experiment")
             next_index = _insert(root, operation.path, index, next_index)
         self.operations = operations
+        self.strategy = strategy
         self._root = root
         self._node_count = next_index
 
@@ -178,6 +247,10 @@ class SharedPlan:
 
     def execute_with_stats(self, source: object) -> tuple[object, Stats]:
         stats = Stats()
+        if self.strategy == "pure_fusion":
+            result = _pure_fuse(self._root, source, self.operations, stats)
+            return result, stats
+
         by_operation: list[list[FocusRef]] = [[] for _ in self.operations]
         values_by_node: list[list[object]] = [[] for _ in range(self._node_count)]
         _collect(self._root, source, by_operation, values_by_node, stats)
