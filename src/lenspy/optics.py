@@ -82,7 +82,20 @@ class _Writable(Generic[S, T, A, B]):
     _description: Description
     _visit: Visit | None = data_field(default=None, init=False, repr=False)
     _slot_plan: SlotPlan | None = data_field(default=None, kw_only=True, repr=False)
+    _rendered_description: str | None = data_field(
+        default=None, init=False, repr=False, compare=False
+    )
     _kind: ClassVar[str] = "Optic"
+
+    def _render_description(self) -> str:
+        """Render the immutable optic description once per retained optic."""
+        rendered = self._rendered_description
+        if rendered is None:
+            rendered = self._description.render()
+            # Concurrent first access may render twice; both results are the
+            # same immutable string, so no lock or shared mutable builder is needed.
+            object.__setattr__(self, "_rendered_description", rendered)
+        return rendered
 
     def _visitor(self) -> Visit:
         visit = self._visit
@@ -103,7 +116,7 @@ class _Writable(Generic[S, T, A, B]):
         run = _engine.prepare_update(self._recipe, operation, backend)
         return Update(
             cast(Callable[[S], T], run),
-            f"{self._description.render()}, modify={callable_name(operation)}",
+            f"{self._render_description()}, modify={callable_name(operation)}",
             backend,
         )
 
@@ -114,7 +127,7 @@ class _Writable(Generic[S, T, A, B]):
         run = _engine.prepare_update(self._recipe, replacement, backend)
         return Update(
             cast(Callable[[S], T], run),
-            f"{self._description.render()}, set={safe_repr(value)}",
+            f"{self._render_description()}, set={safe_repr(value)}",
             backend,
         )
 
@@ -129,7 +142,7 @@ class _Writable(Generic[S, T, A, B]):
         run = prepare_async(self._recipe, operation, backend)
         return AsyncUpdate(
             cast(Callable[[S], Awaitable[T]], run),
-            f"{self._description.render()}, modify_async={callable_name(operation)}",
+            f"{self._render_description()}, modify_async={callable_name(operation)}",
             backend,
         )
 
@@ -146,7 +159,7 @@ class _Writable(Generic[S, T, A, B]):
         )
         return CheckedUpdate(
             cast(Callable[[S], Result[T]], run),
-            f"{self._description.render()}, modify_result={callable_name(operation)}, "
+            f"{self._render_description()}, modify_result={callable_name(operation)}, "
             f"require_match={safe_repr(require_match)}",
         )
 
@@ -163,7 +176,7 @@ class _Writable(Generic[S, T, A, B]):
         )
         return CheckedUpdate(
             cast(Callable[[S], Validated[T]], run),
-            f"{self._description.render()}, modify_validated={callable_name(operation)}, "
+            f"{self._render_description()}, modify_validated={callable_name(operation)}, "
             f"require_match={safe_repr(require_match)}",
         )
 
@@ -180,7 +193,7 @@ class _Writable(Generic[S, T, A, B]):
         )
         return AsyncUpdate(
             cast(Callable[[S], Awaitable[Result[T]]], run),
-            f"{self._description.render()}, modify_result_async={callable_name(operation)}, "
+            f"{self._render_description()}, modify_result_async={callable_name(operation)}, "
             f"require_match={safe_repr(require_match)}",
         )
 
@@ -197,7 +210,7 @@ class _Writable(Generic[S, T, A, B]):
         )
         return AsyncUpdate(
             cast(Callable[[S], Awaitable[Validated[T]]], run),
-            f"{self._description.render()}, modify_validated_async={callable_name(operation)}, "
+            f"{self._render_description()}, modify_validated_async={callable_name(operation)}, "
             f"require_match={safe_repr(require_match)}",
         )
 
@@ -210,7 +223,7 @@ class _Writable(Generic[S, T, A, B]):
         def read(source: S) -> list[A]:
             return cast(list[A], _engine.collect(visit, source))
 
-        return Read(read, f"collect({self._description.render()})")
+        return Read(read, f"collect({self._render_description()})")
 
     def preview(self, source: S, /) -> Preview[A]:
         return _preview(self._visitor(), source)
@@ -221,7 +234,7 @@ class _Writable(Generic[S, T, A, B]):
         def read(source: S) -> Preview[A]:
             return _preview(visit, source)
 
-        return Read(read, f"preview({self._description.render()})")
+        return Read(read, f"preview({self._render_description()})")
 
     def select[C](self, fn: Callable[[A], C], /) -> Fold[S, C]:
         return Fold(
@@ -233,7 +246,7 @@ class _Writable(Generic[S, T, A, B]):
         return Bound(self, source)
 
     def __repr__(self) -> str:
-        return f"{self._kind}({self._description.render()})"
+        return f"{self._kind}({self._render_description()})"
 
 
 class PLens(_Writable[S, T, A, B]):
@@ -381,7 +394,7 @@ def _edit[S, A](
     return Edit(
         _edit_slots(optic),
         apply,
-        f"{optic._description.render()}, {description}",
+        f"{optic._render_description()}, {description}",
     )
 
 
@@ -523,7 +536,7 @@ class Fold(Generic[S, A]):
         def read(source: S) -> list[A]:
             return self.collect(source)
 
-        return Read(read, f"collect({self._description.render()})")
+        return Read(read, f"collect({self._render_description()})")
 
     def preview(self, source: S, /) -> Preview[A]:
         return _preview(self._visit, source)
@@ -532,7 +545,7 @@ class Fold(Generic[S, A]):
         def read(source: S) -> Preview[A]:
             return self.preview(source)
 
-        return Read(read, f"preview({self._description.render()})")
+        return Read(read, f"preview({self._render_description()})")
 
     def select[C](self, fn: Callable[[A], C], /) -> Fold[S, C]:
         return Fold(
@@ -555,7 +568,7 @@ class Fold(Generic[S, A]):
         return BoundFold(self, source)
 
     def __repr__(self) -> str:
-        return f"Fold({self._description.render()})"
+        return f"Fold({self._render_description()})"
 
 
 class Getter(Fold[S, A]):
@@ -604,7 +617,7 @@ class Getter(Fold[S, A]):
         return BoundGetter(self, source)
 
     def __repr__(self) -> str:
-        return f"Getter({self._description.render()})"
+        return f"Getter({self._render_description()})"
 
 
 @dataclass(frozen=True, slots=True, repr=False, eq=False)
