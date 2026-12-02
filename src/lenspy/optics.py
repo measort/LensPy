@@ -17,7 +17,13 @@ from typing import TYPE_CHECKING, Any, ClassVar, Generic, TypeVar, cast, overloa
 from . import _engine
 from ._async import prepare_async
 from ._checked import prepare_async_checked, prepare_checked
-from ._display import Description, callable_name, safe_repr, type_name
+from ._display import (
+    Description,
+    callable_name,
+    passive_default_prefix as _passive_default_prefix,
+    safe_repr,
+    type_name,
+)
 from ._engine import Backend, Recipe, Visit, Visitor
 from ._patches import (
     AsyncEdit,
@@ -76,8 +82,15 @@ def _map_visit[A, C](visit: Visit, fn: Callable[[A], C]) -> Visit:
     return selected
 
 
+class _ModifyDisplayCache:
+    # Keep the optional derived value out of the positional dataclass pickle
+    # state, including the subsequent match/build fields of PPrism.
+    __slots__ = ("_modify_display",)
+    _modify_display: str
+
+
 @dataclass(frozen=True, slots=True, repr=False, eq=False)
-class _Writable(Generic[S, T, A, B]):
+class _Writable(_ModifyDisplayCache, Generic[S, T, A, B]):
     _recipe: Recipe = data_field(repr=False)
     _description: Description
     _visit: Visit | None = data_field(default=None, init=False, repr=False)
@@ -93,6 +106,25 @@ class _Writable(Generic[S, T, A, B]):
             object.__setattr__(self, "_visit", visit)
         return visit
 
+    def _display_for_modify(self) -> str:
+        description = self._description
+        if type(description) is not Description or description.label is not None:
+            return description.render()
+        cls = type(self)
+        if (
+            cls is not PLens
+            and cls is not PTraversal
+            and cls is not PPrism
+            and cls is not PAffineTraversal
+        ):
+            return description.render()
+        display: str | None = getattr(self, "_modify_display", None)
+        if display is None:
+            display = description.render()
+            if _passive_default_prefix(description):
+                object.__setattr__(self, "_modify_display", display)
+        return display
+
     def modify(
         self,
         operation: Callable[[A], B],
@@ -103,7 +135,7 @@ class _Writable(Generic[S, T, A, B]):
         run = _engine.prepare_update(self._recipe, operation, backend)
         return Update(
             cast(Callable[[S], T], run),
-            f"{self._description.render()}, modify={callable_name(operation)}",
+            f"{self._display_for_modify()}, modify={callable_name(operation)}",
             backend,
         )
 
