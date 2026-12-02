@@ -152,5 +152,80 @@ class AsyncDescriptionBoundaryTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(events, [("begin", 3), ("double", 4), ("finish", 8)])
 
 
+
+
+class OpticDescriptionCacheTests(unittest.TestCase):
+    def test_render_is_cached_across_repr_and_update_binding(self):
+        from unittest.mock import patch
+
+        optic = item("value", int)
+        original_render = Description.render
+        calls = []
+
+        def counted(description, limit=16):
+            calls.append((description, limit))
+            return original_render(description, limit)
+
+        with patch.object(Description, "render", counted):
+            first_repr = repr(optic)
+            first = optic.modify(lambda value: value + 1)
+            second = optic.modify(lambda value: value + 2)
+            self.assertEqual(repr(optic), first_repr)
+
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(first({"value": 1}), {"value": 2})
+        self.assertEqual(second({"value": 1}), {"value": 3})
+
+    def test_composition_has_an_independent_lazy_cache(self):
+        from unittest.mock import patch
+
+        outer = item("outer", dict)
+        inner = item("value", int)
+        original_render = Description.render
+        calls = []
+
+        def counted(description, limit=16):
+            calls.append(description)
+            return original_render(description, limit)
+
+        with patch.object(Description, "render", counted):
+            repr(outer)
+            composed = outer >> inner
+            self.assertEqual(len(calls), 1)
+            update = composed.modify(lambda value: value + 1)
+            repr(composed)
+            composed.modify(lambda value: value + 2)
+            self.assertEqual(len(calls), 2)
+
+        self.assertEqual(update({"outer": {"value": 1}}), {"outer": {"value": 2}})
+
+    def test_cached_optic_description_does_not_change_render_limits(self):
+        optic = item("value", int)
+        expected = optic._description.render(limit=2)
+        optic.modify(lambda value: value)
+        self.assertEqual(optic._description.render(limit=2), expected)
+        self.assertEqual(optic._render_description(), optic._description.render())
+
+    def test_concurrent_first_access_returns_consistent_descriptions(self):
+        from concurrent.futures import ThreadPoolExecutor
+
+        optic = item("value", int)
+        expected = repr(optic)
+
+        def bind(index):
+            update = optic.modify(lambda value: value + index)
+            return repr(optic), update({"value": 1})
+
+        with ThreadPoolExecutor(max_workers=12) as pool:
+            results = list(pool.map(bind, range(96)))
+
+        self.assertTrue(all(description == expected for description, _ in results))
+        self.assertEqual(
+            [value for _, value in results],
+            [{"value": 1 + i} for i in range(96)],
+        )
+        self.assertEqual(optic._render_description(), optic._rendered_description)
+
+
 if __name__ == "__main__":
     unittest.main()
