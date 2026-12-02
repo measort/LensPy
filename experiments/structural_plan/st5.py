@@ -13,12 +13,9 @@ from typing import Any, cast
 from lenspy import Update
 from lenspy._display import callable_name
 from lenspy._engine import (
-    ABSENT,
     Action,
-    FastP,
     ProfunctorP,
     Put,
-    Recipe,
     Walk,
     _IDENTITY,
     plain_dict,
