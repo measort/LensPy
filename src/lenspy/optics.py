@@ -536,7 +536,7 @@ class Fold(Generic[S, A]):
         def read(source: S) -> list[A]:
             return self.collect(source)
 
-        return Read(read, f"collect({self._render_description()})")
+        return Read(read, f"collect({self._description.render()})")
 
     def preview(self, source: S, /) -> Preview[A]:
         return _preview(self._visit, source)
@@ -545,7 +545,7 @@ class Fold(Generic[S, A]):
         def read(source: S) -> Preview[A]:
             return self.preview(source)
 
-        return Read(read, f"preview({self._render_description()})")
+        return Read(read, f"preview({self._description.render()})")
 
     def select[C](self, fn: Callable[[A], C], /) -> Fold[S, C]:
         return Fold(
@@ -568,7 +568,7 @@ class Fold(Generic[S, A]):
         return BoundFold(self, source)
 
     def __repr__(self) -> str:
-        return f"Fold({self._render_description()})"
+        return f"Fold({self._description.render()})"
 
 
 class Getter(Fold[S, A]):
@@ -617,7 +617,7 @@ class Getter(Fold[S, A]):
         return BoundGetter(self, source)
 
     def __repr__(self) -> str:
-        return f"Getter({self._render_description()})"
+        return f"Getter({self._description.render()})"
 
 
 @dataclass(frozen=True, slots=True, repr=False, eq=False)
