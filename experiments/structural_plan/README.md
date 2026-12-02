@@ -30,21 +30,28 @@ descendants in the same plan has no implicit conflict resolution rule.
 The plan is source-free and stores no per-execution values. Per-run focus
 addresses, replacements, and counters are local to execute_with_stats.
 
-## Semantic contract
+## Semantic contract and limitations
 
 For each operation, callbacks run in depth-first traversal order. Operations
-run in declaration order. Thus the callback event order matches applying each
-operation sequentially to the current immutable result, provided paths are
-fixed-shape and pairwise disjoint except for exact duplicate paths.
+run in declaration order. On valid fixed-shape input, this callback event order
+matches applying each operation sequentially, provided paths are pairwise
+disjoint except for exact duplicate paths.
 
 Exact duplicate paths see the result of the preceding operation at that focus.
-The original input is never mutated. If every callback returns its input by
-identity, the original root is returned by identity. Unmodified branches remain
-shared.
+The original input is never mutated by the executor. If every callback returns
+its input by identity, the original root is returned by identity. Unmodified
+branches remain shared.
 
-A callback exception stops the current execution immediately. No reconstruction
-is attempted after a callback fails. As with ordinary immutable local updates,
-there is no rollback for external side effects performed by callbacks.
+The executor preflights every address before invoking the first callback. Thus
+a missing key or wrong container is reported before any callback runs. This is
+deliberate, but differs from a naive sequential traversal that may already have
+run callbacks on earlier focuses before discovering a later missing key.
+Semantic equivalence is claimed only for valid input structures.
+
+Callbacks must not mutate source containers or focused mutable objects in place.
+They may have external side effects, but their order is preserved. If a callback
+raises, execution stops immediately; no reconstruction is attempted. External
+side effects already performed by callbacks are not rolled back.
 
 ## Run
 
@@ -52,9 +59,9 @@ there is no rollback for external side effects performed by callbacks.
     python benchmark.py --samples 7 --iterations 10 --output results.json
 
 The benchmark reports preparation separately from execution, checks output
-equivalence before timing, and includes traversal and rebuild counters. Results
-are workload-specific and should not be generalized to Pydantic or arbitrary
-Python models.
+equivalence and source preservation before timing, and includes traversal and
+rebuild counters. Results are workload-specific and should not be generalized
+to Pydantic or arbitrary Python models.
 
 ## Relationship to LensPy
 
