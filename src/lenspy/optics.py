@@ -19,8 +19,8 @@ from ._async import prepare_async
 from ._checked import prepare_async_checked, prepare_checked
 from ._display import (
     Description,
-    _passive_default_prefix,
     callable_name,
+    passive_default_prefix as _passive_default_prefix,
     safe_repr,
     type_name,
 )

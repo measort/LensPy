@@ -165,7 +165,7 @@ class Description:
         return f"Description({self.render()})"
 
 
-def _passive_default_prefix(description: Description) -> bool:
+def passive_default_prefix(description: Description) -> bool:
     """Can the default render read only frozen nodes and exact string labels?"""
     pending = [description]
     labels = 0
