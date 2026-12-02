@@ -2,7 +2,7 @@
   "python": "3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "processor": "",
-  "method": "Median of repeated complete executions; plan preparation timed separately; correctness and source preservation checked before timing. Pure built-in dict/list fixture only.",
+  "method": "Median of repeated complete executions; plan preparation timed separately; correctness and source preservation checked before timing. Each transform targets a distinct leaf field under the same nested sections/blocks Each prefix. handwritten_fused is an application-specific lower bound for pure, total, independent callbacks; it intentionally uses focus-major callback order. Pure built-in dict/list fixture only.",
   "parameters": {
     "samples": 3,
     "iterations": 3,
@@ -12,22 +12,47 @@
     {
       "sections": 8,
       "blocks_per_section": 16,
-      "focuses": 128,
+      "focuses_per_path": 128,
       "transforms": 1,
-      "prepare_us": 21.1,
-      "sequential_samples_us": [
-        83.015,
-        85.72,
-        81.28166666666667
-      ],
-      "shared_samples_us": [
-        175.27033333333335,
-        172.76933333333335,
-        176.95033333333333
-      ],
-      "sequential_median_us": 83.015,
-      "shared_median_us": 175.27033333333335,
-      "speedup": 0.47363976790139417,
+      "distinct_leaf_paths": 1,
+      "prepare_us": {
+        "stage_shared": 15.173,
+        "pure_fusion": 7.868
+      },
+      "samples_us": {
+        "sequential": [
+          78.159,
+          76.354,
+          84.80466666666668
+        ],
+        "stage_shared": [
+          162.41533333333334,
+          160.125,
+          159.28366666666665
+        ],
+        "pure_fusion": [
+          106.37033333333333,
+          112.457,
+          100.79133333333333
+        ],
+        "handwritten_fused": [
+          57.591,
+          56.79266666666666,
+          56.211
+        ]
+      },
+      "median_us": {
+        "sequential": 78.159,
+        "stage_shared": 160.125,
+        "pure_fusion": 106.37033333333333,
+        "handwritten_fused": 56.79266666666666
+      },
+      "speedup_vs_sequential": {
+        "sequential": 1,
+        "stage_shared": 0.488112412177986,
+        "pure_fusion": 0.7347819410800631,
+        "handwritten_fused": 1.3762164129171608
+      },
       "sequential_stats": {
         "dict_reads": 137,
         "list_visits": 136,
@@ -35,7 +60,21 @@
         "dict_rebuilds": 137,
         "list_rebuilds": 9
       },
-      "shared_stats": {
+      "stage_shared_stats": {
+        "dict_reads": 137,
+        "list_visits": 136,
+        "focuses": 128,
+        "dict_rebuilds": 137,
+        "list_rebuilds": 9
+      },
+      "pure_fusion_stats": {
+        "dict_reads": 137,
+        "list_visits": 136,
+        "focuses": 128,
+        "dict_rebuilds": 137,
+        "list_rebuilds": 9
+      },
+      "handwritten_fused_stats": {
         "dict_reads": 137,
         "list_visits": 136,
         "focuses": 128,
@@ -46,22 +85,47 @@
     {
       "sections": 8,
       "blocks_per_section": 16,
-      "focuses": 128,
+      "focuses_per_path": 128,
       "transforms": 2,
-      "prepare_us": 10.159,
-      "sequential_samples_us": [
-        167.823,
-        164.13633333333334,
-        163.91933333333336
-      ],
-      "shared_samples_us": [
-        202.91866666666667,
-        201.79366666666667,
-        200.18033333333335
-      ],
-      "sequential_median_us": 164.13633333333334,
-      "shared_median_us": 201.79366666666667,
-      "speedup": 0.8133869414467914,
+      "distinct_leaf_paths": 2,
+      "prepare_us": {
+        "stage_shared": 9.679,
+        "pure_fusion": 7.801
+      },
+      "samples_us": {
+        "sequential": [
+          161.639,
+          160.589,
+          158.11133333333333
+        ],
+        "stage_shared": [
+          239.16433333333333,
+          239.95466666666667,
+          242.09
+        ],
+        "pure_fusion": [
+          164.23233333333334,
+          151.52733333333333,
+          150.09233333333333
+        ],
+        "handwritten_fused": [
+          84.745,
+          83.71833333333333,
+          86.001
+        ]
+      },
+      "median_us": {
+        "sequential": 160.589,
+        "stage_shared": 239.95466666666667,
+        "pure_fusion": 151.52733333333333,
+        "handwritten_fused": 84.745
+      },
+      "speedup_vs_sequential": {
+        "sequential": 1,
+        "stage_shared": 0.6692472467021549,
+        "pure_fusion": 1.059802191903771,
+        "handwritten_fused": 1.8949672547052923
+      },
       "sequential_stats": {
         "dict_reads": 274,
         "list_visits": 272,
@@ -69,10 +133,24 @@
         "dict_rebuilds": 274,
         "list_rebuilds": 18
       },
-      "shared_stats": {
-        "dict_reads": 137,
+      "stage_shared_stats": {
+        "dict_reads": 265,
         "list_visits": 136,
-        "focuses": 128,
+        "focuses": 256,
+        "dict_rebuilds": 137,
+        "list_rebuilds": 9
+      },
+      "pure_fusion_stats": {
+        "dict_reads": 265,
+        "list_visits": 136,
+        "focuses": 256,
+        "dict_rebuilds": 137,
+        "list_rebuilds": 9
+      },
+      "handwritten_fused_stats": {
+        "dict_reads": 265,
+        "list_visits": 136,
+        "focuses": 256,
         "dict_rebuilds": 137,
         "list_rebuilds": 9
       }
@@ -80,22 +158,47 @@
     {
       "sections": 8,
       "blocks_per_section": 16,
-      "focuses": 128,
+      "focuses_per_path": 128,
       "transforms": 4,
-      "prepare_us": 10.279,
-      "sequential_samples_us": [
-        353.0123333333333,
-        352.7153333333333,
-        348.3466666666667
-      ],
-      "shared_samples_us": [
-        254.64533333333335,
-        253.21266666666665,
-        253.16566666666665
-      ],
-      "sequential_median_us": 352.7153333333333,
-      "shared_median_us": 253.21266666666665,
-      "speedup": 1.3929608576716805,
+      "distinct_leaf_paths": 4,
+      "prepare_us": {
+        "stage_shared": 12.371,
+        "pure_fusion": 9.868
+      },
+      "samples_us": {
+        "sequential": [
+          334.0266666666667,
+          332.4286666666667,
+          332.4873333333333
+        ],
+        "stage_shared": [
+          410.472,
+          408.0766666666667,
+          406.52733333333333
+        ],
+        "pure_fusion": [
+          258.013,
+          257.16033333333337,
+          255.60633333333334
+        ],
+        "handwritten_fused": [
+          149.592,
+          146.43566666666666,
+          148.13
+        ]
+      },
+      "median_us": {
+        "sequential": 332.4873333333333,
+        "stage_shared": 408.0766666666667,
+        "pure_fusion": 257.16033333333337,
+        "handwritten_fused": 148.13
+      },
+      "speedup_vs_sequential": {
+        "sequential": 1,
+        "stage_shared": 0.814766833029741,
+        "pure_fusion": 1.2929184257292141,
+        "handwritten_fused": 2.2445644591462455
+      },
       "sequential_stats": {
         "dict_reads": 548,
         "list_visits": 544,
@@ -103,10 +206,24 @@
         "dict_rebuilds": 548,
         "list_rebuilds": 36
       },
-      "shared_stats": {
-        "dict_reads": 137,
+      "stage_shared_stats": {
+        "dict_reads": 521,
         "list_visits": 136,
-        "focuses": 128,
+        "focuses": 512,
+        "dict_rebuilds": 137,
+        "list_rebuilds": 9
+      },
+      "pure_fusion_stats": {
+        "dict_reads": 521,
+        "list_visits": 136,
+        "focuses": 512,
+        "dict_rebuilds": 137,
+        "list_rebuilds": 9
+      },
+      "handwritten_fused_stats": {
+        "dict_reads": 521,
+        "list_visits": 136,
+        "focuses": 512,
         "dict_rebuilds": 137,
         "list_rebuilds": 9
       }
@@ -114,22 +231,47 @@
     {
       "sections": 8,
       "blocks_per_section": 16,
-      "focuses": 128,
+      "focuses_per_path": 128,
       "transforms": 8,
-      "prepare_us": 14.036,
-      "sequential_samples_us": [
-        717.269,
-        706.345,
-        706.3286666666667
-      ],
-      "shared_samples_us": [
-        351.516,
-        349.9663333333333,
-        350.8616666666667
-      ],
-      "sequential_median_us": 706.345,
-      "shared_median_us": 350.8616666666667,
-      "speedup": 2.0131723328757296,
+      "distinct_leaf_paths": 8,
+      "prepare_us": {
+        "stage_shared": 17.503,
+        "pure_fusion": 15.013
+      },
+      "samples_us": {
+        "sequential": [
+          690.113,
+          750.4526666666666,
+          689.098
+        ],
+        "stage_shared": [
+          739.4523333333334,
+          736.778,
+          745.5673333333334
+        ],
+        "pure_fusion": [
+          468.2096666666667,
+          463.2303333333333,
+          479.792
+        ],
+        "handwritten_fused": [
+          269.4013333333333,
+          273.488,
+          269.136
+        ]
+      },
+      "median_us": {
+        "sequential": 690.113,
+        "stage_shared": 739.4523333333334,
+        "pure_fusion": 468.2096666666667,
+        "handwritten_fused": 269.4013333333333
+      },
+      "speedup_vs_sequential": {
+        "sequential": 1,
+        "stage_shared": 0.9332758433381101,
+        "pure_fusion": 1.4739400937898905,
+        "handwritten_fused": 2.5616539883494767
+      },
       "sequential_stats": {
         "dict_reads": 1096,
         "list_visits": 1088,
@@ -137,10 +279,24 @@
         "dict_rebuilds": 1096,
         "list_rebuilds": 72
       },
-      "shared_stats": {
-        "dict_reads": 137,
+      "stage_shared_stats": {
+        "dict_reads": 1033,
         "list_visits": 136,
-        "focuses": 128,
+        "focuses": 1024,
+        "dict_rebuilds": 137,
+        "list_rebuilds": 9
+      },
+      "pure_fusion_stats": {
+        "dict_reads": 1033,
+        "list_visits": 136,
+        "focuses": 1024,
+        "dict_rebuilds": 137,
+        "list_rebuilds": 9
+      },
+      "handwritten_fused_stats": {
+        "dict_reads": 1033,
+        "list_visits": 136,
+        "focuses": 1024,
         "dict_rebuilds": 137,
         "list_rebuilds": 9
       }
@@ -148,22 +304,47 @@
     {
       "sections": 16,
       "blocks_per_section": 32,
-      "focuses": 512,
+      "focuses_per_path": 512,
       "transforms": 1,
-      "prepare_us": 7.263,
-      "sequential_samples_us": [
-        340.4786666666667,
-        346.203,
-        338.9193333333333
-      ],
-      "shared_samples_us": [
-        701.7,
-        703.8636666666666,
-        696.0426666666666
-      ],
-      "sequential_median_us": 340.4786666666667,
-      "shared_median_us": 701.7,
-      "speedup": 0.48521970452710084,
+      "distinct_leaf_paths": 1,
+      "prepare_us": {
+        "stage_shared": 9.438,
+        "pure_fusion": 6.259
+      },
+      "samples_us": {
+        "sequential": [
+          318.8426666666667,
+          311.069,
+          312.8113333333333
+        ],
+        "stage_shared": [
+          637.9853333333334,
+          629.7553333333334,
+          628.0406666666667
+        ],
+        "pure_fusion": [
+          404.667,
+          409.28066666666666,
+          403.4916666666667
+        ],
+        "handwritten_fused": [
+          229.20533333333336,
+          229.16766666666666,
+          231.92866666666666
+        ]
+      },
+      "median_us": {
+        "sequential": 312.8113333333333,
+        "stage_shared": 629.7553333333334,
+        "pure_fusion": 404.667,
+        "handwritten_fused": 229.20533333333336
+      },
+      "speedup_vs_sequential": {
+        "sequential": 1,
+        "stage_shared": 0.4967188315462195,
+        "pure_fusion": 0.7730092479330742,
+        "handwritten_fused": 1.3647646360759491
+      },
       "sequential_stats": {
         "dict_reads": 529,
         "list_visits": 528,
@@ -171,7 +352,21 @@
         "dict_rebuilds": 529,
         "list_rebuilds": 17
       },
-      "shared_stats": {
+      "stage_shared_stats": {
+        "dict_reads": 529,
+        "list_visits": 528,
+        "focuses": 512,
+        "dict_rebuilds": 529,
+        "list_rebuilds": 17
+      },
+      "pure_fusion_stats": {
+        "dict_reads": 529,
+        "list_visits": 528,
+        "focuses": 512,
+        "dict_rebuilds": 529,
+        "list_rebuilds": 17
+      },
+      "handwritten_fused_stats": {
         "dict_reads": 529,
         "list_visits": 528,
         "focuses": 512,
@@ -182,22 +377,47 @@
     {
       "sections": 16,
       "blocks_per_section": 32,
-      "focuses": 512,
+      "focuses_per_path": 512,
       "transforms": 2,
-      "prepare_us": 9.488,
-      "sequential_samples_us": [
-        736.3476666666667,
-        731.7026666666666,
-        724.4623333333334
-      ],
-      "shared_samples_us": [
-        805.6103333333334,
-        818.8653333333334,
-        806.265
-      ],
-      "sequential_median_us": 731.7026666666666,
-      "shared_median_us": 806.265,
-      "speedup": 0.9075213070971289,
+      "distinct_leaf_paths": 2,
+      "prepare_us": {
+        "stage_shared": 14.931,
+        "pure_fusion": 8.975
+      },
+      "samples_us": {
+        "sequential": [
+          704.4376666666666,
+          731.0493333333334,
+          814.9576666666667
+        ],
+        "stage_shared": [
+          999.004,
+          985.211,
+          1006.54
+        ],
+        "pure_fusion": [
+          633.503,
+          630.464,
+          639.0846666666666
+        ],
+        "handwritten_fused": [
+          355.6153333333333,
+          357.152,
+          358.8906666666667
+        ]
+      },
+      "median_us": {
+        "sequential": 731.0493333333334,
+        "stage_shared": 999.004,
+        "pure_fusion": 633.503,
+        "handwritten_fused": 357.152
+      },
+      "speedup_vs_sequential": {
+        "sequential": 1,
+        "stage_shared": 0.7317781844050008,
+        "pure_fusion": 1.1539792760781453,
+        "handwritten_fused": 2.0468857330585672
+      },
       "sequential_stats": {
         "dict_reads": 1058,
         "list_visits": 1056,
@@ -205,10 +425,24 @@
         "dict_rebuilds": 1058,
         "list_rebuilds": 34
       },
-      "shared_stats": {
-        "dict_reads": 529,
+      "stage_shared_stats": {
+        "dict_reads": 1041,
         "list_visits": 528,
-        "focuses": 512,
+        "focuses": 1024,
+        "dict_rebuilds": 529,
+        "list_rebuilds": 17
+      },
+      "pure_fusion_stats": {
+        "dict_reads": 1041,
+        "list_visits": 528,
+        "focuses": 1024,
+        "dict_rebuilds": 529,
+        "list_rebuilds": 17
+      },
+      "handwritten_fused_stats": {
+        "dict_reads": 1041,
+        "list_visits": 528,
+        "focuses": 1024,
         "dict_rebuilds": 529,
         "list_rebuilds": 17
       }
@@ -216,22 +450,47 @@
     {
       "sections": 16,
       "blocks_per_section": 32,
-      "focuses": 512,
+      "focuses_per_path": 512,
       "transforms": 4,
-      "prepare_us": 12.924,
-      "sequential_samples_us": [
-        1468.8683333333333,
-        1441.2136666666668,
-        1430.5436666666667
-      ],
-      "shared_samples_us": [
-        1020.9423333333334,
-        1027.4646666666665,
-        1028.9673333333333
-      ],
-      "sequential_median_us": 1441.2136666666668,
-      "shared_median_us": 1027.4646666666665,
-      "speedup": 1.4026892733375425,
+      "distinct_leaf_paths": 4,
+      "prepare_us": {
+        "stage_shared": 18.325,
+        "pure_fusion": 10.613
+      },
+      "samples_us": {
+        "sequential": [
+          1382.491,
+          1531.4163333333333,
+          1370.462
+        ],
+        "stage_shared": [
+          1702.2643333333333,
+          1691.4983333333332,
+          1709.2873333333332
+        ],
+        "pure_fusion": [
+          1056.697,
+          1031.08,
+          1034.218
+        ],
+        "handwritten_fused": [
+          604.2213333333334,
+          601.8086666666667,
+          605.617
+        ]
+      },
+      "median_us": {
+        "sequential": 1382.491,
+        "stage_shared": 1702.2643333333333,
+        "pure_fusion": 1034.218,
+        "handwritten_fused": 604.2213333333334
+      },
+      "speedup_vs_sequential": {
+        "sequential": 1,
+        "stage_shared": 0.8121482503794456,
+        "pure_fusion": 1.3367500855719006,
+        "handwritten_fused": 2.288053936085231
+      },
       "sequential_stats": {
         "dict_reads": 2116,
         "list_visits": 2112,
@@ -239,10 +498,24 @@
         "dict_rebuilds": 2116,
         "list_rebuilds": 68
       },
-      "shared_stats": {
-        "dict_reads": 529,
+      "stage_shared_stats": {
+        "dict_reads": 2065,
         "list_visits": 528,
-        "focuses": 512,
+        "focuses": 2048,
+        "dict_rebuilds": 529,
+        "list_rebuilds": 17
+      },
+      "pure_fusion_stats": {
+        "dict_reads": 2065,
+        "list_visits": 528,
+        "focuses": 2048,
+        "dict_rebuilds": 529,
+        "list_rebuilds": 17
+      },
+      "handwritten_fused_stats": {
+        "dict_reads": 2065,
+        "list_visits": 528,
+        "focuses": 2048,
         "dict_rebuilds": 529,
         "list_rebuilds": 17
       }
@@ -250,22 +523,47 @@
     {
       "sections": 16,
       "blocks_per_section": 32,
-      "focuses": 512,
+      "focuses_per_path": 512,
       "transforms": 8,
-      "prepare_us": 17.272,
-      "sequential_samples_us": [
-        2904.188,
-        2915.873,
-        2888.8826666666664
-      ],
-      "shared_samples_us": [
-        1672.6086666666667,
-        1664.6373333333333,
-        1651.3323333333333
-      ],
-      "sequential_median_us": 2904.188,
-      "shared_median_us": 1664.6373333333333,
-      "speedup": 1.7446370700965497,
+      "distinct_leaf_paths": 8,
+      "prepare_us": {
+        "stage_shared": 24.427,
+        "pure_fusion": 18.12
+      },
+      "samples_us": {
+        "sequential": [
+          2812.7226666666666,
+          2771.595,
+          2805.022
+        ],
+        "stage_shared": [
+          3338.9066666666663,
+          3318.208,
+          3333.607
+        ],
+        "pure_fusion": [
+          1893.3463333333332,
+          1895.268,
+          1893.8536666666666
+        ],
+        "handwritten_fused": [
+          1116.6536666666668,
+          1114.4146666666668,
+          1542.2896666666668
+        ]
+      },
+      "median_us": {
+        "sequential": 2805.022,
+        "stage_shared": 3333.607,
+        "pure_fusion": 1893.8536666666666,
+        "handwritten_fused": 1116.6536666666668
+      },
+      "speedup_vs_sequential": {
+        "sequential": 1,
+        "stage_shared": 0.8414375179797738,
+        "pure_fusion": 1.4811186573549064,
+        "handwritten_fused": 2.511989244053886
+      },
       "sequential_stats": {
         "dict_reads": 4232,
         "list_visits": 4224,
@@ -273,10 +571,24 @@
         "dict_rebuilds": 4232,
         "list_rebuilds": 136
       },
-      "shared_stats": {
-        "dict_reads": 529,
+      "stage_shared_stats": {
+        "dict_reads": 4113,
         "list_visits": 528,
-        "focuses": 512,
+        "focuses": 4096,
+        "dict_rebuilds": 529,
+        "list_rebuilds": 17
+      },
+      "pure_fusion_stats": {
+        "dict_reads": 4113,
+        "list_visits": 528,
+        "focuses": 4096,
+        "dict_rebuilds": 529,
+        "list_rebuilds": 17
+      },
+      "handwritten_fused_stats": {
+        "dict_reads": 4113,
+        "list_visits": 528,
+        "focuses": 4096,
         "dict_rebuilds": 529,
         "list_rebuilds": 17
       }
@@ -284,22 +596,47 @@
     {
       "sections": 32,
       "blocks_per_section": 64,
-      "focuses": 2048,
+      "focuses_per_path": 2048,
       "transforms": 1,
-      "prepare_us": 10.209,
-      "sequential_samples_us": [
-        1490.9496666666666,
-        2710.3826666666664,
-        1447.3616666666667
-      ],
-      "shared_samples_us": [
-        3253.276,
-        3021.163,
-        3043.932
-      ],
-      "sequential_median_us": 1490.9496666666666,
-      "shared_median_us": 3043.932,
-      "speedup": 0.4898104381657234,
+      "distinct_leaf_paths": 1,
+      "prepare_us": {
+        "stage_shared": 15.258,
+        "pure_fusion": 7.223
+      },
+      "samples_us": {
+        "sequential": [
+          2883.2353333333335,
+          1437.2426666666668,
+          1401.0983333333334
+        ],
+        "stage_shared": [
+          3329.5366666666664,
+          2852.973,
+          2937.725
+        ],
+        "pure_fusion": [
+          1799.9916666666668,
+          1794.814,
+          1776.127
+        ],
+        "handwritten_fused": [
+          1114.495,
+          1077.9573333333333,
+          1135.9393333333333
+        ]
+      },
+      "median_us": {
+        "sequential": 1437.2426666666668,
+        "stage_shared": 2937.725,
+        "pure_fusion": 1794.814,
+        "handwritten_fused": 1114.495
+      },
+      "speedup_vs_sequential": {
+        "sequential": 1,
+        "stage_shared": 0.48923662584709826,
+        "pure_fusion": 0.8007752706780016,
+        "handwritten_fused": 1.2895909507594623
+      },
       "sequential_stats": {
         "dict_reads": 2081,
         "list_visits": 2080,
@@ -307,7 +644,21 @@
         "dict_rebuilds": 2081,
         "list_rebuilds": 33
       },
-      "shared_stats": {
+      "stage_shared_stats": {
+        "dict_reads": 2081,
+        "list_visits": 2080,
+        "focuses": 2048,
+        "dict_rebuilds": 2081,
+        "list_rebuilds": 33
+      },
+      "pure_fusion_stats": {
+        "dict_reads": 2081,
+        "list_visits": 2080,
+        "focuses": 2048,
+        "dict_rebuilds": 2081,
+        "list_rebuilds": 33
+      },
+      "handwritten_fused_stats": {
         "dict_reads": 2081,
         "list_visits": 2080,
         "focuses": 2048,
@@ -318,22 +669,47 @@
     {
       "sections": 32,
       "blocks_per_section": 64,
-      "focuses": 2048,
+      "focuses_per_path": 2048,
       "transforms": 2,
-      "prepare_us": 12.473,
-      "sequential_samples_us": [
-        2997.3353333333334,
-        2993.982,
-        3232.8646666666664
-      ],
-      "shared_samples_us": [
-        3491.3606666666665,
-        3520.9826666666663,
-        4594.416333333333
-      ],
-      "sequential_median_us": 2997.3353333333334,
-      "shared_median_us": 3520.9826666666663,
-      "speedup": 0.8512780712354165,
+      "distinct_leaf_paths": 2,
+      "prepare_us": {
+        "stage_shared": 17.452,
+        "pure_fusion": 9.696
+      },
+      "samples_us": {
+        "sequential": [
+          2971.3923333333337,
+          3100.5373333333337,
+          3165.223
+        ],
+        "stage_shared": [
+          5030.624666666667,
+          4644.766,
+          4568.218
+        ],
+        "pure_fusion": [
+          4466.8533333333335,
+          2725.734,
+          2805.7916666666665
+        ],
+        "handwritten_fused": [
+          1623.1673333333333,
+          1688.3106666666667,
+          1976.8723333333332
+        ]
+      },
+      "median_us": {
+        "sequential": 3100.5373333333337,
+        "stage_shared": 4644.766,
+        "pure_fusion": 2805.7916666666665,
+        "handwritten_fused": 1688.3106666666667
+      },
+      "speedup_vs_sequential": {
+        "sequential": 1,
+        "stage_shared": 0.6675335922914812,
+        "pure_fusion": 1.1050490206269772,
+        "handwritten_fused": 1.8364732241222588
+      },
       "sequential_stats": {
         "dict_reads": 4162,
         "list_visits": 4160,
@@ -341,10 +717,24 @@
         "dict_rebuilds": 4162,
         "list_rebuilds": 66
       },
-      "shared_stats": {
-        "dict_reads": 2081,
+      "stage_shared_stats": {
+        "dict_reads": 4129,
         "list_visits": 2080,
-        "focuses": 2048,
+        "focuses": 4096,
+        "dict_rebuilds": 2081,
+        "list_rebuilds": 33
+      },
+      "pure_fusion_stats": {
+        "dict_reads": 4129,
+        "list_visits": 2080,
+        "focuses": 4096,
+        "dict_rebuilds": 2081,
+        "list_rebuilds": 33
+      },
+      "handwritten_fused_stats": {
+        "dict_reads": 4129,
+        "list_visits": 2080,
+        "focuses": 4096,
         "dict_rebuilds": 2081,
         "list_rebuilds": 33
       }
@@ -352,22 +742,47 @@
     {
       "sections": 32,
       "blocks_per_section": 64,
-      "focuses": 2048,
+      "focuses_per_path": 2048,
       "transforms": 4,
-      "prepare_us": 13.866,
-      "sequential_samples_us": [
-        5989.029666666667,
-        5903.463,
-        5963.231333333333
-      ],
-      "shared_samples_us": [
-        4647.231666666667,
-        5504.188,
-        4585.827
-      ],
-      "sequential_median_us": 5963.231333333333,
-      "shared_median_us": 4647.231666666667,
-      "speedup": 1.2831792690917425,
+      "distinct_leaf_paths": 4,
+      "prepare_us": {
+        "stage_shared": 20.804,
+        "pure_fusion": 11.796
+      },
+      "samples_us": {
+        "sequential": [
+          6333.238666666667,
+          8123.443333333333,
+          6650.968333333333
+        ],
+        "stage_shared": [
+          7727.730333333333,
+          7745.050333333333,
+          7625.192333333333
+        ],
+        "pure_fusion": [
+          4373.744,
+          4361.889333333333,
+          4495.348
+        ],
+        "handwritten_fused": [
+          2698.121,
+          3096.3666666666663,
+          2675.536
+        ]
+      },
+      "median_us": {
+        "sequential": 6650.968333333333,
+        "stage_shared": 7727.730333333333,
+        "pure_fusion": 4373.744,
+        "handwritten_fused": 2698.121
+      },
+      "speedup_vs_sequential": {
+        "sequential": 1,
+        "stage_shared": 0.8606625809190805,
+        "pure_fusion": 1.5206578924905834,
+        "handwritten_fused": 2.465037088156288
+      },
       "sequential_stats": {
         "dict_reads": 8324,
         "list_visits": 8320,
@@ -375,10 +790,24 @@
         "dict_rebuilds": 8324,
         "list_rebuilds": 132
       },
-      "shared_stats": {
-        "dict_reads": 2081,
+      "stage_shared_stats": {
+        "dict_reads": 8225,
         "list_visits": 2080,
-        "focuses": 2048,
+        "focuses": 8192,
+        "dict_rebuilds": 2081,
+        "list_rebuilds": 33
+      },
+      "pure_fusion_stats": {
+        "dict_reads": 8225,
+        "list_visits": 2080,
+        "focuses": 8192,
+        "dict_rebuilds": 2081,
+        "list_rebuilds": 33
+      },
+      "handwritten_fused_stats": {
+        "dict_reads": 8225,
+        "list_visits": 2080,
+        "focuses": 8192,
         "dict_rebuilds": 2081,
         "list_rebuilds": 33
       }
@@ -386,22 +815,47 @@
     {
       "sections": 32,
       "blocks_per_section": 64,
-      "focuses": 2048,
+      "focuses_per_path": 2048,
       "transforms": 8,
-      "prepare_us": 17.933,
-      "sequential_samples_us": [
-        12668.087333333335,
-        12792.826666666666,
-        13226.072333333334
-      ],
-      "shared_samples_us": [
-        6680.871,
-        6971.687,
-        7063.836
-      ],
-      "sequential_median_us": 12792.826666666666,
-      "shared_median_us": 6971.687,
-      "speedup": 1.834968590337843,
+      "distinct_leaf_paths": 8,
+      "prepare_us": {
+        "stage_shared": 27.934,
+        "pure_fusion": 17.981
+      },
+      "samples_us": {
+        "sequential": [
+          12661.56,
+          15439.083,
+          12999.220333333335
+        ],
+        "stage_shared": [
+          17550.72866666667,
+          14845.976666666666,
+          16314.826666666666
+        ],
+        "pure_fusion": [
+          8110.822,
+          8301.385333333334,
+          7977.928
+        ],
+        "handwritten_fused": [
+          4831.903666666667,
+          4905.967,
+          4845.486
+        ]
+      },
+      "median_us": {
+        "sequential": 12999.220333333335,
+        "stage_shared": 16314.826666666666,
+        "pure_fusion": 8110.822,
+        "handwritten_fused": 4845.486
+      },
+      "speedup_vs_sequential": {
+        "sequential": 1,
+        "stage_shared": 0.7967734257264559,
+        "pure_fusion": 1.602700729141058,
+        "handwritten_fused": 2.682748507236082
+      },
       "sequential_stats": {
         "dict_reads": 16648,
         "list_visits": 16640,
@@ -409,15 +863,29 @@
         "dict_rebuilds": 16648,
         "list_rebuilds": 264
       },
-      "shared_stats": {
-        "dict_reads": 2081,
+      "stage_shared_stats": {
+        "dict_reads": 16417,
         "list_visits": 2080,
-        "focuses": 2048,
+        "focuses": 16384,
+        "dict_rebuilds": 2081,
+        "list_rebuilds": 33
+      },
+      "pure_fusion_stats": {
+        "dict_reads": 16417,
+        "list_visits": 2080,
+        "focuses": 16384,
+        "dict_rebuilds": 2081,
+        "list_rebuilds": 33
+      },
+      "handwritten_fused_stats": {
+        "dict_reads": 16417,
+        "list_visits": 2080,
+        "focuses": 16384,
         "dict_rebuilds": 2081,
         "list_rebuilds": 33
       }
     }
   ],
-  "workflow_run": "https://github.com/measort/LensPy/actions/runs/46833799193",
-  "revision": "cf539111c50e20ab2619ec3e5514f8d5517606d5"
+  "workflow_run": "https://github.com/measort/LensPy/actions/runs/46835339573",
+  "revision": "53a1851581a5bd5eab89616e5d8a770abf78104a"
 }
