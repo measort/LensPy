@@ -25,10 +25,6 @@ Step: TypeAlias = Field | Each
 Path: TypeAlias = tuple[Step, ...]
 Transform: TypeAlias = Callable[[object], object]
 FocusRef: TypeAlias = tuple[int, int]
-CollectRunner: TypeAlias = Callable[[object, list[list[FocusRef]], list[list[object]], Stats], None]
-RebuildRunner: TypeAlias = Callable[[object, list[list[object]], list[int], Stats], object]
-
-
 @dataclass(frozen=True, slots=True)
 class Operation:
     path: Path
@@ -45,6 +41,10 @@ class Stats:
     focuses: int = 0
     dict_rebuilds: int = 0
     list_rebuilds: int = 0
+
+
+CollectRunner: TypeAlias = Callable[[object, list[list[FocusRef]], list[list[object]], Stats], None]
+RebuildRunner: TypeAlias = Callable[[object, list[list[object]], list[int], Stats], object]
 
 
 @dataclass(slots=True)
