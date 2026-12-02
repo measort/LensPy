@@ -2,12 +2,18 @@
 
 from __future__ import annotations
 
-from collections.abc import Hashable
+import sys
+from collections.abc import Callable, Hashable
 from copy import deepcopy
 from typing import Any, cast, get_origin
 
 from pydantic import BaseModel, RootModel, ValidationError
 from pydantic_core import ErrorDetails
+
+if sys.version_info >= (3, 15):
+    from typing import TypeForm
+else:
+    from typing_extensions import TypeForm
 
 from .fields import (
     Field,
@@ -100,22 +106,22 @@ def _validate_model(source: BaseModel, /, **changes: object) -> BaseModel:
 
 
 def pydantic_field[S: BaseModel, A](
-    model: type[S], name: str, focus_type: type[A], /
+    model: type[S], name: str, focus_type: TypeForm[A], /
 ) -> Field[S, A]:
-    """Declare a field whose writes validate the rebuilt Python input."""
+    """Match a witness to a stored field annotation; writes validate the whole model."""
     if not isinstance(model, type) or not issubclass(model, BaseModel):  # pyright: ignore[reportUnnecessaryIsInstance]
         raise TypeError("model must be a Pydantic v2 BaseModel class")
     definition = model.model_fields.get(name)
     if definition is None:
         raise ValueError(f"{model.__qualname__} has no Pydantic field {name!r}")
-    # The runtime witness may be a GenericAlias even though type[A] gives the
-    # static checker the corresponding parameterized class.
-    plain = isinstance(focus_type, type)  # pyright: ignore[reportUnnecessaryIsInstance]
+    plain = isinstance(focus_type, type)
     origin = get_origin(focus_type)
-    if focus_type is Any or (not plain and origin is None):  # pyright: ignore[reportUnnecessaryComparison]
-        raise TypeError("focus_type must be a class or a parameterized class")
+    if focus_type is Any or (not plain and origin is None):
+        raise TypeError("focus_type must be a class or a type expression with an origin")
     if definition.annotation != focus_type:
         raise TypeError(f"{name!r} annotation does not match the supplied focus_type")
+    # The field annotation and witness agree. Pydantic's storage is untyped.
+    read = cast("Callable[[S, str], A]", _read_field)
     return _model_field(
-        model, name, focus_type, _rebuild_model, _validate_model, read=_read_field
+        model, name, _rebuild_model, _validate_model, read=read
     )

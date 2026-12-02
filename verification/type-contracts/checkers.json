@@ -1,0 +1,272 @@
+{
+  "host_python": "3.12.13",
+  "packages": {
+    "mypy": "2.4.1",
+    "pyright": "1.1.414",
+    "ty": "1.0.0",
+    "pydantic": "2.14.4",
+    "typing-extensions": "4.16.0",
+    "SQLAlchemy": "2.1.9"
+  },
+  "expected": [
+    [
+      "negative.py",
+      9
+    ],
+    [
+      "negative.py",
+      10
+    ],
+    [
+      "negative.py",
+      11
+    ],
+    [
+      "negative.py",
+      12
+    ],
+    [
+      "negative.py",
+      13
+    ]
+  ],
+  "checks": {
+    "mypy 3.12": {
+      "args": [
+        "mypy",
+        "--strict",
+        "--no-incremental",
+        "--python-version",
+        "3.12",
+        "witness.py",
+        "selector.py",
+        "selector_contract.py",
+        "negative.py"
+      ],
+      "exit_code": 1,
+      "output": "negative.py:9: error: Argument 2 has incompatible type \"int\"; expected \"str | None\"  [arg-type]\nnegative.py:10: error: List item 0 has incompatible type \"str\"; expected \"int\"  [list-item]\nnegative.py:11: error: List item 0 has incompatible type \"str\"; expected \"int | None\"  [list-item]\nnegative.py:12: error: Argument 3 to \"pydantic_field\" has incompatible type \"list[int]\"; expected \"TypeForm[Never]\"  [arg-type]\nnegative.py:13: error: Argument 1 has incompatible type \"str\"; expected \"Item\"  [arg-type]\nFound 5 errors in 1 file (checked 4 source files)\n",
+      "passed": true
+    },
+    "mypy 3.12 explicit flag": {
+      "args": [
+        "mypy",
+        "--strict",
+        "--no-incremental",
+        "--python-version",
+        "3.12",
+        "--enable-incomplete-feature=TypeForm",
+        "witness.py",
+        "selector.py",
+        "selector_contract.py",
+        "negative.py"
+      ],
+      "exit_code": 1,
+      "output": "Warning: TypeForm is already enabled by default\nnegative.py:9: error: Argument 2 has incompatible type \"int\"; expected \"str | None\"  [arg-type]\nnegative.py:10: error: List item 0 has incompatible type \"str\"; expected \"int\"  [list-item]\nnegative.py:11: error: List item 0 has incompatible type \"str\"; expected \"int | None\"  [list-item]\nnegative.py:12: error: Argument 3 to \"pydantic_field\" has incompatible type \"list[int]\"; expected \"TypeForm[Never]\"  [arg-type]\nnegative.py:13: error: Argument 1 has incompatible type \"str\"; expected \"Item\"  [arg-type]\nFound 5 errors in 1 file (checked 4 source files)\n",
+      "passed": true
+    },
+    "pyright 3.12": {
+      "args": [
+        "pyright",
+        "--project",
+        "pyrightconfig.json",
+        "--pythonpath",
+        "<python>",
+        "--pythonversion",
+        "3.12",
+        "witness.py",
+        "selector.py",
+        "selector_contract.py",
+        "negative.py"
+      ],
+      "exit_code": 1,
+      "output": ".\\negative.py\n  .\\negative.py:9:27 - error: Argument of type \"Literal[123]\" cannot be assigned to parameter of type \"str | None\"\n    Type \"Literal[123]\" is not assignable to type \"str | None\"\n      \"Literal[123]\" is not assignable to \"str\"\n      \"Literal[123]\" is not assignable to \"None\" (reportArgumentType)\n  .\\negative.py:10:23 - error: Argument of type \"list[str]\" cannot be assigned to parameter of type \"list[int]\"\n    \"Literal['1']\" is not assignable to \"int\" (reportArgumentType)\n  .\\negative.py:11:29 - error: Argument of type \"dict[str, list[str]]\" cannot be assigned to parameter of type \"dict[str, list[int | None]]\"\n    Type \"Literal['bad']\" is not assignable to type \"int | None\"\n      \"Literal['bad']\" is not assignable to \"int\"\n      \"Literal['bad']\" is not assignable to \"None\" (reportArgumentType)\n  .\\negative.py:12:36 - error: Argument of type \"list[int]\" cannot be assigned to parameter \"focus_type\" of type \"TypeForm[A@pydantic_field]\" in function \"pydantic_field\"\n    \"list[int]\" is not assignable to \"TypeForm[A@pydantic_field]\" (reportArgumentType)\n  .\\negative.py:13:30 - error: Argument of type \"Literal['a']\" cannot be assigned to parameter of type \"Item\"\n    \"Literal['a']\" is not assignable to \"Item\" (reportArgumentType)\n5 errors, 0 warnings, 0 informations\n",
+      "passed": true
+    },
+    "ty 3.12": {
+      "args": [
+        "ty",
+        "check",
+        "--python",
+        "<python>",
+        "--python-version",
+        "3.12",
+        "--output-format",
+        "concise",
+        "--extra-search-path",
+        ".",
+        "witness.py",
+        "selector.py",
+        "selector_contract.py",
+        "negative.py"
+      ],
+      "exit_code": 1,
+      "output": "negative.py:9:27: error[invalid-argument-type] Argument is incorrect: Expected `str | None`, found `Literal[123]`\nnegative.py:10:22: error[invalid-argument-type] Argument is incorrect: Expected `list[int]`, found `list[str]`\nnegative.py:11:22: error[invalid-argument-type] Argument is incorrect: Expected `dict[str, list[int | None]]`, found `dict[str, list[str]]`\nnegative.py:12:36: error[invalid-type-form] List literals are not allowed in this context in a type expression\nnegative.py:13:30: error[invalid-argument-type] Argument is incorrect: Expected `Item`, found `Literal[\"a\"]`\nFound 5 diagnostics\n",
+      "passed": true
+    },
+    "mypy 3.13": {
+      "args": [
+        "mypy",
+        "--strict",
+        "--no-incremental",
+        "--python-version",
+        "3.13",
+        "witness.py",
+        "selector.py",
+        "selector_contract.py",
+        "negative.py"
+      ],
+      "exit_code": 1,
+      "output": "negative.py:9: error: Argument 2 has incompatible type \"int\"; expected \"str | None\"  [arg-type]\nnegative.py:10: error: List item 0 has incompatible type \"str\"; expected \"int\"  [list-item]\nnegative.py:11: error: List item 0 has incompatible type \"str\"; expected \"int | None\"  [list-item]\nnegative.py:12: error: Argument 3 to \"pydantic_field\" has incompatible type \"list[int]\"; expected \"TypeForm[Never]\"  [arg-type]\nnegative.py:13: error: Argument 1 has incompatible type \"str\"; expected \"Item\"  [arg-type]\nFound 5 errors in 1 file (checked 4 source files)\n",
+      "passed": true
+    },
+    "pyright 3.13": {
+      "args": [
+        "pyright",
+        "--project",
+        "pyrightconfig.json",
+        "--pythonpath",
+        "<python>",
+        "--pythonversion",
+        "3.13",
+        "witness.py",
+        "selector.py",
+        "selector_contract.py",
+        "negative.py"
+      ],
+      "exit_code": 1,
+      "output": ".\\negative.py\n  .\\negative.py:9:27 - error: Argument of type \"Literal[123]\" cannot be assigned to parameter of type \"str | None\"\n    Type \"Literal[123]\" is not assignable to type \"str | None\"\n      \"Literal[123]\" is not assignable to \"str\"\n      \"Literal[123]\" is not assignable to \"None\" (reportArgumentType)\n  .\\negative.py:10:23 - error: Argument of type \"list[str]\" cannot be assigned to parameter of type \"list[int]\"\n    \"Literal['1']\" is not assignable to \"int\" (reportArgumentType)\n  .\\negative.py:11:29 - error: Argument of type \"dict[str, list[str]]\" cannot be assigned to parameter of type \"dict[str, list[int | None]]\"\n    Type \"Literal['bad']\" is not assignable to type \"int | None\"\n      \"Literal['bad']\" is not assignable to \"int\"\n      \"Literal['bad']\" is not assignable to \"None\" (reportArgumentType)\n  .\\negative.py:12:36 - error: Argument of type \"list[int]\" cannot be assigned to parameter \"focus_type\" of type \"TypeForm[A@pydantic_field]\" in function \"pydantic_field\"\n    \"list[int]\" is not assignable to \"TypeForm[A@pydantic_field]\" (reportArgumentType)\n  .\\negative.py:13:30 - error: Argument of type \"Literal['a']\" cannot be assigned to parameter of type \"Item\"\n    \"Literal['a']\" is not assignable to \"Item\" (reportArgumentType)\n5 errors, 0 warnings, 0 informations\n",
+      "passed": true
+    },
+    "ty 3.13": {
+      "args": [
+        "ty",
+        "check",
+        "--python",
+        "<python>",
+        "--python-version",
+        "3.13",
+        "--output-format",
+        "concise",
+        "--extra-search-path",
+        ".",
+        "witness.py",
+        "selector.py",
+        "selector_contract.py",
+        "negative.py"
+      ],
+      "exit_code": 1,
+      "output": "negative.py:9:27: error[invalid-argument-type] Argument is incorrect: Expected `str | None`, found `Literal[123]`\nnegative.py:10:22: error[invalid-argument-type] Argument is incorrect: Expected `list[int]`, found `list[str]`\nnegative.py:11:22: error[invalid-argument-type] Argument is incorrect: Expected `dict[str, list[int | None]]`, found `dict[str, list[str]]`\nnegative.py:12:36: error[invalid-type-form] List literals are not allowed in this context in a type expression\nnegative.py:13:30: error[invalid-argument-type] Argument is incorrect: Expected `Item`, found `Literal[\"a\"]`\nFound 5 diagnostics\n",
+      "passed": true
+    },
+    "mypy 3.14": {
+      "args": [
+        "mypy",
+        "--strict",
+        "--no-incremental",
+        "--python-version",
+        "3.14",
+        "witness.py",
+        "selector.py",
+        "selector_contract.py",
+        "negative.py"
+      ],
+      "exit_code": 1,
+      "output": "negative.py:9: error: Argument 2 has incompatible type \"int\"; expected \"str | None\"  [arg-type]\nnegative.py:10: error: List item 0 has incompatible type \"str\"; expected \"int\"  [list-item]\nnegative.py:11: error: List item 0 has incompatible type \"str\"; expected \"int | None\"  [list-item]\nnegative.py:12: error: Argument 3 to \"pydantic_field\" has incompatible type \"list[int]\"; expected \"TypeForm[Never]\"  [arg-type]\nnegative.py:13: error: Argument 1 has incompatible type \"str\"; expected \"Item\"  [arg-type]\nFound 5 errors in 1 file (checked 4 source files)\n",
+      "passed": true
+    },
+    "pyright 3.14": {
+      "args": [
+        "pyright",
+        "--project",
+        "pyrightconfig.json",
+        "--pythonpath",
+        "<python>",
+        "--pythonversion",
+        "3.14",
+        "witness.py",
+        "selector.py",
+        "selector_contract.py",
+        "negative.py"
+      ],
+      "exit_code": 1,
+      "output": ".\\negative.py\n  .\\negative.py:9:27 - error: Argument of type \"Literal[123]\" cannot be assigned to parameter of type \"str | None\"\n    Type \"Literal[123]\" is not assignable to type \"str | None\"\n      \"Literal[123]\" is not assignable to \"str\"\n      \"Literal[123]\" is not assignable to \"None\" (reportArgumentType)\n  .\\negative.py:10:23 - error: Argument of type \"list[str]\" cannot be assigned to parameter of type \"list[int]\"\n    \"Literal['1']\" is not assignable to \"int\" (reportArgumentType)\n  .\\negative.py:11:29 - error: Argument of type \"dict[str, list[str]]\" cannot be assigned to parameter of type \"dict[str, list[int | None]]\"\n    Type \"Literal['bad']\" is not assignable to type \"int | None\"\n      \"Literal['bad']\" is not assignable to \"int\"\n      \"Literal['bad']\" is not assignable to \"None\" (reportArgumentType)\n  .\\negative.py:12:36 - error: Argument of type \"list[int]\" cannot be assigned to parameter \"focus_type\" of type \"TypeForm[A@pydantic_field]\" in function \"pydantic_field\"\n    \"list[int]\" is not assignable to \"TypeForm[A@pydantic_field]\" (reportArgumentType)\n  .\\negative.py:13:30 - error: Argument of type \"Literal['a']\" cannot be assigned to parameter of type \"Item\"\n    \"Literal['a']\" is not assignable to \"Item\" (reportArgumentType)\n5 errors, 0 warnings, 0 informations\n",
+      "passed": true
+    },
+    "ty 3.14": {
+      "args": [
+        "ty",
+        "check",
+        "--python",
+        "<python>",
+        "--python-version",
+        "3.14",
+        "--output-format",
+        "concise",
+        "--extra-search-path",
+        ".",
+        "witness.py",
+        "selector.py",
+        "selector_contract.py",
+        "negative.py"
+      ],
+      "exit_code": 1,
+      "output": "negative.py:9:27: error[invalid-argument-type] Argument is incorrect: Expected `str | None`, found `Literal[123]`\nnegative.py:10:22: error[invalid-argument-type] Argument is incorrect: Expected `list[int]`, found `list[str]`\nnegative.py:11:22: error[invalid-argument-type] Argument is incorrect: Expected `dict[str, list[int | None]]`, found `dict[str, list[str]]`\nnegative.py:12:36: error[invalid-type-form] List literals are not allowed in this context in a type expression\nnegative.py:13:30: error[invalid-argument-type] Argument is incorrect: Expected `Item`, found `Literal[\"a\"]`\nFound 5 diagnostics\n",
+      "passed": true
+    },
+    "mypy 3.15": {
+      "args": [
+        "mypy",
+        "--strict",
+        "--no-incremental",
+        "--python-version",
+        "3.15",
+        "witness.py",
+        "selector.py",
+        "selector_contract.py",
+        "negative.py"
+      ],
+      "exit_code": 1,
+      "output": "negative.py:9: error: Argument 2 has incompatible type \"int\"; expected \"str | None\"  [arg-type]\nnegative.py:10: error: List item 0 has incompatible type \"str\"; expected \"int\"  [list-item]\nnegative.py:11: error: List item 0 has incompatible type \"str\"; expected \"int | None\"  [list-item]\nnegative.py:12: error: Argument 3 to \"pydantic_field\" has incompatible type \"list[int]\"; expected \"TypeForm[Never]\"  [arg-type]\nnegative.py:13: error: Argument 1 has incompatible type \"str\"; expected \"Item\"  [arg-type]\nFound 5 errors in 1 file (checked 4 source files)\n",
+      "passed": true
+    },
+    "pyright 3.15": {
+      "args": [
+        "pyright",
+        "--project",
+        "pyrightconfig.json",
+        "--pythonpath",
+        "<python>",
+        "--pythonversion",
+        "3.15",
+        "witness.py",
+        "selector.py",
+        "selector_contract.py",
+        "negative.py"
+      ],
+      "exit_code": 1,
+      "output": ".\\negative.py\n  .\\negative.py:9:27 - error: Argument of type \"Literal[123]\" cannot be assigned to parameter of type \"str | None\"\n    Type \"Literal[123]\" is not assignable to type \"str | None\"\n      \"Literal[123]\" is not assignable to \"str\"\n      \"Literal[123]\" is not assignable to \"None\" (reportArgumentType)\n  .\\negative.py:10:23 - error: Argument of type \"list[str]\" cannot be assigned to parameter of type \"list[int]\"\n    \"Literal['1']\" is not assignable to \"int\" (reportArgumentType)\n  .\\negative.py:11:29 - error: Argument of type \"dict[str, list[str]]\" cannot be assigned to parameter of type \"dict[str, list[int | None]]\"\n    Type \"Literal['bad']\" is not assignable to type \"int | None\"\n      \"Literal['bad']\" is not assignable to \"int\"\n      \"Literal['bad']\" is not assignable to \"None\" (reportArgumentType)\n  .\\negative.py:12:36 - error: Argument of type \"list[int]\" cannot be assigned to parameter \"focus_type\" of type \"TypeForm[A@pydantic_field]\" in function \"pydantic_field\"\n    \"list[int]\" is not assignable to \"TypeForm[A@pydantic_field]\" (reportArgumentType)\n  .\\negative.py:13:30 - error: Argument of type \"Literal['a']\" cannot be assigned to parameter of type \"Item\"\n    \"Literal['a']\" is not assignable to \"Item\" (reportArgumentType)\n5 errors, 0 warnings, 0 informations\n",
+      "passed": true
+    },
+    "ty 3.15": {
+      "args": [
+        "ty",
+        "check",
+        "--python",
+        "<python>",
+        "--python-version",
+        "3.15",
+        "--output-format",
+        "concise",
+        "--extra-search-path",
+        ".",
+        "witness.py",
+        "selector.py",
+        "selector_contract.py",
+        "negative.py"
+      ],
+      "exit_code": 1,
+      "output": "negative.py:9:27: error[invalid-argument-type] Argument is incorrect: Expected `str | None`, found `Literal[123]`\nnegative.py:10:22: error[invalid-argument-type] Argument is incorrect: Expected `list[int]`, found `list[str]`\nnegative.py:11:22: error[invalid-argument-type] Argument is incorrect: Expected `dict[str, list[int | None]]`, found `dict[str, list[str]]`\nnegative.py:12:36: error[invalid-type-form] List literals are not allowed in this context in a type expression\nnegative.py:13:30: error[invalid-argument-type] Argument is incorrect: Expected `Item`, found `Literal[\"a\"]`\nFound 5 diagnostics\n",
+      "passed": true
+    }
+  }
+}
