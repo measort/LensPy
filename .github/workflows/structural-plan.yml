@@ -98,5 +98,5 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: structural-plan-st5-windows
-          path: \${{ runner.temp }}\st5-windows.json
+          path: ${{ runner.temp }}\st5-windows.json
           if-no-files-found: error
