@@ -5,14 +5,14 @@ This is an isolated experiment, not part of the installed lenspy package.
 ## Question
 
 Can multiple fixed-shape paths share their common Field / Each prefix,
-preserve operation order, and rebuild changed parents once?
+preserve the required callback schedule, and rebuild changed parents once?
 
-The prototype compiles operation paths into a trie. It then:
+The prototype compiles paths into a trie. It exposes two execution strategies:
 
-1. traverses the trie once and records each concrete focus address;
-2. executes operations in declaration order, with each operation visiting
-   focuses in depth-first order;
-3. rebuilds bottom-up, copying only containers whose child identity changed.
+- stage: preflight all concrete focuses, run operations in declaration order
+  and each operation's focuses in depth-first order, then rebuild once;
+- pure_fusion: traverse and rebuild in one pass, applying operations at each
+  focus. This changes callback scheduling to focus-major order.
 
 Exact duplicate paths are allowed and form a sequential pipeline over the same
 focus. Prefix-overlapping paths are rejected. Replacing a parent and one of its
@@ -28,88 +28,101 @@ descendants in the same plan has no implicit conflict resolution rule.
 - No claim that arbitrary Python callables are pure or total.
 
 The plan is source-free and stores no per-execution values. Per-run focus
-addresses, replacements, and counters are local to execute_with_stats.
+references, replacements, and counters are local to execute_with_stats.
 
-## Semantic contract and limitations
+## Semantic contracts
 
-For each operation, callbacks run in depth-first traversal order. Operations
-run in declaration order. On valid fixed-shape input, this callback event order
-matches applying each operation sequentially, provided paths are pairwise
-disjoint except for exact duplicate paths.
+### Stage strategy
 
-Exact duplicate paths see the result of the preceding operation at that focus.
-The original input is never mutated by the executor. If every callback returns
-its input by identity, the original root is returned by identity. Unmodified
-branches remain shared.
+The default stage strategy preflights every address before invoking the first
+callback. Operations then run in declaration order, with each operation's
+focuses visited in depth-first order. On valid fixed-shape input, this matches
+the callback event order of sequential application for pairwise-disjoint paths
+and exact duplicate paths.
 
-The executor preflights every address before invoking the first callback. Thus
-a missing key or wrong container is reported before any callback runs. This is
-deliberate, but differs from a naive sequential traversal that may already have
-run callbacks on earlier focuses before discovering a later missing key.
-Semantic equivalence is claimed only for valid input structures.
+A missing key or wrong container is reported before any callback runs. This
+differs from a naive sequential traversal that may already have invoked
+callbacks on earlier focuses before discovering a later missing key.
 
-Callbacks must not mutate source containers or focused mutable objects in place.
-They may have external side effects, but their order is preserved. If a callback
-raises, execution stops immediately; no reconstruction is attempted. External
-side effects already performed by callbacks are not rolled back.
+### Pure fusion strategy
+
+Use SharedPlan(operations, strategy="pure_fusion") only when every operation
+explicitly sets assume_pure_total=True. This is a caller assertion, not a
+property inferred or proven by Python.
+
+Pure fusion changes scheduling from operation-major to focus-major. It is
+valid only when callbacks are pure, total, do not mutate the source or focused
+objects, and transformations on distinct paths are independent. The structure
+must remain fixed during execution. If these conditions are not known, use the
+default stage strategy.
+
+### Shared guarantees
+
+The executor does not mutate source containers. If every callback returns its
+input by identity, the original root is returned by identity. Unmodified
+branches remain shared. A callback exception in stage mode stops execution;
+external side effects already performed are not rolled back.
 
 ## Run
 
     python -m unittest -v
     python benchmark.py --samples 7 --iterations 10 --output results.json
 
-The benchmark reports preparation separately from execution, checks output
-equivalence and source preservation before timing, and includes traversal and
-rebuild counters. Results are workload-specific and should not be generalized
-to Pydantic or arbitrary Python models.
+The benchmark compares sequential traversal/rebuild, stage-preserving shared
+execution, pure fusion, and a shape-specific handwritten fused lower bound.
+It checks output equivalence and source preservation before timing. The
+handwritten lower bound is only valid for the pure, total, independent string
+callbacks used by this fixture; it deliberately uses focus-major scheduling.
 
 ## Relationship to LensPy
 
 LensPy's existing Patch already builds a shared address tree for a finite set
-of disjoint, statically addressable edits. This experiment adds a distinct
-Each edge and tests dynamic focus enumeration. It does not change or replace
-Patch, Traversal, or any public API. A later experiment can compare this
-prototype with the existing PTraversal fast runner and determine whether the
-trie is worth integrating.
-
+of disjoint, statically addressable edits. This experiment adds dynamic Each
+expansion and compares two ways to execute a shared plan. It does not change or
+replace Patch, Traversal, or any public API.
 
 ## CI smoke measurements (not a release benchmark)
 
-The first implementation represented every concrete focus with an address tuple
-and used an address-to-replacement dictionary. On the initial smoke run this
-representation reduced traversal/rebuild counters but was slower in nearly all
-cases. It was replaced with per-trie-node focus slots and cursor-based rebuild,
-removing per-focus address construction and dictionary lookup.
+The latest run used CPython 3.12.16 on GitHub Actions (Ubuntu x86_64), with
+3 samples and 3 executions per sample. These are smoke measurements, not stable
+performance claims. Median execution times in microseconds:
 
-The subsequent run used CPython 3.12.16 on GitHub Actions (Ubuntu x86_64), with
-3 samples and 3 executions per sample. It is a smoke measurement, not a stable
-performance claim. Median execution times in microseconds:
+| Focuses | Transforms | Sequential | Stage shared | Pure fusion | Handwritten fused |
+|---:|---:|---:|---:|---:|---:|
+| 128 | 1 | 78.2 | 160.1 | 106.4 | 56.8 |
+| 128 | 8 | 690.1 | 739.5 | 468.2 | 269.4 |
+| 512 | 1 | 312.8 | 629.8 | 404.7 | 229.2 |
+| 512 | 8 | 2805.0 | 3333.6 | 1893.9 | 1116.7 |
+| 2048 | 1 | 1437.2 | 2937.7 | 1794.8 | 1114.5 |
+| 2048 | 2 | 3100.5 | 4644.8 | 2805.8 | 1688.3 |
+| 2048 | 4 | 6651.0 | 7727.7 | 4373.7 | 2698.1 |
+| 2048 | 8 | 12999.2 | 16314.8 | 8110.8 | 4845.5 |
 
-| Focuses | Transforms | Sequential | Shared plan | Ratio (seq/shared) |
-|---:|---:|---:|---:|---:|
-| 128 | 1 | 83.0 | 175.3 | 0.47x |
-| 128 | 2 | 164.1 | 201.8 | 0.81x |
-| 128 | 4 | 352.7 | 253.2 | 1.39x |
-| 128 | 8 | 706.3 | 350.9 | 2.01x |
-| 512 | 1 | 340.5 | 701.7 | 0.49x |
-| 512 | 2 | 731.7 | 806.3 | 0.91x |
-| 512 | 4 | 1441.2 | 1027.5 | 1.40x |
-| 512 | 8 | 2904.2 | 1664.6 | 1.74x |
-| 2048 | 1 | 1490.9 | 3043.9 | 0.49x |
-| 2048 | 2 | 2997.3 | 3521.0 | 0.85x |
-| 2048 | 4 | 5963.2 | 4647.2 | 1.28x |
-| 2048 | 8 | 12792.8 | 6971.7 | 1.83x |
+The stage strategy is slower than sequential in this fixture: the extra focus
+snapshot and second traversal outweigh the saved rebuild work. It preserves
+the operation-major callback schedule, so its costs are the price of that
+stronger contract.
 
-The shared plan performs worse for one and two transformations. It becomes
-competitive at four transformations in this fixture and improves further at
-eight. The plan preparation cost is reported separately in the raw file.
+Pure fusion is slower for a single transformation, but improves over
+sequential execution as the number of independent transformations grows. At
+2048 focuses and 8 transforms it is about 1.60x faster than sequential. The
+shape-specific handwritten fused loop is about 2.68x faster, showing that the
+generic trie still has substantial interpreter and dispatch overhead.
 
-At 2048 focuses and 8 transforms, the shared plan reduced measured structural
-operations from 16,648 to 2,081 dict reads, from 16,640 to 2,080 list visits,
-from 16,648 to 2,081 dict rebuilds, and from 264 to 33 list rebuilds. Callback
-count and order are unchanged.
+At 2048 focuses and 8 transforms, both shared strategies reduce structural
+work from 16,648 to 16,417 dict reads, 16,640 to 2,080 list visits, 16,648 to
+2,081 dict rebuilds, and 264 to 33 list rebuilds. The small reduction in dict
+reads reflects that each operation targets a distinct leaf field; the shared
+prefixes are the list traversals and parent rebuilds.
 
-These measurements only support continuing the experiment. The sample count
-is small, the fixture uses exact built-in containers, and no memory allocation
-or real Pydantic/Docling workload is measured. The raw samples and counters are
-in [results-ci-smoke.json](results-ci-smoke.json); see the [workflow run](https://github.com/measort/LensPy/actions/runs/46833799193).
+Plan preparation for this run was approximately 18 microseconds for the stage
+plan and 12 microseconds for pure fusion in the 2048-focus, 8-transform case.
+The raw samples and counters are in [results-ci-smoke.json](results-ci-smoke.json);
+see the [workflow run](https://github.com/measort/LensPy/actions/runs/46835339573).
+
+These results support a narrow conclusion: a shared structural plan can reduce
+traversal and rebuild counts, but the stage-preserving generic interpreter does
+not yet translate those reductions into a speedup. Explicit pure fusion can,
+under restrictive effect assumptions, but still trails a shape-specific
+handwritten implementation. This is evidence for further work on plan
+specialization, not a reason to add a public LensPy API yet.
