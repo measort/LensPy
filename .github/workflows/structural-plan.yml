@@ -41,6 +41,18 @@ jobs:
           name: structural-plan-st4
           path: ${{ runner.temp }}/st4.json
           if-no-files-found: error
+      - name: Measure ST-5 callback-independent recipe binders
+        run: |
+          python experiments/structural_plan/benchmark_st5.py --samples 8 --iterations 12 --prepare-iterations 30 --batch-iterations 3 --output "$RUNNER_TEMP/st5.json"
+          sha256sum "$RUNNER_TEMP/st5.json"
+          echo "BEGIN ST5 SAMPLES"
+          cat "$RUNNER_TEMP/st5.json"
+          echo "END ST5 SAMPLES"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: structural-plan-st5
+          path: ${{ runner.temp }}/st5.json
+          if-no-files-found: error
       - name: Measure ST-3 binding, hot execution and complete workloads
         run: |
           python experiments/structural_plan/benchmark_st3.py --samples 8 --iterations 12 --prepare-iterations 30 --batch-iterations 3 --output "$RUNNER_TEMP/st3.json"
@@ -75,4 +87,16 @@ jobs:
         with:
           name: structural-plan-st4-windows
           path: ${{ runner.temp }}\st4-windows.json
+          if-no-files-found: error
+      - name: Run ST-5 differential tests
+        run: python -m unittest discover -s experiments/structural_plan -p test_st5.py -v
+      - name: Measure ST-5 prepared recipe binders
+        run: |
+          python experiments/structural_plan/benchmark_st5.py --samples 8 --iterations 12 --prepare-iterations 30 --batch-iterations 3 --output "$env:RUNNER_TEMP\st5-windows.json"
+          Get-FileHash "$env:RUNNER_TEMP\st5-windows.json" -Algorithm SHA256
+          Get-Content "$env:RUNNER_TEMP\st5-windows.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: structural-plan-st5-windows
+          path: ${{ runner.temp }}\st5-windows.json
           if-no-files-found: error
