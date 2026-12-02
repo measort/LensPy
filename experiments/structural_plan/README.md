@@ -150,3 +150,8 @@ can approach the current LensPy runner in a narrow high-cardinality case, but
 the handwritten lower bound remains substantially faster. The next research
 step should investigate whether multiple operations can share preparation
 without adding a generic runtime traversal interpreter.
+
+
+[ST-5 research report](ST5.md) explores a callback-independent Binder algebra
+that interprets existing Profunctor recipes once and binds multiple callbacks
+into ordinary fast Updates.
