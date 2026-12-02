@@ -110,6 +110,21 @@ class SharedPlanTests(unittest.TestCase):
         result = plan.execute(source)
         self.assertEqual(result["sections"][0]["blocks"][0]["text"], "0:0-a-b")
 
+    def test_pure_fusion_requires_explicit_pure_total_contract(self) -> None:
+        with self.assertRaises(ValueError):
+            SharedPlan((Operation(PATH, append_text("!")),), strategy="pure_fusion")
+
+    def test_pure_fusion_matches_sequential_for_independent_pure_paths(self) -> None:
+        operations = (
+            Operation(PATH, lambda value: value + "!", assume_pure_total=True),
+            Operation(META_PATH, lambda value: not value, assume_pure_total=True),
+        )
+        source = document()
+        expected, _ = apply_sequential(source, operations)
+        actual, _ = SharedPlan(operations, strategy="pure_fusion").execute_with_stats(source)
+        self.assertEqual(actual, expected)
+        self.assertEqual(source, document())
+
     def test_prefix_overlap_is_rejected(self) -> None:
         parent = (Field("sections"), EACH, Field("blocks"))
         with self.assertRaises(ValueError):
