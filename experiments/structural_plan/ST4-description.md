@@ -80,16 +80,54 @@ Keep the proposal to core independent of BinderP. Reuse #10's private lazy
 slot on the retained writable optic for factory-built passive descriptions.
 For direct construction with user-supplied display providers, leave render
 dispatch intact. If supporting arbitrary private trees, the initial render
-can record whether every visited node has canonical built-in behavior, and
+can check whether every visited node has canonical built-in behavior, and
 store the string only after that check. Checking only the root misses active
-descendants. This proposed eligibility check has not been integrated or timed
-in #10. No change to recipe interpretation is needed for display memoization.
+descendants.
+
+## Separate source candidate on main
+
+The [core candidate](https://github.com/measort/LensPy/commit/ceacd877081b616e7f393ca109c21bc7e2ea4453)
+implements just synchronous `modify` display memoization for the canonical
+writable optic classes and exact passive composite display prefixes. It always
+prepares the actual recipe first. A leaf, an active root renderer, an active
+descendant visited by the default render, or an optic subclass takes the
+ordinary display path. Direct render calls keep their existing comparison
+semantics for every limit. A private slot outside dataclass state preserves
+constructor parameters and positional serialization of prism fields.
+
+Each [Windows sample](results-passive-display-local-windows.json) calls the
+real public `modify` of either candidate or main (`becff4d`) in a separate
+fresh CPython 3.12.13 process. Lane order alternated across nine samples of
+150 operations; source files for both lanes are individually hashed in the
+report. The table shows paired lane medians in µs, ordered **main → candidate**.
+
+| Depth | Construct + first bind | First bind, existing optic | Warm bind, existing optic |
+| --- | ---: | ---: | ---: |
+| 1 | 7.44 → 7.53 | 5.42 → 4.88 | 4.88 → 4.70 |
+| 8 | 45.58 → 46.21 | 10.37 → 13.53 | 9.47 → 5.84 |
+| 32 | 148.82 → 155.51 | 22.19 → 27.39 | 20.82 → 11.66 |
+
+Depths 8 and 32 recovered the measured cold penalty on the second bind,
+using the median first-bind and warm-bind differences. Single-step optics
+never populate the cache; differences there include measurement variation.
+One-shot workloads pay for eligibility checking with no prior cached read
+to reuse.
+
+The actual retained object graph changes the memory interpretation. Each
+leaf and composed optic grows from 64 to 72 shallow bytes. A depth-8 path
+retains eight leaf optics and seven composition optics through the composed
+recipes. The initial 1,000-path footprint grew from 9,184,856 to 9,304,856
+traced bytes (**120 bytes per retained path**). After one bind per path the
+candidate used 9,477,912 bytes versus 9,184,912 on main (**293 extra bytes per
+path**, including the rendered string). The display-holder table above
+isolates storage placement and omits those captured intermediate optics.
 
 ## Reproduction
 
 ```console
 python -m unittest discover -s experiments/structural_plan -p test_st4_description.py -v
 python experiments/structural_plan/benchmark_st4_description.py --samples 7 --iterations 24 --output description.json
+python experiments/structural_plan/benchmark_passive_display.py --repo /path/to/core-candidate --samples 9 --iterations 150 --output core-display.json
 ```
 
 The [raw Windows report](results-description-local-windows.json) contains all

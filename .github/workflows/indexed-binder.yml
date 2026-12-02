@@ -25,23 +25,36 @@ jobs:
         run: python experiments/structural_plan/benchmark_st4_description.py --output description.json
       - name: Measure preparation, updates and retained memory
         run: python experiments/structural_plan/benchmark_st4_indexed.py --output indexed.json
+      - name: Check out the independent core candidate and its main parent
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ceacd877081b616e7f393ca109c21bc7e2ea4453
+          path: display-candidate
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Compare actual main and candidate modify methods
+        run: python experiments/structural_plan/benchmark_passive_display.py --repo display-candidate --baseline becff4d7755fd21278a0d8d643e477cfae76e12c --output core.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: st4-validation-${{ runner.os }}
           path: |
             description.json
             indexed.json
+            core.json
           if-no-files-found: error
       - name: Record raw samples and digests
         shell: bash
         run: |
-          sha256sum description.json indexed.json
+          sha256sum description.json indexed.json core.json
           echo "BEGIN DESCRIPTION"
           cat description.json
           echo "END DESCRIPTION"
           echo "BEGIN INDEXED"
           cat indexed.json
           echo "END INDEXED"
+          echo "BEGIN CORE"
+          cat core.json
+          echo "END CORE"
 
   typing:
     runs-on: ubuntu-latest
@@ -68,3 +81,14 @@ jobs:
         run: |
           python -c "import sys; assert not sys._is_gil_enabled()"
           python -m unittest discover -s experiments/structural_plan -p 'test_st4_*.py' -v
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ceacd877081b616e7f393ca109c21bc7e2ea4453
+          path: display-candidate
+          persist-credentials: false
+      - name: Race the core candidate on its own source
+        working-directory: display-candidate
+        env:
+          PYTHON_GIL: '0'
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -p test_modify_display.py -v

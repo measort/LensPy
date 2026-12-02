@@ -49,3 +49,34 @@ python experiments/structural_plan/benchmark_st4_indexed.py --output indexed.jso
 ```
 
 The [display study](ST4-description.md) compares five placements and forces concurrent first misses. The [execution benchmark](benchmark_st4_indexed.py) checks equality, sharing, source preservation and Update display before timing. It bills the experimental provenance handles to fresh Binder sessions, charges first render where it occurs and keeps fixture construction outside hot timing. The uncached control reproduces #9's modify body including its runtime cast on the newer object layout. The cached control calls the actual #10 method. The handwritten control has fixed paths and skips the Update/display protocol. The raw-runner diagnostic excludes naming, validation, Update construction and chaining. Memory trials trace Python allocations independently of time sampling.
+
+## Measurements and decision
+
+The measured head was `d77fd7798b8604213bb7382c54554eb17c343bcd`, with experiment code at `8d5233bd75bc62cb92ead09aeaa8b418c55903e2`. The fixture comprised one or 298 wheels from the same normalized lockfile as ST-3. Each time below is the median of eight rotated batch means, in µs. Preparation and binding cover all three optics. Each hot call starts from the same original 298-wheel document. Cell pairs give Linux CI (3.12.16) / Windows CI (3.12.10). [Linux samples](results-indexed-ci-linux.json) · [Windows samples](results-indexed-ci-windows.json) · [local Windows 3.12.13 samples](results-indexed-local-windows.json)
+
+| Implementation | Prepare from cold retained optics | First bind after preparation | Repeated bind | Hot execution |
+| --- | ---: | ---: | ---: | ---: |
+| FastP, #9 display | — | 22.84 / 29.15 | 22.88 / 28.83 | 165.22 / 246.14 |
+| FastP, #10 display | — | 23.24 / 29.65 | 17.30 / 21.14 | 165.50 / 245.80 |
+| Indexed Binder | 15.38 / 19.04 | 14.42 / 17.67 | 14.28 / 17.09 | 197.08 / 245.41 |
+| ST-3 closure | 11.51 / 14.58 | 12.47 / 14.53 | 11.95 / 14.33 | 217.12 / 277.41 |
+| ST-3 specialized | 155.38 / 202.25 | 12.20 / 14.61 | 12.13 / 14.44 | 166.11 / 268.77 |
+| Handwritten | — | 0.21 / 0.30 | 0.19 / 0.26 | 146.49 / 218.47 |
+
+Public optic construction took 25.84 / 29.45 µs. With the trusted handles it took 29.02 / 33.80 µs. FastP requires no independent structural preparation; building its benchmark partial cost 0.15–0.20 µs. Directly constructing three source runners on a retained FastP took 3.02 / 4.08 µs, versus 2.51 / 3.44 µs with three prepared runners. This accounts for only part of the difference in complete Update binding, which also includes backend selection, validation, naming, casting and Update assembly. The display control isolates the rendering contribution.
+
+| Measured new session, per execution | Uncached FastP | Cached FastP | Indexed Binder | ST-3 closure | ST-3 specialized | Handwritten |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 wheel, 1 profile × 1 use | 65.72 / 82.13 | 63.46 / 79.83 | 74.55 / 96.57 | 65.18 / 80.05 | 272.45 / 346.10 | 3.41 / 5.05 |
+| 1 wheel, 4 × 1 | 34.92 / 45.07 | 30.05 / 38.64 | 31.33 / 38.78 | 27.76 / 34.00 | 80.39 / 101.89 | 2.27 / 3.37 |
+| 298 wheels, 4 × 8 | 165.24 / 256.14 | 163.27 / 256.13 | 163.08 / 255.61 | 181.79 / 273.14 | 175.19 / 268.27 | 141.07 / 216.65 |
+
+Local Windows repeated-binding medians were 27.60 / 20.42 / 15.61 µs for uncached FastP, cached FastP and Binder. Full hot calls took 230.75 / 232.00 / 233.87 µs. Linux CI showed wider variation for the Binder hot lane (eight rounds of approximately 170, 169, 165, 224, 165, 299, 336 and 232 µs). The slower Linux hot median belongs in the result. These timings do not establish its cause or a portable speed difference. The full-session Linux result used separate measured sessions.
+
+Across three independent Linux tracemalloc trials, retaining 32 families with four bound profiles each took medians of 940,375 bytes for uncached FastP, 952,052 for cached FastP, 900,695 for Binder, 410,145 for closure, 430,494 for specialized and 48,128 for handwritten. The incremental living objects are different: the FastP control retains its optics, while the prepared lanes can release source optics after building residuals. The JSON also gives family-only retained memory, peak allocation and the corresponding Windows trials.
+
+On the depth-8 display fixture, constructing a tree plus reading it ten times took 32.44 / 42.20 µs uncached, 9.75 / 11.75 with the optic-local slot, 12.92 / 15.85 with lazy nodes, 24.89 / 30.15 eager and 9.78 / 11.85 with the LRU. The LRU retains up to 128 roots after owners go away. The local 1,000-tree depth-8 fixture used 8,000 additional bytes before rendering with an optic slot, versus 120,000 with node slots. Both lazy approaches then retained about 189 bytes of rendered text per tree. [Linux display samples](results-description-ci-linux.json) · [Windows display samples](results-description-ci-windows.json)
+
+Keep BinderP in research. The supported composition has a useful pointwise interpretation and saves repeated binding work. The measured setup cost and complete sessions do not support a public prepared-update API for this catalog. Optic-local memoization merits a separate core proposal for retained, repeatedly rebound passive compositions. Neither experiment measures the frequency of such rebinding in applications.
+
+All 67 structural tests passed on both CI hosts. The forced cold-cache and Binder contracts also passed under free-threaded CPython 3.14 with the GIL explicitly disabled. Both strict static checks passed. The four raw CI files checked into this report match the SHA-256 digests printed by their producing jobs. [Measurements, typing and free-threaded contracts](https://github.com/measort/LensPy/actions/runs/46860870679) · [Package checks](https://github.com/measort/LensPy/actions/runs/46860870064) · [Earlier experiment matrix](https://github.com/measort/LensPy/actions/runs/46860870106)

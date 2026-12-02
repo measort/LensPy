@@ -1,0 +1,1373 @@
+{
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "implementation": "CPython",
+  "platform": "Windows-2025Server-10.0.26100-SP0",
+  "machine": "AMD64",
+  "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+  "clock": "QueryPerformanceCounter()",
+  "gc_enabled": true,
+  "source_sha256_lf": {
+    "benchmark_st4_indexed.py": "c2bb6b7d223ad900795b3d0743d3b56e7f6b74e5783b9f6626e7c02785470ca0",
+    "st4_binder.py": "ff759dda52fcea2fe1eb7325ec66fe3d0a6dd049bc7c045f87929d01b574f38f",
+    "st3.py": "186d503cc59f19622eb35c26d698a98918ebb0d75e8c8720eb5e584afd68a71c"
+  },
+  "parameters": {
+    "samples": 8,
+    "hot_iterations": 12,
+    "prepare_iterations": 30,
+    "session_iterations": 3,
+    "memory_count": 32,
+    "memory_trials": 3
+  },
+  "method": {
+    "timing": "Microseconds per operation. Two warmups; rotate lane order; full GC before each batch. Record batch means and median across rounds.",
+    "lenspy": "Reproduces PR #9 _Writable.modify body including the typing.cast, using this checkout's optic layout. Both FastP controls use the same calling convention and three-stage chain.",
+    "lenspy_cached_description": "Actual _Writable.modify on this checkout. Cold bind and fresh sessions include the first render; warm binds reuse the optic-local default display cache.",
+    "indexed_binder": "Fresh sessions construct the public optics and their experimental trusted handles, then prepare three binders and bind three real Updates. Profiles retain independent callbacks.",
+    "st3": "Actual closure and specialized families on the same three known public built-ins. Specialized preparation includes compilation.",
+    "handwritten": "Fixed three-pass Python source. Constructing optics or preparing a family is inapplicable. Binding creates a closure; there is no Update display or protocol.",
+    "phases": "Prepare from a new independently constructed optic family per iteration (FastP sets up only a benchmark partial). First bind gets a separate newly prepared binder per iteration. Prepared or bound return values are discarded at loop iteration end.",
+    "raw_runners": "Three direct recipe(FastP, callback) calls on one retained stateless delegate vs three prepared.runner(callback) calls. This diagnostic excludes FastP selection, callable validation, display, typing.cast, Update construction and chaining.",
+    "hot_sessions": "One-wheel and full original lockfile inputs; prebound hot calls exclude source allocation and binding. Each session starts from the declarations and includes fresh construction, optional preparation, distinct bindings and all calls. Parsing and callback construction excluded throughout.",
+    "memory": "Independent tracemalloc trials after timing. Keep N fresh binders, or N binders plus four updates each (shared preexisting callbacks). Drop temporary objects; read retained bytes after GC and peak since trace start. Outer holder slots preallocated. Python allocations only; no RSS or code resident before tracing."
+  },
+  "fixture": {
+    "source": "uv.lock",
+    "sha256_lf": "ffa0005c11912132882f72d820100e34bfddf463d5e8ef7c645c6811c977e6b2",
+    "packages_missing_wheels_normalized_to_empty": [
+      "lenspy"
+    ],
+    "selectors": "four override profiles, selected wheel indices offset::37, offsets 0..3",
+    "first_package": {
+      "packages": 1,
+      "wheels_per_package": [
+        1
+      ],
+      "wheels": 1,
+      "changed_values_per_profile": [
+        {
+          "url": 1,
+          "hash": 1,
+          "size": 1
+        },
+        {
+          "url": 0,
+          "hash": 0,
+          "size": 0
+        },
+        {
+          "url": 0,
+          "hash": 0,
+          "size": 0
+        },
+        {
+          "url": 0,
+          "hash": 0,
+          "size": 0
+        }
+      ]
+    },
+    "full_lock": {
+      "packages": 17,
+      "wheels_per_package": [
+        1,
+        56,
+        1,
+        1,
+        0,
+        93,
+        39,
+        1,
+        1,
+        1,
+        1,
+        1,
+        98,
+        1,
+        1,
+        1,
+        1
+      ],
+      "wheels": 298,
+      "changed_values_per_profile": [
+        {
+          "url": 9,
+          "hash": 9,
+          "size": 9
+        },
+        {
+          "url": 9,
+          "hash": 9,
+          "size": 9
+        },
+        {
+          "url": 8,
+          "hash": 8,
+          "size": 8
+        },
+        {
+          "url": 8,
+          "hash": 8,
+          "size": 8
+        }
+      ]
+    }
+  },
+  "preparation": {
+    "bind_raw_runners_only": {
+      "samples_us": {
+        "recipe_on_retained_fastp": [
+          4.213333333333333,
+          4.043333333333334,
+          4.056666666666667,
+          4.036666666666666,
+          4.1,
+          4.083333333333334,
+          4.09,
+          4.073333333333333
+        ],
+        "indexed_runner": [
+          3.5333333333333337,
+          3.48,
+          3.4633333333333334,
+          3.4333333333333336,
+          3.4233333333333333,
+          3.4433333333333334,
+          3.42,
+          3.4066666666666667
+        ]
+      },
+      "median_us": {
+        "recipe_on_retained_fastp": 4.078333333333333,
+        "indexed_runner": 3.4383333333333335
+      }
+    },
+    "construct_three_optics": {
+      "samples_us": {
+        "public": [
+          29.293333333333333,
+          29.68,
+          29.63,
+          28.89333333333333,
+          28.64666666666667,
+          29.77,
+          29.61,
+          28.55
+        ],
+        "with_trust_handles": [
+          33.29,
+          34.14,
+          33.85,
+          32.85333333333334,
+          34.013333333333335,
+          33.75333333333334,
+          51.86666666666667,
+          33.69
+        ]
+      },
+      "median_us": {
+        "public": 29.451666666666668,
+        "with_trust_handles": 33.80166666666667
+      }
+    },
+    "prepare_from_independent_cold_optics": {
+      "samples_us": {
+        "lenspy": [
+          0.19666666666666666,
+          0.21,
+          0.2,
+          0.19,
+          0.2,
+          0.18333333333333335,
+          0.19,
+          0.20666666666666667
+        ],
+        "lenspy_cached_description": [
+          0.18666666666666665,
+          0.22333333333333336,
+          0.22333333333333336,
+          0.19,
+          0.19,
+          0.19,
+          0.20666666666666667,
+          0.17666666666666667
+        ],
+        "indexed_binder": [
+          19.14,
+          19.30666666666667,
+          19.08666666666667,
+          18.833333333333332,
+          18.936666666666667,
+          18.94666666666667,
+          19.92666666666667,
+          18.98333333333333
+        ],
+        "st3_closure": [
+          15.41,
+          14.5,
+          15.006666666666666,
+          14.643333333333334,
+          14.426666666666666,
+          15.586666666666666,
+          14.506666666666666,
+          14.36
+        ],
+        "st3_specialized": [
+          203.76,
+          201.32,
+          202.65,
+          202.01,
+          202.48,
+          215.24666666666667,
+          201.34,
+          198.99333333333334
+        ]
+      },
+      "median_us": {
+        "lenspy": 0.19833333333333333,
+        "lenspy_cached_description": 0.19,
+        "indexed_binder": 19.035,
+        "st3_closure": 14.575,
+        "st3_specialized": 202.245
+      }
+    },
+    "first_bind_from_independent_preparation": {
+      "samples_us": {
+        "lenspy": [
+          30.793333333333333,
+          30.2,
+          29.203333333333333,
+          29.093333333333334,
+          28.94333333333333,
+          28.91333333333333,
+          28.67,
+          29.493333333333332
+        ],
+        "lenspy_cached_description": [
+          29.456666666666667,
+          29.846666666666668,
+          29.166666666666668,
+          29.406666666666666,
+          29.39333333333333,
+          30.046666666666667,
+          31.86,
+          30.17
+        ],
+        "indexed_binder": [
+          17.593333333333334,
+          19.15,
+          18.523333333333333,
+          17.69333333333333,
+          17.636666666666667,
+          18.80333333333333,
+          17.54,
+          17.47
+        ],
+        "st3_closure": [
+          15.063333333333334,
+          14.293333333333335,
+          14.486666666666666,
+          15.553333333333335,
+          14.573333333333334,
+          14.58,
+          14.336666666666666,
+          14.49
+        ],
+        "st3_specialized": [
+          14.53,
+          14.55,
+          14.7,
+          14.506666666666666,
+          14.796666666666667,
+          14.633333333333335,
+          14.593333333333334,
+          15.596666666666666
+        ],
+        "handwritten": [
+          0.29333333333333333,
+          0.2833333333333333,
+          0.29333333333333333,
+          0.3,
+          0.3033333333333333,
+          0.35,
+          0.3133333333333333,
+          0.2966666666666667
+        ]
+      },
+      "median_us": {
+        "lenspy": 29.148333333333333,
+        "lenspy_cached_description": 29.651666666666667,
+        "indexed_binder": 17.665,
+        "st3_closure": 14.531666666666666,
+        "st3_specialized": 14.613333333333333,
+        "handwritten": 0.29833333333333334
+      }
+    },
+    "warm_bind_from_retained_preparation": {
+      "samples_us": {
+        "lenspy": [
+          28.33666666666667,
+          29.08,
+          29.53666666666667,
+          28.293333333333333,
+          29.05,
+          28.21,
+          28.616666666666667,
+          29.62666666666667
+        ],
+        "lenspy_cached_description": [
+          21.003333333333334,
+          22.37,
+          21.94666666666667,
+          20.64333333333333,
+          21.91,
+          20.816666666666666,
+          20.78,
+          21.28
+        ],
+        "indexed_binder": [
+          17.403333333333332,
+          17.513333333333332,
+          16.96,
+          16.96,
+          18.55,
+          17.12,
+          17.05,
+          17.046666666666667
+        ],
+        "st3_closure": [
+          14.35,
+          14.3,
+          14.296666666666667,
+          14.633333333333335,
+          15.286666666666665,
+          14.35,
+          14.13,
+          14.27
+        ],
+        "st3_specialized": [
+          14.996666666666666,
+          14.45,
+          14.223333333333334,
+          14.596666666666666,
+          14.313333333333334,
+          14.32,
+          14.59,
+          14.423333333333334
+        ],
+        "handwritten": [
+          0.26666666666666666,
+          0.25,
+          0.26,
+          0.2633333333333333,
+          0.4666666666666667,
+          0.2566666666666667,
+          0.25333333333333335,
+          0.2633333333333333
+        ]
+      },
+      "median_us": {
+        "lenspy": 28.833333333333336,
+        "lenspy_cached_description": 21.141666666666666,
+        "indexed_binder": 17.085,
+        "st3_closure": 14.325,
+        "st3_specialized": 14.436666666666667,
+        "handwritten": 0.26166666666666666
+      }
+    }
+  },
+  "hot": {
+    "first_package": {
+      "samples_us": {
+        "lenspy": [
+          3.5916666666666663,
+          3.3916666666666666,
+          3.4416666666666664,
+          3.425,
+          3.3833333333333333,
+          3.4,
+          3.2916666666666665,
+          3.3916666666666666
+        ],
+        "lenspy_cached_description": [
+          3.45,
+          3.4333333333333336,
+          3.4166666666666665,
+          3.4,
+          3.3416666666666663,
+          3.3583333333333334,
+          3.3583333333333334,
+          3.3666666666666667
+        ],
+        "indexed_binder": [
+          3.4083333333333337,
+          3.375,
+          3.4083333333333337,
+          3.275,
+          3.3416666666666663,
+          3.3416666666666663,
+          3.4333333333333336,
+          3.3333333333333335
+        ],
+        "st3_closure": [
+          3.625,
+          4.225,
+          3.5666666666666664,
+          3.5666666666666664,
+          3.7083333333333335,
+          3.575,
+          3.5666666666666664,
+          3.6166666666666667
+        ],
+        "st3_specialized": [
+          3.3666666666666667,
+          3.4416666666666664,
+          3.3666666666666667,
+          3.4416666666666664,
+          3.3416666666666663,
+          3.425,
+          3.4166666666666665,
+          3.5916666666666663
+        ],
+        "handwritten": [
+          2.5666666666666664,
+          2.6666666666666665,
+          2.675,
+          2.7666666666666666,
+          2.55,
+          2.6166666666666667,
+          2.7333333333333334,
+          2.65
+        ]
+      },
+      "median_us": {
+        "lenspy": 3.395833333333333,
+        "lenspy_cached_description": 3.3833333333333333,
+        "indexed_binder": 3.3583333333333334,
+        "st3_closure": 3.595833333333333,
+        "st3_specialized": 3.4208333333333334,
+        "handwritten": 2.658333333333333
+      }
+    },
+    "full_lock": {
+      "samples_us": {
+        "lenspy": [
+          243.88333333333335,
+          248.98333333333335,
+          249.675,
+          246.325,
+          245.33333333333334,
+          243.33333333333334,
+          247.125,
+          245.95
+        ],
+        "lenspy_cached_description": [
+          242.46666666666667,
+          249.375,
+          250.225,
+          277.1583333333333,
+          245.375,
+          245.175,
+          246.23333333333335,
+          244.09166666666667
+        ],
+        "indexed_binder": [
+          244.33333333333334,
+          248.36666666666665,
+          251.48333333333335,
+          249.38333333333335,
+          243.06666666666666,
+          246.48333333333335,
+          243.425,
+          243.23333333333335
+        ],
+        "st3_closure": [
+          271.3666666666667,
+          273.4666666666667,
+          272.19166666666666,
+          271.075,
+          281.65,
+          297.56666666666666,
+          281.35,
+          281.4833333333333
+        ],
+        "st3_specialized": [
+          269.1,
+          267.8916666666667,
+          266.125,
+          268.43333333333334,
+          270.9166666666667,
+          277.19166666666666,
+          276.2583333333333,
+          264.6333333333333
+        ],
+        "handwritten": [
+          219.36666666666665,
+          217.23333333333335,
+          223.04166666666666,
+          220.175,
+          216.89166666666665,
+          214.64166666666665,
+          218.30833333333334,
+          218.625
+        ]
+      },
+      "median_us": {
+        "lenspy": 246.1375,
+        "lenspy_cached_description": 245.80416666666667,
+        "indexed_binder": 245.40833333333336,
+        "st3_closure": 277.40833333333336,
+        "st3_specialized": 268.76666666666665,
+        "handwritten": 218.46666666666667
+      }
+    }
+  },
+  "sessions": [
+    {
+      "case": "first_package",
+      "profiles": 1,
+      "uses_per_profile": 1,
+      "samples_us": {
+        "lenspy": [
+          81.3,
+          81.96666666666667,
+          82.3,
+          81.36666666666667,
+          97.33333333333333,
+          80.0,
+          91.8,
+          82.93333333333332
+        ],
+        "lenspy_cached_description": [
+          77.46666666666667,
+          82.93333333333332,
+          80.43333333333332,
+          75.66666666666667,
+          79.23333333333333,
+          91.1,
+          76.3,
+          83.8
+        ],
+        "indexed_binder": [
+          92.13333333333333,
+          102.66666666666667,
+          91.13333333333333,
+          91.33333333333333,
+          105.4,
+          110.8,
+          91.9,
+          101.0
+        ],
+        "st3_closure": [
+          89.76666666666667,
+          79.3,
+          79.26666666666667,
+          80.2,
+          98.2,
+          94.63333333333333,
+          79.9,
+          77.3
+        ],
+        "st3_specialized": [
+          358.8,
+          331.3666666666667,
+          367.9,
+          347.3333333333333,
+          344.8666666666667,
+          379.43333333333334,
+          335.7333333333333,
+          339.1
+        ],
+        "handwritten": [
+          5.1,
+          5.0,
+          5.233333333333333,
+          4.733333333333333,
+          8.033333333333333,
+          4.933333333333333,
+          4.933333333333333,
+          5.133333333333333
+        ]
+      },
+      "median_us": {
+        "lenspy": 82.13333333333333,
+        "lenspy_cached_description": 79.83333333333333,
+        "indexed_binder": 96.56666666666666,
+        "st3_closure": 80.05000000000001,
+        "st3_specialized": 346.1,
+        "handwritten": 5.05
+      },
+      "median_us_per_execution": {
+        "lenspy": 82.13333333333333,
+        "lenspy_cached_description": 79.83333333333333,
+        "indexed_binder": 96.56666666666666,
+        "st3_closure": 80.05000000000001,
+        "st3_specialized": 346.1,
+        "handwritten": 5.05
+      }
+    },
+    {
+      "case": "first_package",
+      "profiles": 4,
+      "uses_per_profile": 1,
+      "samples_us": {
+        "lenspy": [
+          172.86666666666665,
+          177.1,
+          185.6,
+          180.7,
+          179.36666666666665,
+          179.9,
+          215.0,
+          180.63333333333335
+        ],
+        "lenspy_cached_description": [
+          157.43333333333334,
+          153.63333333333335,
+          156.96666666666667,
+          150.23333333333335,
+          149.2,
+          152.43333333333334,
+          179.1,
+          155.46666666666667
+        ],
+        "indexed_binder": [
+          154.63333333333335,
+          157.63333333333335,
+          155.36666666666665,
+          155.33333333333334,
+          186.83333333333334,
+          151.53333333333333,
+          153.9,
+          154.9
+        ],
+        "st3_closure": [
+          143.73333333333335,
+          133.53333333333333,
+          134.2,
+          131.2,
+          139.46666666666667,
+          135.33333333333334,
+          136.66666666666666,
+          140.63333333333335
+        ],
+        "st3_specialized": [
+          409.6,
+          385.3666666666667,
+          384.7666666666667,
+          470.0,
+          387.5333333333333,
+          420.06666666666666,
+          405.5,
+          410.2
+        ],
+        "handwritten": [
+          13.566666666666666,
+          13.5,
+          13.533333333333333,
+          12.9,
+          13.566666666666666,
+          13.133333333333335,
+          13.433333333333334,
+          13.233333333333334
+        ]
+      },
+      "median_us": {
+        "lenspy": 180.26666666666668,
+        "lenspy_cached_description": 154.55,
+        "indexed_binder": 155.11666666666667,
+        "st3_closure": 136.0,
+        "st3_specialized": 407.55,
+        "handwritten": 13.466666666666667
+      },
+      "median_us_per_execution": {
+        "lenspy": 45.06666666666667,
+        "lenspy_cached_description": 38.6375,
+        "indexed_binder": 38.77916666666667,
+        "st3_closure": 34.0,
+        "st3_specialized": 101.8875,
+        "handwritten": 3.3666666666666667
+      }
+    },
+    {
+      "case": "first_package",
+      "profiles": 1,
+      "uses_per_profile": 8,
+      "samples_us": {
+        "lenspy": [
+          105.1,
+          104.6,
+          103.2,
+          102.36666666666667,
+          103.83333333333333,
+          99.53333333333333,
+          116.23333333333333,
+          102.86666666666667
+        ],
+        "lenspy_cached_description": [
+          102.66666666666667,
+          113.73333333333333,
+          96.43333333333332,
+          98.6,
+          100.6,
+          100.76666666666667,
+          96.33333333333333,
+          107.5
+        ],
+        "indexed_binder": [
+          114.13333333333333,
+          116.8,
+          115.36666666666667,
+          116.86666666666667,
+          123.23333333333333,
+          122.26666666666667,
+          112.56666666666668,
+          129.53333333333333
+        ],
+        "st3_closure": [
+          105.3,
+          111.36666666666667,
+          108.16666666666667,
+          109.63333333333333,
+          102.0,
+          101.86666666666667,
+          102.63333333333333,
+          113.9
+        ],
+        "st3_specialized": [
+          375.3333333333333,
+          380.8333333333333,
+          355.06666666666666,
+          373.9,
+          357.8333333333333,
+          389.1333333333333,
+          360.0333333333333,
+          386.8
+        ],
+        "handwritten": [
+          22.3,
+          27.1,
+          20.73333333333333,
+          27.53333333333333,
+          20.566666666666666,
+          20.76666666666667,
+          21.23333333333333,
+          28.833333333333332
+        ]
+      },
+      "median_us": {
+        "lenspy": 103.51666666666667,
+        "lenspy_cached_description": 100.68333333333334,
+        "indexed_binder": 116.83333333333334,
+        "st3_closure": 106.73333333333333,
+        "st3_specialized": 374.6166666666667,
+        "handwritten": 21.766666666666666
+      },
+      "median_us_per_execution": {
+        "lenspy": 12.939583333333333,
+        "lenspy_cached_description": 12.585416666666667,
+        "indexed_binder": 14.604166666666668,
+        "st3_closure": 13.341666666666667,
+        "st3_specialized": 46.827083333333334,
+        "handwritten": 2.720833333333333
+      }
+    },
+    {
+      "case": "first_package",
+      "profiles": 4,
+      "uses_per_profile": 8,
+      "samples_us": {
+        "lenspy": [
+          277.93333333333334,
+          265.93333333333334,
+          268.7333333333333,
+          279.06666666666666,
+          266.3666666666667,
+          271.8,
+          272.3333333333333,
+          282.1
+        ],
+        "lenspy_cached_description": [
+          241.43333333333334,
+          261.6,
+          237.73333333333335,
+          246.06666666666666,
+          238.6,
+          237.0,
+          295.0333333333333,
+          245.43333333333334
+        ],
+        "indexed_binder": [
+          241.73333333333335,
+          271.06666666666666,
+          245.6,
+          241.56666666666666,
+          241.93333333333334,
+          241.33333333333334,
+          249.16666666666666,
+          244.06666666666666
+        ],
+        "st3_closure": [
+          232.13333333333335,
+          241.1,
+          229.76666666666665,
+          228.2,
+          230.4,
+          231.16666666666666,
+          237.2,
+          229.56666666666666
+        ],
+        "st3_specialized": [
+          514.9,
+          493.3,
+          496.2666666666667,
+          502.4666666666667,
+          476.9,
+          497.2,
+          486.7666666666667,
+          510.6
+        ],
+        "handwritten": [
+          90.33333333333333,
+          74.63333333333333,
+          74.23333333333333,
+          74.76666666666667,
+          75.36666666666667,
+          75.33333333333333,
+          74.83333333333333,
+          84.7
+        ]
+      },
+      "median_us": {
+        "lenspy": 272.06666666666666,
+        "lenspy_cached_description": 243.43333333333334,
+        "indexed_binder": 243.0,
+        "st3_closure": 230.78333333333333,
+        "st3_specialized": 496.73333333333335,
+        "handwritten": 75.08333333333333
+      },
+      "median_us_per_execution": {
+        "lenspy": 8.502083333333333,
+        "lenspy_cached_description": 7.607291666666667,
+        "indexed_binder": 7.59375,
+        "st3_closure": 7.211979166666667,
+        "st3_specialized": 15.522916666666667,
+        "handwritten": 2.3463541666666665
+      }
+    },
+    {
+      "case": "full_lock",
+      "profiles": 1,
+      "uses_per_profile": 1,
+      "samples_us": {
+        "lenspy": [
+          353.8666666666667,
+          355.1333333333333,
+          344.2,
+          344.8,
+          353.6,
+          353.1666666666667,
+          343.0,
+          344.5333333333333
+        ],
+        "lenspy_cached_description": [
+          339.8,
+          356.4666666666667,
+          346.8666666666667,
+          342.06666666666666,
+          348.8666666666667,
+          350.3,
+          368.4,
+          358.06666666666666
+        ],
+        "indexed_binder": [
+          354.0,
+          364.56666666666666,
+          357.7666666666667,
+          371.3,
+          363.2,
+          368.43333333333334,
+          363.7,
+          359.8
+        ],
+        "st3_closure": [
+          370.93333333333334,
+          360.56666666666666,
+          370.6333333333333,
+          361.8666666666667,
+          359.9,
+          360.93333333333334,
+          358.8666666666667,
+          366.9
+        ],
+        "st3_specialized": [
+          643.7666666666667,
+          637.0666666666666,
+          629.3333333333334,
+          632.9333333333334,
+          639.6,
+          660.0,
+          640.6666666666666,
+          645.2666666666667
+        ],
+        "handwritten": [
+          236.33333333333334,
+          237.2,
+          228.1,
+          228.5,
+          224.3,
+          226.46666666666667,
+          238.83333333333334,
+          229.4
+        ]
+      },
+      "median_us": {
+        "lenspy": 348.98333333333335,
+        "lenspy_cached_description": 349.58333333333337,
+        "indexed_binder": 363.45,
+        "st3_closure": 361.4,
+        "st3_specialized": 640.1333333333333,
+        "handwritten": 228.95
+      },
+      "median_us_per_execution": {
+        "lenspy": 348.98333333333335,
+        "lenspy_cached_description": 349.58333333333337,
+        "indexed_binder": 363.45,
+        "st3_closure": 361.4,
+        "st3_specialized": 640.1333333333333,
+        "handwritten": 228.95
+      }
+    },
+    {
+      "case": "full_lock",
+      "profiles": 4,
+      "uses_per_profile": 1,
+      "samples_us": {
+        "lenspy": [
+          1221.6666666666667,
+          1226.5333333333333,
+          1222.8666666666668,
+          1224.9333333333332,
+          1223.4333333333332,
+          1229.2333333333333,
+          1275.4333333333332,
+          1211.5666666666668
+        ],
+        "lenspy_cached_description": [
+          1205.4333333333332,
+          1205.4666666666667,
+          1193.1333333333332,
+          1189.8333333333333,
+          1175.7,
+          1194.2666666666667,
+          1293.7,
+          1178.5
+        ],
+        "indexed_binder": [
+          1197.2,
+          1198.0333333333333,
+          1210.9,
+          1196.9666666666667,
+          1221.8666666666668,
+          1199.2666666666667,
+          1196.1333333333332,
+          1191.0666666666668
+        ],
+        "st3_closure": [
+          1269.1333333333332,
+          1249.7666666666667,
+          1255.9333333333332,
+          1251.3,
+          1251.6,
+          1246.5666666666668,
+          1255.3666666666668,
+          1234.3333333333333
+        ],
+        "st3_specialized": [
+          1499.9333333333332,
+          1486.1666666666667,
+          1492.2,
+          1502.2333333333333,
+          1487.1333333333332,
+          1498.2666666666667,
+          1496.3,
+          1466.7333333333333
+        ],
+        "handwritten": [
+          903.0333333333334,
+          899.8,
+          910.8333333333334,
+          898.2666666666667,
+          901.2666666666667,
+          902.0666666666666,
+          894.1333333333333,
+          880.1333333333333
+        ]
+      },
+      "median_us": {
+        "lenspy": 1224.1833333333332,
+        "lenspy_cached_description": 1193.6999999999998,
+        "indexed_binder": 1197.6166666666668,
+        "st3_closure": 1251.4499999999998,
+        "st3_specialized": 1494.25,
+        "handwritten": 900.5333333333333
+      },
+      "median_us_per_execution": {
+        "lenspy": 306.0458333333333,
+        "lenspy_cached_description": 298.42499999999995,
+        "indexed_binder": 299.4041666666667,
+        "st3_closure": 312.86249999999995,
+        "st3_specialized": 373.5625,
+        "handwritten": 225.13333333333333
+      }
+    },
+    {
+      "case": "full_lock",
+      "profiles": 1,
+      "uses_per_profile": 8,
+      "samples_us": {
+        "lenspy": [
+          2067.866666666667,
+          2075.4666666666667,
+          2102.5666666666666,
+          2101.0,
+          2095.9333333333334,
+          2092.0666666666666,
+          2104.3666666666663,
+          2085.766666666667
+        ],
+        "lenspy_cached_description": [
+          2059.733333333333,
+          2087.2,
+          2084.5,
+          2098.0,
+          2081.4333333333334,
+          2067.7,
+          2105.9666666666667,
+          2086.0666666666666
+        ],
+        "indexed_binder": [
+          2093.333333333333,
+          2112.5,
+          2121.4,
+          2113.2666666666664,
+          2105.0666666666666,
+          2127.1333333333337,
+          2107.7,
+          2101.0
+        ],
+        "st3_closure": [
+          2250.3666666666663,
+          2274.9333333333334,
+          2256.1666666666665,
+          2251.8333333333335,
+          2373.3333333333335,
+          2357.3,
+          2272.1666666666665,
+          2236.9666666666667
+        ],
+        "st3_specialized": [
+          2451.3,
+          2444.5666666666666,
+          2425.9666666666667,
+          2460.4333333333334,
+          2452.0666666666666,
+          2536.7666666666664,
+          2437.3,
+          2442.9666666666667
+        ],
+        "handwritten": [
+          1744.5333333333333,
+          1708.7333333333333,
+          1725.3666666666668,
+          1746.9333333333332,
+          1741.0,
+          1720.3333333333333,
+          1743.9333333333332,
+          1756.1666666666667
+        ]
+      },
+      "median_us": {
+        "lenspy": 2094.0,
+        "lenspy_cached_description": 2085.2833333333333,
+        "indexed_binder": 2110.1,
+        "st3_closure": 2264.1666666666665,
+        "st3_specialized": 2447.9333333333334,
+        "handwritten": 1742.4666666666667
+      },
+      "median_us_per_execution": {
+        "lenspy": 261.75,
+        "lenspy_cached_description": 260.66041666666666,
+        "indexed_binder": 263.7625,
+        "st3_closure": 283.0208333333333,
+        "st3_specialized": 305.9916666666667,
+        "handwritten": 217.80833333333334
+      }
+    },
+    {
+      "case": "full_lock",
+      "profiles": 4,
+      "uses_per_profile": 8,
+      "samples_us": {
+        "lenspy": [
+          8140.066666666667,
+          8315.133333333333,
+          8197.433333333332,
+          8370.266666666666,
+          8147.1,
+          8552.033333333335,
+          8195.3,
+          8165.566666666667
+        ],
+        "lenspy_cached_description": [
+          8287.8,
+          8174.866666666667,
+          8217.766666666666,
+          8373.8,
+          8067.966666666667,
+          10395.933333333334,
+          8091.933333333333,
+          8127.766666666667
+        ],
+        "indexed_binder": [
+          8121.133333333333,
+          8184.633333333333,
+          8310.6,
+          8174.633333333333,
+          8207.6,
+          8325.533333333333,
+          8168.266666666667,
+          8145.833333333333
+        ],
+        "st3_closure": [
+          8734.4,
+          8818.866666666667,
+          8746.3,
+          8638.6,
+          8699.533333333335,
+          8699.866666666667,
+          8786.233333333334,
+          8796.1
+        ],
+        "st3_specialized": [
+          8591.533333333335,
+          8589.266666666666,
+          8588.5,
+          8573.066666666666,
+          8641.1,
+          8513.466666666665,
+          8580.566666666666,
+          8579.333333333334
+        ],
+        "handwritten": [
+          6919.2,
+          6937.333333333333,
+          6994.033333333333,
+          6831.233333333333,
+          7046.2,
+          6928.1,
+          6883.666666666667,
+          6988.933333333333
+        ]
+      },
+      "median_us": {
+        "lenspy": 8196.366666666665,
+        "lenspy_cached_description": 8196.316666666666,
+        "indexed_binder": 8179.633333333333,
+        "st3_closure": 8740.349999999999,
+        "st3_specialized": 8584.533333333333,
+        "handwritten": 6932.716666666667
+      },
+      "median_us_per_execution": {
+        "lenspy": 256.1364583333333,
+        "lenspy_cached_description": 256.1348958333333,
+        "indexed_binder": 255.61354166666666,
+        "st3_closure": 273.13593749999995,
+        "st3_specialized": 268.26666666666665,
+        "handwritten": 216.64739583333335
+      }
+    }
+  ],
+  "memory": {
+    "lenspy": {
+      "new_family": [
+        {
+          "retained_bytes": 235796,
+          "peak_bytes": 236434
+        },
+        {
+          "retained_bytes": 235796,
+          "peak_bytes": 236322
+        },
+        {
+          "retained_bytes": 235166,
+          "peak_bytes": 235692
+        }
+      ],
+      "new_family_and_four_updates": [
+        {
+          "retained_bytes": 940501,
+          "peak_bytes": 942378
+        },
+        {
+          "retained_bytes": 940123,
+          "peak_bytes": 942000
+        },
+        {
+          "retained_bytes": 940249,
+          "peak_bytes": 942126
+        }
+      ]
+    },
+    "lenspy_cached_description": {
+      "new_family": [
+        {
+          "retained_bytes": 235670,
+          "peak_bytes": 236196
+        },
+        {
+          "retained_bytes": 235292,
+          "peak_bytes": 235818
+        },
+        {
+          "retained_bytes": 235481,
+          "peak_bytes": 236007
+        }
+      ],
+      "new_family_and_four_updates": [
+        {
+          "retained_bytes": 952241,
+          "peak_bytes": 954118
+        },
+        {
+          "retained_bytes": 951926,
+          "peak_bytes": 953803
+        },
+        {
+          "retained_bytes": 952052,
+          "peak_bytes": 953929
+        }
+      ]
+    },
+    "indexed_binder": {
+      "new_family": [
+        {
+          "retained_bytes": 192084,
+          "peak_bytes": 200201
+        },
+        {
+          "retained_bytes": 192021,
+          "peak_bytes": 200138
+        },
+        {
+          "retained_bytes": 191391,
+          "peak_bytes": 199508
+        }
+      ],
+      "new_family_and_four_updates": [
+        {
+          "retained_bytes": 901262,
+          "peak_bytes": 902883
+        },
+        {
+          "retained_bytes": 900632,
+          "peak_bytes": 902253
+        },
+        {
+          "retained_bytes": 900695,
+          "peak_bytes": 902316
+        }
+      ]
+    },
+    "st3_closure": {
+      "new_family": [
+        {
+          "retained_bytes": 159703,
+          "peak_bytes": 167716
+        },
+        {
+          "retained_bytes": 159703,
+          "peak_bytes": 167716
+        },
+        {
+          "retained_bytes": 159199,
+          "peak_bytes": 167212
+        }
+      ],
+      "new_family_and_four_updates": [
+        {
+          "retained_bytes": 410649,
+          "peak_bytes": 412974
+        },
+        {
+          "retained_bytes": 410586,
+          "peak_bytes": 412911
+        },
+        {
+          "retained_bytes": 410460,
+          "peak_bytes": 412785
+        }
+      ]
+    },
+    "st3_specialized": {
+      "new_family": [
+        {
+          "retained_bytes": 180430,
+          "peak_bytes": 308201
+        },
+        {
+          "retained_bytes": 179926,
+          "peak_bytes": 307697
+        },
+        {
+          "retained_bytes": 179674,
+          "peak_bytes": 307445
+        }
+      ],
+      "new_family_and_four_updates": [
+        {
+          "retained_bytes": 430620,
+          "peak_bytes": 550599
+        },
+        {
+          "retained_bytes": 430683,
+          "peak_bytes": 550662
+        },
+        {
+          "retained_bytes": 430809,
+          "peak_bytes": 550788
+        }
+      ]
+    },
+    "handwritten": {
+      "new_family": [
+        {
+          "retained_bytes": 0,
+          "peak_bytes": 80
+        },
+        {
+          "retained_bytes": 0,
+          "peak_bytes": 80
+        },
+        {
+          "retained_bytes": 0,
+          "peak_bytes": 80
+        }
+      ],
+      "new_family_and_four_updates": [
+        {
+          "retained_bytes": 48128,
+          "peak_bytes": 48664
+        },
+        {
+          "retained_bytes": 48128,
+          "peak_bytes": 48664
+        },
+        {
+          "retained_bytes": 48128,
+          "peak_bytes": 48664
+        }
+      ]
+    }
+  }
+}
