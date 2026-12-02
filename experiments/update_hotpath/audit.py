@@ -309,6 +309,29 @@ def audit_crossover(main):
     )
 
 
+def audit_linux():
+    from statistics import median
+
+    windows = json.loads(
+        (HERE / "results/nbconvert-crossover-windows.json").read_bytes()
+    )
+    linux = json.loads((HERE / "results/public-schema-linux.json").read_bytes())
+    for name, fixture in linux["fixtures"].items():
+        witness = windows["blocks"][0]["fixtures"][name]
+        assert fixture["normalized_sha256"] == witness["normalized_sha256"]
+        assert fixture["invalid_intermediate"] == witness["invalid_intermediate"]
+        assert fixture["default_warm_compiles"] == 11
+        assert (
+            fixture["after_warm"]["hits"] == 32 and fixture["after_warm"]["misses"] == 1
+        )
+        for lane, estimate in fixture["warm_median_ns"].items():
+            samples = [
+                s["elapsed_ns"] for s in fixture["warm_samples"] if s["lane"] == lane
+            ]
+            assert len(samples) == 2 and median(samples) == estimate
+    print("archived Linux native exports match Windows outputs and error boundaries")
+
+
 if __name__ == "__main__":
     notebook_data = audit(
         "nbconvert",
@@ -325,3 +348,4 @@ if __name__ == "__main__":
     audit_notebook_stages(notebook_data)
     audit_history_stages(history_data)
     audit_crossover(notebook_data)
+    audit_linux()
