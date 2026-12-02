@@ -1,4 +1,4 @@
-"""Compare sequential, stage-preserving, pure-fused, and handwritten execution."""
+"""Compare LensPy, sequential, shared-plan, and handwritten execution."""
 from __future__ import annotations
 
 import argparse
@@ -10,6 +10,10 @@ from dataclasses import asdict
 from pathlib import Path
 from time import perf_counter_ns
 
+SOURCE_ROOT = Path(__file__).resolve().parents[2] / "src"
+sys.path.insert(0, str(SOURCE_ROOT))
+
+from lenspy import each_list, item
 from plan import EACH, Field, Operation, SharedPlan, Stats, apply_sequential
 
 
@@ -54,6 +58,28 @@ def make_operations(count: int) -> tuple[Operation, ...]:
         )
         for index in range(count)
     )
+
+
+def make_lenspy_updates(operations: tuple[Operation, ...]):
+    updates = []
+    for operation in operations:
+        key = operation.path[-1].key
+        focus = (
+            item("sections", list[dict[str, object]])
+            >> each_list(dict[str, object])
+            >> item("blocks", list[dict[str, object]])
+            >> each_list(dict[str, object])
+            >> item(key, str)
+        )
+        updates.append(focus.modify(operation.transform))
+    return tuple(updates)
+
+
+def apply_lenspy(source: object, updates) -> object:
+    result = source
+    for update in updates:
+        result = update(result)
+    return result
 
 
 def apply_handwritten_fused(
@@ -122,22 +148,28 @@ def time_call(function, iterations: int) -> float:
 def run_case(sections: int, blocks: int, transform_count: int, samples: int, iterations: int) -> dict:
     source = make_document(sections, blocks)
     operations = make_operations(transform_count)
+
     plan_start = perf_counter_ns()
     stage_plan = SharedPlan(operations)
     stage_prepare_us = (perf_counter_ns() - plan_start) / 1000
     fusion_start = perf_counter_ns()
     fusion_plan = SharedPlan(operations, strategy="pure_fusion")
     fusion_prepare_us = (perf_counter_ns() - fusion_start) / 1000
+    lenspy_start = perf_counter_ns()
+    lenspy_updates = make_lenspy_updates(operations)
+    lenspy_prepare_us = (perf_counter_ns() - lenspy_start) / 1000
 
     expected, sequential_stats = apply_sequential(source, operations)
     stage_result, stage_stats = stage_plan.execute_with_stats(source)
     fusion_result, fusion_stats = fusion_plan.execute_with_stats(source)
+    lenspy_result = apply_lenspy(source, lenspy_updates)
     handwritten, handwritten_stats = apply_handwritten_fused(source, operations)
-    assert stage_result == fusion_result == expected == handwritten
+    assert stage_result == fusion_result == lenspy_result == expected == handwritten
     assert source == make_document(sections, blocks)
 
     factories = {
         "sequential": lambda: apply_sequential(source, operations)[0],
+        "lenspy": lambda: apply_lenspy(source, lenspy_updates),
         "stage_shared": lambda: stage_plan.execute(source),
         "pure_fusion": lambda: fusion_plan.execute(source),
         "handwritten_fused": lambda: apply_handwritten_fused(source, operations)[0],
@@ -157,7 +189,11 @@ def run_case(sections: int, blocks: int, transform_count: int, samples: int, ite
         "focuses_per_path": sections * blocks,
         "transforms": transform_count,
         "distinct_leaf_paths": transform_count,
-        "prepare_us": {"stage_shared": stage_prepare_us, "pure_fusion": fusion_prepare_us},
+        "prepare_us": {
+            "lenspy": lenspy_prepare_us,
+            "stage_shared": stage_prepare_us,
+            "pure_fusion": fusion_prepare_us,
+        },
         "samples_us": samples_by_lane,
         "median_us": medians,
         "speedup_vs_sequential": {
