@@ -6,6 +6,9 @@ from plan import EACH, Field, Operation, SharedPlan, apply_sequential
 
 
 PATH = (Field("sections"), EACH, Field("blocks"), EACH, Field("text"))
+META_PATH = (
+    Field("sections"), EACH, Field("blocks"), EACH, Field("metadata"), Field("keep")
+)
 
 
 def document(section_count: int = 2, blocks_per_section: int = 3) -> dict:
@@ -57,6 +60,22 @@ class SharedPlanTests(unittest.TestCase):
         self.assertEqual(shared_stats.dict_reads * 3, sequential_stats.dict_reads)
         self.assertLess(shared_stats.dict_rebuilds, sequential_stats.dict_rebuilds)
         self.assertLess(shared_stats.list_rebuilds, sequential_stats.list_rebuilds)
+
+    def test_distinct_leaf_paths_share_each_prefix_and_parent_rebuild(self) -> None:
+        source = document()
+        operations = (
+            Operation(PATH, append_text("!")),
+            Operation(META_PATH, lambda value: not value, "toggle-metadata"),
+        )
+        expected, sequential_stats = apply_sequential(source, operations)
+        actual, shared_stats = SharedPlan(operations).execute_with_stats(source)
+
+        self.assertEqual(actual, expected)
+        self.assertEqual(shared_stats.list_visits, 8)
+        self.assertEqual(sequential_stats.list_visits, 16)
+        self.assertLess(shared_stats.dict_rebuilds, sequential_stats.dict_rebuilds)
+        self.assertEqual(actual["sections"][0]["blocks"][0]["metadata"]["keep"], False)
+        self.assertEqual(source["sections"][0]["blocks"][0]["metadata"]["keep"], True)
 
     def test_unmodified_branches_retain_identity(self) -> None:
         source = document()
