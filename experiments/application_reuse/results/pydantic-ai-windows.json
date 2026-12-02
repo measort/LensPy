@@ -1,0 +1,2576 @@
+{
+  "worker": "pydantic_ai_worker.py",
+  "revisions": {
+    "main": {
+      "commit": "becff4d7755fd21278a0d8d643e477cfae76e12c",
+      "package_git_tree": "8d05eb2682a8140ddf68822a15adcd25d6739476"
+    },
+    "candidate": {
+      "commit": "b7b8fda494252505404149880d9c931b5695ff0a",
+      "package_git_tree": "c07a56a71f8d4f4e18a9eac974b7c7c6fff67784"
+    }
+  },
+  "runtime": {
+    "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.22000-SP0",
+    "architecture": "AMD64",
+    "clock": {
+      "implementation": "QueryPerformanceCounter()",
+      "monotonic": true,
+      "adjustable": false,
+      "resolution": 1e-07
+    },
+    "packages": {
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "ast_serialize": "0.13.1",
+      "colorama": "0.4.6",
+      "genai-prices": "0.2.5",
+      "griffelib": "2.4.1",
+      "h11": "0.16.0",
+      "httpcore2": "2.17.0",
+      "httpx2": "2.17.0",
+      "hypothesis": "6.170.27",
+      "idna": "3.20",
+      "iniconfig": "2.3.1",
+      "lenspy": "0.1.0a7",
+      "librt": "0.17.0",
+      "logfire-api": "6.1.0",
+      "mypy": "2.4.1",
+      "mypy_extensions": "1.2.0",
+      "opentelemetry-api": "1.45.3",
+      "packaging": "26.4",
+      "pathspec": "1.1.1",
+      "pluggy": "1.7.0",
+      "pydantic": "2.14.4",
+      "pydantic-ai-slim": "2.77.0",
+      "pydantic_core": "2.50.5",
+      "pydantic-graph": "2.77.0",
+      "Pygments": "2.21.0",
+      "pytest": "9.2.0",
+      "sortedcontainers": "2.4.0",
+      "truststore": "0.10.5",
+      "typing_extensions": "4.16.0",
+      "typing-inspection": "0.4.5"
+    }
+  },
+  "settings": {
+    "requests": 16,
+    "warmup": 2,
+    "pairs": 12,
+    "profile_pairs": 1,
+    "seed": 20261202
+  },
+  "method": "Fresh sequential applications per arm and pair with the same interpreter, dependencies and workload seed. Randomized AB/BA blocks balance measurement order. Timing uses the worker's uninstrumented application batches. Delta is 100*(candidate/main-1) within each pair. Intervals use binomial order statistics across process pairs; nominal coverage assumes independent pairs with a common continuous median. They describe one replay on one host. Profile workers run separately after timing.",
+  "summary": {
+    "new_service": {
+      "main_median_us": 4840.5,
+      "candidate_median_us": 4640.615625,
+      "paired_median_delta_us": -74.46250000000009,
+      "paired_median_delta_pct": -1.5843882125790854,
+      "paired_delta_pct": [
+        6.743876132770521,
+        15.610531521208104,
+        -10.823424677528893,
+        31.94187264016246,
+        -0.8115605678748139,
+        -27.36582842787123,
+        -28.498377796694562,
+        8.415209302068426,
+        -9.645417096454167,
+        47.27381505558963,
+        -31.949520412641597,
+        -2.357215857283357
+      ],
+      "paired_median_interval": {
+        "bounds_pct": [
+          -27.36582842787123,
+          15.610531521208104
+        ],
+        "nominal_coverage": 0.96142578125,
+        "pairs": 12
+      },
+      "candidate_faster_pairs": 7
+    },
+    "retained_service": {
+      "main_median_us": 4398.934375,
+      "candidate_median_us": 4198.55,
+      "paired_median_delta_us": -151.33124999999995,
+      "paired_median_delta_pct": -3.5572160258449337,
+      "paired_delta_pct": [
+        -3.1513826001285272,
+        -3.96304945156134,
+        -4.818325883902674,
+        20.446278261907437,
+        49.49052042511752,
+        -28.84137559941127,
+        -5.937388728898529,
+        5.264689051505589,
+        -16.084623471779334,
+        12.210049526675437,
+        -17.06400082293582,
+        3.227486423242909
+      ],
+      "paired_median_interval": {
+        "bounds_pct": [
+          -16.084623471779334,
+          12.210049526675437
+        ],
+        "nominal_coverage": 0.96142578125,
+        "pairs": 12
+      },
+      "candidate_faster_pairs": 7
+    }
+  },
+  "timing_pairs": [
+    {
+      "seed": 20261202,
+      "order": [
+        "main",
+        "candidate"
+      ],
+      "arms": {
+        "main": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "tests/test_process_history.py": "932c6c3593e7086cb4f3ac2dd65bc63de94aea4c4a380155241b56c1b913d3de",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "upstream_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "package": "2.77.0",
+            "projection_equals_native": true,
+            "new_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            },
+            "retained_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            }
+          },
+          "elapsed_ns": {
+            "new_service": 69861900,
+            "retained_service": 68309700
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        },
+        "candidate": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "tests/test_process_history.py": "932c6c3593e7086cb4f3ac2dd65bc63de94aea4c4a380155241b56c1b913d3de",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "upstream_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "package": "2.77.0",
+            "projection_equals_native": true,
+            "new_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            },
+            "retained_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            }
+          },
+          "elapsed_ns": {
+            "new_service": 74573300,
+            "retained_service": 66157000
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261203,
+      "order": [
+        "candidate",
+        "main"
+      ],
+      "arms": {
+        "candidate": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "tests/test_process_history.py": "932c6c3593e7086cb4f3ac2dd65bc63de94aea4c4a380155241b56c1b913d3de",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "upstream_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "package": "2.77.0",
+            "projection_equals_native": true,
+            "new_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            },
+            "retained_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            }
+          },
+          "elapsed_ns": {
+            "new_service": 77383100,
+            "retained_service": 65184600
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        },
+        "main": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "tests/test_process_history.py": "932c6c3593e7086cb4f3ac2dd65bc63de94aea4c4a380155241b56c1b913d3de",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "upstream_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "package": "2.77.0",
+            "projection_equals_native": true,
+            "new_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            },
+            "retained_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            }
+          },
+          "elapsed_ns": {
+            "new_service": 66934300,
+            "retained_service": 67874500
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261204,
+      "order": [
+        "main",
+        "candidate"
+      ],
+      "arms": {
+        "main": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "tests/test_process_history.py": "932c6c3593e7086cb4f3ac2dd65bc63de94aea4c4a380155241b56c1b913d3de",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "upstream_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "package": "2.77.0",
+            "projection_equals_native": true,
+            "new_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            },
+            "retained_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            }
+          },
+          "elapsed_ns": {
+            "new_service": 82898900,
+            "retained_service": 70296200
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        },
+        "candidate": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "tests/test_process_history.py": "932c6c3593e7086cb4f3ac2dd65bc63de94aea4c4a380155241b56c1b913d3de",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "upstream_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "package": "2.77.0",
+            "projection_equals_native": true,
+            "new_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            },
+            "retained_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            }
+          },
+          "elapsed_ns": {
+            "new_service": 73926400,
+            "retained_service": 66909100
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261205,
+      "order": [
+        "candidate",
+        "main"
+      ],
+      "arms": {
+        "candidate": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "tests/test_process_history.py": "932c6c3593e7086cb4f3ac2dd65bc63de94aea4c4a380155241b56c1b913d3de",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "upstream_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "package": "2.77.0",
+            "projection_equals_native": true,
+            "new_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            },
+            "retained_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            }
+          },
+          "elapsed_ns": {
+            "new_service": 103960300,
+            "retained_service": 86786000
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        },
+        "main": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "tests/test_process_history.py": "932c6c3593e7086cb4f3ac2dd65bc63de94aea4c4a380155241b56c1b913d3de",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "upstream_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "package": "2.77.0",
+            "projection_equals_native": true,
+            "new_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            },
+            "retained_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            }
+          },
+          "elapsed_ns": {
+            "new_service": 78792500,
+            "retained_service": 72053700
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261206,
+      "order": [
+        "main",
+        "candidate"
+      ],
+      "arms": {
+        "main": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "tests/test_process_history.py": "932c6c3593e7086cb4f3ac2dd65bc63de94aea4c4a380155241b56c1b913d3de",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "upstream_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "package": "2.77.0",
+            "projection_equals_native": true,
+            "new_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            },
+            "retained_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            }
+          },
+          "elapsed_ns": {
+            "new_service": 82729500,
+            "retained_service": 76195400
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        },
+        "candidate": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "tests/test_process_history.py": "932c6c3593e7086cb4f3ac2dd65bc63de94aea4c4a380155241b56c1b913d3de",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "upstream_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "package": "2.77.0",
+            "projection_equals_native": true,
+            "new_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            },
+            "retained_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            }
+          },
+          "elapsed_ns": {
+            "new_service": 82058100,
+            "retained_service": 113904900
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261207,
+      "order": [
+        "candidate",
+        "main"
+      ],
+      "arms": {
+        "candidate": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "tests/test_process_history.py": "932c6c3593e7086cb4f3ac2dd65bc63de94aea4c4a380155241b56c1b913d3de",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "upstream_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "package": "2.77.0",
+            "projection_equals_native": true,
+            "new_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            },
+            "retained_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            }
+          },
+          "elapsed_ns": {
+            "new_service": 73725500,
+            "retained_service": 67444500
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        },
+        "main": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "tests/test_process_history.py": "932c6c3593e7086cb4f3ac2dd65bc63de94aea4c4a380155241b56c1b913d3de",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "upstream_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "package": "2.77.0",
+            "projection_equals_native": true,
+            "new_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            },
+            "retained_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            }
+          },
+          "elapsed_ns": {
+            "new_service": 101502500,
+            "retained_service": 94780500
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261208,
+      "order": [
+        "main",
+        "candidate"
+      ],
+      "arms": {
+        "main": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "tests/test_process_history.py": "932c6c3593e7086cb4f3ac2dd65bc63de94aea4c4a380155241b56c1b913d3de",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "upstream_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "package": "2.77.0",
+            "projection_equals_native": true,
+            "new_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            },
+            "retained_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            }
+          },
+          "elapsed_ns": {
+            "new_service": 99617600,
+            "retained_service": 67122100
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        },
+        "candidate": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "tests/test_process_history.py": "932c6c3593e7086cb4f3ac2dd65bc63de94aea4c4a380155241b56c1b913d3de",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "upstream_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "package": "2.77.0",
+            "projection_equals_native": true,
+            "new_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            },
+            "retained_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            }
+          },
+          "elapsed_ns": {
+            "new_service": 71228200,
+            "retained_service": 63136800
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261209,
+      "order": [
+        "candidate",
+        "main"
+      ],
+      "arms": {
+        "candidate": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "tests/test_process_history.py": "932c6c3593e7086cb4f3ac2dd65bc63de94aea4c4a380155241b56c1b913d3de",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "upstream_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "package": "2.77.0",
+            "projection_equals_native": true,
+            "new_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            },
+            "retained_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            }
+          },
+          "elapsed_ns": {
+            "new_service": 78433200,
+            "retained_service": 65853800
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        },
+        "main": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "tests/test_process_history.py": "932c6c3593e7086cb4f3ac2dd65bc63de94aea4c4a380155241b56c1b913d3de",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "upstream_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "package": "2.77.0",
+            "projection_equals_native": true,
+            "new_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            },
+            "retained_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            }
+          },
+          "elapsed_ns": {
+            "new_service": 72345200,
+            "retained_service": 62560200
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261210,
+      "order": [
+        "candidate",
+        "main"
+      ],
+      "arms": {
+        "candidate": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "tests/test_process_history.py": "932c6c3593e7086cb4f3ac2dd65bc63de94aea4c4a380155241b56c1b913d3de",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "upstream_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "package": "2.77.0",
+            "projection_equals_native": true,
+            "new_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            },
+            "retained_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            }
+          },
+          "elapsed_ns": {
+            "new_service": 68763000,
+            "retained_service": 67526200
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        },
+        "main": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "tests/test_process_history.py": "932c6c3593e7086cb4f3ac2dd65bc63de94aea4c4a380155241b56c1b913d3de",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "upstream_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "package": "2.77.0",
+            "projection_equals_native": true,
+            "new_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            },
+            "retained_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            }
+          },
+          "elapsed_ns": {
+            "new_service": 76103500,
+            "retained_service": 80469400
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261211,
+      "order": [
+        "main",
+        "candidate"
+      ],
+      "arms": {
+        "main": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "tests/test_process_history.py": "932c6c3593e7086cb4f3ac2dd65bc63de94aea4c4a380155241b56c1b913d3de",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "upstream_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "package": "2.77.0",
+            "projection_equals_native": true,
+            "new_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            },
+            "retained_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            }
+          },
+          "elapsed_ns": {
+            "new_service": 67359700,
+            "retained_service": 63804000
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        },
+        "candidate": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "tests/test_process_history.py": "932c6c3593e7086cb4f3ac2dd65bc63de94aea4c4a380155241b56c1b913d3de",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "upstream_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "package": "2.77.0",
+            "projection_equals_native": true,
+            "new_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            },
+            "retained_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            }
+          },
+          "elapsed_ns": {
+            "new_service": 99203200,
+            "retained_service": 71594500
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261212,
+      "order": [
+        "candidate",
+        "main"
+      ],
+      "arms": {
+        "candidate": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "tests/test_process_history.py": "932c6c3593e7086cb4f3ac2dd65bc63de94aea4c4a380155241b56c1b913d3de",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "upstream_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "package": "2.77.0",
+            "projection_equals_native": true,
+            "new_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            },
+            "retained_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            }
+          },
+          "elapsed_ns": {
+            "new_service": 69620200,
+            "retained_service": 66112100
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        },
+        "main": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "tests/test_process_history.py": "932c6c3593e7086cb4f3ac2dd65bc63de94aea4c4a380155241b56c1b913d3de",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "upstream_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "package": "2.77.0",
+            "projection_equals_native": true,
+            "new_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            },
+            "retained_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            }
+          },
+          "elapsed_ns": {
+            "new_service": 102306700,
+            "retained_service": 79714600
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261213,
+      "order": [
+        "main",
+        "candidate"
+      ],
+      "arms": {
+        "main": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "tests/test_process_history.py": "932c6c3593e7086cb4f3ac2dd65bc63de94aea4c4a380155241b56c1b913d3de",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "upstream_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "package": "2.77.0",
+            "projection_equals_native": true,
+            "new_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            },
+            "retained_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            }
+          },
+          "elapsed_ns": {
+            "new_service": 72602600,
+            "retained_service": 70469700
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        },
+        "candidate": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "tests/test_process_history.py": "932c6c3593e7086cb4f3ac2dd65bc63de94aea4c4a380155241b56c1b913d3de",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "upstream_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "package": "2.77.0",
+            "projection_equals_native": true,
+            "new_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            },
+            "retained_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            }
+          },
+          "elapsed_ns": {
+            "new_service": 70891200,
+            "retained_service": 72744100
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        }
+      }
+    }
+  ],
+  "profile_pairs": [
+    {
+      "seed": 20261214,
+      "order": [
+        "main",
+        "candidate"
+      ],
+      "arms": {
+        "main": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "tests/test_process_history.py": "932c6c3593e7086cb4f3ac2dd65bc63de94aea4c4a380155241b56c1b913d3de",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "upstream_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "package": "2.77.0",
+            "projection_equals_native": true,
+            "new_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            },
+            "retained_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            }
+          },
+          "profile": {
+            "instances": [
+              {
+                "number": 1,
+                "kind": "PLens",
+                "born": "new_service_warmup",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_warmup": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_warmup": 3
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 2,
+                "kind": "PLens",
+                "born": "new_service_warmup",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_warmup": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_warmup": 1
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 3,
+                "kind": "PLens",
+                "born": "new_service_warmup",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_warmup": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_warmup": 3
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 4,
+                "kind": "PLens",
+                "born": "new_service_warmup",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_warmup": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_warmup": 1
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 5,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 3
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 6,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 1
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 7,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 3
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 8,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 1
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 9,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 3
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 10,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 1
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 11,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 3
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 12,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 1
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 13,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 3
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 14,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 1
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 15,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 3
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 16,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 1
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 17,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 3
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 18,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 1
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 19,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 3
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 20,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 1
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 21,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 3
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 22,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 1
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 23,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 3
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 24,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 1
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 25,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 3
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 26,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 1
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 27,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 3
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 28,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 1
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 29,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 3
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 30,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 1
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 31,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 3
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 32,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 1
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 33,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 3
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 34,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 1
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 35,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 3
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 36,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 1
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 37,
+                "kind": "PLens",
+                "born": "retained_service_startup",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "retained_service_startup": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "retained_service_warmup": 6,
+                  "retained_service_requests": 48
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 38,
+                "kind": "PLens",
+                "born": "retained_service_startup",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "retained_service_startup": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "retained_service_warmup": 2,
+                  "retained_service_requests": 16
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              }
+            ]
+          },
+          "snapshots": {
+            "new_service": {
+              "direct_roots": {},
+              "live_optics": [],
+              "live_optic_bytes": 0,
+              "distinct_cached_text_bytes": 0,
+              "live_directly_bound_updates_by_optic": {},
+              "live_directly_bound_update_bytes": 0,
+              "live_bytes_allocated_in_lenspy_since_start": 0,
+              "allocation_sites_in_lenspy": {}
+            },
+            "startup": {
+              "direct_roots": {
+                "history_processor": {
+                  "type": "function",
+                  "optic_number": null
+                }
+              },
+              "live_optics": [],
+              "live_optic_bytes": 0,
+              "distinct_cached_text_bytes": 0,
+              "live_directly_bound_updates_by_optic": {
+                "37": 1,
+                "38": 1
+              },
+              "live_directly_bound_update_bytes": 112,
+              "live_bytes_allocated_in_lenspy_since_start": 1247,
+              "allocation_sites_in_lenspy": {
+                "optics.py": {
+                  "bytes": 799,
+                  "blocks": 12
+                },
+                "_engine.py": {
+                  "bytes": 448,
+                  "blocks": 4
+                }
+              }
+            },
+            "retained_service": {
+              "direct_roots": {
+                "history_processor": {
+                  "type": "function",
+                  "optic_number": null
+                }
+              },
+              "live_optics": [],
+              "live_optic_bytes": 0,
+              "distinct_cached_text_bytes": 0,
+              "live_directly_bound_updates_by_optic": {
+                "37": 1,
+                "38": 1
+              },
+              "live_directly_bound_update_bytes": 112,
+              "live_bytes_allocated_in_lenspy_since_start": 1247,
+              "allocation_sites_in_lenspy": {
+                "optics.py": {
+                  "bytes": 799,
+                  "blocks": 12
+                },
+                "_engine.py": {
+                  "bytes": 448,
+                  "blocks": 4
+                }
+              }
+            }
+          }
+        },
+        "candidate": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+              "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+              "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+              "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+              "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+              "tests/test_process_history.py": "932c6c3593e7086cb4f3ac2dd65bc63de94aea4c4a380155241b56c1b913d3de",
+              "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+            },
+            "upstream_commit": "435f94ca8864c5d7dea257b130b10744a64bf3ab",
+            "package": "2.77.0",
+            "projection_equals_native": true,
+            "new_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            },
+            "retained_service": {
+              "output": "acknowledged",
+              "unmodified_source": true,
+              "input_settings_deltas": 2
+            }
+          },
+          "profile": {
+            "instances": [
+              {
+                "number": 1,
+                "kind": "PLens",
+                "born": "new_service_warmup",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_warmup": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_warmup": 3
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 2,
+                "kind": "PLens",
+                "born": "new_service_warmup",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_warmup": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_warmup": 1
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 3,
+                "kind": "PLens",
+                "born": "new_service_warmup",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_warmup": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_warmup": 3
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 4,
+                "kind": "PLens",
+                "born": "new_service_warmup",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_warmup": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_warmup": 1
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 5,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 3
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 6,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 1
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 7,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 3
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 8,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 1
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 9,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 3
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 10,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 1
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 11,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 3
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 12,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 1
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 13,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 3
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 14,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 1
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 15,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 3
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 16,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 1
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 17,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 3
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 18,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 1
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 19,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 3
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 20,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 1
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 21,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 3
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 22,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 1
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 23,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 3
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 24,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 1
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 25,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 3
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 26,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 1
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 27,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 3
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 28,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 1
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 29,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 3
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 30,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 1
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 31,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 3
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 32,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 1
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 33,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 3
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 34,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 1
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 35,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 3
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 36,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 1
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 37,
+                "kind": "PLens",
+                "born": "retained_service_startup",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "retained_service_startup": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "retained_service_warmup": 6,
+                  "retained_service_requests": 48
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 38,
+                "kind": "PLens",
+                "born": "retained_service_startup",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "retained_service_startup": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "retained_service_warmup": 2,
+                  "retained_service_requests": 16
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              }
+            ]
+          },
+          "snapshots": {
+            "new_service": {
+              "direct_roots": {},
+              "live_optics": [],
+              "live_optic_bytes": 0,
+              "distinct_cached_text_bytes": 0,
+              "live_directly_bound_updates_by_optic": {},
+              "live_directly_bound_update_bytes": 0,
+              "live_bytes_allocated_in_lenspy_since_start": 0,
+              "allocation_sites_in_lenspy": {}
+            },
+            "startup": {
+              "direct_roots": {
+                "history_processor": {
+                  "type": "function",
+                  "optic_number": null
+                }
+              },
+              "live_optics": [],
+              "live_optic_bytes": 0,
+              "distinct_cached_text_bytes": 0,
+              "live_directly_bound_updates_by_optic": {
+                "37": 1,
+                "38": 1
+              },
+              "live_directly_bound_update_bytes": 112,
+              "live_bytes_allocated_in_lenspy_since_start": 1247,
+              "allocation_sites_in_lenspy": {
+                "optics.py": {
+                  "bytes": 799,
+                  "blocks": 12
+                },
+                "_engine.py": {
+                  "bytes": 448,
+                  "blocks": 4
+                }
+              }
+            },
+            "retained_service": {
+              "direct_roots": {
+                "history_processor": {
+                  "type": "function",
+                  "optic_number": null
+                }
+              },
+              "live_optics": [],
+              "live_optic_bytes": 0,
+              "distinct_cached_text_bytes": 0,
+              "live_directly_bound_updates_by_optic": {
+                "37": 1,
+                "38": 1
+              },
+              "live_directly_bound_update_bytes": 112,
+              "live_bytes_allocated_in_lenspy_since_start": 1247,
+              "allocation_sites_in_lenspy": {
+                "optics.py": {
+                  "bytes": 799,
+                  "blocks": 12
+                },
+                "_engine.py": {
+                  "bytes": 448,
+                  "blocks": 4
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
