@@ -155,3 +155,8 @@ without adding a generic runtime traversal interpreter.
 [ST-5 research report](ST5.md) explores a callback-independent Binder algebra
 that interprets existing Profunctor recipes once and binds multiple callbacks
 into ordinary fast Updates.
+
+
+[ST-6 research report](ST6.md) tests whether callback-independent recipe
+binders can delegate to both FastP and FunctionP while preserving their
+backend-specific semantics.
