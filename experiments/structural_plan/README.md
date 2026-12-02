@@ -84,45 +84,48 @@ replace Patch, Traversal, or any public API.
 ## CI smoke measurements (not a release benchmark)
 
 The latest run used CPython 3.12.16 on GitHub Actions (Ubuntu x86_64), with
-3 samples and 3 executions per sample. These are smoke measurements, not stable
-performance claims. Median execution times in microseconds:
+7 samples and 10 executions per sample. Medians are in microseconds:
 
 | Focuses | Transforms | Sequential | Stage shared | Pure fusion | Handwritten fused |
 |---:|---:|---:|---:|---:|---:|
-| 128 | 1 | 78.2 | 160.1 | 106.4 | 56.8 |
-| 128 | 8 | 690.1 | 739.5 | 468.2 | 269.4 |
-| 512 | 1 | 312.8 | 629.8 | 404.7 | 229.2 |
-| 512 | 8 | 2805.0 | 3333.6 | 1893.9 | 1116.7 |
-| 2048 | 1 | 1437.2 | 2937.7 | 1794.8 | 1114.5 |
-| 2048 | 2 | 3100.5 | 4644.8 | 2805.8 | 1688.3 |
-| 2048 | 4 | 6651.0 | 7727.7 | 4373.7 | 2698.1 |
-| 2048 | 8 | 12999.2 | 16314.8 | 8110.8 | 4845.5 |
+| 128 | 1 | 82.6 | 178.3 | 114.0 | 61.8 |
+| 128 | 2 | 173.5 | 276.3 | 172.1 | 92.6 |
+| 128 | 4 | 365.4 | 470.5 | 286.6 | 159.0 |
+| 128 | 8 | 752.7 | 871.8 | 532.3 | 298.0 |
+| 512 | 1 | 351.2 | 730.5 | 469.4 | 265.5 |
+| 512 | 2 | 804.3 | 1171.3 | 716.5 | 399.4 |
+| 512 | 4 | 1578.3 | 1968.7 | 1174.6 | 681.4 |
+| 512 | 8 | 3173.5 | 3859.0 | 2164.1 | 1229.2 |
+| 2048 | 1 | 1569.7 | 3148.4 | 1999.2 | 1219.1 |
+| 2048 | 2 | 3637.5 | 5150.6 | 3011.7 | 1777.2 |
+| 2048 | 4 | 6663.8 | 8695.9 | 4806.4 | 3176.7 |
+| 2048 | 8 | 14162.9 | 15884.1 | 8693.8 | 5033.2 |
 
-The stage strategy is slower than sequential in this fixture: the extra focus
-snapshot and second traversal outweigh the saved rebuild work. It preserves
-the operation-major callback schedule, so its costs are the price of that
-stronger contract.
+The stage strategy is slower than sequential for this fixture. The extra focus
+snapshot and second traversal outweigh the saved rebuild work, despite
+preserving operation-major callback order.
 
-Pure fusion is slower for a single transformation, but improves over
-sequential execution as the number of independent transformations grows. At
-2048 focuses and 8 transforms it is about 1.60x faster than sequential. The
-shape-specific handwritten fused loop is about 2.68x faster, showing that the
-generic trie still has substantial interpreter and dispatch overhead.
+Pure fusion is slower for a single transformation. With multiple independent
+transformations it improves over sequential: at 2048 focuses and 8 transforms,
+it is about 1.63x faster. It still trails the shape-specific handwritten fused
+loop, which is about 2.81x faster than sequential. The handwritten baseline is
+only valid for the pure, total, independent callbacks in this fixture; it
+deliberately uses focus-major scheduling.
 
-At 2048 focuses and 8 transforms, both shared strategies reduce structural
-work from 16,648 to 16,417 dict reads, 16,640 to 2,080 list visits, 16,648 to
-2,081 dict rebuilds, and 264 to 33 list rebuilds. The small reduction in dict
-reads reflects that each operation targets a distinct leaf field; the shared
-prefixes are the list traversals and parent rebuilds.
+At 2048 focuses and 8 transforms, stage and pure fusion both reduce structural
+work from 16,648 to 16,417 dict reads, from 16,640 to 2,080 list visits, from
+16,648 to 2,081 dict rebuilds, and from 264 to 33 list rebuilds. The modest
+dict-read reduction reflects that every operation targets a distinct leaf
+field; the shared prefix primarily eliminates repeated list traversal and
+parent reconstruction.
 
-Plan preparation for this run was approximately 18 microseconds for the stage
-plan and 12 microseconds for pure fusion in the 2048-focus, 8-transform case.
-The raw samples and counters are in [results-ci-smoke.json](results-ci-smoke.json);
-see the [workflow run](https://github.com/measort/LensPy/actions/runs/46835339573).
+Plan preparation for this case was approximately 22.5 microseconds for the
+stage plan and 18.2 microseconds for pure fusion. The raw samples and counters
+are in [results-ci-smoke.json](results-ci-smoke.json); see the
+[workflow run](https://github.com/measort/LensPy/actions/runs/46835799796).
 
-These results support a narrow conclusion: a shared structural plan can reduce
-traversal and rebuild counts, but the stage-preserving generic interpreter does
-not yet translate those reductions into a speedup. Explicit pure fusion can,
-under restrictive effect assumptions, but still trails a shape-specific
-handwritten implementation. This is evidence for further work on plan
+These results support a narrow conclusion: shared structure reduces work, but
+a generic stage-preserving interpreter does not yet turn that into a speedup.
+Pure fusion can, under restrictive effect assumptions, but it still trails a
+shape-specific implementation. This is evidence for further plan
 specialization, not a reason to add a public LensPy API yet.
