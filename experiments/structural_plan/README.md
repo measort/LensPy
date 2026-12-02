@@ -6,6 +6,10 @@ This is an isolated experiment, not part of the installed lenspy package.
 specialized stage and pure programs, reusable LensPy updates and a handwritten
 implementation. It includes separate construction and execution measurements.
 
+[ST-3 research report](ST3.md) tests sharing preparation across callback
+profiles under the sequential fast Update contract, using wheel records from
+the repository lockfile and directly timed reuse workloads.
+
 ## Question
 
 Can multiple fixed-shape paths share their common Field / Each prefix,
