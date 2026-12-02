@@ -1,0 +1,9 @@
+{
+  "include": ["st4_binder.py", "st4_binder_types.py"],
+  "typeCheckingMode": "strict",
+  "pythonVersion": "3.12",
+  "extraPaths": [".", "../../src"],
+  "reportUnnecessaryTypeIgnoreComment": "error",
+  "reportPrivateUsage": "none",
+  "reportUnnecessaryIsInstance": "none"
+}

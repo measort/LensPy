@@ -1,0 +1,99 @@
+# ST-4 follow-up on Description cache placement
+
+For callers that repeatedly bind a retained writable optic, the optic-local cache
+in [draft #10](https://github.com/measort/LensPy/pull/10) earns its slot. A lazy
+slot on every Description node costs more to build and store. That second design
+serves a different caller as well: repeated *direct* default renders of the same
+Description root. The evidence here is from synthetic display trees. See
+[the original ST-4 study](ST4.md) for complete update binding on Linux and
+Windows and the adjacent BinderP study for catalog sessions.
+
+## Windows measurements
+
+The local run used CPython 3.12.13 on Windows AMD64, seven rotated rounds, 24
+fresh trees per cold sample and depths 1, 8, 32 and 128. The following depth-8
+medians distinguish an isolated display read from an entire new-tree session.
+All lanes use the same 15-node left-associated tree and the same prebuilt labels.
+Each holder models only the display fields. The optic lane calls the exact
+`_Writable._render_description` implementation stacked from #10.
+
+| Display policy | Construct tree + holder, µs | First default read, µs | Warm read, ns | Construct + 10 reads, µs |
+| --- | ---: | ---: | ---: | ---: |
+| Uncached | 6.23 | 3.60 | 3,160 | 40.10 |
+| Optic-local | 6.33 | 3.79 | 42 | 9.90 |
+| Lazy per node | 10.15 | 4.14 | 113 | 16.20 |
+| Eager at every node | 29.31 | 0.13 | 79 | 29.50 |
+| External LRU, 128 roots | 6.40 | 4.37 | 73 | 10.10 |
+
+The warm column averages calls 12–1,001 within each sample. The raw output also
+records the second call, the next nine calls, direct limits 8/16/32, appending
+to a warmed tree, and full sessions with 1/2/10/1,000 reads. At depth 128,
+uncached warm reads took 16.14 µs. With a left-associated tree even a 16-label
+limit can require descending the entire left spine. Re-rendering each node
+eagerly during construction took 1,626 µs there, compared with 96 µs uncached.
+The eager lane measures this particular implementation.
+
+For 1,000 depth-8 display owners, tracemalloc measured the following retained
+bytes. Labels were allocated before tracing and shared by all lanes. Dropping
+owners and clearing the LRU were separate steps.
+
+| Display policy | Built | Warmed | After owners dropped |
+| --- | ---: | ---: | ---: |
+| Uncached | 888,856 | 888,912 | 112 |
+| Optic-local | 896,856 | 1,085,912 | 112 |
+| Lazy per node | 1,008,856 | 1,197,912 | 112 |
+| Eager at every node | 1,932,856 | 1,932,912 | 112 |
+| External LRU | 888,856 | 935,656 | 154,376 |
+
+The cache slot added 8 bytes per owner or 8 bytes per node according to its
+placement. The lazy node and optic caches both retained one rendered root string
+per holder, adding 189 bytes per tree beyond measurement bookkeeping. The LRU
+kept 128 entire trees alive after their owners were dropped. The fixture also
+measured 100 depth-8 owners and 10,000 single-node owners. Application memory
+will depend on labels, retained prefixes and how often a root is rendered.
+
+## Cache semantics and proposed core scope
+
+- Cache only deterministic bounded display text. A normal `custom_lens` name
+  becomes a canonical Description. Its user recipe still ran once at each
+  `modify` in the differential test, including after `repr` warmed the display.
+- A direct `render(limit)` must preserve Python comparison dispatch. An int
+  subclass can change `len(parts) < limit` and raise on `limit == 16`. The
+  node candidate checks for an exact int before selecting the default cache.
+  Invalid labels still fail only when visited. Hostile string subclass hooks
+  remain uncalled. Nondefault renders and composing after a render match the
+  original persistent tree.
+- A barrier forced four simultaneous cold misses on the node candidate and on
+  an actual optic from #10. Each call finished with the canonical text, all
+  four computed the result, and the subsequent hit reused the stored result.
+  This verifies publication for this interleaving without requiring single
+  execution on a miss. The original #10 thread tests had primed their optic
+  with `repr` before workers arrived.
+- Replacing the private `_description` with an active subclass gives a concrete
+  boundary. The pre-cache path calls its `render` each time, whereas #10
+  freezes the first response. Even an exact parent node can contain a subclass
+  with active reads. The node candidate propagates eligibility from exact known
+  children and preserves these reads on untrusted branches. The eager and LRU
+  benchmarks admit only the generated passive fixture.
+
+Keep the proposal to core independent of BinderP. Reuse #10's private lazy
+slot on the retained writable optic for factory-built passive descriptions.
+For direct construction with user-supplied display providers, leave render
+dispatch intact. If supporting arbitrary private trees, the initial render
+can record whether every visited node has canonical built-in behavior, and
+store the string only after that check. Checking only the root misses active
+descendants. This proposed eligibility check has not been integrated or timed
+in #10. No change to recipe interpretation is needed for display memoization.
+
+## Reproduction
+
+```console
+python -m unittest discover -s experiments/structural_plan -p test_st4_description.py -v
+python experiments/structural_plan/benchmark_st4_description.py --samples 7 --iterations 24 --output description.json
+```
+
+The [raw Windows report](results-description-local-windows.json) contains all
+phase samples and memory cases. The measured cache implementation came from
+stack base `7fe075640c4f97f51a9d85ed23cf6eef3663e234`. Local timings were
+taken with tracemalloc disabled, followed by independent traced memory cases.
+The local stock 3.12 interpreter used the GIL.
