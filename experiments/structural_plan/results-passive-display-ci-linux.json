@@ -1,0 +1,405 @@
+{
+  "python": "3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "baseline": "becff4d7755fd21278a0d8d643e477cfae76e12c",
+  "candidate_checkout_head": "b7b8fda494252505404149880d9c931b5695ff0a",
+  "source_sha256_lf": {
+    "main": {
+      "lenspy/__init__.py": "5fd7c041dcf92eb3d5d08f6a42419554d44f7cb270311d0990e623855e74b779",
+      "lenspy/_async.py": "9edeaa933f86eb78ae55f0c052071f02d01c2748577e4ebaa2a279dba20f4440",
+      "lenspy/_checked.py": "9e89b5e6478f78a7c2656053490ea5bdcf89b23d0a9f68a39994b90d72388b4e",
+      "lenspy/_display.py": "24f422eb5a398680be8c07f8733fda8e612a1296311d36d919712347ce9db163",
+      "lenspy/_engine.py": "d3b089dd6f9c1a6f5c058ef060fcc1aa518b466e7e6b35ab148d824dbbff4d2f",
+      "lenspy/_patches.py": "8370c15ab77096ab6dd9b12fbecb770a3dad9ef14656f753c102501be061d0b6",
+      "lenspy/fields.py": "f0ed7fa223fa8c11453545d0754179088a12b610448ed6343dd261757a3a92c7",
+      "lenspy/operations.py": "064a2eaf1017d9644c88de87a15fe525ddb6a2f4847fc0f46669faf3fc76e0f0",
+      "lenspy/optics.py": "7e43c077db55292ed66dd6425d6e8d29080d2fd30bc7631fdb951cb7679f0e06",
+      "lenspy/pydantic.py": "028bab531a0da7f026d00ef3d9b4617751f61c474617ae26dbd0918906f58f97",
+      "lenspy/results.py": "6ba1ef828242f336727e3d165a35fecafc6eefd92b79dce96c3fe23d1dc1089a"
+    },
+    "candidate": {
+      "lenspy/__init__.py": "5fd7c041dcf92eb3d5d08f6a42419554d44f7cb270311d0990e623855e74b779",
+      "lenspy/_async.py": "9edeaa933f86eb78ae55f0c052071f02d01c2748577e4ebaa2a279dba20f4440",
+      "lenspy/_checked.py": "9e89b5e6478f78a7c2656053490ea5bdcf89b23d0a9f68a39994b90d72388b4e",
+      "lenspy/_display.py": "34a9e7bb6c0382de691192e15a1255db5f571588f7c15bfae8995efb3ea01328",
+      "lenspy/_engine.py": "d3b089dd6f9c1a6f5c058ef060fcc1aa518b466e7e6b35ab148d824dbbff4d2f",
+      "lenspy/_patches.py": "8370c15ab77096ab6dd9b12fbecb770a3dad9ef14656f753c102501be061d0b6",
+      "lenspy/fields.py": "f0ed7fa223fa8c11453545d0754179088a12b610448ed6343dd261757a3a92c7",
+      "lenspy/operations.py": "064a2eaf1017d9644c88de87a15fe525ddb6a2f4847fc0f46669faf3fc76e0f0",
+      "lenspy/optics.py": "d41eef7a8b7a29da9e51b728bcf21640d5558305fc9639535aaa3933042d6df3",
+      "lenspy/pydantic.py": "028bab531a0da7f026d00ef3d9b4617751f61c474617ae26dbd0918906f58f97",
+      "lenspy/results.py": "6ba1ef828242f336727e3d165a35fecafc6eefd92b79dce96c3fe23d1dc1089a"
+    }
+  },
+  "rounds": 9,
+  "iterations_per_round": 150,
+  "method": "Two stock source trees, isolated interpreter per lane per round, alternating lane order. Same item-based optics and identity callback. 30 warmups per depth. Cold binds use distinct prebuilt roots; warm binds reuse one primed root. Full construct-and-bind includes optic/Update disposal. Units are ns/bind. Tracemalloc runs in independent fresh processes.",
+  "raw_ns": {
+    "main": [
+      {
+        "1": {
+          "construct_bind": 11673.62,
+          "cold_bind": 6867.746666666667,
+          "warm_bind": 6693.546666666667
+        },
+        "8": {
+          "construct_bind": 62559.90666666667,
+          "cold_bind": 13615.993333333334,
+          "warm_bind": 13329.793333333333
+        },
+        "32": {
+          "construct_bind": 228914.9,
+          "cold_bind": 28690.733333333334,
+          "warm_bind": 26940.58
+        }
+      },
+      {
+        "1": {
+          "construct_bind": 11408.593333333334,
+          "cold_bind": 6638.513333333333,
+          "warm_bind": 6701.166666666667
+        },
+        "8": {
+          "construct_bind": 62308.76666666667,
+          "cold_bind": 13424.84,
+          "warm_bind": 13002.313333333334
+        },
+        "32": {
+          "construct_bind": 228494.30666666667,
+          "cold_bind": 27520.133333333335,
+          "warm_bind": 30594.766666666666
+        }
+      },
+      {
+        "1": {
+          "construct_bind": 11660.0,
+          "cold_bind": 6745.113333333334,
+          "warm_bind": 6775.706666666667
+        },
+        "8": {
+          "construct_bind": 63955.253333333334,
+          "cold_bind": 13390.773333333333,
+          "warm_bind": 13329.46
+        },
+        "32": {
+          "construct_bind": 226498.11333333334,
+          "cold_bind": 27660.193333333333,
+          "warm_bind": 26867.913333333334
+        }
+      },
+      {
+        "1": {
+          "construct_bind": 11715.106666666667,
+          "cold_bind": 6899.8,
+          "warm_bind": 6869.013333333333
+        },
+        "8": {
+          "construct_bind": 64520.64666666667,
+          "cold_bind": 14020.093333333334,
+          "warm_bind": 13267.213333333333
+        },
+        "32": {
+          "construct_bind": 228834.95333333334,
+          "cold_bind": 28095.62,
+          "warm_bind": 26780.546666666665
+        }
+      },
+      {
+        "1": {
+          "construct_bind": 11690.653333333334,
+          "cold_bind": 6804.026666666667,
+          "warm_bind": 6821.993333333333
+        },
+        "8": {
+          "construct_bind": 63837.433333333334,
+          "cold_bind": 13789.26,
+          "warm_bind": 13507.12
+        },
+        "32": {
+          "construct_bind": 229460.59333333332,
+          "cold_bind": 27994.293333333335,
+          "warm_bind": 26992.886666666665
+        }
+      },
+      {
+        "1": {
+          "construct_bind": 11500.233333333334,
+          "cold_bind": 6586.013333333333,
+          "warm_bind": 6692.613333333334
+        },
+        "8": {
+          "construct_bind": 63289.40666666667,
+          "cold_bind": 13843.693333333333,
+          "warm_bind": 13504.586666666666
+        },
+        "32": {
+          "construct_bind": 229089.76,
+          "cold_bind": 27589.733333333334,
+          "warm_bind": 26470.633333333335
+        }
+      },
+      {
+        "1": {
+          "construct_bind": 11670.613333333333,
+          "cold_bind": 6721.54,
+          "warm_bind": 6786.06
+        },
+        "8": {
+          "construct_bind": 63259.08,
+          "cold_bind": 13447.42,
+          "warm_bind": 13536.713333333333
+        },
+        "32": {
+          "construct_bind": 228639.92,
+          "cold_bind": 28318.493333333332,
+          "warm_bind": 26924.62
+        }
+      },
+      {
+        "1": {
+          "construct_bind": 11764.593333333334,
+          "cold_bind": 6784.993333333333,
+          "warm_bind": 6779.713333333333
+        },
+        "8": {
+          "construct_bind": 63773.31333333333,
+          "cold_bind": 13835.68,
+          "warm_bind": 13588.08
+        },
+        "32": {
+          "construct_bind": 229345.70666666667,
+          "cold_bind": 28139.36,
+          "warm_bind": 27012.72
+        }
+      },
+      {
+        "1": {
+          "construct_bind": 11915.873333333333,
+          "cold_bind": 6882.106666666667,
+          "warm_bind": 6888.1866666666665
+        },
+        "8": {
+          "construct_bind": 62845.77333333333,
+          "cold_bind": 13716.186666666666,
+          "warm_bind": 13360.586666666666
+        },
+        "32": {
+          "construct_bind": 229452.77333333335,
+          "cold_bind": 27718.573333333334,
+          "warm_bind": 26864.173333333332
+        }
+      }
+    ],
+    "candidate": [
+      {
+        "1": {
+          "construct_bind": 11685.646666666667,
+          "cold_bind": 6849.846666666666,
+          "warm_bind": 6964.926666666666
+        },
+        "8": {
+          "construct_bind": 67665.00666666667,
+          "cold_bind": 16751.073333333334,
+          "warm_bind": 8658.433333333332
+        },
+        "32": {
+          "construct_bind": 237761.69333333333,
+          "cold_bind": 41352.34,
+          "warm_bind": 15929.94
+        }
+      },
+      {
+        "1": {
+          "construct_bind": 11906.06,
+          "cold_bind": 13851.906666666666,
+          "warm_bind": 14202.9
+        },
+        "8": {
+          "construct_bind": 66163.12666666666,
+          "cold_bind": 16563.853333333333,
+          "warm_bind": 9216.613333333333
+        },
+        "32": {
+          "construct_bind": 240764.92,
+          "cold_bind": 34352.81333333333,
+          "warm_bind": 15667.573333333334
+        }
+      },
+      {
+        "1": {
+          "construct_bind": 11605.026666666667,
+          "cold_bind": 6892.526666666667,
+          "warm_bind": 6887.6466666666665
+        },
+        "8": {
+          "construct_bind": 65931.49333333333,
+          "cold_bind": 16703.92,
+          "warm_bind": 8430.34
+        },
+        "32": {
+          "construct_bind": 236663.42666666667,
+          "cold_bind": 37916.22666666667,
+          "warm_bind": 15646.806666666667
+        }
+      },
+      {
+        "1": {
+          "construct_bind": 11728.993333333334,
+          "cold_bind": 6810.44,
+          "warm_bind": 6795.213333333333
+        },
+        "8": {
+          "construct_bind": 67078.51333333334,
+          "cold_bind": 16659.706666666665,
+          "warm_bind": 8533.4
+        },
+        "32": {
+          "construct_bind": 241562.35333333333,
+          "cold_bind": 38509.806666666664,
+          "warm_bind": 15770.366666666667
+        }
+      },
+      {
+        "1": {
+          "construct_bind": 12018.4,
+          "cold_bind": 7109.126666666667,
+          "warm_bind": 7019.693333333334
+        },
+        "8": {
+          "construct_bind": 69044.39333333333,
+          "cold_bind": 17176.806666666667,
+          "warm_bind": 8636.193333333333
+        },
+        "32": {
+          "construct_bind": 247643.61333333334,
+          "cold_bind": 34433.833333333336,
+          "warm_bind": 15763.22
+        }
+      },
+      {
+        "1": {
+          "construct_bind": 11763.593333333334,
+          "cold_bind": 6876.56,
+          "warm_bind": 6886.046666666667
+        },
+        "8": {
+          "construct_bind": 67153.78666666667,
+          "cold_bind": 16731.506666666668,
+          "warm_bind": 8382.246666666666
+        },
+        "32": {
+          "construct_bind": 237731.76666666666,
+          "cold_bind": 35296.78666666667,
+          "warm_bind": 16215.206666666667
+        }
+      },
+      {
+        "1": {
+          "construct_bind": 11677.1,
+          "cold_bind": 7072.393333333333,
+          "warm_bind": 6913.366666666667
+        },
+        "8": {
+          "construct_bind": 67747.96666666666,
+          "cold_bind": 17350.466666666667,
+          "warm_bind": 8417.113333333333
+        },
+        "32": {
+          "construct_bind": 234368.99333333335,
+          "cold_bind": 41262.50666666667,
+          "warm_bind": 17736.726666666666
+        }
+      },
+      {
+        "1": {
+          "construct_bind": 11709.493333333334,
+          "cold_bind": 6902.873333333333,
+          "warm_bind": 6967.466666666666
+        },
+        "8": {
+          "construct_bind": 70334.61333333333,
+          "cold_bind": 16965.213333333333,
+          "warm_bind": 8577.213333333333
+        },
+        "32": {
+          "construct_bind": 237877.3,
+          "cold_bind": 34872.52,
+          "warm_bind": 15692.426666666666
+        }
+      },
+      {
+        "1": {
+          "construct_bind": 11985.606666666667,
+          "cold_bind": 7256.406666666667,
+          "warm_bind": 6864.806666666666
+        },
+        "8": {
+          "construct_bind": 69229.54,
+          "cold_bind": 16878.98,
+          "warm_bind": 8663.046666666667
+        },
+        "32": {
+          "construct_bind": 242361.31333333332,
+          "cold_bind": 34233.86,
+          "warm_bind": 16021.84
+        }
+      }
+    ]
+  },
+  "median_ns": {
+    "main": {
+      "1": {
+        "construct_bind": 11673.62,
+        "cold_bind": 6784.993333333333,
+        "warm_bind": 6779.713333333333
+      },
+      "8": {
+        "construct_bind": 63289.40666666667,
+        "cold_bind": 13716.186666666666,
+        "warm_bind": 13360.586666666666
+      },
+      "32": {
+        "construct_bind": 228914.9,
+        "cold_bind": 27994.293333333335,
+        "warm_bind": 26924.62
+      }
+    },
+    "candidate": {
+      "1": {
+        "construct_bind": 11728.993333333334,
+        "cold_bind": 6902.873333333333,
+        "warm_bind": 6913.366666666667
+      },
+      "8": {
+        "construct_bind": 67665.00666666667,
+        "cold_bind": 16751.073333333334,
+        "warm_bind": 8577.213333333333
+      },
+      "32": {
+        "construct_bind": 237877.3,
+        "cold_bind": 35296.78666666667,
+        "warm_bind": 15770.366666666667
+      }
+    }
+  },
+  "memory_bytes": {
+    "main": {
+      "depth": 8,
+      "owners": 1000,
+      "built": 9184856,
+      "warm": 9184920,
+      "build_peak": 9185480,
+      "warm_peak": 9188310,
+      "optic_shallow": 64
+    },
+    "candidate": {
+      "depth": 8,
+      "owners": 1000,
+      "built": 9304856,
+      "warm": 9477920,
+      "build_peak": 9305480,
+      "warm_peak": 9481137,
+      "optic_shallow": 72
+    }
+  }
+}

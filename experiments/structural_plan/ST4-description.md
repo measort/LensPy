@@ -122,6 +122,38 @@ candidate used 9,477,912 bytes versus 9,184,912 on main (**293 extra bytes per
 path**, including the rendered string). The display-holder table above
 isolates storage placement and omits those captured intermediate optics.
 
+### Exact core candidate in CI
+
+The final [standalone draft #14](https://github.com/measort/LensPy/pull/14) is at
+`b7b8fda494252505404149880d9c931b5695ff0a`, based on
+`becff4d7755fd21278a0d8d643e477cfae76e12c`. The second core commit
+adjusts the helper import for strict Pyright. Both CI hosts compared these
+exact revisions using the real public methods, in alternating fresh
+processes. Each cell contains the median in µs on main → candidate.
+
+| Depth and phase | Linux 3.12.16 | Windows 3.12.10 |
+| --- | ---: | ---: |
+| 1, warm bind | 6.78 → 6.91 | 3.38 → 3.38 |
+| 8, construct + bind once | 63.29 → 67.67 | 28.58 → 30.40 |
+| 8, first bind on a retained optic | 13.72 → 16.75 | 7.08 → 8.99 |
+| 8, repeated bind | 13.36 → 8.58 | 6.76 → 4.29 |
+| 32, first bind on a retained optic | 27.99 → 35.30 | 22.07 → 21.30 |
+| 32, repeated bind | 26.92 → 15.77 | 14.35 → 8.35 |
+
+On both hosts 1,000 depth-8 paths added 120,000 bytes before binding and
+293,000 bytes after binding. At depth 8, one warm bind offset the initial
+retained-optic penalty in the measured medians. The observed depth-32
+Windows first-bind median had the opposite sign to Linux. The measurements
+do not establish a portable cold cost for that case.
+
+The stable cache scope, the expected recipe preparation effects and the
+forced four-way cold race also passed on the actual candidate under CPython
+3.14 with the GIL disabled. The candidate's package checks ran separately
+on its own pull request. [Linux raw](results-passive-display-ci-linux.json)
+· [Windows raw](results-passive-display-ci-windows.json)
+· [Measurement, race and type checks](https://github.com/measort/LensPy/actions/runs/46863020547)
+· [Candidate package checks](https://github.com/measort/LensPy/actions/runs/46863020935)
+
 ## Reproduction
 
 ```console
