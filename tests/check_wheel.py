@@ -1,6 +1,6 @@
 """Verify a wheel in a fresh, dependency-free virtual environment.
 
-Usage: python tests/check_wheel.py dist/lenspy-0.1.0a6-py3-none-any.whl
+Usage: python tests/check_wheel.py dist/lenspy-0.1.0a7-py3-none-any.whl
 The stdlib-only driver installs with --no-index --no-deps, runs the repository's
 runtime tests outside the checkout using python -I, and writes wheel-core.json
 and wheel-core.txt. A failed installation, contract check, test or timeout exits
@@ -68,10 +68,28 @@ try:
         "no_core_dependencies": not non_extra_requirements,
         "pydantic_absent": not pydantic_available,
         "checkout_src_excluded": str((tests.parent / "src").resolve()) not in sys.path,
+        "mit_license_expression": distribution.metadata.get("License-Expression") == "MIT",
+        "license_file_declared": "LICENSE" in distribution.metadata.get_all("License-File", []),
     }
     package_hashes = {}
     mismatches = []
     with zipfile.ZipFile(wheel) as archive:
+        license_members = [
+            name for name in archive.namelist()
+            if name.endswith(".dist-info/licenses/LICENSE")
+        ]
+        checks["license_in_wheel_and_install"] = len(license_members) == 1
+        if license_members:
+            license_name = license_members[0]
+            license_bytes = archive.read(license_name)
+            installed_license = Path(distribution.locate_file(license_name)).resolve()
+            checks["license_in_wheel_and_install"] = (
+                checks["license_in_wheel_and_install"]
+                and installed_license.is_relative_to(prefix)
+                and installed_license.is_file()
+                and installed_license.read_bytes() == license_bytes
+                and license_bytes == (tests.parent / "LICENSE").read_bytes()
+            )
         members = [
             member for member in archive.infolist()
             if member.filename.startswith("lenspy/") and not member.is_dir()
@@ -130,7 +148,7 @@ raise SystemExit(0 if report["passed"] else 1)
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("wheel", type=Path)
-    parser.add_argument("--report-dir", type=Path, default=ROOT / "verification" / "a6")
+    parser.add_argument("--report-dir", type=Path, default=ROOT / "verification" / "a7")
     args = parser.parse_args()
     wheel = args.wheel.resolve()
     if not wheel.is_file() or wheel.suffix != ".whl":

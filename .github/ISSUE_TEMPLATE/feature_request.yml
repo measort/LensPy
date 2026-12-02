@@ -1,0 +1,26 @@
+name: Feature request / 功能建议
+description: Describe a concrete application problem and the API that would solve it.
+title: "[Feature]: "
+body:
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Application use case / 实际使用场景
+      description: What data or workflow needs this feature? Link a real project or a small reproduction if possible.
+    validations:
+      required: true
+  - type: textarea
+    id: current_code
+    attributes:
+      label: Current implementation / 现有写法
+      description: Show the current LensPy or handwritten approach and what makes it difficult.
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior / 建议行为
+      description: Include desired syntax and relevant typing, validation, async, or repr expectations.
+    validations:
+      required: true

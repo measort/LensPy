@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TYPING = ROOT / "tests" / "typing"
-VERIFICATION = ROOT / "verification" / "a6"
+VERIFICATION = ROOT / "verification" / "a7"
 
 
 def checked_run(

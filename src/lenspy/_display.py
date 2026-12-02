@@ -8,10 +8,30 @@ from types import BuiltinFunctionType, FunctionType, MethodDescriptorType, Metho
 from typing import cast
 
 
-def _plain_string(value: object) -> str | None:
+OPERATION_DESCRIPTION_LIMIT = 2048
+
+
+def _plain_string(value: object, *, limit: int = 120) -> str | None:
+    """Read bounded builtin string storage, bypassing every subclass hook.
+
+    Slice through the builtin descriptor before any comparison, formatting or
+    length operation.  Besides returning an exact str, this avoids copying an
+    arbitrarily large metadata string merely to truncate it afterwards.
+    """
     if issubclass(type(value), str):
-        return str.__str__(cast(str, value))
+        value = cast(str, value)
+        if str.__len__(value) > limit:
+            return str.__getitem__(value, slice(0, limit - 3)) + "..."
+        return str.__getitem__(value, slice(None))
     return None
+
+
+def operation_description(value: str) -> str:
+    """Own a passive, bounded description even for direct operation creation."""
+    description = _plain_string(value, limit=OPERATION_DESCRIPTION_LIMIT)
+    if description is None:
+        raise TypeError("operation description must be a string")
+    return description
 
 
 def _qualified_name(module: str | None, name: str) -> str:
@@ -127,8 +147,10 @@ class Description:
         while pending and len(parts) < limit:
             node = pending.pop()
             if node.label is not None:
-                label = str.__str__(node.label)
-                parts.append(label if len(label) <= 120 else label[:117] + "...")
+                label = _plain_string(node.label)
+                if label is None:
+                    raise TypeError("description label must be a string")
+                parts.append(label)
             else:
                 if node.right is not None:
                     pending.append(node.right)

@@ -9,6 +9,7 @@ from typing import assert_type
 from pydantic import BaseModel
 
 from lenspy import (
+    AsyncEdit,
     AsyncUpdate,
     CheckedUpdate,
     Edit,
@@ -37,10 +38,12 @@ from lenspy import (
     each_list,
     edit,
     edit_with,
+    edit_with_async,
     field,
     item,
     lens,
     patch,
+    patch_async,
     prism,
 )
 from lenspy.pydantic import pydantic_field
@@ -234,6 +237,29 @@ async def validate_age_async(value: int) -> Validated[int]:
     return Valid(value + 1)
 
 
+async def final_candidate_async(candidate: Person) -> Validated[Person]:
+    return Valid(candidate)
+
+
+async_edit = edit_with_async(dataclass_age, increment_async)
+assert_type(async_edit, AsyncEdit[Person])
+assert_type(edit_with_async(item("n", int), increment_future), AsyncEdit[dict[str, int]])
+async_batch = patch_async(async_edit, validate=final_candidate)
+assert_type(async_batch, AsyncUpdate[Person, Validated[Person]])
+assert_type(async_batch.compile(), AsyncUpdate[Person, Validated[Person]])
+assert_type(patch_async(async_edit, validate_async=final_candidate_async), AsyncUpdate[Person, Validated[Person]])
+assert_type(patch_async(edit(dataclass_age, 12)), AsyncUpdate[Person, Validated[Person]])
+mixed_batch = patch_async(
+    edit(item("a", int), 5), edit_with_async(item("b", int), increment_future)
+)
+assert_type(mixed_batch, AsyncUpdate[dict[str, int], Validated[dict[str, int]]])
+assert_type(mixed_batch.then(lambda outcome: isinstance(outcome, Valid)), AsyncUpdate[dict[str, int], bool])
+assert_type(
+    edit_with_async(field(roster_scores) >> at_index(0, int), increment_async),
+    AsyncEdit[Roster],
+)
+
+
 async_age = age.modify_async(increment_async)
 async_texts = converted.modify_async(stringify_async)
 async_result = converted.modify_result_async(check_string_async)
@@ -279,6 +305,11 @@ assert_type(payload.modify_validated_async(validate_string_future), AsyncUpdate[
 
 
 async def async_contracts() -> None:
+    assert_type(await async_batch(person), Validated[Person])
+    assert_type(await mixed_batch({"a": 1, "b": 2}), Validated[dict[str, int]])
+    batch_task = asyncio.create_task(async_batch(person))
+    assert_type(batch_task, asyncio.Task[Validated[Person]])
+    assert_type(await batch_task, Validated[Person])
     assert_type(await async_age(person), Person)
     assert_type(await async_texts([1, 2]), list[str])
     assert_type(await age.bind(person).modify_async(increment_async), Person)

@@ -1,11 +1,16 @@
-"""Prepared ordinary callables with persistent descriptions."""
+"""Prepared ordinary callables with bounded, passive descriptions.
+
+Construction bounds owned text, so repeated ``then`` calls never copy an
+unbounded prefix. Execution remains ordinary nested sequential calls; this
+display bound does not make arbitrarily deep execution chains stack safe.
+"""
 
 from __future__ import annotations
 
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
 
-from ._display import callable_name
+from ._display import callable_name, operation_description, safe_repr
 from ._engine import Backend
 
 
@@ -13,6 +18,9 @@ from ._engine import Backend
 class Read[S, A]:
     _run: Callable[[S], A] = field(repr=False)
     _description: str
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "_description", operation_description(self._description))
 
     def __call__(self, source: S, /) -> A:
         return self._run(source)
@@ -39,6 +47,9 @@ class Update[S, T]:
     _description: str
     backend: Backend = "fast"
 
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "_description", operation_description(self._description))
+
     def __call__(self, source: S, /) -> T:
         return self._run(source)
 
@@ -60,7 +71,7 @@ class Update[S, T]:
         return self
 
     def __repr__(self) -> str:
-        return f"Update({self._description}, backend={self.backend!r})"
+        return f"Update({self._description}, backend={safe_repr(self.backend)})"
 
 
 @dataclass(frozen=True, slots=True, repr=False, eq=False)
@@ -70,6 +81,9 @@ class AsyncUpdate[S, T]:
     _run: Callable[[S], Awaitable[T]] = field(repr=False)
     _description: str
     backend: Backend = "fast"
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "_description", operation_description(self._description))
 
     async def __call__(self, source: S, /) -> T:
         return await self._run(source)
@@ -106,7 +120,7 @@ class AsyncUpdate[S, T]:
         return self
 
     def __repr__(self) -> str:
-        return f"AsyncUpdate({self._description}, backend={self.backend!r})"
+        return f"AsyncUpdate({self._description}, backend={safe_repr(self.backend)})"
 
 
 @dataclass(frozen=True, slots=True, repr=False, eq=False)
@@ -115,6 +129,9 @@ class CheckedUpdate[S, R]:
 
     _run: Callable[[S], R]
     _description: str
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "_description", operation_description(self._description))
 
     def __call__(self, source: S, /) -> R:
         return self._run(source)

@@ -237,6 +237,34 @@ class EffectAlgebraTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(await optic.modify_validated_async(asynchronous(reject))(source), expected)
         self.assertEqual(seen, source)
 
+    async def test_partial_rebuilds_are_not_a_safe_reassociation_law(self):
+        # Issue concatenation is associative for a fixed schedule of failures.
+        # Reassociating a rejecting rebuild can change which dependencies fail
+        # before it runs. Both interpreters must preserve the declared grouping.
+        def reject_pair(a, b):
+            raise ValidationRejected(ValidationFailure("pair"))
+
+        def left(app, effect, source):
+            a, b, c = (effect(value) for value in source)
+            return app.lift2(lambda ab, z: (*ab, z), app.lift2(reject_pair, a, b), c)
+
+        def right(app, effect, source):
+            a, b, c = (effect(value) for value in source)
+            return app.lift2(lambda x, bc: reject_pair(x, bc[0]), a,
+                             app.lift2(lambda y, z: (y, z), b, c))
+
+        def validate(value):
+            return Valid(value) if value > 0 else Invalid((ValidationFailure("third"),))
+
+        third = ValidationFailure("third", (Segment("visit", 2),))
+        for walk, expected in (
+            (left, Invalid((third, ValidationFailure("pair")))),
+            (right, Invalid((third,))),
+        ):
+            optic = custom_traversal(lambda p, body: p.wander(walk, body), name="partial")
+            self.assertEqual(optic.modify_validated(validate)((1, 2, -1)), expected)
+            self.assertEqual(await optic.modify_validated_async(asynchronous(validate))((1, 2, -1)), expected)
+
 
 class SyncIsolationTests(unittest.TestCase):
     def test_sync_treats_awaitable_payload_as_value_without_async_tape(self):

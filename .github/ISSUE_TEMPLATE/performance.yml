@@ -1,0 +1,39 @@
+name: Performance comparison / 性能对比
+description: Compare a real workload with its simplest valid handwritten implementation.
+title: "[Performance]: "
+body:
+  - type: input
+    id: project
+    attributes:
+      label: Project and revision / 项目与提交
+      description: Link a public repository and pinned commit, or attach a self-contained reproduction.
+    validations:
+      required: true
+  - type: textarea
+    id: contract
+    attributes:
+      label: Shared behavior / 对比合同
+      description: State mutation, copying, validation, callback order, failure, and async requirements. Identify any differences between the native route and a stronger contract.
+    validations:
+      required: true
+  - type: textarea
+    id: implementations
+    attributes:
+      label: Implementations and diff size / 实现与改动量
+      description: Include the LensPy and direct handwritten changes, imports, helpers, preparation, and dependency changes. Do not require a callback or result wrapper in the native baseline unless the application needs it.
+    validations:
+      required: true
+  - type: textarea
+    id: measurement
+    attributes:
+      label: Reproduction and raw measurements / 复现与原始数据
+      description: Include environment, dependency versions, commands, warmup, sample order, and raw samples. Separate preparation, the transformation hot path, and the complete request or job.
+    validations:
+      required: true
+  - type: textarea
+    id: observations
+    attributes:
+      label: Results and limitations / 结果与限制
+      description: Report correctness checks, timing spread, and limits such as SQLite versus PostgreSQL or in-process transport versus a network.
+    validations:
+      required: true

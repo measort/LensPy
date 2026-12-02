@@ -61,6 +61,14 @@ a5 增加路径感知的顺序异步解释器。Result 在首个 issue 处退出
 
 Patch 保留单父级重建树，复用 checked 拒绝处理而不变成逐焦点写入的 Traversal；异步 Patch 和有界并发不是本次改动。关于 generator 统一内核的实测代价、checked 性能、准备成本及后续计划，见 [a6 效果解释设计](effect-interpreters-a6.md)。
 
+## a7：复用 Patch 地址计划，分离顺序编辑执行
+
+[a6 合并后审阅](review-0.1.0a6.md) 验证了 checked 优化的实际收益及定律边界，并复现了模型跨字段不变量无法由逐次异步 Lens 重建满足的场景。
+
+`patch_async` 复用同步 Patch 的 `_prepare_plan`、`_read_values`、`_commit` 与根 validator 结果规则；prepare 时解释 `Edit` / `AsyncEdit` 的不同 callback 表示、解析地址树。同步 Patch 继续直接执行，Async Patch 按序 await，不建立新的通用 recipe AST、计划缓存或调度器。混合同步编辑的 async 适配只存在于异步计划中，不通过检测 payload 是否 awaitable 来分派。运行局部值及 `Run` 不保存在计划中。
+
+所有焦点先读取，所有编辑成功后才按依赖重建，每个父节点一次；只在根成功后运行最终 validator（同步或异步），保持 Pydantic/普通异常/取消的各自边界。参见 [Async Patch 合同](async-patch.md) 和 [a7 测量](release-0.1.0a7.md)。
+
 ## 依据
 
 - [Profunctor Optics: Modular Data Accessors](https://www.cs.ox.ac.uk/people/jeremy.gibbons/publications/poptics.pdf)

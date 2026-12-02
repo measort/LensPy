@@ -1,5 +1,17 @@
 # 变更记录
 
+## 0.1.0a7
+
+- 推送后审阅：为所有准备好的操作统一描述总长上限及 `str` 子类归一化；补齐直接构造与长组合链的被动 `repr` 回归。描述限长在构造时完成，不只截断最后输出。
+- 补充 MIT LICENSE、SPDX 分发元数据和三类 issue 表单；wheel 门槛校验实际许可证文件。
+- 修正基准解释：分开相同 callback 协议与内联业务规则的手写对照，验证基准自己的顺序、短路、路径与取消合同。固定真实 FastAPI 项目、实际更新路由、上游改动量和请求级测量，加入独立集成 CI；详见 [审阅结果](docs/review-0.1.0a7.md)。
+- 新增 `edit_with_async` / `AsyncEdit[S]` 和 `patch_async`，支持混合同步与顺序等待的批量编辑，并返回现有 `AsyncUpdate[S, Validated[S]]`。所有地址先解析，编辑读取原焦点、按声明次序等待，父级只重建一次。
+- 复用同步 Patch 的地址树、读取计划、checked 拒绝与重建。支持可选同步 `validate` 或异步 `validate_async`，不探测或自动等待普通载荷；原同步 Patch 合同不变。
+- 补齐混合编辑、路径、短路、取消/重用、Pydantic 最终候选、纯 disjoint patch 等式和正负类型合同；明确累积 issue 的结合律不能任意重排可拒绝的重建。
+- 核实 a6 实际 main 合并与 CI，从精确 a5/a6 源码独立复测；增加原始 Async Patch 基准与同步 Patch 比较。
+
+[a7 发布说明](docs/release-0.1.0a7.md) · [Async Patch 合同](docs/async-patch.md) · [a6 审阅](docs/review-0.1.0a6.md) · [原始基准](verification/a7/patch-benchmark.json)
+
 ## 0.1.0a6
 
 - 普通、visitor、checked 与 async 解释在准备阶段共享参数化 Profunctor / Applicative 代数；同步和异步继续使用独立直达 runner，不引入动态 awaitable 分派或全局 AST。

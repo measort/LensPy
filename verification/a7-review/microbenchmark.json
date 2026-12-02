@@ -1,0 +1,2204 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "processor": "",
+  "benchmark_sha256": "c5ed6ced1708bf0e0debfa4a80973bc7a8c57ce79c42d4c219aa99ad189479a6",
+  "method": "Microseconds per operation; independent processes per release; alternating release and rotating implementation order; preparation excludes optic/edit/address/callback construction for every lane; execution excludes preparation and event-loop startup. handwritten_callback preserves callback/effect protocol on known shapes, including Patch original reads and rejection paths. handwritten_fused inlines the fixed business rule and is a distinct application-specific lower bound, not a generic callback implementation. Equal results, empty-list identity and source preservation checked before timing. sleep(0) only schedules. cProfile counts are separate from timed loops. Missing cases are unsupported by that release.",
+  "baseline_contracts": {
+    "handwritten_callback": "Known shape; same callback and ordered effects as LensPy. Checked errors preserve issue kind/fields and relative paths. Patch reads all selected original values before any callback, then copies the parent once.",
+    "handwritten_fused": "Known shape and known pure increment/range rule inlined into application code; no per-focus callback or success wrapper. Equal result and source preservation on the benchmark inputs, not a general callback protocol. sleep(0) cases retain one suspension per visited focus.",
+    "lenspy": "Reusable prepared operation with LensPy's documented public contract.",
+    "generator_probe": "Experimental suspend/resume kernel, not a full interpreter."
+  },
+  "parameters": {
+    "list_size": 1000,
+    "samples": 6,
+    "rounds": 2,
+    "target_ms": 15,
+    "profile": false,
+    "match": [
+      "sync/list",
+      "sync/validated_list",
+      "sync/patch_64_8",
+      "async/no_sleep/patch_64_8"
+    ]
+  },
+  "run_order": [
+    "original",
+    "reviewed",
+    "reviewed",
+    "original"
+  ],
+  "median_us": {
+    "sync/list": {
+      "preparation": {
+        "original/handwritten_callback": 0.13012129558317098,
+        "original/lenspy": 2.8900272015241324,
+        "original/generator_probe": 0.13725495913963587,
+        "original/handwritten_fused": 0.2261230887209102,
+        "reviewed/handwritten_callback": 0.1290559679548628,
+        "reviewed/lenspy": 3.969139344262295,
+        "reviewed/generator_probe": 0.13608919937287864,
+        "reviewed/handwritten_fused": 0.22681512920031122
+      },
+      "execution": {
+        "original/handwritten_callback": 41.812308937146184,
+        "original/lenspy": 42.44496749226006,
+        "original/generator_probe": 84.62056277928558,
+        "original/handwritten_fused": 18.91086519673638,
+        "reviewed/handwritten_callback": 42.87830334190231,
+        "reviewed/lenspy": 45.02620718898662,
+        "reviewed/generator_probe": 82.51368740260659,
+        "reviewed/handwritten_fused": 19.376565629228686
+      }
+    },
+    "sync/list_empty": {
+      "preparation": {
+        "original/handwritten_callback": 0.126439171920259,
+        "original/lenspy": 2.8621870486278285,
+        "original/generator_probe": 0.1290569084802569,
+        "original/handwritten_fused": 0.21737869374320296,
+        "reviewed/handwritten_callback": 0.1331342255881609,
+        "reviewed/lenspy": 3.8647030367857638,
+        "reviewed/generator_probe": 0.12980293354599254,
+        "reviewed/handwritten_fused": 0.22025713648409817
+      },
+      "execution": {
+        "original/handwritten_callback": 0.04619295472119078,
+        "original/lenspy": 0.14066328800087505,
+        "original/generator_probe": 0.25660209132814094,
+        "original/handwritten_fused": 0.04066622469696925,
+        "reviewed/handwritten_callback": 0.04600102340174807,
+        "reviewed/lenspy": 0.14398210333634637,
+        "reviewed/generator_probe": 0.26697635082398585,
+        "reviewed/handwritten_fused": 0.045259575359321416
+      }
+    },
+    "sync/list_reference": {
+      "preparation": {
+        "original/handwritten_callback": 0.12903783740849195,
+        "original/lenspy": 2.9986933686345054,
+        "original/handwritten_fused": 0.21863033725127712,
+        "reviewed/handwritten_callback": 0.13563311192412886,
+        "reviewed/lenspy": 4.019847407197506,
+        "reviewed/handwritten_fused": 0.23174809787376582
+      },
+      "execution": {
+        "original/handwritten_callback": 43.162809228148696,
+        "original/lenspy": 127.57457760135355,
+        "original/handwritten_fused": 19.158917689359956,
+        "reviewed/handwritten_callback": 41.35077719841216,
+        "reviewed/lenspy": 127.35532894736842,
+        "reviewed/handwritten_fused": 18.807949923243278
+      }
+    },
+    "sync/validated_list": {
+      "preparation": {
+        "original/handwritten_callback": 0.17081118437578394,
+        "original/lenspy": 3.5374413479052826,
+        "original/handwritten_fused": 0.33051609970063267,
+        "reviewed/handwritten_callback": 0.15988330135056356,
+        "reviewed/lenspy": 4.3346171171171175,
+        "reviewed/handwritten_fused": 0.28418750078416183
+      },
+      "execution": {
+        "original/handwritten_callback": 297.24861650696863,
+        "original/lenspy": 379.46543902439026,
+        "original/handwritten_fused": 48.09896348314607,
+        "reviewed/handwritten_callback": 271.6891051464064,
+        "reviewed/lenspy": 359.6018658536585,
+        "reviewed/handwritten_fused": 44.65481985003488
+      }
+    },
+    "sync/patch_64_8": {
+      "preparation": {
+        "original/handwritten_callback": 0.6277790406150761,
+        "original/handwritten_fused": 0.2007265842219229,
+        "original/lenspy": 9.27938573052871,
+        "reviewed/handwritten_callback": 0.6239138186084583,
+        "reviewed/handwritten_fused": 0.1932611356513585,
+        "reviewed/lenspy": 9.243060022333891
+      },
+      "execution": {
+        "original/handwritten_callback": 1.994409149446494,
+        "original/handwritten_fused": 0.6757991500738896,
+        "original/lenspy": 4.828173377703827,
+        "reviewed/handwritten_callback": 2.0308364645602053,
+        "reviewed/handwritten_fused": 0.6837629235613029,
+        "reviewed/lenspy": 4.741630152282902
+      }
+    },
+    "async/no_sleep/patch_64_8": {
+      "preparation": {
+        "original/handwritten_callback": 0.2903854973003621,
+        "original/handwritten_fused": 0.1894229473528767,
+        "original/lenspy": 8.949851318907807,
+        "reviewed/handwritten_callback": 0.29239169273457377,
+        "reviewed/handwritten_fused": 0.20072554790855124,
+        "reviewed/lenspy": 9.789574722367869
+      },
+      "execution": {
+        "original/handwritten_callback": 2.7954189809981207,
+        "original/handwritten_fused": 0.7398371665758414,
+        "original/lenspy": 5.2348896336201065,
+        "reviewed/handwritten_callback": 2.839989362012689,
+        "reviewed/handwritten_fused": 0.8214483259134899,
+        "reviewed/lenspy": 5.3104423755390044
+      }
+    }
+  },
+  "runs": {
+    "original": [
+      {
+        "version": "0.1.0a7",
+        "origin": "lenspy/__init__.py",
+        "source_sha256": {
+          "__init__.py": "5fd7c041dcf92eb3d5d08f6a42419554d44f7cb270311d0990e623855e74b779",
+          "_async.py": "9edeaa933f86eb78ae55f0c052071f02d01c2748577e4ebaa2a279dba20f4440",
+          "_checked.py": "9e89b5e6478f78a7c2656053490ea5bdcf89b23d0a9f68a39994b90d72388b4e",
+          "_display.py": "65408663eda0a31127952025027516983b6526eaa07b56b15881983149615560",
+          "_engine.py": "d3b089dd6f9c1a6f5c058ef060fcc1aa518b466e7e6b35ab148d824dbbff4d2f",
+          "_patches.py": "8370c15ab77096ab6dd9b12fbecb770a3dad9ef14656f753c102501be061d0b6",
+          "fields.py": "a62364686a3466a6d8c4e53808e638036606dba0bcd5521edb1c4da0a3b000d6",
+          "operations.py": "0bb8d86e9f5ffb226c055d860254fd01bf6db5b38923b493863878e1f812342d",
+          "optics.py": "7e43c077db55292ed66dd6425d6e8d29080d2fd30bc7631fdb951cb7679f0e06",
+          "pydantic.py": "746e43476ed3ad3ffaef1fbc69fe422ca46a3c7c7a1349bcf2d6355c4e784243",
+          "results.py": "6ba1ef828242f336727e3d165a35fecafc6eefd92b79dce96c3fe23d1dc1089a"
+        },
+        "cases": {
+          "sync/list": {
+            "iterations": {
+              "handwritten_callback": [
+                119341,
+                389
+              ],
+              "lenspy": [
+                4724,
+                323
+              ],
+              "generator_probe": [
+                124192,
+                189
+              ],
+              "handwritten_fused": [
+                67987,
+                628
+              ]
+            },
+            "samples_us": {
+              "preparation": {
+                "handwritten_callback": [
+                  0.13231207212944418,
+                  0.12604643835731225,
+                  0.12499123519997318,
+                  0.12839175136792888,
+                  0.11832194300366179,
+                  0.1278549953494608
+                ],
+                "lenspy": [
+                  4.222133149872989,
+                  3.2771505080440306,
+                  2.7638537256562237,
+                  2.8369466553767992,
+                  2.8799411515664692,
+                  2.900113251481795
+                ],
+                "generator_probe": [
+                  0.13231740369750064,
+                  0.12618716181396547,
+                  0.12019312032981191,
+                  0.11948483799278538,
+                  0.12036512818861117,
+                  0.1435799487889719
+                ],
+                "handwritten_fused": [
+                  0.24382911438951563,
+                  0.21983413005427507,
+                  0.208595187315222,
+                  0.20623767779134247,
+                  0.2144754732522394,
+                  0.25849313839410476
+                ]
+              },
+              "execution": {
+                "handwritten_callback": [
+                  49.6907146529563,
+                  39.812542416452445,
+                  41.46485089974293,
+                  42.04098714652956,
+                  40.11551670951157,
+                  43.43772236503856
+                ],
+                "lenspy": [
+                  52.87677399380805,
+                  41.29768421052631,
+                  41.676455108359136,
+                  40.14188854489164,
+                  39.66286687306501,
+                  43.21347987616099
+                ],
+                "generator_probe": [
+                  107.42929629629629,
+                  80.67760846560846,
+                  85.3050582010582,
+                  77.9072433862434,
+                  80.35665079365079,
+                  90.96385185185186
+                ],
+                "handwritten_fused": [
+                  20.26172611464968,
+                  18.762748407643315,
+                  18.878050955414015,
+                  18.63192993630573,
+                  18.481242038216564,
+                  18.769270700636945
+                ]
+              }
+            },
+            "contracts": {
+              "handwritten_callback": "Known shape; same callback and ordered effects as LensPy. Checked errors preserve issue kind/fields and relative paths. Patch reads all selected original values before any callback, then copies the parent once.",
+              "lenspy": "Reusable prepared operation with LensPy's documented public contract.",
+              "generator_probe": "Experimental suspend/resume kernel, not a full interpreter.",
+              "handwritten_fused": "Known shape and known pure increment/range rule inlined into application code; no per-focus callback or success wrapper. Equal result and source preservation on the benchmark inputs, not a general callback protocol. sleep(0) cases retain one suspension per visited focus."
+            }
+          },
+          "sync/list_empty": {
+            "iterations": {
+              "handwritten_callback": [
+                117380,
+                207756
+              ],
+              "lenspy": [
+                4189,
+                82281
+              ],
+              "generator_probe": [
+                128678,
+                44039
+              ],
+              "handwritten_fused": [
+                73167,
+                124895
+              ]
+            },
+            "samples_us": {
+              "preparation": {
+                "handwritten_callback": [
+                  0.12526526665530754,
+                  0.12761307718521042,
+                  0.12280117566876811,
+                  0.12271116885329698,
+                  0.12148610495825525,
+                  0.12376283864372126
+                ],
+                "lenspy": [
+                  3.3363907853903076,
+                  2.7644521365481025,
+                  2.8645146813081883,
+                  2.8460100262592505,
+                  2.712713058009071,
+                  2.857636428741943
+                ],
+                "generator_probe": [
+                  0.12103615225601891,
+                  0.12802262235968853,
+                  0.12039179191470181,
+                  0.12251392623447674,
+                  0.12562099970468923,
+                  0.12233055378541788
+                ],
+                "handwritten_fused": [
+                  0.20844496836005305,
+                  0.20727259556904068,
+                  0.21355784711686965,
+                  0.22233964765536374,
+                  0.21731121953886312,
+                  0.21435748356499515
+                ]
+              },
+              "execution": {
+                "handwritten_callback": [
+                  0.046037144534935216,
+                  0.04599482084753269,
+                  0.04752261306532663,
+                  0.04525032730703325,
+                  0.04723212325997805,
+                  0.044721601301526796
+                ],
+                "lenspy": [
+                  0.19454603128304226,
+                  0.13753032899454312,
+                  0.14210644012590998,
+                  0.13709555061314277,
+                  0.13854849843827857,
+                  0.13922013587584012
+                ],
+                "generator_probe": [
+                  0.25693503485546904,
+                  0.2601577238356911,
+                  0.24207917981788868,
+                  0.25670737301028634,
+                  0.25237491768659603,
+                  0.2564968096459956
+                ],
+                "handwritten_fused": [
+                  0.04111050882741503,
+                  0.038994747587973895,
+                  0.04020751030865928,
+                  0.03956208014732375,
+                  0.040783185876135955,
+                  0.03927172424836863
+                ]
+              }
+            },
+            "contracts": {
+              "handwritten_callback": "Known shape; same callback and ordered effects as LensPy. Checked errors preserve issue kind/fields and relative paths. Patch reads all selected original values before any callback, then copies the parent once.",
+              "lenspy": "Reusable prepared operation with LensPy's documented public contract.",
+              "generator_probe": "Experimental suspend/resume kernel, not a full interpreter.",
+              "handwritten_fused": "Known shape and known pure increment/range rule inlined into application code; no per-focus callback or success wrapper. Equal result and source preservation on the benchmark inputs, not a general callback protocol. sleep(0) cases retain one suspension per visited focus."
+            }
+          },
+          "sync/list_reference": {
+            "iterations": {
+              "handwritten_callback": [
+                119913,
+                379
+              ],
+              "lenspy": [
+                4876,
+                121
+              ],
+              "handwritten_fused": [
+                68296,
+                861
+              ]
+            },
+            "samples_us": {
+              "preparation": {
+                "handwritten_callback": [
+                  0.12349333266618298,
+                  0.12278140818760268,
+                  0.14668315361970763,
+                  0.1185135556611877,
+                  0.12852029387972946,
+                  0.14243675831644606
+                ],
+                "lenspy": [
+                  2.7599712879409353,
+                  2.8929198113207546,
+                  3.1095073831009024,
+                  2.8498502871205904,
+                  2.9716437653814602,
+                  2.813593929450369
+                ],
+                "handwritten_fused": [
+                  0.21361375483190817,
+                  0.21005253601967905,
+                  0.21261628792315804,
+                  0.20306297586974345,
+                  0.2225483922923744,
+                  0.22093926437858732
+                ]
+              },
+              "execution": {
+                "handwritten_callback": [
+                  40.75730079155673,
+                  41.105796833773084,
+                  39.444878627968336,
+                  40.72725857519789,
+                  43.20439313984169,
+                  42.07969129287599
+                ],
+                "lenspy": [
+                  121.81422314049587,
+                  116.89110743801652,
+                  127.10078512396694,
+                  118.08083471074379,
+                  121.68685123966942,
+                  141.88629752066117
+                ],
+                "handwritten_fused": [
+                  20.42463530778165,
+                  17.77995354239257,
+                  19.216286875725903,
+                  18.919626016260164,
+                  18.57771777003484,
+                  19.047391405342626
+                ]
+              }
+            },
+            "contracts": {
+              "handwritten_callback": "Known shape; same callback and ordered effects as LensPy. Checked errors preserve issue kind/fields and relative paths. Patch reads all selected original values before any callback, then copies the parent once.",
+              "lenspy": "Reusable prepared operation with LensPy's documented public contract.",
+              "handwritten_fused": "Known shape and known pure increment/range rule inlined into application code; no per-focus callback or success wrapper. Equal result and source preservation on the benchmark inputs, not a general callback protocol. sleep(0) cases retain one suspension per visited focus."
+            }
+          },
+          "sync/validated_list": {
+            "iterations": {
+              "handwritten_callback": [
+                82882,
+                56
+              ],
+              "lenspy": [
+                3620,
+                39
+              ],
+              "handwritten_fused": [
+                45552,
+                310
+              ]
+            },
+            "samples_us": {
+              "preparation": {
+                "handwritten_callback": [
+                  0.16244056610603025,
+                  0.1538189474192225,
+                  0.15875422890374266,
+                  0.16173053256436862,
+                  0.16646233199005817,
+                  0.1622907265751309
+                ],
+                "lenspy": [
+                  3.9540552486187845,
+                  4.03588591160221,
+                  3.365228729281768,
+                  3.4495544198895027,
+                  3.6195428176795583,
+                  3.3253455801104974
+                ],
+                "handwritten_fused": [
+                  0.32943280207235687,
+                  0.30188362750263437,
+                  0.30121832191780823,
+                  0.3301313004917457,
+                  0.4356912539515279,
+                  0.3771610467158413
+                ]
+              },
+              "execution": {
+                "handwritten_callback": [
+                  304.57075,
+                  289.5846071428572,
+                  299.1956964285714,
+                  293.3953392857143,
+                  331.62760714285713,
+                  272.6317321428572
+                ],
+                "lenspy": [
+                  398.47641025641025,
+                  395.82007692307695,
+                  343.2829487179487,
+                  532.3591794871794,
+                  350.3474358974359,
+                  340.43994871794877
+                ],
+                "handwritten_fused": [
+                  66.5284806451613,
+                  46.64625806451613,
+                  45.41734516129032,
+                  49.941870967741934,
+                  44.99894193548387,
+                  43.54494193548388
+                ]
+              }
+            },
+            "contracts": {
+              "handwritten_callback": "Known shape; same callback and ordered effects as LensPy. Checked errors preserve issue kind/fields and relative paths. Patch reads all selected original values before any callback, then copies the parent once.",
+              "lenspy": "Reusable prepared operation with LensPy's documented public contract.",
+              "handwritten_fused": "Known shape and known pure increment/range rule inlined into application code; no per-focus callback or success wrapper. Equal result and source preservation on the benchmark inputs, not a general callback protocol. sleep(0) cases retain one suspension per visited focus."
+            }
+          },
+          "sync/patch_64_8": {
+            "iterations": {
+              "handwritten_callback": [
+                25415,
+                6867
+              ],
+              "handwritten_fused": [
+                85387,
+                18513
+              ],
+              "lenspy": [
+                1670,
+                3069
+              ]
+            },
+            "samples_us": {
+              "preparation": {
+                "handwritten_callback": [
+                  0.6020061381074169,
+                  0.6355096989966555,
+                  0.5886210505606925,
+                  0.6801987015542003,
+                  0.5918121581743064,
+                  2.299833208734999
+                ],
+                "handwritten_fused": [
+                  0.1824271141977116,
+                  0.173122793867919,
+                  0.1750224390129645,
+                  0.18011929216391256,
+                  0.17687645660346424,
+                  0.17277854942789886
+                ],
+                "lenspy": [
+                  8.664433532934133,
+                  10.070529341317364,
+                  8.33625748502994,
+                  8.415333532934131,
+                  8.354152694610779,
+                  33.75106526946108
+                ]
+              },
+              "execution": {
+                "handwritten_callback": [
+                  1.9256279306829767,
+                  2.27907878258337,
+                  1.9968784039609728,
+                  1.9527942332896462,
+                  1.9359360710645115,
+                  1.9269127712246978
+                ],
+                "handwritten_fused": [
+                  0.6355426457084211,
+                  0.7306332847188463,
+                  0.6629581915410792,
+                  0.6696511640468858,
+                  0.6542252471236428,
+                  0.6371763625560416
+                ],
+                "lenspy": [
+                  4.378001629195177,
+                  4.3804656239817525,
+                  4.327035516454871,
+                  4.385755294884327,
+                  4.550846203975236,
+                  23.53406028022157
+                ]
+              }
+            },
+            "contracts": {
+              "handwritten_callback": "Known shape; same callback and ordered effects as LensPy. Checked errors preserve issue kind/fields and relative paths. Patch reads all selected original values before any callback, then copies the parent once.",
+              "handwritten_fused": "Known shape and known pure increment/range rule inlined into application code; no per-focus callback or success wrapper. Equal result and source preservation on the benchmark inputs, not a general callback protocol. sleep(0) cases retain one suspension per visited focus.",
+              "lenspy": "Reusable prepared operation with LensPy's documented public contract."
+            }
+          },
+          "async/no_sleep/patch_64_8": {
+            "iterations": {
+              "handwritten_callback": [
+                55843,
+                4604
+              ],
+              "handwritten_fused": [
+                85096,
+                16810
+              ],
+              "lenspy": [
+                1757,
+                2861
+              ]
+            },
+            "samples_us": {
+              "preparation": {
+                "handwritten_callback": [
+                  0.26760704116899164,
+                  0.2617053704134807,
+                  0.2743476711494726,
+                  0.28268141038268,
+                  0.2618682019232491,
+                  0.2811632612861057
+                ],
+                "handwritten_fused": [
+                  0.1737372967001974,
+                  0.1879993066654132,
+                  0.17263088746827113,
+                  0.17950113988906646,
+                  0.17396621462818462,
+                  0.17347485193193568
+                ],
+                "lenspy": [
+                  8.378807626636313,
+                  8.17278827546955,
+                  8.295887877063176,
+                  8.99240125213432,
+                  8.2182578258395,
+                  8.274130904951623
+                ]
+              },
+              "execution": {
+                "handwritten_callback": [
+                  2.6644496090356213,
+                  2.6895354039965245,
+                  2.9019556907037356,
+                  2.6747213292788876,
+                  2.615564074717637,
+                  2.6304561251086014
+                ],
+                "handwritten_fused": [
+                  0.7019745389649018,
+                  0.7535204045211183,
+                  0.718614753123141,
+                  0.740388756692445,
+                  0.7242306365258775,
+                  0.701680249851279
+                ],
+                "lenspy": [
+                  5.28467808458581,
+                  4.748676336945124,
+                  4.789912967493883,
+                  4.926368053128278,
+                  4.837285914016078,
+                  4.75015693813352
+                ]
+              }
+            },
+            "contracts": {
+              "handwritten_callback": "Known shape; same callback and ordered effects as LensPy. Checked errors preserve issue kind/fields and relative paths. Patch reads all selected original values before any callback, then copies the parent once.",
+              "handwritten_fused": "Known shape and known pure increment/range rule inlined into application code; no per-focus callback or success wrapper. Equal result and source preservation on the benchmark inputs, not a general callback protocol. sleep(0) cases retain one suspension per visited focus.",
+              "lenspy": "Reusable prepared operation with LensPy's documented public contract."
+            }
+          }
+        },
+        "profiles": {}
+      },
+      {
+        "version": "0.1.0a7",
+        "origin": "lenspy/__init__.py",
+        "source_sha256": {
+          "__init__.py": "5fd7c041dcf92eb3d5d08f6a42419554d44f7cb270311d0990e623855e74b779",
+          "_async.py": "9edeaa933f86eb78ae55f0c052071f02d01c2748577e4ebaa2a279dba20f4440",
+          "_checked.py": "9e89b5e6478f78a7c2656053490ea5bdcf89b23d0a9f68a39994b90d72388b4e",
+          "_display.py": "65408663eda0a31127952025027516983b6526eaa07b56b15881983149615560",
+          "_engine.py": "d3b089dd6f9c1a6f5c058ef060fcc1aa518b466e7e6b35ab148d824dbbff4d2f",
+          "_patches.py": "8370c15ab77096ab6dd9b12fbecb770a3dad9ef14656f753c102501be061d0b6",
+          "fields.py": "a62364686a3466a6d8c4e53808e638036606dba0bcd5521edb1c4da0a3b000d6",
+          "operations.py": "0bb8d86e9f5ffb226c055d860254fd01bf6db5b38923b493863878e1f812342d",
+          "optics.py": "7e43c077db55292ed66dd6425d6e8d29080d2fd30bc7631fdb951cb7679f0e06",
+          "pydantic.py": "746e43476ed3ad3ffaef1fbc69fe422ca46a3c7c7a1349bcf2d6355c4e784243",
+          "results.py": "6ba1ef828242f336727e3d165a35fecafc6eefd92b79dce96c3fe23d1dc1089a"
+        },
+        "cases": {
+          "sync/list": {
+            "iterations": {
+              "handwritten_callback": [
+                113301,
+                371
+              ],
+              "lenspy": [
+                5126,
+                390
+              ],
+              "generator_probe": [
+                115393,
+                193
+              ],
+              "handwritten_fused": [
+                63897,
+                783
+              ]
+            },
+            "samples_us": {
+              "preparation": {
+                "handwritten_callback": [
+                  0.15452928923840037,
+                  0.12428990035392451,
+                  0.1324892101570154,
+                  0.13185083979841308,
+                  0.13506941686304622,
+                  0.13325415486182823
+                ],
+                "lenspy": [
+                  3.3611552867733123,
+                  3.4701509949278195,
+                  2.8509717128365195,
+                  2.873422746781116,
+                  2.8324381584081153,
+                  3.1570347249317203
+                ],
+                "generator_probe": [
+                  0.2228609361053097,
+                  0.13607412061390206,
+                  0.140469829192412,
+                  0.15260540067421766,
+                  0.13843579766536965,
+                  0.1716877366911338
+                ],
+                "handwritten_fused": [
+                  0.28810036464935757,
+                  0.23497949825500414,
+                  0.22371331987417248,
+                  0.23695063931013977,
+                  0.22853285756764793,
+                  0.21631305069095574
+                ]
+              },
+              "execution": {
+                "handwritten_callback": [
+                  71.08849865229111,
+                  41.5124474393531,
+                  39.429630727762806,
+                  41.5836307277628,
+                  43.97991105121294,
+                  43.09040161725068
+                ],
+                "lenspy": [
+                  61.56642307692307,
+                  40.137248717948715,
+                  41.43340769230769,
+                  48.39143333333333,
+                  44.029679487179486,
+                  43.37292051282052
+                ],
+                "generator_probe": [
+                  129.34671502590672,
+                  85.54226943005182,
+                  83.93606735751295,
+                  83.7911347150259,
+                  83.1010207253886,
+                  110.08468911917099
+                ],
+                "handwritten_fused": [
+                  25.6689220945083,
+                  18.672197956577268,
+                  18.94367943805875,
+                  19.07492464878672,
+                  19.856920817369094,
+                  20.772122605363986
+                ]
+              }
+            },
+            "contracts": {
+              "handwritten_callback": "Known shape; same callback and ordered effects as LensPy. Checked errors preserve issue kind/fields and relative paths. Patch reads all selected original values before any callback, then copies the parent once.",
+              "lenspy": "Reusable prepared operation with LensPy's documented public contract.",
+              "generator_probe": "Experimental suspend/resume kernel, not a full interpreter.",
+              "handwritten_fused": "Known shape and known pure increment/range rule inlined into application code; no per-focus callback or success wrapper. Equal result and source preservation on the benchmark inputs, not a general callback protocol. sleep(0) cases retain one suspension per visited focus."
+            }
+          },
+          "sync/list_empty": {
+            "iterations": {
+              "handwritten_callback": [
+                37945,
+                223546
+              ],
+              "lenspy": [
+                4154,
+                80993
+              ],
+              "generator_probe": [
+                119722,
+                43277
+              ],
+              "handwritten_fused": [
+                70915,
+                277264
+              ]
+            },
+            "samples_us": {
+              "preparation": {
+                "handwritten_callback": [
+                  0.1300612992489129,
+                  0.1248876004743708,
+                  0.13245811042298064,
+                  0.14097351429700883,
+                  0.13690784029516406,
+                  0.13092412702595863
+                ],
+                "lenspy": [
+                  3.132888541165142,
+                  2.8038322099181507,
+                  2.8612467501203662,
+                  3.4319694270582572,
+                  2.863127347135291,
+                  3.052145883485797
+                ],
+                "generator_probe": [
+                  0.15346104308314262,
+                  0.13009119460082524,
+                  0.1357108217370241,
+                  0.1397675698701993,
+                  0.13555464325687844,
+                  0.13326991697432386
+                ],
+                "handwritten_fused": [
+                  0.25847293238383984,
+                  0.23731928364943947,
+                  0.21744616794754282,
+                  0.23230222096876546,
+                  0.2224591412254107,
+                  0.21347741662553762
+                ]
+              },
+              "execution": {
+                "handwritten_callback": [
+                  0.04634876490744634,
+                  0.04907526415144981,
+                  0.046766267345423315,
+                  0.04320745171016257,
+                  0.0483925903393485,
+                  0.04430888944557272
+                ],
+                "lenspy": [
+                  0.14571719778252443,
+                  0.13686544516192758,
+                  0.13413467830553258,
+                  0.14401992764806834,
+                  0.14315509982344152,
+                  0.1480772412430704
+                ],
+                "generator_probe": [
+                  0.2528497354252836,
+                  0.2657050165214779,
+                  0.2568889017260901,
+                  0.2553509023268711,
+                  0.275907341081868,
+                  0.25347154377613973
+                ],
+                "handwritten_fused": [
+                  0.04105138063361994,
+                  0.04054926351780253,
+                  0.03970919051878354,
+                  0.04153085146286571,
+                  0.041545411593282934,
+                  0.046739158347279125
+                ]
+              }
+            },
+            "contracts": {
+              "handwritten_callback": "Known shape; same callback and ordered effects as LensPy. Checked errors preserve issue kind/fields and relative paths. Patch reads all selected original values before any callback, then copies the parent once.",
+              "lenspy": "Reusable prepared operation with LensPy's documented public contract.",
+              "generator_probe": "Experimental suspend/resume kernel, not a full interpreter.",
+              "handwritten_fused": "Known shape and known pure increment/range rule inlined into application code; no per-focus callback or success wrapper. Equal result and source preservation on the benchmark inputs, not a general callback protocol. sleep(0) cases retain one suspension per visited focus."
+            }
+          },
+          "sync/list_reference": {
+            "iterations": {
+              "handwritten_callback": [
+                119626,
+                395
+              ],
+              "lenspy": [
+                5229,
+                127
+              ],
+              "handwritten_fused": [
+                69696,
+                835
+              ]
+            },
+            "samples_us": {
+              "preparation": {
+                "handwritten_callback": [
+                  0.13579151689432062,
+                  0.12955538093725444,
+                  0.12782982796382056,
+                  0.1280211325297176,
+                  0.13118474244729406,
+                  0.16888361225820472
+                ],
+                "lenspy": [
+                  3.2576469688276917,
+                  3.066816408491108,
+                  3.02574297188755,
+                  3.04241575827118,
+                  2.954158538917575,
+                  3.2613417479441575
+                ],
+                "handwritten_fused": [
+                  0.22896499081726357,
+                  0.24630690426997245,
+                  0.21632141012396694,
+                  0.2259804292929293,
+                  0.21586646292470157,
+                  0.23555508207070705
+                ]
+              },
+              "execution": {
+                "handwritten_callback": [
+                  44.83413924050633,
+                  44.67549367088608,
+                  43.1212253164557,
+                  44.333103797468354,
+                  47.226222784810126,
+                  55.63035443037974
+                ],
+                "lenspy": [
+                  128.04837007874016,
+                  130.62248818897638,
+                  142.36837007874016,
+                  124.84559055118112,
+                  128.46025196850394,
+                  305.3854488188976
+                ],
+                "handwritten_fused": [
+                  19.21667904191617,
+                  19.10154850299401,
+                  19.84708982035928,
+                  18.176956886227543,
+                  19.878887425149703,
+                  19.647663473053893
+                ]
+              }
+            },
+            "contracts": {
+              "handwritten_callback": "Known shape; same callback and ordered effects as LensPy. Checked errors preserve issue kind/fields and relative paths. Patch reads all selected original values before any callback, then copies the parent once.",
+              "lenspy": "Reusable prepared operation with LensPy's documented public contract.",
+              "handwritten_fused": "Known shape and known pure increment/range rule inlined into application code; no per-focus callback or success wrapper. Equal result and source preservation on the benchmark inputs, not a general callback protocol. sleep(0) cases retain one suspension per visited focus."
+            }
+          },
+          "sync/validated_list": {
+            "iterations": {
+              "handwritten_callback": [
+                80519,
+                41
+              ],
+              "lenspy": [
+                2745,
+                41
+              ],
+              "handwritten_fused": [
+                13572,
+                356
+              ]
+            },
+            "samples_us": {
+              "preparation": {
+                "handwritten_callback": [
+                  0.19733493957947812,
+                  0.17747588767868455,
+                  0.1823403420310734,
+                  0.17787925831170281,
+                  0.1770391957177809,
+                  0.1751600367615097
+                ],
+                "lenspy": [
+                  3.8727825136612024,
+                  3.460328597449909,
+                  3.568367577413479,
+                  3.7565963570127505,
+                  3.5065151183970857,
+                  3.358524954462659
+                ],
+                "handwritten_fused": [
+                  0.3693238284703802,
+                  0.29994503389330973,
+                  0.3309008989095196,
+                  0.312664603595638,
+                  0.3516246684350133,
+                  0.37814419392867676
+                ]
+              },
+              "execution": {
+                "handwritten_callback": [
+                  284.8909756097561,
+                  283.60414634146343,
+                  304.17441463414633,
+                  303.734243902439,
+                  295.30153658536585,
+                  311.8274146341463
+                ],
+                "lenspy": [
+                  462.6854634146342,
+                  365.14507317073173,
+                  382.2574390243903,
+                  346.41636585365853,
+                  380.8929512195122,
+                  378.0379268292683
+                ],
+                "handwritten_fused": [
+                  47.01350842696628,
+                  48.648247191011244,
+                  49.43887359550562,
+                  47.5496797752809,
+                  49.05880617977528,
+                  49.447261235955054
+                ]
+              }
+            },
+            "contracts": {
+              "handwritten_callback": "Known shape; same callback and ordered effects as LensPy. Checked errors preserve issue kind/fields and relative paths. Patch reads all selected original values before any callback, then copies the parent once.",
+              "lenspy": "Reusable prepared operation with LensPy's documented public contract.",
+              "handwritten_fused": "Known shape and known pure increment/range rule inlined into application code; no per-focus callback or success wrapper. Equal result and source preservation on the benchmark inputs, not a general callback protocol. sleep(0) cases retain one suspension per visited focus."
+            }
+          },
+          "sync/patch_64_8": {
+            "iterations": {
+              "handwritten_callback": [
+                23932,
+                6472
+              ],
+              "handwritten_fused": [
+                72042,
+                19030
+              ],
+              "lenspy": [
+                1759,
+                3005
+              ]
+            },
+            "samples_us": {
+              "preparation": {
+                "handwritten_callback": [
+                  0.6254510279124185,
+                  0.8458545044292161,
+                  0.6301070533177335,
+                  0.5901776700651846,
+                  0.6422781631288651,
+                  0.6240783887681766
+                ],
+                "handwritten_fused": [
+                  0.22905255267760477,
+                  0.2199152161239277,
+                  0.24126646955942366,
+                  0.21902605424613422,
+                  0.235041128785986,
+                  0.22774356625301906
+                ],
+                "lenspy": [
+                  10.600777146105742,
+                  8.918691301876066,
+                  9.401123934053441,
+                  9.15764752700398,
+                  9.603822626492326,
+                  9.725996588971007
+                ]
+              },
+              "execution": {
+                "handwritten_callback": [
+                  1.991939894932015,
+                  2.6975024721878857,
+                  2.0987138442521633,
+                  1.930623763906057,
+                  2.095804851668727,
+                  2.012468325092707
+                ],
+                "handwritten_fused": [
+                  0.7057049395691013,
+                  0.64381718339464,
+                  1.1479519180241724,
+                  0.6819471361008933,
+                  0.7343445612191276,
+                  0.7343892275354703
+                ],
+                "lenspy": [
+                  6.057593344425957,
+                  4.79066921797005,
+                  4.882601331114809,
+                  6.2309830282861896,
+                  4.865677537437604,
+                  5.176382029950084
+                ]
+              }
+            },
+            "contracts": {
+              "handwritten_callback": "Known shape; same callback and ordered effects as LensPy. Checked errors preserve issue kind/fields and relative paths. Patch reads all selected original values before any callback, then copies the parent once.",
+              "handwritten_fused": "Known shape and known pure increment/range rule inlined into application code; no per-focus callback or success wrapper. Equal result and source preservation on the benchmark inputs, not a general callback protocol. sleep(0) cases retain one suspension per visited focus.",
+              "lenspy": "Reusable prepared operation with LensPy's documented public contract."
+            }
+          },
+          "async/no_sleep/patch_64_8": {
+            "iterations": {
+              "handwritten_callback": [
+                51806,
+                4789
+              ],
+              "handwritten_fused": [
+                77243,
+                2073
+              ],
+              "lenspy": [
+                866,
+                2283
+              ]
+            },
+            "samples_us": {
+              "preparation": {
+                "handwritten_callback": [
+                  0.3116779716635139,
+                  0.32380606493456354,
+                  0.2980895842180442,
+                  0.37198253098096745,
+                  0.35415036868316413,
+                  0.3050175655329499
+                ],
+                "handwritten_fused": [
+                  0.19084658804034021,
+                  0.2019933197830224,
+                  0.20878111932472845,
+                  0.20191214737905055,
+                  0.1929271778672501,
+                  0.21148186890721488
+                ],
+                "lenspy": [
+                  9.365740184757506,
+                  9.321643187066973,
+                  8.907301385681293,
+                  9.96589376443418,
+                  9.41984064665127,
+                  9.132409930715935
+                ]
+              },
+              "execution": {
+                "handwritten_callback": [
+                  2.8470877009814157,
+                  2.9424226352056797,
+                  2.754281687199833,
+                  3.0874009187721865,
+                  2.924209855919816,
+                  2.8365562747964086
+                ],
+                "handwritten_fused": [
+                  0.7444211287988424,
+                  0.7856796912686927,
+                  0.7392855764592378,
+                  0.7359083453931499,
+                  0.811671490593343,
+                  0.7885783888084901
+                ],
+                "lenspy": [
+                  5.320732369689006,
+                  5.490239159001314,
+                  5.674424003504161,
+                  5.185101182654402,
+                  5.3502650021901,
+                  5.297952255803766
+                ]
+              }
+            },
+            "contracts": {
+              "handwritten_callback": "Known shape; same callback and ordered effects as LensPy. Checked errors preserve issue kind/fields and relative paths. Patch reads all selected original values before any callback, then copies the parent once.",
+              "handwritten_fused": "Known shape and known pure increment/range rule inlined into application code; no per-focus callback or success wrapper. Equal result and source preservation on the benchmark inputs, not a general callback protocol. sleep(0) cases retain one suspension per visited focus.",
+              "lenspy": "Reusable prepared operation with LensPy's documented public contract."
+            }
+          }
+        },
+        "profiles": {}
+      }
+    ],
+    "reviewed": [
+      {
+        "version": "0.1.0a7",
+        "origin": "lenspy/__init__.py",
+        "source_sha256": {
+          "__init__.py": "5fd7c041dcf92eb3d5d08f6a42419554d44f7cb270311d0990e623855e74b779",
+          "_async.py": "9edeaa933f86eb78ae55f0c052071f02d01c2748577e4ebaa2a279dba20f4440",
+          "_checked.py": "9e89b5e6478f78a7c2656053490ea5bdcf89b23d0a9f68a39994b90d72388b4e",
+          "_display.py": "24f422eb5a398680be8c07f8733fda8e612a1296311d36d919712347ce9db163",
+          "_engine.py": "d3b089dd6f9c1a6f5c058ef060fcc1aa518b466e7e6b35ab148d824dbbff4d2f",
+          "_patches.py": "8370c15ab77096ab6dd9b12fbecb770a3dad9ef14656f753c102501be061d0b6",
+          "fields.py": "a62364686a3466a6d8c4e53808e638036606dba0bcd5521edb1c4da0a3b000d6",
+          "operations.py": "064a2eaf1017d9644c88de87a15fe525ddb6a2f4847fc0f46669faf3fc76e0f0",
+          "optics.py": "7e43c077db55292ed66dd6425d6e8d29080d2fd30bc7631fdb951cb7679f0e06",
+          "pydantic.py": "746e43476ed3ad3ffaef1fbc69fe422ca46a3c7c7a1349bcf2d6355c4e784243",
+          "results.py": "6ba1ef828242f336727e3d165a35fecafc6eefd92b79dce96c3fe23d1dc1089a"
+        },
+        "cases": {
+          "sync/list": {
+            "iterations": {
+              "handwritten_callback": [
+                59036,
+                389
+              ],
+              "lenspy": [
+                3895,
+                393
+              ],
+              "generator_probe": [
+                121961,
+                181
+              ],
+              "handwritten_fused": [
+                65174,
+                832
+              ]
+            },
+            "samples_us": {
+              "preparation": {
+                "handwritten_callback": [
+                  0.12923533098448403,
+                  0.12112702418863068,
+                  0.12910317433430452,
+                  0.1341884104614134,
+                  0.12489142218307472,
+                  0.12750682634324817
+                ],
+                "lenspy": [
+                  3.8359858793324775,
+                  4.0216287548138645,
+                  3.8938136071887035,
+                  4.139202567394094,
+                  4.421363286264441,
+                  4.580962259306804
+                ],
+                "generator_probe": [
+                  0.13144118201720223,
+                  0.12960436532990055,
+                  0.12888493862792202,
+                  0.1418105131968416,
+                  0.1423941177917531,
+                  0.14074848517148922
+                ],
+                "handwritten_fused": [
+                  0.22291746708810262,
+                  0.23067902844692667,
+                  0.22681644520821187,
+                  0.23119441801945562,
+                  0.22496337496547703,
+                  0.23022508975972011
+                ]
+              },
+              "execution": {
+                "handwritten_callback": [
+                  42.742149100257066,
+                  45.051203084832906,
+                  43.297480719794336,
+                  48.56879177377892,
+                  45.036681233933166,
+                  43.01445758354756
+                ],
+                "lenspy": [
+                  40.95311450381679,
+                  40.78262340966921,
+                  48.18650381679389,
+                  43.95842748091603,
+                  45.4820203562341,
+                  49.96923918575064
+                ],
+                "generator_probe": [
+                  78.20591712707183,
+                  79.29987845303867,
+                  82.4883812154696,
+                  85.2663867403315,
+                  86.43909392265192,
+                  86.30922651933702
+                ],
+                "handwritten_fused": [
+                  19.018876201923078,
+                  18.712391826923074,
+                  19.30053846153846,
+                  24.93405168269231,
+                  21.563044471153844,
+                  19.679353365384614
+                ]
+              }
+            },
+            "contracts": {
+              "handwritten_callback": "Known shape; same callback and ordered effects as LensPy. Checked errors preserve issue kind/fields and relative paths. Patch reads all selected original values before any callback, then copies the parent once.",
+              "lenspy": "Reusable prepared operation with LensPy's documented public contract.",
+              "generator_probe": "Experimental suspend/resume kernel, not a full interpreter.",
+              "handwritten_fused": "Known shape and known pure increment/range rule inlined into application code; no per-focus callback or success wrapper. Equal result and source preservation on the benchmark inputs, not a general callback protocol. sleep(0) cases retain one suspension per visited focus."
+            }
+          },
+          "sync/list_empty": {
+            "iterations": {
+              "handwritten_callback": [
+                126496,
+                230414
+              ],
+              "lenspy": [
+                3927,
+                74887
+              ],
+              "generator_probe": [
+                125229,
+                39936
+              ],
+              "handwritten_fused": [
+                71319,
+                267379
+              ]
+            },
+            "samples_us": {
+              "preparation": {
+                "handwritten_callback": [
+                  0.1393851821401467,
+                  0.1385811013786997,
+                  0.1323637901593726,
+                  0.13390466101694917,
+                  0.16404209619276497,
+                  0.17697439444725524
+                ],
+                "lenspy": [
+                  4.070569646040234,
+                  4.188394448688567,
+                  4.093813343519225,
+                  3.853124777183601,
+                  3.934625159154571,
+                  4.011183091418386
+                ],
+                "generator_probe": [
+                  0.1295990944589512,
+                  0.15042462209232688,
+                  0.13684668088062668,
+                  0.13713938464732608,
+                  0.13868521668303668,
+                  0.126338795326961
+                ],
+                "handwritten_fused": [
+                  0.21598805367433643,
+                  0.22726122071257307,
+                  0.2273668307183219,
+                  0.23296564730296276,
+                  0.21673848483573802,
+                  0.37811179349121554
+                ]
+              },
+              "execution": {
+                "handwritten_callback": [
+                  0.051644956469658956,
+                  0.04839381721596778,
+                  0.04773704722803302,
+                  0.04181438193859748,
+                  0.055377828604164674,
+                  0.0456271407119359
+                ],
+                "lenspy": [
+                  0.14432191168026492,
+                  0.1416870618398387,
+                  0.14179980503959297,
+                  0.14436378810741518,
+                  0.1568560764885761,
+                  0.14067105105024902
+                ],
+                "generator_probe": [
+                  0.26545009515224355,
+                  0.2739055739182692,
+                  0.27398682892628207,
+                  0.2720638521634615,
+                  0.2627968499599359,
+                  0.2992828525641026
+                ],
+                "handwritten_fused": [
+                  0.04451525736875372,
+                  0.04600389334988911,
+                  0.048590902800893114,
+                  0.048587233851573985,
+                  0.04820472812000943,
+                  0.05415683355835724
+                ]
+              }
+            },
+            "contracts": {
+              "handwritten_callback": "Known shape; same callback and ordered effects as LensPy. Checked errors preserve issue kind/fields and relative paths. Patch reads all selected original values before any callback, then copies the parent once.",
+              "lenspy": "Reusable prepared operation with LensPy's documented public contract.",
+              "generator_probe": "Experimental suspend/resume kernel, not a full interpreter.",
+              "handwritten_fused": "Known shape and known pure increment/range rule inlined into application code; no per-focus callback or success wrapper. Equal result and source preservation on the benchmark inputs, not a general callback protocol. sleep(0) cases retain one suspension per visited focus."
+            }
+          },
+          "sync/list_reference": {
+            "iterations": {
+              "handwritten_callback": [
+                121084,
+                356
+              ],
+              "lenspy": [
+                3875,
+                114
+              ],
+              "handwritten_fused": [
+                34202,
+                836
+              ]
+            },
+            "samples_us": {
+              "preparation": {
+                "handwritten_callback": [
+                  0.23130714214925177,
+                  0.12688398962703576,
+                  0.12391313468336031,
+                  0.1260683657626111,
+                  0.13106971193551584,
+                  0.12664619602920285
+                ],
+                "lenspy": [
+                  5.690058064516129,
+                  15.683860387096775,
+                  3.7496554838709675,
+                  3.8081073548387097,
+                  3.8535770322580647,
+                  3.855843870967742
+                ],
+                "handwritten_fused": [
+                  0.21519446231214548,
+                  0.21036141161335595,
+                  0.20001985264019648,
+                  0.22188164434828372,
+                  0.20631670662534357,
+                  0.2318088415882112
+                ]
+              },
+              "execution": {
+                "handwritten_callback": [
+                  140.92088483146068,
+                  39.643671348314605,
+                  46.94016853932583,
+                  43.44869943820225,
+                  41.42717415730337,
+                  39.49071629213483
+                ],
+                "lenspy": [
+                  127.41735087719299,
+                  119.86219298245615,
+                  127.29330701754385,
+                  142.9986403508772,
+                  117.42633333333332,
+                  124.85181578947369
+                ],
+                "handwritten_fused": [
+                  27.01558971291866,
+                  18.459251196172247,
+                  18.266305023923444,
+                  18.725895933014353,
+                  18.811803827751195,
+                  17.8513971291866
+                ]
+              }
+            },
+            "contracts": {
+              "handwritten_callback": "Known shape; same callback and ordered effects as LensPy. Checked errors preserve issue kind/fields and relative paths. Patch reads all selected original values before any callback, then copies the parent once.",
+              "lenspy": "Reusable prepared operation with LensPy's documented public contract.",
+              "handwritten_fused": "Known shape and known pure increment/range rule inlined into application code; no per-focus callback or success wrapper. Equal result and source preservation on the benchmark inputs, not a general callback protocol. sleep(0) cases retain one suspension per visited focus."
+            }
+          },
+          "sync/validated_list": {
+            "iterations": {
+              "handwritten_callback": [
+                82336,
+                49
+              ],
+              "lenspy": [
+                3047,
+                36
+              ],
+              "handwritten_fused": [
+                45235,
+                340
+              ]
+            },
+            "samples_us": {
+              "preparation": {
+                "handwritten_callback": [
+                  0.17163323455110766,
+                  0.16030556500194326,
+                  0.15793960114652156,
+                  0.15845862077341624,
+                  0.15946103769918382,
+                  0.1567927030703459
+                ],
+                "lenspy": [
+                  4.580285526747621,
+                  4.309164752215294,
+                  4.493574663603544,
+                  4.269985231375123,
+                  4.512878569084346,
+                  4.518627174269774
+                ],
+                "handwritten_fused": [
+                  0.2978718691278877,
+                  0.3229327511882392,
+                  0.2943542389742456,
+                  0.2876615010500719,
+                  0.28462498065657127,
+                  0.28224646844257767
+                ]
+              },
+              "execution": {
+                "handwritten_callback": [
+                  283.0810612244898,
+                  278.8522244897959,
+                  264.3855510204082,
+                  298.3005306122449,
+                  263.97736734693876,
+                  270.2727755102041
+                ],
+                "lenspy": [
+                  355.04808333333335,
+                  353.0016388888889,
+                  356.17394444444443,
+                  345.70619444444446,
+                  434.0359722222222,
+                  352.38794444444443
+                ],
+                "handwritten_fused": [
+                  46.319797058823525,
+                  45.42165,
+                  44.46082058823529,
+                  44.675702941176475,
+                  45.405449999999995,
+                  44.563649999999996
+                ]
+              }
+            },
+            "contracts": {
+              "handwritten_callback": "Known shape; same callback and ordered effects as LensPy. Checked errors preserve issue kind/fields and relative paths. Patch reads all selected original values before any callback, then copies the parent once.",
+              "lenspy": "Reusable prepared operation with LensPy's documented public contract.",
+              "handwritten_fused": "Known shape and known pure increment/range rule inlined into application code; no per-focus callback or success wrapper. Equal result and source preservation on the benchmark inputs, not a general callback protocol. sleep(0) cases retain one suspension per visited focus."
+            }
+          },
+          "sync/patch_64_8": {
+            "iterations": {
+              "handwritten_callback": [
+                8812,
+                5855
+              ],
+              "handwritten_fused": [
+                84236,
+                18133
+              ],
+              "lenspy": [
+                1791,
+                2011
+              ]
+            },
+            "samples_us": {
+              "preparation": {
+                "handwritten_callback": [
+                  0.7839263504312302,
+                  0.6341488878801634,
+                  0.599499659555152,
+                  0.5765542442124375,
+                  0.6245668406718111,
+                  0.6031420789832047
+                ],
+                "handwritten_fused": [
+                  0.1828783892872406,
+                  0.19889187520774965,
+                  0.1906792107887364,
+                  0.19133442946008833,
+                  0.19831714468873166,
+                  0.1773525808442946
+                ],
+                "lenspy": [
+                  9.835116136236739,
+                  8.685281965382467,
+                  8.477402568397544,
+                  9.664658291457288,
+                  9.52876437744277,
+                  8.957355667225013
+                ]
+              },
+              "execution": {
+                "handwritten_callback": [
+                  1.9778136635354397,
+                  2.1094485055508114,
+                  2.114289325362938,
+                  2.005616567036721,
+                  2.082297352690009,
+                  2.056056362083689
+                ],
+                "handwritten_fused": [
+                  0.690404455964264,
+                  0.6752507031379253,
+                  0.6816911707935808,
+                  0.6588856780455523,
+                  0.6986682291953896,
+                  0.7188949980698175
+                ],
+                "lenspy": [
+                  4.851990551964197,
+                  4.424384385877673,
+                  4.474355047240179,
+                  4.8361287916459474,
+                  4.784195922426654,
+                  4.978282446544007
+                ]
+              }
+            },
+            "contracts": {
+              "handwritten_callback": "Known shape; same callback and ordered effects as LensPy. Checked errors preserve issue kind/fields and relative paths. Patch reads all selected original values before any callback, then copies the parent once.",
+              "handwritten_fused": "Known shape and known pure increment/range rule inlined into application code; no per-focus callback or success wrapper. Equal result and source preservation on the benchmark inputs, not a general callback protocol. sleep(0) cases retain one suspension per visited focus.",
+              "lenspy": "Reusable prepared operation with LensPy's documented public contract."
+            }
+          },
+          "async/no_sleep/patch_64_8": {
+            "iterations": {
+              "handwritten_callback": [
+                54720,
+                4913
+              ],
+              "handwritten_fused": [
+                80740,
+                15898
+              ],
+              "lenspy": [
+                1349,
+                2551
+              ]
+            },
+            "samples_us": {
+              "preparation": {
+                "handwritten_callback": [
+                  0.285040076754386,
+                  0.2876811038011696,
+                  0.2711525584795321,
+                  0.2743860562865497,
+                  0.27429124634502927,
+                  0.26889055190058475
+                ],
+                "handwritten_fused": [
+                  0.19486237304929402,
+                  0.17886042853604162,
+                  0.2880946371067625,
+                  0.18008174386920983,
+                  0.19408959623482783,
+                  0.18416046569234581
+                ],
+                "lenspy": [
+                  9.08572942920682,
+                  9.757445515196443,
+                  9.421157153446998,
+                  8.896103780578207,
+                  9.401564121571534,
+                  8.712721275018533
+                ]
+              },
+              "execution": {
+                "handwritten_callback": [
+                  2.6858892733564015,
+                  2.7727410950539384,
+                  2.809052717280684,
+                  2.804135965805007,
+                  2.7465935273763487,
+                  2.7345786688377776
+                ],
+                "handwritten_fused": [
+                  0.8169966033463328,
+                  0.7958595420807648,
+                  0.769920367341804,
+                  0.8134688011070575,
+                  0.8258412378915587,
+                  0.7623363316140395
+                ],
+                "lenspy": [
+                  5.181512348098785,
+                  5.07841317130537,
+                  5.2091466091728735,
+                  5.3203731869854956,
+                  5.300511564092513,
+                  5.361049784398276
+                ]
+              }
+            },
+            "contracts": {
+              "handwritten_callback": "Known shape; same callback and ordered effects as LensPy. Checked errors preserve issue kind/fields and relative paths. Patch reads all selected original values before any callback, then copies the parent once.",
+              "handwritten_fused": "Known shape and known pure increment/range rule inlined into application code; no per-focus callback or success wrapper. Equal result and source preservation on the benchmark inputs, not a general callback protocol. sleep(0) cases retain one suspension per visited focus.",
+              "lenspy": "Reusable prepared operation with LensPy's documented public contract."
+            }
+          }
+        },
+        "profiles": {}
+      },
+      {
+        "version": "0.1.0a7",
+        "origin": "lenspy/__init__.py",
+        "source_sha256": {
+          "__init__.py": "5fd7c041dcf92eb3d5d08f6a42419554d44f7cb270311d0990e623855e74b779",
+          "_async.py": "9edeaa933f86eb78ae55f0c052071f02d01c2748577e4ebaa2a279dba20f4440",
+          "_checked.py": "9e89b5e6478f78a7c2656053490ea5bdcf89b23d0a9f68a39994b90d72388b4e",
+          "_display.py": "24f422eb5a398680be8c07f8733fda8e612a1296311d36d919712347ce9db163",
+          "_engine.py": "d3b089dd6f9c1a6f5c058ef060fcc1aa518b466e7e6b35ab148d824dbbff4d2f",
+          "_patches.py": "8370c15ab77096ab6dd9b12fbecb770a3dad9ef14656f753c102501be061d0b6",
+          "fields.py": "a62364686a3466a6d8c4e53808e638036606dba0bcd5521edb1c4da0a3b000d6",
+          "operations.py": "064a2eaf1017d9644c88de87a15fe525ddb6a2f4847fc0f46669faf3fc76e0f0",
+          "optics.py": "7e43c077db55292ed66dd6425d6e8d29080d2fd30bc7631fdb951cb7679f0e06",
+          "pydantic.py": "746e43476ed3ad3ffaef1fbc69fe422ca46a3c7c7a1349bcf2d6355c4e784243",
+          "results.py": "6ba1ef828242f336727e3d165a35fecafc6eefd92b79dce96c3fe23d1dc1089a"
+        },
+        "cases": {
+          "sync/list": {
+            "iterations": {
+              "handwritten_callback": [
+                120298,
+                363
+              ],
+              "lenspy": [
+                3904,
+                368
+              ],
+              "generator_probe": [
+                123071,
+                156
+              ],
+              "handwritten_fused": [
+                62824,
+                739
+              ]
+            },
+            "samples_us": {
+              "preparation": {
+                "handwritten_callback": [
+                  0.12900876157542104,
+                  0.13323548188664816,
+                  0.12337782008013433,
+                  0.1371279489268317,
+                  0.1331373339540142,
+                  0.12471184890854378
+                ],
+                "lenspy": [
+                  3.64864600409836,
+                  3.7127333504098363,
+                  4.0476308913934425,
+                  3.9875970799180327,
+                  3.6970719774590166,
+                  3.950681608606557
+                ],
+                "generator_probe": [
+                  0.16986692234563788,
+                  0.11970317134012073,
+                  0.12305621145517628,
+                  0.1421195651290718,
+                  0.13142180529938002,
+                  0.14073721672855505
+                ],
+                "handwritten_fused": [
+                  0.2196859002928817,
+                  0.2075563319750414,
+                  0.21571009486820325,
+                  0.24051762065452695,
+                  0.22681381319241056,
+                  0.290169680376926
+                ]
+              },
+              "execution": {
+                "handwritten_callback": [
+                  39.868479338842974,
+                  41.71859228650137,
+                  41.28275757575757,
+                  45.073179063360875,
+                  41.99782920110193,
+                  40.578831955922865
+                ],
+                "lenspy": [
+                  41.93027445652174,
+                  51.35553804347826,
+                  53.978513586956524,
+                  44.57039402173914,
+                  46.2202445652174,
+                  43.72091032608696
+                ],
+                "generator_probe": [
+                  80.22473076923077,
+                  82.5389935897436,
+                  78.63265384615384,
+                  80.69376923076922,
+                  85.14857051282051,
+                  86.22184615384616
+                ],
+                "handwritten_fused": [
+                  19.11237347767253,
+                  19.420644113667116,
+                  19.14474830852503,
+                  19.332487144790257,
+                  21.2895899864682,
+                  36.71077807848444
+                ]
+              }
+            },
+            "contracts": {
+              "handwritten_callback": "Known shape; same callback and ordered effects as LensPy. Checked errors preserve issue kind/fields and relative paths. Patch reads all selected original values before any callback, then copies the parent once.",
+              "lenspy": "Reusable prepared operation with LensPy's documented public contract.",
+              "generator_probe": "Experimental suspend/resume kernel, not a full interpreter.",
+              "handwritten_fused": "Known shape and known pure increment/range rule inlined into application code; no per-focus callback or success wrapper. Equal result and source preservation on the benchmark inputs, not a general callback protocol. sleep(0) cases retain one suspension per visited focus."
+            }
+          },
+          "sync/list_empty": {
+            "iterations": {
+              "handwritten_callback": [
+                130355,
+                254237
+              ],
+              "lenspy": [
+                4042,
+                80558
+              ],
+              "generator_probe": [
+                130230,
+                44843
+              ],
+              "handwritten_fused": [
+                72989,
+                237717
+              ]
+            },
+            "samples_us": {
+              "preparation": {
+                "handwritten_callback": [
+                  0.12583235779218288,
+                  0.12862156419009627,
+                  0.12616165087645276,
+                  0.1362774653829926,
+                  0.1290878524030532,
+                  0.1311046143224272
+                ],
+                "lenspy": [
+                  3.8299720435428006,
+                  3.6806922315685306,
+                  3.721171202375062,
+                  3.8762812963879267,
+                  3.788749628896586,
+                  3.66369223156853
+                ],
+                "generator_probe": [
+                  0.12407754741610995,
+                  0.13555564002150042,
+                  0.12390697227981264,
+                  0.13000677263303387,
+                  0.1239313522229901,
+                  0.12148375182369654
+                ],
+                "handwritten_fused": [
+                  0.22734939511433225,
+                  0.22377578813245833,
+                  0.21037015166668951,
+                  0.2067805011714094,
+                  0.2097310279631177,
+                  0.21137744043623014
+                ]
+              },
+              "execution": {
+                "handwritten_callback": [
+                  0.05091700657260745,
+                  0.04296412009266944,
+                  0.0436691748250648,
+                  0.043693518252654016,
+                  0.04167507483175147,
+                  0.04637490609156024
+                ],
+                "lenspy": [
+                  0.14717689118399166,
+                  0.14698418530748034,
+                  0.15359187169492788,
+                  0.13812291764939547,
+                  0.1436422949924278,
+                  0.1385469971945679
+                ],
+                "generator_probe": [
+                  0.2674310594741654,
+                  0.26652164217380636,
+                  0.2610722074794282,
+                  0.25802544432798874,
+                  0.252610440871485,
+                  0.2787589144348059
+                ],
+                "handwritten_fused": [
+                  0.05187711859059302,
+                  0.0415681713970814,
+                  0.04138759533394751,
+                  0.0440213741549826,
+                  0.04305903237883703,
+                  0.04216409848685622
+                ]
+              }
+            },
+            "contracts": {
+              "handwritten_callback": "Known shape; same callback and ordered effects as LensPy. Checked errors preserve issue kind/fields and relative paths. Patch reads all selected original values before any callback, then copies the parent once.",
+              "lenspy": "Reusable prepared operation with LensPy's documented public contract.",
+              "generator_probe": "Experimental suspend/resume kernel, not a full interpreter.",
+              "handwritten_fused": "Known shape and known pure increment/range rule inlined into application code; no per-focus callback or success wrapper. Equal result and source preservation on the benchmark inputs, not a general callback protocol. sleep(0) cases retain one suspension per visited focus."
+            }
+          },
+          "sync/list_reference": {
+            "iterations": {
+              "handwritten_callback": [
+                112612,
+                334
+              ],
+              "lenspy": [
+                3529,
+                114
+              ],
+              "handwritten_fused": [
+                62693,
+                854
+              ]
+            },
+            "samples_us": {
+              "preparation": {
+                "handwritten_callback": [
+                  0.13731993038042126,
+                  0.13639803928533373,
+                  0.1364607324263844,
+                  0.1400294107199943,
+                  0.14057635953539588,
+                  0.13486818456292402
+                ],
+                "lenspy": [
+                  4.024080192689147,
+                  4.143322187588552,
+                  4.026438651175971,
+                  4.015614621705866,
+                  5.515369509776141,
+                  3.6852417115330125
+                ],
+                "handwritten_fused": [
+                  0.23179618139186195,
+                  0.23373808878184169,
+                  0.23591622669197518,
+                  0.23885976105785336,
+                  0.25756578884404957,
+                  0.23170001435566967
+                ]
+              },
+              "execution": {
+                "handwritten_callback": [
+                  40.95183233532934,
+                  40.50270958083833,
+                  43.3632754491018,
+                  41.44502694610779,
+                  41.27438023952096,
+                  40.25964670658683
+                ],
+                "lenspy": [
+                  122.8280701754386,
+                  135.42942105263157,
+                  127.51820175438597,
+                  131.01435087719298,
+                  180.43254385964914,
+                  118.97771052631579
+                ],
+                "handwritten_fused": [
+                  19.454139344262295,
+                  19.44148594847775,
+                  18.705012880562062,
+                  20.92547775175644,
+                  19.17364637002342,
+                  18.804096018735365
+                ]
+              }
+            },
+            "contracts": {
+              "handwritten_callback": "Known shape; same callback and ordered effects as LensPy. Checked errors preserve issue kind/fields and relative paths. Patch reads all selected original values before any callback, then copies the parent once.",
+              "lenspy": "Reusable prepared operation with LensPy's documented public contract.",
+              "handwritten_fused": "Known shape and known pure increment/range rule inlined into application code; no per-focus callback or success wrapper. Equal result and source preservation on the benchmark inputs, not a general callback protocol. sleep(0) cases retain one suspension per visited focus."
+            }
+          },
+          "sync/validated_list": {
+            "iterations": {
+              "handwritten_callback": [
+                83111,
+                46
+              ],
+              "lenspy": [
+                3330,
+                41
+              ],
+              "handwritten_fused": [
+                47820,
+                253
+              ]
+            },
+            "samples_us": {
+              "preparation": {
+                "handwritten_callback": [
+                  0.16286432602182624,
+                  0.15364309176883925,
+                  0.17821334119430643,
+                  0.1675673015605636,
+                  0.16933170097820985,
+                  0.15355585903189709
+                ],
+                "lenspy": [
+                  4.096334834834835,
+                  4.1983714714714715,
+                  4.134232732732733,
+                  4.351133033033033,
+                  4.347202102102102,
+                  4.322032132132132
+                ],
+                "handwritten_fused": [
+                  0.2825091384358009,
+                  0.28321242158092846,
+                  0.2986951693851945,
+                  0.27636227519866163,
+                  0.2827719573400251,
+                  0.2837500209117524
+                ]
+              },
+              "execution": {
+                "handwritten_callback": [
+                  265.8416739130435,
+                  274.1208913043478,
+                  273.1054347826087,
+                  261.5068913043478,
+                  285.8392173913043,
+                  269.99119565217393
+                ],
+                "lenspy": [
+                  361.94929268292685,
+                  374.7957317073171,
+                  364.2173658536585,
+                  392.5864634146341,
+                  416.70741463414635,
+                  357.25443902439025
+                ],
+                "handwritten_fused": [
+                  45.88598023715415,
+                  44.487826086956524,
+                  53.951537549407114,
+                  44.35395256916996,
+                  43.36008300395257,
+                  44.633936758893284
+                ]
+              }
+            },
+            "contracts": {
+              "handwritten_callback": "Known shape; same callback and ordered effects as LensPy. Checked errors preserve issue kind/fields and relative paths. Patch reads all selected original values before any callback, then copies the parent once.",
+              "lenspy": "Reusable prepared operation with LensPy's documented public contract.",
+              "handwritten_fused": "Known shape and known pure increment/range rule inlined into application code; no per-focus callback or success wrapper. Equal result and source preservation on the benchmark inputs, not a general callback protocol. sleep(0) cases retain one suspension per visited focus."
+            }
+          },
+          "sync/patch_64_8": {
+            "iterations": {
+              "handwritten_callback": [
+                25008,
+                6701
+              ],
+              "handwritten_fused": [
+                81046,
+                18491
+              ],
+              "lenspy": [
+                1651,
+                2889
+              ]
+            },
+            "samples_us": {
+              "preparation": {
+                "handwritten_callback": [
+                  0.6232607965451056,
+                  0.5861992162507997,
+                  0.6118216170825336,
+                  0.6357963051823416,
+                  0.6441980966090851,
+                  0.7262538787587973
+                ],
+                "handwritten_fused": [
+                  0.19712686622411962,
+                  0.1930069466722602,
+                  0.1935153246304568,
+                  0.2080211854995928,
+                  0.1903813883473583,
+                  0.24720091059398366
+                ],
+                "lenspy": [
+                  8.434247728649304,
+                  8.493416111447607,
+                  8.226035735917627,
+                  16.66849121744397,
+                  10.305910963052694,
+                  10.376016959418534
+                ]
+              },
+              "execution": {
+                "handwritten_callback": [
+                  1.960291598268915,
+                  1.8841956424414266,
+                  1.9539577674973887,
+                  2.696881360990897,
+                  1.8790529771675868,
+                  2.105657663035368
+                ],
+                "handwritten_fused": [
+                  0.6418069871829539,
+                  0.6705479963225353,
+                  0.685834676329025,
+                  0.6712456870910173,
+                  0.6885568655021362,
+                  0.7456154345357201
+                ],
+                "lenspy": [
+                  4.3983340256144,
+                  4.4680169608861195,
+                  4.699064382139149,
+                  4.670474904811353,
+                  5.40985842852198,
+                  5.322974385600554
+                ]
+              }
+            },
+            "contracts": {
+              "handwritten_callback": "Known shape; same callback and ordered effects as LensPy. Checked errors preserve issue kind/fields and relative paths. Patch reads all selected original values before any callback, then copies the parent once.",
+              "handwritten_fused": "Known shape and known pure increment/range rule inlined into application code; no per-focus callback or success wrapper. Equal result and source preservation on the benchmark inputs, not a general callback protocol. sleep(0) cases retain one suspension per visited focus.",
+              "lenspy": "Reusable prepared operation with LensPy's documented public contract."
+            }
+          },
+          "async/no_sleep/patch_64_8": {
+            "iterations": {
+              "handwritten_callback": [
+                50840,
+                5041
+              ],
+              "handwritten_fused": [
+                80351,
+                16476
+              ],
+              "lenspy": [
+                1476,
+                745
+              ]
+            },
+            "samples_us": {
+              "preparation": {
+                "handwritten_callback": [
+                  0.297102281667978,
+                  0.30882885523210074,
+                  0.30768432336742724,
+                  0.32816443745082613,
+                  0.3967457513768686,
+                  0.3157076317859953
+                ],
+                "handwritten_fused": [
+                  0.20219314009782083,
+                  0.20075365583502383,
+                  0.2139529564037784,
+                  0.2112130900673296,
+                  0.20069743998207862,
+                  0.2469670819280407
+                ],
+                "lenspy": [
+                  10.591074525745258,
+                  9.821703929539295,
+                  10.06655758807588,
+                  10.035840785907858,
+                  10.458524390243902,
+                  10.384353658536586
+                ]
+              },
+              "execution": {
+                "handwritten_callback": [
+                  2.8709260067446936,
+                  2.9356593929775836,
+                  3.1620093235469153,
+                  3.0991930172584805,
+                  3.6563546915294585,
+                  3.2581192223765125
+                ],
+                "handwritten_fused": [
+                  0.8426846321922797,
+                  0.8170554139354212,
+                  0.9019484705025492,
+                  0.8901729788783687,
+                  0.8292977057538238,
+                  0.8955222141296431
+                ],
+                "lenspy": [
+                  5.6780993288590595,
+                  5.017425503355705,
+                  5.012653691275167,
+                  6.011165100671141,
+                  6.763842953020134,
+                  5.6631248322147645
+                ]
+              }
+            },
+            "contracts": {
+              "handwritten_callback": "Known shape; same callback and ordered effects as LensPy. Checked errors preserve issue kind/fields and relative paths. Patch reads all selected original values before any callback, then copies the parent once.",
+              "handwritten_fused": "Known shape and known pure increment/range rule inlined into application code; no per-focus callback or success wrapper. Equal result and source preservation on the benchmark inputs, not a general callback protocol. sleep(0) cases retain one suspension per visited focus.",
+              "lenspy": "Reusable prepared operation with LensPy's documented public contract."
+            }
+          }
+        },
+        "profiles": {}
+      }
+    ]
+  }
+}
