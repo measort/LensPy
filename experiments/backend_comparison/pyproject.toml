@@ -1,0 +1,13 @@
+[project]
+name = "lenspy-codec-experiment"
+version = "0.0.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "cattrs>=25",
+    "msgspec>=0.19",
+    "pydantic>=2.11,<3",
+    "typing-inspection>=0.4",
+]
+
+[tool.uv]
+package = false

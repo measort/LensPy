@@ -1,0 +1,283 @@
+{
+  "python": "3.12.13 (main, Apr 14 2026, 14:31:26) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.22000-SP0",
+  "packages": {
+    "pydantic": "2.14.4",
+    "pydantic-core": "2.50.5",
+    "cattrs": "26.2.1",
+    "attrs": "26.1.0",
+    "msgspec": "0.23.0",
+    "typing-inspection": "0.4.5",
+    "typing-extensions": "4.16.0"
+  },
+  "wire": "{\"label\":null,\"values\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31]}",
+  "input_contracts": {
+    "pydantic": {
+      "numeric_string": {
+        "accepted": {
+          "label": null,
+          "values": [
+            1
+          ]
+        }
+      },
+      "boolean_as_int": {
+        "accepted": {
+          "label": null,
+          "values": [
+            1
+          ]
+        }
+      },
+      "missing_values": {
+        "rejected": "ValidationError"
+      },
+      "extra_key": {
+        "accepted": {
+          "label": null,
+          "values": []
+        }
+      },
+      "invalid_json": {
+        "rejected": "ValidationError"
+      }
+    },
+    "msgspec": {
+      "numeric_string": {
+        "rejected": "ValidationError"
+      },
+      "boolean_as_int": {
+        "rejected": "ValidationError"
+      },
+      "missing_values": {
+        "rejected": "ValidationError"
+      },
+      "extra_key": {
+        "accepted": {
+          "label": null,
+          "values": []
+        }
+      },
+      "invalid_json": {
+        "rejected": "DecodeError"
+      }
+    },
+    "cattrs_json": {
+      "numeric_string": {
+        "accepted": {
+          "label": null,
+          "values": [
+            1
+          ]
+        }
+      },
+      "boolean_as_int": {
+        "accepted": {
+          "label": null,
+          "values": [
+            1
+          ]
+        }
+      },
+      "missing_values": {
+        "rejected": "ClassValidationError"
+      },
+      "extra_key": {
+        "accepted": {
+          "label": null,
+          "values": []
+        }
+      },
+      "invalid_json": {
+        "rejected": "JSONDecodeError"
+      }
+    }
+  },
+  "samples_ns_per_call": {
+    "pydantic": {
+      "prepare": [
+        286780.0,
+        147133.33333333334,
+        320913.3333333333,
+        285326.6666666667,
+        243386.66666666666,
+        212706.66666666666,
+        214346.66666666666,
+        281266.6666666667,
+        278506.6666666667
+      ],
+      "hot_encode": [
+        1104.6,
+        1162.5,
+        1434.3,
+        1248.0,
+        1193.3,
+        1083.1,
+        1116.8,
+        1121.9,
+        1305.0
+      ],
+      "hot_decode": [
+        2191.6,
+        2502.6,
+        2669.3,
+        1957.8,
+        2040.7,
+        1826.3,
+        1829.9,
+        1885.5,
+        2813.1
+      ],
+      "one_shot_decode": [
+        269553.3333333333,
+        283080.0,
+        184046.66666666666,
+        263986.6666666667,
+        256280.0,
+        251306.66666666666,
+        249620.0,
+        330400.0,
+        332226.6666666667
+      ]
+    },
+    "msgspec": {
+      "hot_decode": [
+        856.4,
+        827.8,
+        883.3,
+        1297.4,
+        790.4,
+        806.1,
+        790.4,
+        832.8,
+        1174.2
+      ],
+      "one_shot_decode": [
+        4333.333333333333,
+        2780.0,
+        2133.3333333333335,
+        4066.6666666666665,
+        3033.3333333333335,
+        2320.0,
+        3000.0,
+        2533.3333333333335,
+        5166.666666666667
+      ],
+      "hot_encode": [
+        415.3,
+        418.1,
+        534.5,
+        732.8,
+        411.6,
+        408.5,
+        423.1,
+        419.5,
+        477.6
+      ],
+      "prepare": [
+        1600.0,
+        713.3333333333334,
+        1980.0,
+        1146.6666666666667,
+        733.3333333333334,
+        1373.3333333333333,
+        720.0,
+        1746.6666666666667,
+        2820.0
+      ]
+    },
+    "cattrs_json": {
+      "one_shot_decode": [
+        1269806.6666666667,
+        1172700.0,
+        1388193.3333333333,
+        1098526.6666666667,
+        1078240.0,
+        1178320.0,
+        974533.3333333334,
+        1172800.0,
+        1250506.6666666667
+      ],
+      "prepare": [
+        1115313.3333333333,
+        1292453.3333333333,
+        1115426.6666666667,
+        1356766.6666666667,
+        1042360.0,
+        1241940.0,
+        1122280.0,
+        1007020.0,
+        1285766.6666666667
+      ],
+      "hot_encode": [
+        4119.8,
+        4166.7,
+        4037.9,
+        5983.9,
+        4094.4,
+        4264.6,
+        4198.7,
+        6144.2,
+        5265.6
+      ],
+      "hot_decode": [
+        8740.1,
+        9064.2,
+        8248.9,
+        7606.3,
+        6888.2,
+        7237.3,
+        7360.3,
+        9798.9,
+        11996.2
+      ]
+    }
+  },
+  "iterations_per_sample": {
+    "prepare": 15,
+    "one_shot_decode": 15,
+    "hot_decode": 1000,
+    "hot_encode": 1000
+  },
+  "order": "nine rounds; shuffled each round with Random(747); process and schema classes warmed",
+  "median_ns": {
+    "pydantic": {
+      "prepare": 278506.6666666667,
+      "hot_encode": 1162.5,
+      "hot_decode": 2040.7,
+      "one_shot_decode": 263986.6666666667
+    },
+    "msgspec": {
+      "hot_decode": 832.8,
+      "one_shot_decode": 3000.0,
+      "hot_encode": 419.5,
+      "prepare": 1373.3333333333333
+    },
+    "cattrs_json": {
+      "one_shot_decode": 1172800.0,
+      "prepare": 1122280.0,
+      "hot_encode": 4198.7,
+      "hot_decode": 8248.9
+    }
+  },
+  "tracemalloc_peak_bytes_one_call": {
+    "pydantic": {
+      "prepare": 9527,
+      "one_shot_decode": 9463,
+      "hot_decode": 336,
+      "hot_encode": 144
+    },
+    "msgspec": {
+      "prepare": 384,
+      "one_shot_decode": 496,
+      "hot_decode": 336,
+      "hot_encode": 187
+    },
+    "cattrs_json": {
+      "prepare": 134876,
+      "one_shot_decode": 134492,
+      "hot_decode": 1715,
+      "hot_encode": 1250
+    }
+  }
+}
