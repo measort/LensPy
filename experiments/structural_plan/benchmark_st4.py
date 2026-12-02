@@ -78,6 +78,27 @@ def build_deep_document(depth: int):
     return {"root_0": result}
 
 
+def measure_first_bind(depth: int, samples: int, iterations: int):
+    """Time the first bind on already-constructed, still-cold optics."""
+    raw = {"baseline": [], "candidate": []}
+    for sample in range(samples):
+        baseline_optics = [make_optic(depth) for _ in range(iterations)]
+        candidate_optics = [make_optic(depth) for _ in range(iterations)]
+        order = ("baseline", "candidate") if sample % 2 == 0 else ("candidate", "baseline")
+        for lane in order:
+            optics = baseline_optics if lane == "baseline" else candidate_optics
+            binder = baseline_bind if lane == "baseline" else candidate_bind
+            gc.collect()
+            start = perf_counter_ns()
+            for optic in optics:
+                binder(optic)
+            raw[lane].append((perf_counter_ns() - start) / iterations / 1000)
+    return {
+        "samples_us": raw,
+        "median_us": {name: statistics.median(values) for name, values in raw.items()},
+    }
+
+
 def memory_probe(count: int, depth: int):
     gc.collect()
     tracemalloc.start()
@@ -114,10 +135,23 @@ def run(samples: int, iterations: int, memory_count: int):
         candidate_bind(optic)
         bind = measure(callbacks, samples, iterations)
 
+        first_bind = measure_first_bind(depth, samples, iterations)
         cold = measure(
             {
                 "baseline_fresh_optic": lambda: baseline_bind(make_optic(depth)),
                 "candidate_fresh_optic": lambda: candidate_bind(make_optic(depth)),
+            },
+            samples,
+            iterations,
+        )
+        prefix = optic._description.render()
+        callback_label = callable_name(identity)
+        phases = measure(
+            {
+                "description_render": lambda: optic._description.render(),
+                "recipe_prepare": lambda: _engine.prepare_update(optic._recipe, identity, "fast"),
+                "callable_name": lambda: callable_name(identity),
+                "update_construction": lambda: Update(lambda source: source, f"{prefix}, modify={callback_label}", "fast"),
             },
             samples,
             iterations,
@@ -139,7 +173,9 @@ def run(samples: int, iterations: int, memory_count: int):
                 "depth": depth,
                 "description_chars": len(description.render()),
                 "bind": bind,
+                "first_bind_existing_cold_optic": first_bind,
                 "cold_construct_and_bind": cold,
+                "preparation_phases": phases,
                 "prebound_hot": hot,
             }
         )
