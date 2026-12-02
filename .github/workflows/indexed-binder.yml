@@ -1,0 +1,94 @@
+name: Indexed Binder and description study
+on:
+  pull_request:
+    paths:
+      - experiments/structural_plan/**
+      - .github/workflows/indexed-binder.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  measure:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Check differential contracts
+        run: python -m unittest discover -s experiments/structural_plan -v
+      - name: Measure cache placement
+        run: python experiments/structural_plan/benchmark_st4_description.py --output description.json
+      - name: Measure preparation, updates and retained memory
+        run: python experiments/structural_plan/benchmark_st4_indexed.py --output indexed.json
+      - name: Check out the independent core candidate and its baseline
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: b7b8fda494252505404149880d9c931b5695ff0a
+          path: display-candidate
+          fetch-depth: 3
+          persist-credentials: false
+      - name: Compare actual main and candidate modify methods
+        run: python experiments/structural_plan/benchmark_passive_display.py --repo display-candidate --baseline becff4d7755fd21278a0d8d643e477cfae76e12c --output core.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: st4-validation-${{ runner.os }}
+          path: |
+            description.json
+            indexed.json
+            core.json
+          if-no-files-found: error
+      - name: Record raw samples and digests
+        shell: bash
+        run: |
+          sha256sum description.json indexed.json core.json
+          echo "BEGIN DESCRIPTION"
+          cat description.json
+          echo "END DESCRIPTION"
+          echo "BEGIN INDEXED"
+          cat indexed.json
+          echo "END INDEXED"
+          echo "BEGIN CORE"
+          cat core.json
+          echo "END CORE"
+
+  typing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[dev]'
+      - name: Check the indexed interpreter and its positive and negative contracts
+        run: python -m mypy --strict --follow-imports=silent --python-version 3.12 experiments/structural_plan/st4_binder.py experiments/structural_plan/st4_binder_types.py
+      - run: python -m pyright --project experiments/structural_plan/st4-binder-pyright.json
+
+  free-threaded:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.14t'
+      - name: Check publication and binding with the GIL disabled
+        env:
+          PYTHON_GIL: '0'
+        run: |
+          python -c "import sys; assert not sys._is_gil_enabled()"
+          python -m unittest discover -s experiments/structural_plan -p 'test_st4_*.py' -v
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: b7b8fda494252505404149880d9c931b5695ff0a
+          path: display-candidate
+          persist-credentials: false
+      - name: Race the core candidate on its own source
+        working-directory: display-candidate
+        env:
+          PYTHON_GIL: '0'
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -p test_modify_display.py -v
