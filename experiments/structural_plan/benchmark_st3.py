@@ -9,6 +9,7 @@ import platform
 import sys
 import tomllib
 from copy import deepcopy
+from dataclasses import dataclass, replace
 from functools import partial
 from pathlib import Path
 from time import get_clock_info
@@ -42,6 +43,24 @@ def bind_lenspy(optics, callbacks):
         for optic, callback in zip(optics, callbacks, strict=True)
     )
     return first.then(second).then(third)
+
+
+@dataclass(frozen=True, slots=True)
+class _RenderedDescription:
+    text: str
+
+    def render(self):
+        return self.text
+
+
+def cached_description_binder(optics):
+    # Only change what .render() does. These optics run the shipping .modify()
+    # method, including the type cast, fast recipe preparation and Update repr.
+    cached = tuple(
+        replace(optic, _description=_RenderedDescription(optic._description.render()))
+        for optic in optics
+    )
+    return partial(bind_lenspy, cached)
 
 
 def edit_column(source, key, callback):
@@ -148,9 +167,13 @@ def verify(document, profiles, binders):
                 for key, callback in zip(KEYS, profile, strict=True)
             }
         )
-        expected = binders["lenspy"](profile)(document)
+        ordinary = binders["lenspy"](profile)
+        expected = ordinary(document)
         for name, bind in binders.items():
-            result = bind(profile)(document)
+            update = bind(profile)
+            if name == "lenspy_cached_description" and repr(update) != repr(ordinary):
+                raise AssertionError("description cache altered Update repr")
+            result = update(document)
             if result != expected or document != original or result is document:
                 raise AssertionError(
                     f"{name}: value, root identity, or source mismatch"
@@ -190,6 +213,10 @@ def run(samples, iterations, prepare_iterations, batch_iterations):
     builders = constructors()
     binders = {name: build() for name, build in builders.items()}
     optics = make_optics()
+    bind_controls = {
+        **binders,
+        "lenspy_cached_description": cached_description_binder(optics),
+    }
     preparation = {
         "optics": measure(
             {"three_public_optics": make_optics}, samples, prepare_iterations
@@ -203,7 +230,7 @@ def run(samples, iterations, prepare_iterations, batch_iterations):
             prepare_iterations,
         ),
         "bind_from_retained_structure": measure(
-            {name: partial(bind, profiles[0]) for name, bind in binders.items()},
+            {name: partial(bind, profiles[0]) for name, bind in bind_controls.items()},
             samples,
             prepare_iterations,
         ),
@@ -211,7 +238,7 @@ def run(samples, iterations, prepare_iterations, batch_iterations):
     hot = {}
     sessions = []
     for case, document in documents.items():
-        fixture[case] = verify(document, profiles, binders)
+        fixture[case] = verify(document, profiles, bind_controls)
         hot[case] = measure(
             {
                 name: partial(bind(profiles[0]), document)
@@ -255,6 +282,7 @@ def run(samples, iterations, prepare_iterations, batch_iterations):
         "method": {
             "sampling": "microseconds per call (sessions per whole session); means within batches, medians across rounds; rotated lane order; full GC before each batch",
             "preparation": "measure fresh public optic construction, optional family preparation from retained optics, and binding one fresh three-stage update separately; all lanes reuse callback objects",
+            "lenspy_cached_description": "binding-only diagnostic: render each retained optic description once before timing; use ordinary .modify(backend='fast') and .then() on copies with identical recipes and cached display text, verifying Update repr and result for each profile",
             "hot": "one prepared update bound to profile 0, called repeatedly on the original document, output discarded",
             "sessions": "construct optics and optional family once where applicable; bind each distinct profile once, apply to original document R times; measured as one timed unit",
             "handwritten": "fixed three-stage traversal of the same built-ins; the same exact-container checks, callback schedule and copy timing; binding creates a closure",
