@@ -9,6 +9,7 @@ from typing import cast
 
 
 OPERATION_DESCRIPTION_LIMIT = 2048
+_DESCRIPTION_LIMIT = 16
 
 
 def _plain_string(value: object, *, limit: int = 120) -> str | None:
@@ -141,7 +142,7 @@ class Description:
     def then(self, other: Description) -> Description:
         return Description(left=self, right=other)
 
-    def render(self, limit: int = 16) -> str:
+    def render(self, limit: int = _DESCRIPTION_LIMIT) -> str:
         pending: list[Description] = [self]
         parts: list[str] = []
         while pending and len(parts) < limit:
@@ -162,3 +163,23 @@ class Description:
 
     def __repr__(self) -> str:
         return f"Description({self.render()})"
+
+
+def _passive_default_prefix(description: Description) -> bool:
+    """Can the default render read only frozen nodes and exact string labels?"""
+    pending = [description]
+    labels = 0
+    while pending and labels < _DESCRIPTION_LIMIT:
+        node = pending.pop()
+        if type(node) is not Description:
+            return False
+        if node.label is None:
+            if node.right is not None:
+                pending.append(node.right)
+            if node.left is not None:
+                pending.append(node.left)
+        else:
+            if type(node.label) is not str:
+                return False
+            labels += 1
+    return True
