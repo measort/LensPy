@@ -36,6 +36,8 @@ A custom recipe can select key A when its body is exactly `abs`, and key B for a
 
 The tests compare Lens + Lens, Lens + Traversal, Traversal + Lens, Prism + Lens and Prism + Traversal. They exercise genuinely different source, target and focus types, unmatched targets, ordering, late copies, empty lists, first exceptions, independent bindings, reentry and Update display. Fundamental operations also have direct tests through the function interpretation. Their laws are stated for the synchronous Identity update. Checked, asynchronous and arbitrary polymorphic walks need separate semantics.
 
+There is a separate mutable-alias limit even for a trusted built-in. Both public FastP and BinderP return the original empty list for a type-changing `each_list(int, str)` update. A caller can append a string through the result typed as `list[str]`, then read that string through the original reference still typed as `list[int]`. The fully typed witness passes both static checkers and the differential test observes the alias. Type preservation of the indexed arrow at bind time and equality with ordinary execution do not prove soundness under subsequent mutation of aliased Python containers.
+
 ## Reproduction
 
 Run these from the repository root on CPython 3.12 with the development dependencies installed. The benchmark programs load the branch source and accept an output file.

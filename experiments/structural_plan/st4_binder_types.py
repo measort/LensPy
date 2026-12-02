@@ -4,7 +4,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import assert_type
 
-from lenspy import Hit, Miss, Update
+from lenspy import Hit, Miss, Update, each_list
 from lenspy._engine import FastP
 from st4_binder import (
     Binder,
@@ -100,3 +100,16 @@ def public_composition() -> None:
     prepared.bind(hex)(Box(["wrong"]))  # type: ignore[list-item]
     prepared.bind(size_text)  # type: ignore[arg-type]
     outer >> trusted_each_list(str, int)  # type: ignore[arg-type]
+
+
+def mutate_empty_result(indexed: bool) -> tuple[list[int], list[str]]:
+    """Both checked paths preserve the same empty mutable list across types."""
+    source: list[int] = []
+    if indexed:
+        update = prepare_binder(trusted_each_list(int, str)).bind(str)
+    else:
+        update = each_list(int, str).modify(str, backend="fast")
+    target = assert_type(update(source), list[str])
+    target.append("inserted after execution")
+    assert_type(source[0], int)
+    return source, target

@@ -23,6 +23,7 @@ from st4_binder import (
     trusted_lens,
     trusted_prism,
 )
+from st4_binder_types import mutate_empty_result
 
 
 @dataclass(frozen=True)
@@ -58,6 +59,14 @@ class ViaFundamentals(BinderP[int, str]):
 
 
 class IndexedBinderTests(unittest.TestCase):
+    def test_mutating_empty_type_changed_result_is_visible_through_source(self):
+        for indexed in (False, True):
+            with self.subTest(indexed=indexed):
+                source, target = mutate_empty_result(indexed)
+                self.assertIs(source, target)
+                self.assertIs(type(source[0]), str)
+                self.assertEqual(source[0], "inserted after execution")
+
     def test_composed_type_changes_and_effect_schedule(self):
         events = []
         tag = object()

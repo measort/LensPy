@@ -25,12 +25,12 @@ jobs:
         run: python experiments/structural_plan/benchmark_st4_description.py --output description.json
       - name: Measure preparation, updates and retained memory
         run: python experiments/structural_plan/benchmark_st4_indexed.py --output indexed.json
-      - name: Check out the independent core candidate and its main parent
+      - name: Check out the independent core candidate and its baseline
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: ceacd877081b616e7f393ca109c21bc7e2ea4453
+          ref: b7b8fda494252505404149880d9c931b5695ff0a
           path: display-candidate
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
       - name: Compare actual main and candidate modify methods
         run: python experiments/structural_plan/benchmark_passive_display.py --repo display-candidate --baseline becff4d7755fd21278a0d8d643e477cfae76e12c --output core.json
@@ -83,7 +83,7 @@ jobs:
           python -m unittest discover -s experiments/structural_plan -p 'test_st4_*.py' -v
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: ceacd877081b616e7f393ca109c21bc7e2ea4453
+          ref: b7b8fda494252505404149880d9c931b5695ff0a
           path: display-candidate
           persist-credentials: false
       - name: Race the core candidate on its own source

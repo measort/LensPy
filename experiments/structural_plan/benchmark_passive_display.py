@@ -20,7 +20,8 @@ def worker(source, iterations, memory_owners):
     sys.path.insert(0, str(source))
     import lenspy
 
-    assert Path(lenspy.__file__).resolve().parent == source / "lenspy"
+    if not Path(lenspy.__file__).samefile(source / "lenspy" / "__init__.py"):
+        raise RuntimeError(f"worker imported LensPy from an unexpected tree: {lenspy.__file__}")
     keys = tuple(f"key_{i}" for i in range(32))
 
     def build(depth):
