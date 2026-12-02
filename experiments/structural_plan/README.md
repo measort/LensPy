@@ -10,6 +10,9 @@ implementation. It includes separate construction and execution measurements.
 profiles under the sequential fast Update contract, using wheel records from
 the repository lockfile and directly timed reuse workloads.
 
+[ST-4 research report](ST4.md) tests lazy optic-local description memoization,
+separating binding, cold construction, hot execution, and retained memory.
+
 ## Question
 
 Can multiple fixed-shape paths share their common Field / Each prefix,
