@@ -129,14 +129,63 @@ free-threaded CPython build. Concurrent first access passed under the tested
 GIL-enabled CPython runtime; duplicate rendering is permitted, but free-threaded
 behavior remains to be verified.
 
-Raw samples and phase timings are in
+Raw Linux samples and phase timings are in
 [results-st4-ci.json](results-st4-ci.json); see the
-[workflow run](https://github.com/measort/LensPy/actions/runs/46850983494).
+[Linux workflow run](https://github.com/measort/LensPy/actions/runs/46850983494).
+
+## Windows CI results
+
+The second host was GitHub Actions Windows Server 2025, CPython 3.12.10,
+AMD64. It used the same 9-sample, 100-execution benchmark configuration.
+
+| Description depth | Rendered chars | Baseline repeated bind | Optic-cached repeated bind | Change |
+|---:|---:|---:|---:|---:|
+| 1 | 14 | 3.767 | 3.908 | 3.7% slower |
+| 3 | 52 | 7.003 | 7.196 | 2.8% slower |
+| 8 | 147 | 8.644 | 5.595 | 35.3% faster |
+| 16 | 304 | 13.731 | 7.308 | 46.8% faster |
+| 24 | 311 | 16.448 | 9.072 | 44.8% faster |
+
+The first bind on an unrendered, already-constructed optic was 0.85–1.06 µs
+slower for the candidate. At depths 1 and 3 the repeated warm binding remained
+slower, so there is no break-even in this benchmark. At depths 8–24 the warm
+savings were 3.05, 6.42 and 7.38 µs; the candidate recovers its first-bind
+cost by the second total bind.
+
+The phase measurements tell the same story as Linux. Windows Description
+rendering took 3.61 µs at depth 8, 7.14 µs at depth 16 and 8.12 µs at depth
+24. Recipe preparation remained 2.21, 3.92 and 5.66 µs respectively.
+Callable naming was about 1.73 µs and Update construction about 0.98 µs.
+Prebound Update execution was not affected by description caching.
+
+The 5,000-optic depth-8 memory probe retained 953,946 additional bytes
+(about 191 bytes per rendered optic), with a 956,541-byte peak delta. This is
+within 8 bytes of the Linux retained delta and indicates the string retention
+cost is similar across these two runtimes.
+
+### Cross-platform conclusion
+
+Both hosts show the same threshold: the optic-local cache is not useful for
+shallow descriptions, but materially reduces repeated binding cost once
+composed paths reach approximately eight structural steps. At depths 16–24,
+the repeated binding reduction is around 41–47% across the two hosts.
+
+The exact depth-3 result differs by host (Linux measured a 10.5% reduction;
+Windows measured a 2.8% increase), so the threshold should not be treated as a
+universal constant. The more robust predictor is the measured cost of rendering
+the retained description relative to recipe preparation and binding overhead.
+
+Raw Windows samples are in
+[results-st4-windows.json](results-st4-windows.json); see the
+[Windows workflow run](https://github.com/measort/LensPy/actions/runs/46851414654).
 
 ## Status
 
 The optic-local candidate passed the ST-4 semantic tests, the complete
 repository runtime suite, typing, distribution, Python 3.12–3.15 package
-checks and the pinned FastAPI application on the measured revision. It remains
-an isolated research change on the ST-4 branch; no public API is added and
-main is unchanged. A Windows benchmark is the next validation step.
+checks and the pinned FastAPI application on the measured revisions. The
+Windows runtime tests and benchmark also passed; its artifact-upload step was
+initially misconfigured, and the corrected workflow is being rerun.
+
+The implementation remains an isolated research change on the ST-4 branch;
+no public API is added and main is unchanged.
