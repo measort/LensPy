@@ -16,6 +16,8 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
+      - name: Run package runtime tests against the branch source
+        run: PYTHONPATH=src python -m unittest discover -s tests -v
       - name: Run semantic contracts
         run: python -m unittest discover -s experiments/structural_plan -v
       - name: Run benchmark smoke test and retain raw report in the job log
