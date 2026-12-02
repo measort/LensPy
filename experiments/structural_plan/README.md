@@ -84,48 +84,57 @@ replace Patch, Traversal, or any public API.
 ## CI smoke measurements (not a release benchmark)
 
 The latest run used CPython 3.12.16 on GitHub Actions (Ubuntu x86_64), with
-7 samples and 10 executions per sample. Medians are in microseconds:
+7 samples and 10 executions per sample. It compares the current LensPy fast
+runner (one prepared optic per leaf path) as well as the generic and handwritten
+strategies. Medians are in microseconds:
 
-| Focuses | Transforms | Sequential | Stage shared | Pure fusion | Handwritten fused |
-|---:|---:|---:|---:|---:|---:|
-| 128 | 1 | 82.6 | 178.3 | 114.0 | 61.8 |
-| 128 | 2 | 173.5 | 276.3 | 172.1 | 92.6 |
-| 128 | 4 | 365.4 | 470.5 | 286.6 | 159.0 |
-| 128 | 8 | 752.7 | 871.8 | 532.3 | 298.0 |
-| 512 | 1 | 351.2 | 730.5 | 469.4 | 265.5 |
-| 512 | 2 | 804.3 | 1171.3 | 716.5 | 399.4 |
-| 512 | 4 | 1578.3 | 1968.7 | 1174.6 | 681.4 |
-| 512 | 8 | 3173.5 | 3859.0 | 2164.1 | 1229.2 |
-| 2048 | 1 | 1569.7 | 3148.4 | 1999.2 | 1219.1 |
-| 2048 | 2 | 3637.5 | 5150.6 | 3011.7 | 1777.2 |
-| 2048 | 4 | 6663.8 | 8695.9 | 4806.4 | 3176.7 |
-| 2048 | 8 | 14162.9 | 15884.1 | 8693.8 | 5033.2 |
+| Focuses | Transforms | Sequential | LensPy | Stage shared | Pure fusion | Handwritten fused |
+|---:|---:|---:|---:|---:|---:|---:|
+| 128 | 1 | 66.9 | 36.3 | 138.9 | 87.5 | 50.9 |
+| 128 | 2 | 132.7 | 73.8 | 203.7 | 124.1 | 72.3 |
+| 128 | 4 | 277.9 | 150.1 | 346.9 | 208.7 | 125.1 |
+| 128 | 8 | 569.3 | 296.9 | 633.9 | 376.2 | 228.3 |
+| 512 | 1 | 257.6 | 139.5 | 535.4 | 343.0 | 197.2 |
+| 512 | 2 | 599.6 | 340.7 | 854.1 | 517.9 | 308.1 |
+| 512 | 4 | 1257.2 | 687.7 | 1496.5 | 880.1 | 543.8 |
+| 512 | 8 | 2317.1 | 1276.2 | 2804.6 | 1543.7 | 945.6 |
+| 2048 | 1 | 1187.0 | 671.5 | 2346.0 | 1525.2 | 943.7 |
+| 2048 | 2 | 2569.9 | 1501.9 | 3753.0 | 2237.7 | 1397.7 |
+| 2048 | 4 | 5596.9 | 3512.6 | 6746.1 | 3552.0 | 2217.8 |
+| 2048 | 8 | 11326.5 | 6553.1 | 12032.8 | 6356.0 | 4051.1 |
 
-The stage strategy is slower than sequential for this fixture. The extra focus
-snapshot and second traversal outweigh the saved rebuild work, despite
-preserving operation-major callback order.
+### Interpretation
 
-Pure fusion is slower for a single transformation. With multiple independent
-transformations it improves over sequential: at 2048 focuses and 8 transforms,
-it is about 1.63x faster. It still trails the shape-specific handwritten fused
-loop, which is about 2.81x faster than sequential. The handwritten baseline is
-only valid for the pure, total, independent callbacks in this fixture; it
-deliberately uses focus-major scheduling.
+- The stage-preserving shared plan is slower than LensPy's existing fast
+  runner in every measured case. Its preflight, focus snapshot and second
+  traversal do not pay for themselves here.
+- Pure fusion becomes competitive only for larger focus sets and several
+  independent transformations. At 2048 focuses / 8 transforms it is about
+  1.03x faster than LensPy's hot execution (6.36 ms vs 6.55 ms), while its
+  preparation is much cheaper (16 μs vs 376 μs for constructing eight
+  independent LensPy updates).
+- That small hot-path difference is not enough to justify a public generic
+  fusion engine yet. The result depends on this exact dict/list fixture and
+  explicitly pure, total callbacks.
+- The shape-specific handwritten fused implementation remains fastest, about
+  2.80x faster than LensPy in the 2048-focus / 8-transform case. It is not a
+  general-purpose alternative: it knows the data shape and may reorder
+  callbacks only because this benchmark's transformations are pure, total and
+  independent.
 
-At 2048 focuses and 8 transforms, stage and pure fusion both reduce structural
-work from 16,648 to 16,417 dict reads, from 16,640 to 2,080 list visits, from
-16,648 to 2,081 dict rebuilds, and from 264 to 33 list rebuilds. The modest
-dict-read reduction reflects that every operation targets a distinct leaf
-field; the shared prefix primarily eliminates repeated list traversal and
-parent reconstruction.
+The current LensPy comparison builds one independent optic/update per leaf
+path, so its preparation cost is included separately and it does not benefit
+from a shared preparation plan. In a long-lived application, prepared updates
+can be reused; hot execution and one-shot total cost must therefore be
+considered separately.
 
-Plan preparation for this case was approximately 22.5 microseconds for the
-stage plan and 18.2 microseconds for pure fusion. The raw samples and counters
-are in [results-ci-smoke.json](results-ci-smoke.json); see the
-[workflow run](https://github.com/measort/LensPy/actions/runs/46835799796).
+The raw samples, preparation times and structural counters are in
+[results-ci-smoke.json](results-ci-smoke.json); see the
+[workflow run](https://github.com/measort/LensPy/actions/runs/46836291893).
 
-These results support a narrow conclusion: shared structure reduces work, but
-a generic stage-preserving interpreter does not yet turn that into a speedup.
-Pure fusion can, under restrictive effect assumptions, but it still trails a
-shape-specific implementation. This is evidence for further plan
-specialization, not a reason to add a public LensPy API yet.
+The present conclusion is deliberately conservative: the shared plan reduces
+structural work, but the stage strategy is not a performance win. Pure fusion
+can approach the current LensPy runner in a narrow high-cardinality case, but
+the handwritten lower bound remains substantially faster. The next research
+step should investigate whether multiple operations can share preparation
+without adding a generic runtime traversal interpreter.
