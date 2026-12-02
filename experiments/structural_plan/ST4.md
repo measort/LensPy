@@ -73,8 +73,70 @@ It sweeps description depths 1, 3, 8, 16 and 24. A separate tracemalloc probe
 retains 5,000 optics, then renders each description and measures the retained
 allocation delta. The benchmark reports the platform and every sample.
 
+## Linux CI results
+
+The first measured host was GitHub Actions Ubuntu x86-64, CPython 3.12.16.
+The benchmark used 9 samples and 100 executions per sample. All figures below
+are median microseconds.
+
+| Description depth | Rendered chars | Baseline repeated bind | Optic-cached repeated bind | Change |
+|---:|---:|---:|---:|---:|
+| 1 | 14 | 4.437 | 4.661 | 5.1% slower |
+| 3 | 52 | 5.663 | 5.069 | 10.5% faster |
+| 8 | 147 | 9.248 | 6.482 | 29.9% faster |
+| 16 | 304 | 14.880 | 8.410 | 43.5% faster |
+| 24 | 311 | 16.912 | 10.014 | 40.8% faster |
+
+The cache is not free on first access. Binding a previously unrendered optic
+was 1.10, 1.15, 1.12, 1.11 and 0.72 µs slower than the baseline at depths
+1, 3, 8, 16 and 24 respectively. When the same optic is rebound, the warm
+savings are 0.22 µs worse at depth 1, then 0.59, 2.77, 6.47 and 6.90 µs.
+The measured break-even is therefore approximately three total binds at
+depth 3, two at depths 8–24, and no break-even at depth 1.
+
+Cold construction plus one binding was also slower with the candidate:
+7.806 vs 8.942 µs at depth 1, 20.215 vs 21.295 µs at depth 3,
+50.845 vs 51.864 µs at depth 8, 98.284 vs 98.758 µs at depth 16,
+and 140.940 vs 141.817 µs at depth 24. This is expected: a fresh optic
+cannot reuse a prior rendering. The candidate should be evaluated for
+retained optics with repeated bindings, not one-shot optic construction.
+
+The isolated preparation phases help explain the result. At depth 16,
+Description rendering took 7.30 µs, compared with 4.12 µs for recipe
+preparation, 2.02 µs for callable naming and 1.29 µs for Update construction.
+At depth 24, rendering took 7.93 µs. Thus description rendering becomes a
+material share of binding cost for deep composed optics. The already-bound
+Update hot path was measured separately and does not depend on this cache.
+
+A tracemalloc probe retained 5,000 depth-8 optics, then rendered each one.
+The additional retained allocation was 953,954 bytes (about 191 bytes per
+rendered optic); peak delta was 956,533 bytes. The candidate optic's shallow
+size was 72 bytes. This probe measures the retained strings after caching,
+not the one-slot object-size delta against the previous class layout.
+
+### Interpretation and limits
+
+The data supports an optic-local cache only when the same optic object is
+bound repeatedly and its description is sufficiently deep. It is a regression
+for shallow one-step optics and for cold construct-and-bind workloads. The
+cache also retains approximately 191 bytes per rendered depth-8 optic in this
+fixture, so applications retaining very large numbers of optics must account
+for that cost.
+
+The benchmark currently measures Linux only. It does not compare a
+Description-node cache implementation directly, and it does not include a
+free-threaded CPython build. Concurrent first access passed under the tested
+GIL-enabled CPython runtime; duplicate rendering is permitted, but free-threaded
+behavior remains to be verified.
+
+Raw samples and phase timings are in
+[results-st4-ci.json](results-st4-ci.json); see the
+[workflow run](https://github.com/measort/LensPy/actions/runs/46850983494).
+
 ## Status
 
-Performance results are pending the dedicated CI run. No public API is added.
-The implementation is an isolated candidate on the ST-4 branch and is not
-merged into main.
+The optic-local candidate passed the ST-4 semantic tests, the complete
+repository runtime suite, typing, distribution, Python 3.12–3.15 package
+checks and the pinned FastAPI application on the measured revision. It remains
+an isolated research change on the ST-4 branch; no public API is added and
+main is unchanged. A Windows benchmark is the next validation step.
