@@ -15,10 +15,9 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
-      - run: python -m unittest discover -s experiments/structural_plan -v
-      - run: python experiments/structural_plan/benchmark.py --samples 3 --iterations 3 --output "$RUNNER_TEMP/structural-plan.json"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: structural-plan-results
-          path: \${{ runner.temp }}/structural-plan.json
-          if-no-files-found: error
+      - name: Run semantic contracts
+        run: python -m unittest discover -s experiments/structural_plan -v
+      - name: Run benchmark smoke test and retain raw report in the job log
+        run: |
+          python experiments/structural_plan/benchmark.py --samples 3 --iterations 3 --output "$RUNNER_TEMP/structural-plan.json"
+          cat "$RUNNER_TEMP/structural-plan.json"
