@@ -1,0 +1,861 @@
+{
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "implementation": "CPython",
+  "platform": "Windows-2025Server-10.0.26100-SP0",
+  "machine": "AMD64",
+  "parameters": {
+    "samples": 9,
+    "iterations_per_sample": 100,
+    "memory_optics": 5000
+  },
+  "method": {
+    "baseline": "reproduces pre-ST-4 _Writable.modify: prepare_update + Description.render + callable_name + Update construction",
+    "candidate": "current optic.modify with lazy per-optic rendered-description cache",
+    "bind": "retained optic, callback binding repeated; candidate cache is primed before timing",
+    "cold": "construct a fresh optic and bind once; no cache reuse is possible",
+    "hot": "one already-bound Update applied repeatedly; this phase should not depend on description rendering",
+    "memory": "tracemalloc retained and peak deltas after rendering descriptions on N retained optics; excludes process baseline"
+  },
+  "cases": [
+    {
+      "depth": 1,
+      "description_chars": 14,
+      "bind": {
+        "samples_us": {
+          "baseline_render_each_bind": [
+            3.767,
+            3.935,
+            3.625,
+            3.934,
+            3.616,
+            3.896,
+            3.616,
+            3.894,
+            3.601
+          ],
+          "optic_cached_bind": [
+            3.983,
+            3.922,
+            3.929,
+            3.916,
+            3.9,
+            3.908,
+            3.838,
+            3.888,
+            3.896
+          ]
+        },
+        "median_us": {
+          "baseline_render_each_bind": 3.767,
+          "optic_cached_bind": 3.908
+        }
+      },
+      "first_bind_existing_cold_optic": {
+        "samples_us": {
+          "baseline": [
+            3.676,
+            3.713,
+            3.629,
+            3.631,
+            3.641,
+            3.661,
+            3.711,
+            3.934,
+            3.967
+          ],
+          "candidate": [
+            4.691,
+            4.596,
+            4.553,
+            4.528,
+            5.129,
+            4.575,
+            7.584,
+            4.868,
+            4.927
+          ]
+        },
+        "median_us": {
+          "baseline": 3.676,
+          "candidate": 4.691
+        }
+      },
+      "cold_construct_and_bind": {
+        "samples_us": {
+          "baseline_fresh_optic": [
+            6.974,
+            6.563,
+            6.62,
+            6.793,
+            6.803,
+            6.593,
+            6.552,
+            6.682,
+            6.572
+          ],
+          "candidate_fresh_optic": [
+            7.978,
+            7.768,
+            7.464,
+            7.401,
+            7.406,
+            7.384,
+            7.35,
+            7.299,
+            7.493
+          ]
+        },
+        "median_us": {
+          "baseline_fresh_optic": 6.62,
+          "candidate_fresh_optic": 7.406
+        }
+      },
+      "preparation_phases": {
+        "samples_us": {
+          "description_render": [
+            0.674,
+            0.576,
+            0.532,
+            0.51,
+            0.495,
+            0.507,
+            0.49,
+            0.662,
+            0.496
+          ],
+          "recipe_prepare": [
+            0.435,
+            0.457,
+            0.457,
+            0.439,
+            0.443,
+            0.44,
+            0.438,
+            0.439,
+            0.479
+          ],
+          "callable_name": [
+            1.715,
+            1.887,
+            1.971,
+            1.745,
+            1.712,
+            1.843,
+            1.85,
+            1.703,
+            1.932
+          ],
+          "update_construction": [
+            0.971,
+            0.964,
+            0.981,
+            0.988,
+            0.962,
+            0.953,
+            0.968,
+            0.955,
+            0.986
+          ]
+        },
+        "median_us": {
+          "description_render": 0.51,
+          "recipe_prepare": 0.44,
+          "callable_name": 1.843,
+          "update_construction": 0.968
+        }
+      },
+      "prebound_hot": {
+        "samples_us": {
+          "prebound_update": [
+            0.672,
+            0.54,
+            0.553,
+            0.551,
+            0.554,
+            0.583,
+            0.532,
+            0.53,
+            0.533
+          ]
+        },
+        "median_us": {
+          "prebound_update": 0.551
+        }
+      }
+    },
+    {
+      "depth": 3,
+      "description_chars": 52,
+      "bind": {
+        "samples_us": {
+          "baseline_render_each_bind": [
+            7.003,
+            5.309,
+            5.557,
+            5.404,
+            5.35,
+            8.839,
+            8.71,
+            8.591,
+            8.272
+          ],
+          "optic_cached_bind": [
+            4.62,
+            6.941,
+            7.196,
+            4.723,
+            7.564,
+            7.289,
+            7.403,
+            7.326,
+            4.325
+          ]
+        },
+        "median_us": {
+          "baseline_render_each_bind": 7.003,
+          "optic_cached_bind": 7.196
+        }
+      },
+      "first_bind_existing_cold_optic": {
+        "samples_us": {
+          "baseline": [
+            5.416,
+            5.26,
+            5.379,
+            5.475,
+            5.345,
+            5.25,
+            5.317,
+            5.249,
+            6.165
+          ],
+          "candidate": [
+            6.196,
+            6.126,
+            6.281,
+            6.126,
+            6.174,
+            6.298,
+            6.217,
+            6.916,
+            6.128
+          ]
+        },
+        "median_us": {
+          "baseline": 5.345,
+          "candidate": 6.196
+        }
+      },
+      "cold_construct_and_bind": {
+        "samples_us": {
+          "baseline_fresh_optic": [
+            17.155,
+            16.935,
+            16.913,
+            17.019,
+            17.005,
+            16.977,
+            16.531,
+            16.91,
+            16.941
+          ],
+          "candidate_fresh_optic": [
+            17.807,
+            18.362,
+            17.648,
+            17.676,
+            17.734,
+            17.884,
+            18.236,
+            17.881,
+            17.755
+          ]
+        },
+        "median_us": {
+          "baseline_fresh_optic": 16.941,
+          "candidate_fresh_optic": 17.807
+        }
+      },
+      "preparation_phases": {
+        "samples_us": {
+          "description_render": [
+            1.524,
+            1.539,
+            1.53,
+            1.515,
+            1.523,
+            1.537,
+            1.516,
+            1.656,
+            1.509
+          ],
+          "recipe_prepare": [
+            1.034,
+            0.888,
+            0.891,
+            0.865,
+            0.856,
+            0.854,
+            0.86,
+            0.858,
+            0.86
+          ],
+          "callable_name": [
+            1.729,
+            1.773,
+            1.724,
+            1.758,
+            1.883,
+            1.727,
+            1.712,
+            1.721,
+            1.725
+          ],
+          "update_construction": [
+            0.994,
+            1.15,
+            0.968,
+            0.985,
+            0.969,
+            0.987,
+            0.957,
+            0.945,
+            0.972
+          ]
+        },
+        "median_us": {
+          "description_render": 1.524,
+          "recipe_prepare": 0.86,
+          "callable_name": 1.727,
+          "update_construction": 0.972
+        }
+      },
+      "prebound_hot": {
+        "samples_us": {
+          "prebound_update": [
+            1.225,
+            1.362,
+            1.165,
+            1.19,
+            1.332,
+            1.18,
+            1.176,
+            1.173,
+            1.184
+          ]
+        },
+        "median_us": {
+          "prebound_update": 1.184
+        }
+      }
+    },
+    {
+      "depth": 8,
+      "description_chars": 147,
+      "bind": {
+        "samples_us": {
+          "baseline_render_each_bind": [
+            8.579,
+            9.063,
+            8.369,
+            8.676,
+            8.652,
+            8.387,
+            9.008,
+            8.448,
+            8.644
+          ],
+          "optic_cached_bind": [
+            5.686,
+            5.595,
+            5.439,
+            5.69,
+            5.793,
+            5.46,
+            5.729,
+            5.43,
+            5.446
+          ]
+        },
+        "median_us": {
+          "baseline_render_each_bind": 8.644,
+          "optic_cached_bind": 5.595
+        }
+      },
+      "first_bind_existing_cold_optic": {
+        "samples_us": {
+          "baseline": [
+            9.593,
+            9.38,
+            9.339,
+            9.141,
+            9.345,
+            9.343,
+            9.469,
+            9.299,
+            9.446
+          ],
+          "candidate": [
+            10.21,
+            10.529,
+            10.252,
+            10.162,
+            10.443,
+            10.339,
+            10.579,
+            9.914,
+            10.985
+          ]
+        },
+        "median_us": {
+          "baseline": 9.345,
+          "candidate": 10.339
+        }
+      },
+      "cold_construct_and_bind": {
+        "samples_us": {
+          "baseline_fresh_optic": [
+            41.788,
+            41.348,
+            41.299,
+            41.282,
+            41.151,
+            41.42,
+            41.663,
+            41.392,
+            41.161
+          ],
+          "candidate_fresh_optic": [
+            45.115,
+            42.515,
+            42.492,
+            42.03,
+            42.226,
+            42.562,
+            42.303,
+            42.098,
+            42.294
+          ]
+        },
+        "median_us": {
+          "baseline_fresh_optic": 41.348,
+          "candidate_fresh_optic": 42.303
+        }
+      },
+      "preparation_phases": {
+        "samples_us": {
+          "description_render": [
+            3.61,
+            3.607,
+            3.607,
+            3.614,
+            4.113,
+            3.594,
+            3.579,
+            3.557,
+            6.236
+          ],
+          "recipe_prepare": [
+            1.941,
+            2.074,
+            2.283,
+            2.221,
+            1.973,
+            1.962,
+            2.207,
+            3.274,
+            3.472
+          ],
+          "callable_name": [
+            1.716,
+            1.722,
+            1.717,
+            1.715,
+            2.576,
+            1.728,
+            2.002,
+            3.106,
+            3.029
+          ],
+          "update_construction": [
+            0.978,
+            0.973,
+            0.968,
+            0.982,
+            0.989,
+            0.97,
+            0.974,
+            0.968,
+            1.761
+          ]
+        },
+        "median_us": {
+          "description_render": 3.607,
+          "recipe_prepare": 2.207,
+          "callable_name": 1.728,
+          "update_construction": 0.974
+        }
+      },
+      "prebound_hot": {
+        "samples_us": {
+          "prebound_update": [
+            4.461,
+            3.086,
+            2.562,
+            3.083,
+            2.56,
+            2.551,
+            2.54,
+            2.533,
+            2.589
+          ]
+        },
+        "median_us": {
+          "prebound_update": 2.562
+        }
+      }
+    },
+    {
+      "depth": 16,
+      "description_chars": 304,
+      "bind": {
+        "samples_us": {
+          "baseline_render_each_bind": [
+            13.862,
+            16.372,
+            13.391,
+            13.455,
+            13.77,
+            13.731,
+            13.558,
+            13.52,
+            13.785
+          ],
+          "optic_cached_bind": [
+            7.351,
+            7.287,
+            7.273,
+            7.308,
+            7.588,
+            7.709,
+            7.268,
+            7.233,
+            7.687
+          ]
+        },
+        "median_us": {
+          "baseline_render_each_bind": 13.731,
+          "optic_cached_bind": 7.308
+        }
+      },
+      "first_bind_existing_cold_optic": {
+        "samples_us": {
+          "baseline": [
+            15.391,
+            14.992,
+            15.632,
+            15.566,
+            15.765,
+            15.33,
+            15.961,
+            15.477,
+            15.887
+          ],
+          "candidate": [
+            16.075,
+            16.012,
+            21.84,
+            16.814,
+            23.062,
+            16.629,
+            16.099,
+            17.706,
+            16.307
+          ]
+        },
+        "median_us": {
+          "baseline": 15.566,
+          "candidate": 16.629
+        }
+      },
+      "cold_construct_and_bind": {
+        "samples_us": {
+          "baseline_fresh_optic": [
+            81.275,
+            81.398,
+            80.032,
+            80.604,
+            80.067,
+            80.239,
+            80.582,
+            80.639,
+            80.482
+          ],
+          "candidate_fresh_optic": [
+            81.571,
+            81.588,
+            81.508,
+            80.944,
+            81.107,
+            81.546,
+            81.689,
+            81.222,
+            81.074
+          ]
+        },
+        "median_us": {
+          "baseline_fresh_optic": 80.582,
+          "candidate_fresh_optic": 81.508
+        }
+      },
+      "preparation_phases": {
+        "samples_us": {
+          "description_render": [
+            7.114,
+            7.419,
+            7.098,
+            8.613,
+            7.025,
+            7.115,
+            7.258,
+            7.177,
+            7.139
+          ],
+          "recipe_prepare": [
+            5.25,
+            4.091,
+            3.922,
+            3.889,
+            3.882,
+            4.135,
+            3.915,
+            4.177,
+            3.897
+          ],
+          "callable_name": [
+            1.755,
+            1.745,
+            1.723,
+            1.751,
+            1.901,
+            1.732,
+            1.707,
+            1.731,
+            3.595
+          ],
+          "update_construction": [
+            1.005,
+            0.991,
+            0.99,
+            0.986,
+            1.056,
+            1.002,
+            0.979,
+            0.994,
+            1.052
+          ]
+        },
+        "median_us": {
+          "description_render": 7.139,
+          "recipe_prepare": 3.922,
+          "callable_name": 1.745,
+          "update_construction": 0.994
+        }
+      },
+      "prebound_hot": {
+        "samples_us": {
+          "prebound_update": [
+            4.961,
+            4.883,
+            4.842,
+            4.798,
+            5.125,
+            5.058,
+            4.812,
+            4.82,
+            4.851
+          ]
+        },
+        "median_us": {
+          "prebound_update": 4.851
+        }
+      }
+    },
+    {
+      "depth": 24,
+      "description_chars": 311,
+      "bind": {
+        "samples_us": {
+          "baseline_render_each_bind": [
+            18.459,
+            16.169,
+            16.487,
+            16.351,
+            16.533,
+            18.403,
+            16.448,
+            16.295,
+            16.385
+          ],
+          "optic_cached_bind": [
+            10.398,
+            9.177,
+            9.192,
+            8.875,
+            10.095,
+            8.933,
+            9.041,
+            8.987,
+            9.072
+          ]
+        },
+        "median_us": {
+          "baseline_render_each_bind": 16.448,
+          "optic_cached_bind": 9.072
+        }
+      },
+      "first_bind_existing_cold_optic": {
+        "samples_us": {
+          "baseline": [
+            18.806,
+            18.914,
+            19.132,
+            18.572,
+            21.578,
+            19.47,
+            19.038,
+            18.608,
+            30.578
+          ],
+          "candidate": [
+            19.354,
+            21.788,
+            19.704,
+            19.947,
+            20.213,
+            26.758,
+            19.379,
+            20.2,
+            19.481
+          ]
+        },
+        "median_us": {
+          "baseline": 19.038,
+          "candidate": 19.947
+        }
+      },
+      "cold_construct_and_bind": {
+        "samples_us": {
+          "baseline_fresh_optic": [
+            118.823,
+            116.478,
+            116.182,
+            116.658,
+            116.377,
+            116.318,
+            117.083,
+            116.279,
+            116.658
+          ],
+          "candidate_fresh_optic": [
+            116.271,
+            117.037,
+            116.904,
+            119.005,
+            117.239,
+            117.542,
+            117.562,
+            116.909,
+            116.83
+          ]
+        },
+        "median_us": {
+          "baseline_fresh_optic": 116.478,
+          "candidate_fresh_optic": 117.037
+        }
+      },
+      "preparation_phases": {
+        "samples_us": {
+          "description_render": [
+            8.366,
+            8.113,
+            8.356,
+            8.076,
+            8.118,
+            8.014,
+            8.329,
+            8.03,
+            8.395
+          ],
+          "recipe_prepare": [
+            5.866,
+            5.586,
+            5.816,
+            5.657,
+            5.675,
+            5.631,
+            5.948,
+            5.624,
+            5.638
+          ],
+          "callable_name": [
+            1.72,
+            1.743,
+            1.724,
+            1.762,
+            1.916,
+            1.718,
+            1.714,
+            1.729,
+            1.892
+          ],
+          "update_construction": [
+            0.991,
+            1.001,
+            0.985,
+            0.989,
+            0.992,
+            0.988,
+            0.975,
+            0.978,
+            0.997
+          ]
+        },
+        "median_us": {
+          "description_render": 8.118,
+          "recipe_prepare": 5.657,
+          "callable_name": 1.729,
+          "update_construction": 0.989
+        }
+      },
+      "prebound_hot": {
+        "samples_us": {
+          "prebound_update": [
+            7.166,
+            7.129,
+            7.136,
+            7.11,
+            7.108,
+            7.131,
+            7.141,
+            7.138,
+            7.158
+          ]
+        },
+        "median_us": {
+          "prebound_update": 7.136
+        }
+      }
+    }
+  ],
+  "memory": {
+    "optic_count": 5000,
+    "depth": 8,
+    "cached_count": 5000,
+    "retained_delta_bytes": 953946,
+    "peak_delta_bytes": 956541,
+    "optic_shallow_size_bytes": 72
+  },
+  "workflow_run": "https://github.com/measort/LensPy/actions/runs/46851414654",
+  "revision": "1044c85ac0ecff20d8357e53638370eab96b3b80"
+}
