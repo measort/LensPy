@@ -415,7 +415,7 @@ def edit_with_async[S, A](
     return AsyncEdit(
         _edit_slots(optic),
         operation,
-        f"{optic._description.render()}, modify_async={callable_name(operation)}",
+        f"{optic._render_description()}, modify_async={callable_name(operation)}",
     )
 
 
