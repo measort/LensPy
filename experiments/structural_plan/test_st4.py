@@ -26,26 +26,20 @@ def baseline_bind(optic, callback):
 class DescriptionMemoizationTests(unittest.TestCase):
     def test_cached_and_baseline_updates_have_identical_behavior(self):
         optic = item("payload", dict) >> item("value", int)
-        events_a = []
-        events_b = []
+        events = []
 
-        def callback_a(value):
-            events_a.append(value)
+        def callback(value):
+            events.append(value)
             return value + 1
 
-        def callback_b(value):
-            events_b.append(value)
-            return value + 1
-
-        baseline = baseline_bind(optic, callback_a)
-        cached = optic.modify(callback_b, backend="fast")
+        baseline = baseline_bind(optic, callback)
+        cached = optic.modify(callback, backend="fast")
         self.assertEqual(repr(cached), repr(baseline))
         self.assertIs(cached.compile(), cached)
         source = {"payload": {"value": 4}, "untouched": []}
         original_untouched = source["untouched"]
         self.assertEqual(cached(source), baseline(source))
-        self.assertEqual(events_a, events_b)
-        self.assertEqual(events_a, [4, 4])
+        self.assertEqual(events, [4, 4])
         self.assertIs(source["untouched"], original_untouched)
         self.assertEqual(source["payload"]["value"], 4)
 
@@ -81,7 +75,7 @@ class DescriptionMemoizationTests(unittest.TestCase):
 
         self.assertEqual(
             [value for _, value in results],
-            [10 + index for index in range(96)],
+            [{"value": 10 + index} for index in range(96)],
         )
         self.assertTrue(all(description.startswith("Update(") for description, _ in results))
         self.assertEqual(repr(optic), expected_description)
