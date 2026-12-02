@@ -63,10 +63,15 @@ class PreparedOpticTests(unittest.TestCase):
         second = prepared.bind(callbacks[1])
         expected_first = optic.modify(callbacks[0], backend="fast")
         expected_second = optic.modify(callbacks[1], backend="fast")
-        self.assertEqual(first(source), expected_first(source))
-        self.assertEqual(second(source), expected_second(source))
+        candidate_results = (first(source), second(source))
+        candidate_trace = events.copy()
+        events.clear()
+        baseline_results = (expected_first(source), expected_second(source))
+        baseline_trace = events.copy()
+        self.assertEqual(candidate_results, baseline_results)
+        self.assertEqual(candidate_trace, baseline_trace)
         self.assertEqual(
-            events,
+            candidate_trace,
             [
                 ("a", 1), ("a", 2), ("a", 3),
                 ("b", 1), ("b", 2), ("b", 3),
