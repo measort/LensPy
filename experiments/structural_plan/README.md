@@ -1,6 +1,10 @@
-# Traversal-aware shared structural plan (ST-1.1)
+# Traversal-aware shared structural plans
 
 This is an isolated experiment, not part of the installed lenspy package.
+
+[ST-2 research report](ST2.md) compares the runtime trie described below with
+specialized stage and pure programs, reusable LensPy updates and a handwritten
+implementation. It includes separate construction and execution measurements.
 
 ## Question
 
@@ -81,9 +85,9 @@ of disjoint, statically addressable edits. This experiment adds dynamic Each
 expansion and compares two ways to execute a shared plan. It does not change or
 replace Patch, Traversal, or any public API.
 
-## CI smoke measurements (not a release benchmark)
+## ST-1.1 CI smoke measurements
 
-The latest run used CPython 3.12.16 on GitHub Actions (Ubuntu x86_64), with
+The recorded ST-1.1 run used CPython 3.12.16 on GitHub Actions (Ubuntu x86_64), with
 7 samples and 10 executions per sample. It compares the current LensPy fast
 runner (one prepared optic per leaf path) as well as the generic and handwritten
 strategies. Medians are in microseconds:
@@ -116,8 +120,9 @@ strategies. Medians are in microseconds:
 - That small hot-path difference is not enough to justify a public generic
   fusion engine yet. The result depends on this exact dict/list fixture and
   explicitly pure, total callbacks.
-- The shape-specific handwritten fused implementation remains fastest, about
-  2.80x faster than LensPy in the 2048-focus / 8-transform case. It is not a
+- The shape-specific handwritten fused implementation remains fastest. In the
+  2048-focus / 8-transform case, LensPy took 1.62x its time and the sequential
+  reference took 2.80x its time. It is not a
   general-purpose alternative: it knows the data shape and may reorder
   callbacks only because this benchmark's transformations are pure, total and
   independent.

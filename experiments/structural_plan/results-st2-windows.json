@@ -1,0 +1,871 @@
+{
+  "python": "3.12.13 (main, Apr 14 2026, 14:31:26) [MSC v.1944 64 bit (AMD64)]",
+  "implementation": "CPython",
+  "platform": "Windows-11-10.0.22000-SP0",
+  "machine": "AMD64",
+  "processor": "Intel64 Family 6 Model 151 Stepping 5, GenuineIntel",
+  "clock": "QueryPerformanceCounter()",
+  "gc_enabled": true,
+  "parameters": {
+    "samples": 9,
+    "hot_iterations_per_sample": 10,
+    "prepare_iterations_per_sample": 30,
+    "warmup_calls_per_lane_per_phase": 2
+  },
+  "method": {
+    "unit": "microseconds per complete call; each sample is the batch mean; summary is the median of samples",
+    "order": "rotate starting lane by one each round; collect garbage before each timed batch; one process",
+    "prepare": "start with leaf keys and the same callback objects; build fresh optics, paths, plans and callback bindings as applicable; discard result each iteration",
+    "hot": "reuse one prepared callable per lane across all source sizes; invoke repeatedly on the original source and discard the result",
+    "lenspy_updates": "compose the common optic prefix once per construction, prepare one fast Update per sibling and reuse those Update objects in declaration order",
+    "st1": "unmodified SharedPlan.execute includes Stats; *_no_counters are diagnostic controls with counter increments removed",
+    "handwritten": "static one- and eight-field implementations, valid known shape, every target changes, pure focus-major callbacks; preparation binds callbacks only",
+    "fixture": "ST-1 document and suffix functions; all distinct string leaves change; compare to stage-sequential reference, verify untouched metadata identity and source preservation outside timing"
+  },
+  "preparation": [
+    {
+      "distinct_leaf_paths": 1,
+      "samples_us": {
+        "lenspy_updates": [
+          51.05,
+          30.846666666666668,
+          31.31,
+          34.35,
+          27.35,
+          27.843333333333334,
+          27.37666666666667,
+          27.19,
+          31.386666666666667
+        ],
+        "st1_stage": [
+          9.233333333333334,
+          6.26,
+          6.036666666666667,
+          6.3133333333333335,
+          5.196666666666667,
+          5.28,
+          5.503333333333333,
+          5.19,
+          5.72
+        ],
+        "st1_pure": [
+          7.78,
+          5.986666666666667,
+          6.103333333333333,
+          6.31,
+          5.323333333333333,
+          5.6866666666666665,
+          5.336666666666667,
+          6.296666666666667,
+          5.766666666666667
+        ],
+        "st1_stage_no_counters": [
+          6.156666666666667,
+          5.786666666666667,
+          5.56,
+          5.726666666666667,
+          4.94,
+          5.113333333333333,
+          6.233333333333333,
+          5.466666666666667,
+          5.38
+        ],
+        "st1_pure_no_counters": [
+          6.233333333333333,
+          5.953333333333333,
+          5.603333333333333,
+          6.126666666666667,
+          6.37,
+          5.676666666666667,
+          5.33,
+          6.066666666666667,
+          5.73
+        ],
+        "compiled_stage": [
+          116.62,
+          117.53333333333333,
+          109.83666666666667,
+          109.36333333333333,
+          153.72666666666666,
+          131.68,
+          129.97333333333333,
+          126.71,
+          104.51333333333334
+        ],
+        "compiled_pure": [
+          110.44,
+          78.26333333333334,
+          93.66,
+          105.66666666666667,
+          69.68333333333332,
+          60.836666666666666,
+          112.25333333333333,
+          70.19,
+          78.42
+        ],
+        "handwritten": [
+          1.0266666666666668,
+          1.34,
+          0.88,
+          1.1266666666666667,
+          1.12,
+          0.9,
+          0.9333333333333333,
+          0.9266666666666666,
+          0.9333333333333333
+        ]
+      },
+      "median_us": {
+        "lenspy_updates": 30.846666666666668,
+        "st1_stage": 5.72,
+        "st1_pure": 5.986666666666667,
+        "st1_stage_no_counters": 5.56,
+        "st1_pure_no_counters": 5.953333333333333,
+        "compiled_stage": 117.53333333333333,
+        "compiled_pure": 78.42,
+        "handwritten": 0.9333333333333333
+      }
+    },
+    {
+      "distinct_leaf_paths": 8,
+      "samples_us": {
+        "lenspy_updates": [
+          123.87,
+          123.89,
+          159.82333333333335,
+          128.43333333333334,
+          137.41,
+          142.97333333333333,
+          119.55,
+          162.58,
+          115.64666666666668
+        ],
+        "st1_stage": [
+          23.77,
+          19.66,
+          20.22,
+          19.07,
+          18.673333333333332,
+          19.66,
+          19.993333333333332,
+          20.043333333333333,
+          18.826666666666668
+        ],
+        "st1_pure": [
+          32.64333333333333,
+          21.05,
+          20.41,
+          19.57333333333333,
+          18.87333333333333,
+          18.796666666666667,
+          19.616666666666667,
+          18.8,
+          19.39333333333333
+        ],
+        "st1_stage_no_counters": [
+          17.69666666666667,
+          19.763333333333332,
+          18.98,
+          19.613333333333333,
+          18.013333333333332,
+          18.736666666666668,
+          18.83666666666667,
+          26.223333333333333,
+          27.526666666666667
+        ],
+        "st1_pure_no_counters": [
+          26.81,
+          20.33666666666667,
+          27.55666666666667,
+          20.28666666666667,
+          18.933333333333334,
+          18.81,
+          19.763333333333332,
+          21.166666666666668,
+          19.403333333333332
+        ],
+        "compiled_stage": [
+          525.4366666666666,
+          448.95,
+          402.9133333333333,
+          417.9433333333333,
+          446.4233333333333,
+          404.2,
+          432.24666666666667,
+          479.3,
+          447.65
+        ],
+        "compiled_pure": [
+          296.1,
+          302.82,
+          281.7366666666667,
+          293.9433333333333,
+          273.4033333333333,
+          316.3466666666667,
+          326.1933333333333,
+          296.48,
+          312.87333333333333
+        ],
+        "handwritten": [
+          1.66,
+          1.95,
+          2.6133333333333333,
+          1.7066666666666668,
+          1.2833333333333332,
+          1.3133333333333332,
+          1.2966666666666666,
+          1.33,
+          2.1633333333333336
+        ]
+      },
+      "median_us": {
+        "lenspy_updates": 128.43333333333334,
+        "st1_stage": 19.66,
+        "st1_pure": 19.57333333333333,
+        "st1_stage_no_counters": 18.98,
+        "st1_pure_no_counters": 20.28666666666667,
+        "compiled_stage": 446.4233333333333,
+        "compiled_pure": 296.48,
+        "handwritten": 1.66
+      }
+    }
+  ],
+  "hot": [
+    {
+      "sections": 1,
+      "blocks_per_section": 1,
+      "focuses_per_path": 1,
+      "distinct_leaf_paths": 1,
+      "samples_us": {
+        "lenspy_updates": [
+          1.46,
+          1.7,
+          1.43,
+          1.44,
+          1.49,
+          1.55,
+          2.38,
+          1.56,
+          1.42
+        ],
+        "st1_stage": [
+          5.4,
+          6.77,
+          8.37,
+          5.68,
+          10.63,
+          9.35,
+          8.52,
+          6.04,
+          7.92
+        ],
+        "st1_pure": [
+          3.0,
+          3.1,
+          3.64,
+          3.01,
+          3.6,
+          3.28,
+          3.37,
+          3.34,
+          2.97
+        ],
+        "st1_stage_no_counters": [
+          6.37,
+          5.39,
+          7.74,
+          4.84,
+          5.54,
+          5.94,
+          6.73,
+          6.1,
+          12.31
+        ],
+        "st1_pure_no_counters": [
+          2.82,
+          2.83,
+          3.02,
+          2.7,
+          5.65,
+          3.21,
+          2.82,
+          3.92,
+          5.0
+        ],
+        "compiled_stage": [
+          4.1,
+          2.73,
+          2.72,
+          2.86,
+          3.13,
+          4.62,
+          4.74,
+          4.45,
+          3.56
+        ],
+        "compiled_pure": [
+          2.37,
+          1.49,
+          3.06,
+          1.44,
+          2.73,
+          1.36,
+          1.7,
+          1.29,
+          2.37
+        ],
+        "handwritten": [
+          0.86,
+          0.87,
+          0.86,
+          0.85,
+          0.82,
+          0.94,
+          1.07,
+          1.1,
+          0.96
+        ]
+      },
+      "median_us": {
+        "lenspy_updates": 1.49,
+        "st1_stage": 7.92,
+        "st1_pure": 3.28,
+        "st1_stage_no_counters": 6.1,
+        "st1_pure_no_counters": 3.02,
+        "compiled_stage": 3.56,
+        "compiled_pure": 1.7,
+        "handwritten": 0.87
+      }
+    },
+    {
+      "sections": 8,
+      "blocks_per_section": 16,
+      "focuses_per_path": 128,
+      "distinct_leaf_paths": 1,
+      "samples_us": {
+        "lenspy_updates": [
+          36.46,
+          36.64,
+          53.77,
+          35.32,
+          35.39,
+          34.28,
+          37.73,
+          37.93,
+          61.25
+        ],
+        "st1_stage": [
+          136.87,
+          137.82,
+          193.25,
+          148.0,
+          126.68,
+          126.49,
+          198.02,
+          204.28,
+          155.18
+        ],
+        "st1_pure": [
+          115.36,
+          152.15,
+          132.2,
+          89.42,
+          106.83,
+          143.7,
+          92.85,
+          90.0,
+          91.22
+        ],
+        "st1_stage_no_counters": [
+          132.16,
+          142.38,
+          139.35,
+          135.65,
+          123.95,
+          117.81,
+          126.38,
+          209.63,
+          133.74
+        ],
+        "st1_pure_no_counters": [
+          75.78,
+          76.85,
+          77.3,
+          78.32,
+          113.34,
+          72.77,
+          77.28,
+          85.91,
+          77.49
+        ],
+        "compiled_stage": [
+          62.38,
+          62.28,
+          62.41,
+          57.14,
+          62.39,
+          59.84,
+          62.21,
+          62.69,
+          66.27
+        ],
+        "compiled_pure": [
+          40.92,
+          40.62,
+          40.81,
+          38.37,
+          38.41,
+          39.65,
+          89.94,
+          39.57,
+          51.13
+        ],
+        "handwritten": [
+          28.56,
+          29.42,
+          28.11,
+          26.44,
+          40.58,
+          27.2,
+          39.41,
+          28.14,
+          28.71
+        ]
+      },
+      "median_us": {
+        "lenspy_updates": 36.64,
+        "st1_stage": 148.0,
+        "st1_pure": 106.83,
+        "st1_stage_no_counters": 133.74,
+        "st1_pure_no_counters": 77.3,
+        "compiled_stage": 62.38,
+        "compiled_pure": 40.62,
+        "handwritten": 28.56
+      }
+    },
+    {
+      "sections": 32,
+      "blocks_per_section": 64,
+      "focuses_per_path": 2048,
+      "distinct_leaf_paths": 1,
+      "samples_us": {
+        "lenspy_updates": [
+          639.21,
+          732.98,
+          732.71,
+          723.35,
+          647.69,
+          662.88,
+          725.96,
+          712.74,
+          794.06
+        ],
+        "st1_stage": [
+          2396.02,
+          2346.79,
+          2528.94,
+          2278.59,
+          2162.68,
+          2269.55,
+          2236.73,
+          2247.36,
+          2392.32
+        ],
+        "st1_pure": [
+          1549.81,
+          1566.63,
+          1580.46,
+          1439.78,
+          1401.16,
+          1564.2,
+          1559.05,
+          1533.48,
+          1586.3
+        ],
+        "st1_stage_no_counters": [
+          2264.61,
+          2189.08,
+          2182.94,
+          2198.9,
+          2031.93,
+          1984.52,
+          2053.41,
+          2141.94,
+          2065.88
+        ],
+        "st1_pure_no_counters": [
+          1398.83,
+          1388.26,
+          1396.17,
+          1359.54,
+          1273.47,
+          1234.13,
+          1328.39,
+          1298.58,
+          1240.47
+        ],
+        "compiled_stage": [
+          1180.61,
+          1091.93,
+          1297.91,
+          1182.31,
+          1079.03,
+          1052.7,
+          1039.42,
+          1031.4,
+          1075.57
+        ],
+        "compiled_pure": [
+          699.56,
+          767.71,
+          865.69,
+          833.72,
+          839.17,
+          679.26,
+          694.2,
+          688.9,
+          679.45
+        ],
+        "handwritten": [
+          621.17,
+          510.04,
+          556.96,
+          550.67,
+          578.63,
+          626.86,
+          510.86,
+          536.6,
+          589.1
+        ]
+      },
+      "median_us": {
+        "lenspy_updates": 723.35,
+        "st1_stage": 2278.59,
+        "st1_pure": 1559.05,
+        "st1_stage_no_counters": 2141.94,
+        "st1_pure_no_counters": 1328.39,
+        "compiled_stage": 1079.03,
+        "compiled_pure": 699.56,
+        "handwritten": 556.96
+      }
+    },
+    {
+      "sections": 1,
+      "blocks_per_section": 1,
+      "focuses_per_path": 1,
+      "distinct_leaf_paths": 8,
+      "samples_us": {
+        "lenspy_updates": [
+          9.69,
+          7.95,
+          10.55,
+          7.77,
+          8.44,
+          16.29,
+          8.29,
+          7.82,
+          9.33
+        ],
+        "st1_stage": [
+          13.04,
+          19.52,
+          12.64,
+          11.8,
+          11.79,
+          12.92,
+          15.73,
+          11.28,
+          14.3
+        ],
+        "st1_pure": [
+          5.7,
+          7.7,
+          7.91,
+          7.84,
+          6.55,
+          6.24,
+          6.81,
+          5.71,
+          8.88
+        ],
+        "st1_stage_no_counters": [
+          12.6,
+          13.63,
+          13.48,
+          11.82,
+          14.0,
+          14.35,
+          14.35,
+          10.79,
+          11.39
+        ],
+        "st1_pure_no_counters": [
+          7.6,
+          15.71,
+          10.06,
+          6.24,
+          6.23,
+          7.3,
+          6.87,
+          5.58,
+          5.31
+        ],
+        "compiled_stage": [
+          14.72,
+          11.43,
+          8.32,
+          6.25,
+          6.75,
+          6.75,
+          7.08,
+          6.8,
+          6.86
+        ],
+        "compiled_pure": [
+          2.64,
+          3.14,
+          2.64,
+          3.19,
+          2.6,
+          3.1,
+          2.85,
+          2.98,
+          2.52
+        ],
+        "handwritten": [
+          4.28,
+          3.3,
+          1.86,
+          1.9,
+          1.67,
+          2.34,
+          2.26,
+          1.72,
+          2.42
+        ]
+      },
+      "median_us": {
+        "lenspy_updates": 8.44,
+        "st1_stage": 12.92,
+        "st1_pure": 6.81,
+        "st1_stage_no_counters": 13.48,
+        "st1_pure_no_counters": 6.87,
+        "compiled_stage": 6.86,
+        "compiled_pure": 2.85,
+        "handwritten": 2.26
+      }
+    },
+    {
+      "sections": 8,
+      "blocks_per_section": 16,
+      "focuses_per_path": 128,
+      "distinct_leaf_paths": 8,
+      "samples_us": {
+        "lenspy_updates": [
+          327.33,
+          284.22,
+          378.46,
+          301.62,
+          331.56,
+          408.81,
+          316.73,
+          405.64,
+          332.62
+        ],
+        "st1_stage": [
+          776.22,
+          754.72,
+          732.78,
+          720.18,
+          752.62,
+          714.71,
+          799.74,
+          685.23,
+          761.48
+        ],
+        "st1_pure": [
+          426.57,
+          462.65,
+          521.52,
+          430.82,
+          441.67,
+          469.68,
+          401.96,
+          535.44,
+          440.59
+        ],
+        "st1_stage_no_counters": [
+          688.81,
+          582.36,
+          561.48,
+          809.55,
+          734.21,
+          639.28,
+          715.19,
+          622.88,
+          713.23
+        ],
+        "st1_pure_no_counters": [
+          382.82,
+          322.14,
+          374.31,
+          366.15,
+          346.11,
+          369.75,
+          346.31,
+          430.38,
+          374.21
+        ],
+        "compiled_stage": [
+          254.51,
+          373.86,
+          245.66,
+          290.96,
+          283.94,
+          295.63,
+          255.92,
+          266.04,
+          269.07
+        ],
+        "compiled_pure": [
+          167.67,
+          148.32,
+          149.18,
+          190.43,
+          155.41,
+          168.47,
+          176.2,
+          160.57,
+          190.32
+        ],
+        "handwritten": [
+          131.5,
+          115.9,
+          115.33,
+          121.14,
+          119.76,
+          131.73,
+          126.73,
+          130.04,
+          138.07
+        ]
+      },
+      "median_us": {
+        "lenspy_updates": 331.56,
+        "st1_stage": 752.62,
+        "st1_pure": 441.67,
+        "st1_stage_no_counters": 688.81,
+        "st1_pure_no_counters": 369.75,
+        "compiled_stage": 269.07,
+        "compiled_pure": 167.67,
+        "handwritten": 126.73
+      }
+    },
+    {
+      "sections": 32,
+      "blocks_per_section": 64,
+      "focuses_per_path": 2048,
+      "distinct_leaf_paths": 8,
+      "samples_us": {
+        "lenspy_updates": [
+          7787.02,
+          7555.97,
+          7830.5,
+          7271.35,
+          7825.14,
+          8236.55,
+          7979.75,
+          8154.92,
+          7873.94
+        ],
+        "st1_stage": [
+          14142.16,
+          12754.03,
+          14177.66,
+          13244.13,
+          13461.03,
+          13961.15,
+          13918.39,
+          15221.61,
+          13028.44
+        ],
+        "st1_pure": [
+          7269.42,
+          7375.03,
+          8478.23,
+          7299.56,
+          7639.91,
+          7768.04,
+          7604.79,
+          7132.53,
+          7892.96
+        ],
+        "st1_stage_no_counters": [
+          12023.17,
+          12198.68,
+          25581.56,
+          12435.3,
+          13066.53,
+          12459.21,
+          13503.12,
+          11957.49,
+          13114.85
+        ],
+        "st1_pure_no_counters": [
+          6216.89,
+          5852.9,
+          6734.81,
+          5957.52,
+          6361.15,
+          6473.01,
+          7348.9,
+          5790.48,
+          6259.91
+        ],
+        "compiled_stage": [
+          4639.7,
+          4952.21,
+          4690.81,
+          4280.87,
+          4468.25,
+          5317.98,
+          5313.17,
+          4328.43,
+          5224.17
+        ],
+        "compiled_pure": [
+          2692.31,
+          2817.68,
+          2657.44,
+          2920.53,
+          2830.31,
+          2977.89,
+          3326.14,
+          2898.14,
+          2774.59
+        ],
+        "handwritten": [
+          2154.46,
+          2255.07,
+          2185.98,
+          2244.35,
+          2348.8,
+          2310.57,
+          2597.78,
+          2580.68,
+          2230.57
+        ]
+      },
+      "median_us": {
+        "lenspy_updates": 7830.5,
+        "st1_stage": 13918.39,
+        "st1_pure": 7604.79,
+        "st1_stage_no_counters": 12459.21,
+        "st1_pure_no_counters": 6259.91,
+        "compiled_stage": 4690.81,
+        "compiled_pure": 2830.31,
+        "handwritten": 2255.07
+      }
+    }
+  ]
+}
