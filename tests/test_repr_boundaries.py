@@ -220,7 +220,10 @@ class OpticDescriptionCacheTests(unittest.TestCase):
             results = list(pool.map(bind, range(96)))
 
         self.assertTrue(all(description == expected for description, _ in results))
-        self.assertEqual([value for _, value in results], [1 + i for i in range(96)])
+        self.assertEqual(
+            [value for _, value in results],
+            [{"value": 1 + i} for i in range(96)],
+        )
         self.assertEqual(optic._render_description(), optic._rendered_description)
 
 
