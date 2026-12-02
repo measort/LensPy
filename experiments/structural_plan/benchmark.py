@@ -13,7 +13,11 @@ from time import perf_counter_ns
 from plan import EACH, Field, Operation, SharedPlan, apply_sequential
 
 
-PATH = (Field("sections"), EACH, Field("blocks"), EACH, Field("text"))
+PREFIX = (Field("sections"), EACH, Field("blocks"), EACH)
+PATHS = tuple(
+    (*PREFIX, Field("text" if index == 0 else f"text_{index}"))
+    for index in range(8)
+)
 
 
 def make_document(sections: int, blocks: int) -> dict:
@@ -22,7 +26,14 @@ def make_document(sections: int, blocks: int) -> dict:
             {
                 "name": f"section-{section}",
                 "blocks": [
-                    {"text": f"{section}:{block}", "metadata": {"stable": True}}
+                    {
+                        "text": f"{section}:{block}:0",
+                        **{
+                            f"text_{index}": f"{section}:{block}:{index}"
+                            for index in range(1, 8)
+                        },
+                        "metadata": {"stable": True},
+                    }
                     for block in range(blocks)
                 ],
             }
@@ -35,7 +46,11 @@ def make_operations(count: int) -> tuple[Operation, ...]:
     def suffix(value: object, marker: str) -> object:
         return value + marker  # type: ignore[operator]
     return tuple(
-        Operation(PATH, lambda value, marker=f"<{index}>": suffix(value, marker), f"append-{index}")
+        Operation(
+            PATHS[index],
+            lambda value, marker=f"<{index}>": suffix(value, marker),
+            f"append-{index}",
+        )
         for index in range(count)
     )
 
@@ -68,8 +83,9 @@ def run_case(sections: int, blocks: int, transform_count: int, samples: int, ite
     return {
         "sections": sections,
         "blocks_per_section": blocks,
-        "focuses": sections * blocks,
+        "focuses_per_path": sections * blocks,
         "transforms": transform_count,
+        "distinct_leaf_paths": transform_count,
         "prepare_us": plan_prepare_us,
         "sequential_samples_us": sequential_samples,
         "shared_samples_us": shared_samples,
@@ -99,7 +115,7 @@ def main() -> int:
         "python": sys.version,
         "platform": platform.platform(),
         "processor": platform.processor(),
-        "method": "Median of repeated complete executions; plan preparation timed separately; correctness and source preservation checked before timing. Pure built-in dict/list fixture only.",
+        "method": "Median of repeated complete executions; plan preparation timed separately; correctness and source preservation checked before timing. Each transform targets a distinct leaf field under the same nested sections/blocks Each prefix. Pure built-in dict/list fixture only.",
         "parameters": vars(args) | {"output": str(args.output) if args.output else None},
         "cases": rows,
     }
