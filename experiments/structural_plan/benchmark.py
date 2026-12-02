@@ -1,4 +1,4 @@
-"""Compare repeated traversal/rebuild with a shared Field/Each plan."""
+"""Compare sequential, shared-trie, and handwritten fused execution."""
 from __future__ import annotations
 
 import argparse
@@ -10,7 +10,7 @@ from dataclasses import asdict
 from pathlib import Path
 from time import perf_counter_ns
 
-from plan import EACH, Field, Operation, SharedPlan, apply_sequential
+from plan import EACH, Field, Operation, SharedPlan, Stats, apply_sequential
 
 
 PREFIX = (Field("sections"), EACH, Field("blocks"), EACH)
@@ -55,6 +55,62 @@ def make_operations(count: int) -> tuple[Operation, ...]:
     )
 
 
+def apply_handwritten_fused(
+    source: dict, operations: tuple[Operation, ...]
+) -> tuple[dict, Stats]:
+    """Known-shape lower bound; callback reordering is safe for this pure fixture."""
+    stats = Stats()
+    source_sections = source["sections"]
+    stats.dict_reads += 1
+    updated_sections = None
+
+    for section_index, section in enumerate(source_sections):
+        stats.list_visits += 1
+        source_blocks = section["blocks"]
+        stats.dict_reads += 1
+        updated_blocks = None
+
+        for block_index, block in enumerate(source_blocks):
+            stats.list_visits += 1
+            updated_block = None
+            for operation in operations:
+                key = operation.path[-1].key
+                stats.dict_reads += 1
+                stats.focuses += 1
+                original = block[key]
+                updated = operation.transform(original)
+                if updated is not original:
+                    if updated_block is None:
+                        updated_block = block.copy()
+                    updated_block[key] = updated
+
+            if updated_block is not None:
+                if updated_blocks is None:
+                    updated_blocks = source_blocks[:block_index]
+                updated_blocks.append(updated_block)
+            elif updated_blocks is not None:
+                updated_blocks.append(block)
+
+        if updated_blocks is not None:
+            updated_section = section.copy()
+            updated_section["blocks"] = updated_blocks
+            if updated_sections is None:
+                updated_sections = source_sections[:section_index]
+            updated_sections.append(updated_section)
+            stats.dict_rebuilds += len(source_blocks) + 1
+            stats.list_rebuilds += 1
+        elif updated_sections is not None:
+            updated_sections.append(section)
+
+    if updated_sections is None:
+        return source, stats
+    result = source.copy()
+    result["sections"] = updated_sections
+    stats.dict_rebuilds += 1
+    stats.list_rebuilds += 1
+    return result, stats
+
+
 def time_call(function, iterations: int) -> float:
     start = perf_counter_ns()
     for _ in range(iterations):
@@ -71,15 +127,23 @@ def run_case(sections: int, blocks: int, transform_count: int, samples: int, ite
 
     expected, sequential_stats = apply_sequential(source, operations)
     actual, shared_stats = plan.execute_with_stats(source)
-    assert actual == expected
+    handwritten, handwritten_stats = apply_handwritten_fused(source, operations)
+    assert actual == expected == handwritten
     assert source == make_document(sections, blocks)
 
-    sequential_samples = []
-    shared_samples = []
-    for _ in range(samples):
-        sequential_samples.append(time_call(lambda: apply_sequential(source, operations)[0], iterations))
-        shared_samples.append(time_call(lambda: plan.execute(source), iterations))
+    factories = {
+        "sequential": lambda: apply_sequential(source, operations)[0],
+        "shared": lambda: plan.execute(source),
+        "handwritten_fused": lambda: apply_handwritten_fused(source, operations)[0],
+    }
+    samples_by_lane = {name: [] for name in factories}
+    names = tuple(factories)
+    for sample in range(samples):
+        order = names[sample % len(names):] + names[:sample % len(names)]
+        for name in order:
+            samples_by_lane[name].append(time_call(factories[name], iterations))
 
+    medians = {name: statistics.median(values) for name, values in samples_by_lane.items()}
     return {
         "sections": sections,
         "blocks_per_section": blocks,
@@ -87,13 +151,14 @@ def run_case(sections: int, blocks: int, transform_count: int, samples: int, ite
         "transforms": transform_count,
         "distinct_leaf_paths": transform_count,
         "prepare_us": plan_prepare_us,
-        "sequential_samples_us": sequential_samples,
-        "shared_samples_us": shared_samples,
-        "sequential_median_us": statistics.median(sequential_samples),
-        "shared_median_us": statistics.median(shared_samples),
-        "speedup": statistics.median(sequential_samples) / statistics.median(shared_samples),
+        "samples_us": samples_by_lane,
+        "median_us": medians,
+        "speedup_vs_sequential": {
+            name: medians["sequential"] / value for name, value in medians.items()
+        },
         "sequential_stats": asdict(sequential_stats),
         "shared_stats": asdict(shared_stats),
+        "handwritten_fused_stats": asdict(handwritten_stats),
     }
 
 
@@ -115,7 +180,7 @@ def main() -> int:
         "python": sys.version,
         "platform": platform.platform(),
         "processor": platform.processor(),
-        "method": "Median of repeated complete executions; plan preparation timed separately; correctness and source preservation checked before timing. Each transform targets a distinct leaf field under the same nested sections/blocks Each prefix. Pure built-in dict/list fixture only.",
+        "method": "Median of repeated complete executions; plan preparation timed separately; correctness and source preservation checked before timing. Each transform targets a distinct leaf field under the same nested sections/blocks Each prefix. handwritten_fused is an application-specific lower bound for pure, total, independent callbacks; it intentionally uses focus-major callback order. Pure built-in dict/list fixture only.",
         "parameters": vars(args) | {"output": str(args.output) if args.output else None},
         "cases": rows,
     }
