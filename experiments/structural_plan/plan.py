@@ -1,0 +1,227 @@
+"""Experimental shared-prefix executor for fixed-shape dict/list structures.
+
+This module is deliberately independent of LensPy's public API. It supports
+exact built-in dict/list containers and Field/Each paths only.
+"""
+from __future__ import annotations
+
+from collections.abc import Callable, Hashable
+from dataclasses import dataclass, field as dataclass_field
+from typing import TypeAlias
+
+
+@dataclass(frozen=True, slots=True)
+class Field:
+    key: Hashable
+
+
+@dataclass(frozen=True, slots=True)
+class Each:
+    pass
+
+
+EACH = Each()
+Step: TypeAlias = Field | Each
+Path: TypeAlias = tuple[Step, ...]
+Transform: TypeAlias = Callable[[object], object]
+
+
+@dataclass(frozen=True, slots=True)
+class Operation:
+    path: Path
+    transform: Transform
+    label: str = "transform"
+
+
+@dataclass(slots=True)
+class Stats:
+    """Per-execution counters; no mutable counters are retained by a Plan."""
+
+    dict_reads: int = 0
+    list_visits: int = 0
+    focuses: int = 0
+    dict_rebuilds: int = 0
+    list_rebuilds: int = 0
+
+
+@dataclass(slots=True)
+class _Node:
+    children: dict[Step, _Node] = dataclass_field(default_factory=dict)
+    operations: list[int] = dataclass_field(default_factory=list)
+
+
+def _insert(root: _Node, path: Path, operation_index: int) -> None:
+    node = root
+    for step in path:
+        if node.operations:
+            raise ValueError("an operation path cannot contain another operation path")
+        node = node.children.setdefault(step, _Node())
+    if node.children:
+        raise ValueError("an operation path cannot be a prefix of another path")
+    node.operations.append(operation_index)
+
+
+def _collect(
+    node: _Node,
+    source: object,
+    address: tuple[tuple[str, Hashable], ...],
+    by_operation: list[list[tuple[tuple[tuple[str, Hashable], ...], object]]],
+    stats: Stats,
+) -> None:
+    if node.operations:
+        stats.focuses += 1
+        for operation_index in node.operations:
+            by_operation[operation_index].append((address, source))
+        return
+
+    for step, child in node.children.items():
+        if isinstance(step, Field):
+            if type(source) is not dict:
+                raise TypeError("Field steps require an exact built-in dict")
+            if step.key not in source:
+                raise KeyError(step.key)
+            stats.dict_reads += 1
+            _collect(child, source[step.key], (*address, ("field", step.key)), by_operation, stats)
+        else:
+            if type(source) is not list:
+                raise TypeError("Each steps require an exact built-in list")
+            for index, value in enumerate(source):
+                stats.list_visits += 1
+                _collect(child, value, (*address, ("index", index)), by_operation, stats)
+
+
+def _rebuild(
+    node: _Node,
+    source: object,
+    address: tuple[tuple[str, Hashable], ...],
+    replacements: dict[tuple[tuple[str, Hashable], ...], object],
+    stats: Stats,
+) -> object:
+    if node.operations:
+        return replacements.get(address, source)
+    if not node.children:
+        return source
+
+    result = source
+    copied_dict = False
+    for step, child in node.children.items():
+        if isinstance(step, Field):
+            if type(source) is not dict:
+                raise TypeError("Field steps require an exact built-in dict")
+            original = source[step.key]
+            updated = _rebuild(
+                child, original, (*address, ("field", step.key)), replacements, stats
+            )
+            if updated is not original:
+                if not copied_dict:
+                    result = source.copy()
+                    copied_dict = True
+                result[step.key] = updated
+        else:
+            if type(source) is not list:
+                raise TypeError("Each steps require an exact built-in list")
+            updated_items = []
+            changed = False
+            for index, original in enumerate(source):
+                updated = _rebuild(
+                    child, original, (*address, ("index", index)), replacements, stats
+                )
+                updated_items.append(updated)
+                changed |= updated is not original
+            if changed:
+                result = updated_items
+                stats.list_rebuilds += 1
+
+    if copied_dict:
+        stats.dict_rebuilds += 1
+    return result
+
+
+class SharedPlan:
+    """A source-free plan that shares common Field/Each prefixes.
+
+    Operations run in declaration order. Within one operation, callbacks run
+    in depth-first traversal order. Exact duplicate paths form a sequential
+    pipeline over the same focus. Prefix-overlapping paths are rejected.
+    """
+
+    __slots__ = ("operations", "_root")
+
+    def __init__(self, operations: tuple[Operation, ...]) -> None:
+        if not operations:
+            raise ValueError("a shared plan requires at least one operation")
+        root = _Node()
+        for index, operation in enumerate(operations):
+            if not operation.path:
+                raise ValueError("root replacement is outside this experiment")
+            _insert(root, operation.path, index)
+        self.operations = operations
+        self._root = root
+
+    def execute(self, source: object) -> object:
+        return self.execute_with_stats(source)[0]
+
+    def execute_with_stats(self, source: object) -> tuple[object, Stats]:
+        stats = Stats()
+        by_operation: list[list[tuple[tuple[tuple[str, Hashable], ...], object]]] = [
+            [] for _ in self.operations
+        ]
+        _collect(self._root, source, (), by_operation, stats)
+
+        replacements: dict[tuple[tuple[str, Hashable], ...], object] = {}
+        for operation, focuses in zip(self.operations, by_operation, strict=True):
+            for address, original in focuses:
+                current = replacements.get(address, original)
+                replacements[address] = operation.transform(current)
+
+        result = _rebuild(self._root, source, (), replacements, stats)
+        return result, stats
+
+
+def apply_sequential(
+    source: object, operations: tuple[Operation, ...]
+) -> tuple[object, Stats]:
+    """Reference implementation: traverse and rebuild once per operation."""
+    stats = Stats()
+
+    def visit(
+        value: object,
+        path: Path,
+        depth: int,
+        transform: Transform,
+    ) -> object:
+        if depth == len(path):
+            stats.focuses += 1
+            return transform(value)
+        step = path[depth]
+        if isinstance(step, Field):
+            if type(value) is not dict:
+                raise TypeError("Field steps require an exact built-in dict")
+            if step.key not in value:
+                raise KeyError(step.key)
+            stats.dict_reads += 1
+            updated = visit(value[step.key], path, depth + 1, transform)
+            if updated is value[step.key]:
+                return value
+            result = value.copy()
+            result[step.key] = updated
+            stats.dict_rebuilds += 1
+            return result
+        if type(value) is not list:
+            raise TypeError("Each steps require an exact built-in list")
+        updated_items = []
+        changed = False
+        for original in value:
+            stats.list_visits += 1
+            updated = visit(original, path, depth + 1, transform)
+            updated_items.append(updated)
+            changed |= updated is not original
+        if not changed:
+            return value
+        stats.list_rebuilds += 1
+        return updated_items
+
+    result = source
+    for operation in operations:
+        result = visit(result, operation.path, 0, operation.transform)
+    return result, stats
