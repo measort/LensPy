@@ -1,4 +1,4 @@
-"""Compare sequential, shared-trie, and handwritten fused execution."""
+"""Compare sequential, stage-preserving, pure-fused, and handwritten execution."""
 from __future__ import annotations
 
 import argparse
@@ -50,6 +50,7 @@ def make_operations(count: int) -> tuple[Operation, ...]:
             PATHS[index],
             lambda value, marker=f"<{index}>": suffix(value, marker),
             f"append-{index}",
+            assume_pure_total=True,
         )
         for index in range(count)
     )
@@ -122,24 +123,30 @@ def run_case(sections: int, blocks: int, transform_count: int, samples: int, ite
     source = make_document(sections, blocks)
     operations = make_operations(transform_count)
     plan_start = perf_counter_ns()
-    plan = SharedPlan(operations)
-    plan_prepare_us = (perf_counter_ns() - plan_start) / 1000
+    stage_plan = SharedPlan(operations)
+    stage_prepare_us = (perf_counter_ns() - plan_start) / 1000
+    fusion_start = perf_counter_ns()
+    fusion_plan = SharedPlan(operations, strategy="pure_fusion")
+    fusion_prepare_us = (perf_counter_ns() - fusion_start) / 1000
 
     expected, sequential_stats = apply_sequential(source, operations)
-    actual, shared_stats = plan.execute_with_stats(source)
+    stage_result, stage_stats = stage_plan.execute_with_stats(source)
+    fusion_result, fusion_stats = fusion_plan.execute_with_stats(source)
     handwritten, handwritten_stats = apply_handwritten_fused(source, operations)
-    assert actual == expected == handwritten
+    assert stage_result == fusion_result == expected == handwritten
     assert source == make_document(sections, blocks)
 
     factories = {
         "sequential": lambda: apply_sequential(source, operations)[0],
-        "shared": lambda: plan.execute(source),
+        "stage_shared": lambda: stage_plan.execute(source),
+        "pure_fusion": lambda: fusion_plan.execute(source),
         "handwritten_fused": lambda: apply_handwritten_fused(source, operations)[0],
     }
     samples_by_lane = {name: [] for name in factories}
     names = tuple(factories)
     for sample in range(samples):
-        order = names[sample % len(names):] + names[:sample % len(names)]
+        offset = sample % len(names)
+        order = names[offset:] + names[:offset]
         for name in order:
             samples_by_lane[name].append(time_call(factories[name], iterations))
 
@@ -150,14 +157,15 @@ def run_case(sections: int, blocks: int, transform_count: int, samples: int, ite
         "focuses_per_path": sections * blocks,
         "transforms": transform_count,
         "distinct_leaf_paths": transform_count,
-        "prepare_us": plan_prepare_us,
+        "prepare_us": {"stage_shared": stage_prepare_us, "pure_fusion": fusion_prepare_us},
         "samples_us": samples_by_lane,
         "median_us": medians,
         "speedup_vs_sequential": {
             name: medians["sequential"] / value for name, value in medians.items()
         },
         "sequential_stats": asdict(sequential_stats),
-        "shared_stats": asdict(shared_stats),
+        "stage_shared_stats": asdict(stage_stats),
+        "pure_fusion_stats": asdict(fusion_stats),
         "handwritten_fused_stats": asdict(handwritten_stats),
     }
 
