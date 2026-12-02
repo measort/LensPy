@@ -77,7 +77,7 @@ class PreparedOpticTests(unittest.TestCase):
         self.assertEqual(repr(first), repr(expected_first))
 
     def test_empty_traversal_and_identity_follow_fast_runner(self):
-        optic = each_list(int) >> item("value", int) if False else each_list(int)
+        optic = each_list(int)
         prepared = prepare_optic(optic, assume_pure_recipe=True)
         empty = []
         self.assertIs(prepared.bind(lambda value: value + 1)(empty), empty)
@@ -153,7 +153,7 @@ class PreparedOpticTests(unittest.TestCase):
             self.assertIs(raised.exception, failure)
             self.assertEqual(events, [1, 2])
         self.assertEqual(source, [{"value": 1}, {"value": 2}, {"value": 3}])
-        self.assertEqual(candidate({"value": 1}) if False else candidate([{"value": 4}]), [{"value": 14}])
+        self.assertEqual(candidate([{"value": 4}]), [{"value": 14}])
 
     def test_recipe_interpretation_is_cached_but_user_callback_is_not(self):
         interpretations = []
