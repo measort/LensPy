@@ -24,8 +24,9 @@ EACH = Each()
 Step: TypeAlias = Field | Each
 Path: TypeAlias = tuple[Step, ...]
 Transform: TypeAlias = Callable[[object], object]
-Address: TypeAlias = tuple[tuple[str, Hashable], ...]
 FocusRef: TypeAlias = tuple[int, int]
+CollectRunner: TypeAlias = Callable[[object, list[list[FocusRef]], list[list[object]], Stats], None]
+RebuildRunner: TypeAlias = Callable[[object, list[list[object]], list[int], Stats], object]
 
 
 @dataclass(frozen=True, slots=True)
@@ -70,84 +71,190 @@ def _insert(root: _Node, path: Path, operation_index: int, next_index: int) -> i
     return next_index
 
 
-def _collect(
-    node: _Node,
-    source: object,
-    by_operation: list[list[FocusRef]],
-    values_by_node: list[list[object]],
-    stats: Stats,
-) -> None:
+def _compile_collect(node: _Node) -> CollectRunner:
     if node.operations:
-        stats.focuses += 1
-        values = values_by_node[node.index]
-        focus_index = len(values)
-        values.append(source)
-        for operation_index in node.operations:
-            by_operation[operation_index].append((node.index, focus_index))
-        return
+        node_index = node.index
+        operation_indices = tuple(node.operations)
 
+        def collect_leaf(
+            source: object,
+            by_operation: list[list[FocusRef]],
+            values_by_node: list[list[object]],
+            stats: Stats,
+        ) -> None:
+            stats.focuses += 1
+            values = values_by_node[node_index]
+            focus_index = len(values)
+            values.append(source)
+            for operation_index in operation_indices:
+                by_operation[operation_index].append((node_index, focus_index))
+
+        return collect_leaf
+
+    runners: list[CollectRunner] = []
     for step, child in node.children.items():
+        child_runner = _compile_collect(child)
         if isinstance(step, Field):
+            key = step.key
+
+            def collect_field(
+                source: object,
+                by_operation: list[list[FocusRef]],
+                values_by_node: list[list[object]],
+                stats: Stats,
+                *,
+                key: Hashable = key,
+                child_runner: CollectRunner = child_runner,
+            ) -> None:
+                if type(source) is not dict:
+                    raise TypeError("Field steps require an exact built-in dict")
+                if key not in source:
+                    raise KeyError(key)
+                stats.dict_reads += 1
+                child_runner(source[key], by_operation, values_by_node, stats)
+
+            runners.append(collect_field)
+        else:
+            def collect_each(
+                source: object,
+                by_operation: list[list[FocusRef]],
+                values_by_node: list[list[object]],
+                stats: Stats,
+                *,
+                child_runner: CollectRunner = child_runner,
+            ) -> None:
+                if type(source) is not list:
+                    raise TypeError("Each steps require an exact built-in list")
+                for value in source:
+                    stats.list_visits += 1
+                    child_runner(value, by_operation, values_by_node, stats)
+
+            runners.append(collect_each)
+
+    if len(runners) == 1:
+        return runners[0]
+    compiled = tuple(runners)
+
+    def collect_branch(
+        source: object,
+        by_operation: list[list[FocusRef]],
+        values_by_node: list[list[object]],
+        stats: Stats,
+    ) -> None:
+        for runner in compiled:
+            runner(source, by_operation, values_by_node, stats)
+
+    return collect_branch
+
+
+def _compile_rebuild(node: _Node) -> RebuildRunner:
+    if node.operations:
+        node_index = node.index
+
+        def rebuild_leaf(
+            source: object,
+            values_by_node: list[list[object]],
+            cursors: list[int],
+            stats: Stats,
+        ) -> object:
+            index = cursors[node_index]
+            cursors[node_index] = index + 1
+            return values_by_node[node_index][index]
+
+        return rebuild_leaf
+
+    children = tuple(
+        (step, _compile_rebuild(child)) for step, child in node.children.items()
+    )
+    if not children:
+        def unchanged(
+            source: object,
+            values_by_node: list[list[object]],
+            cursors: list[int],
+            stats: Stats,
+        ) -> object:
+            return source
+        return unchanged
+
+    kinds = {isinstance(step, Field) for step, _ in children}
+    if len(kinds) != 1:
+        raise ValueError("a plan node cannot branch between Field and Each container kinds")
+
+    if True in kinds:
+        if len(children) == 1:
+            key = children[0][0].key
+            child_runner = children[0][1]
+
+            def rebuild_one_field(
+                source: object,
+                values_by_node: list[list[object]],
+                cursors: list[int],
+                stats: Stats,
+            ) -> object:
+                if type(source) is not dict:
+                    raise TypeError("Field steps require an exact built-in dict")
+                original = source[key]
+                updated = child_runner(original, values_by_node, cursors, stats)
+                if updated is original:
+                    return source
+                result = source.copy()
+                result[key] = updated
+                stats.dict_rebuilds += 1
+                return result
+
+            return rebuild_one_field
+
+        fields = tuple((step.key, runner) for step, runner in children)
+
+        def rebuild_fields(
+            source: object,
+            values_by_node: list[list[object]],
+            cursors: list[int],
+            stats: Stats,
+        ) -> object:
             if type(source) is not dict:
                 raise TypeError("Field steps require an exact built-in dict")
-            if step.key not in source:
-                raise KeyError(step.key)
-            stats.dict_reads += 1
-            _collect(child, source[step.key], by_operation, values_by_node, stats)
-        else:
-            if type(source) is not list:
-                raise TypeError("Each steps require an exact built-in list")
-            for value in source:
-                stats.list_visits += 1
-                _collect(child, value, by_operation, values_by_node, stats)
-
-
-def _rebuild(
-    node: _Node,
-    source: object,
-    values_by_node: list[list[object]],
-    cursors: list[int],
-    stats: Stats,
-) -> object:
-    if node.operations:
-        index = cursors[node.index]
-        cursors[node.index] = index + 1
-        return values_by_node[node.index][index]
-    if not node.children:
-        return source
-
-    result = source
-    copied_dict = False
-    for step, child in node.children.items():
-        if isinstance(step, Field):
-            if type(source) is not dict:
-                raise TypeError("Field steps require an exact built-in dict")
-            original = source[step.key]
-            updated = _rebuild(child, original, values_by_node, cursors, stats)
-            if updated is not original:
-                if not copied_dict:
-                    result = source.copy()
-                    copied_dict = True
-                result[step.key] = updated
-        else:
-            if type(source) is not list:
-                raise TypeError("Each steps require an exact built-in list")
-            updated_items = None
-            for index, original in enumerate(source):
-                updated = _rebuild(child, original, values_by_node, cursors, stats)
+            result = source
+            copied = False
+            for key, runner in fields:
+                original = source[key]
+                updated = runner(original, values_by_node, cursors, stats)
                 if updated is not original:
-                    if updated_items is None:
-                        updated_items = source[:index]
-                    updated_items.append(updated)
-                elif updated_items is not None:
-                    updated_items.append(original)
-            if updated_items is not None:
-                result = updated_items
-                stats.list_rebuilds += 1
+                    if not copied:
+                        result = source.copy()
+                        copied = True
+                    result[key] = updated
+            if copied:
+                stats.dict_rebuilds += 1
+            return result
 
-    if copied_dict:
-        stats.dict_rebuilds += 1
-    return result
+        return rebuild_fields
+
+    child_runner = children[0][1]
+
+    def rebuild_each(
+        source: object,
+        values_by_node: list[list[object]],
+        cursors: list[int],
+        stats: Stats,
+    ) -> object:
+        if type(source) is not list:
+            raise TypeError("Each steps require an exact built-in list")
+        updated_items = None
+        for index, original in enumerate(source):
+            updated = child_runner(original, values_by_node, cursors, stats)
+            if updated is not original:
+                if updated_items is None:
+                    updated_items = source[:index]
+                updated_items.append(updated)
+            elif updated_items is not None:
+                updated_items.append(original)
+        if updated_items is None:
+            return source
+        stats.list_rebuilds += 1
+        return updated_items
+
+    return rebuild_each
 
 
 class SharedPlan:
@@ -156,9 +263,10 @@ class SharedPlan:
     Operations run in declaration order. Within one operation, callbacks run
     in depth-first traversal order. Exact duplicate paths form a sequential
     pipeline over the same focus. Prefix-overlapping paths are rejected.
+    The trie is specialized into collect/rebuild closures during preparation.
     """
 
-    __slots__ = ("operations", "_root", "_node_count")
+    __slots__ = ("operations", "_root", "_node_count", "_collect", "_rebuild")
 
     def __init__(self, operations: tuple[Operation, ...]) -> None:
         if not operations:
@@ -172,6 +280,8 @@ class SharedPlan:
         self.operations = operations
         self._root = root
         self._node_count = next_index
+        self._collect = _compile_collect(root)
+        self._rebuild = _compile_rebuild(root)
 
     def execute(self, source: object) -> object:
         return self.execute_with_stats(source)[0]
@@ -180,7 +290,7 @@ class SharedPlan:
         stats = Stats()
         by_operation: list[list[FocusRef]] = [[] for _ in self.operations]
         values_by_node: list[list[object]] = [[] for _ in range(self._node_count)]
-        _collect(self._root, source, by_operation, values_by_node, stats)
+        self._collect(source, by_operation, values_by_node, stats)
 
         for operation, focuses in zip(self.operations, by_operation, strict=True):
             transform = operation.transform
@@ -189,7 +299,7 @@ class SharedPlan:
                 values[focus_index] = transform(values[focus_index])
 
         cursors = [0] * self._node_count
-        result = _rebuild(self._root, source, values_by_node, cursors, stats)
+        result = self._rebuild(source, values_by_node, cursors, stats)
         return result, stats
 
 
