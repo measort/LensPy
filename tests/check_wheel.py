@@ -27,7 +27,7 @@ import hashlib
 import importlib.metadata
 import importlib.util
 import json
-import re
+import subprocess
 import sys
 import traceback
 import unittest
@@ -43,13 +43,11 @@ try:
     origin = Path(lenspy.__file__).resolve()
     distribution = importlib.metadata.distribution("lenspy")
     requirements = distribution.requires or []
-    # This dependency-free project currently emits simple extra guards. Reject
-    # anything else rather than mistaking a Python/platform guard for an extra.
-    non_extra_requirements = [
-        requirement for requirement in requirements
-        if ";" not in requirement
-        or re.fullmatch(r"extra\s*==\s*(['\"])[^'\"]+\1", requirement.split(";", 1)[1].strip()) is None
-    ]
+    # Let pip evaluate the wheel's environment and extra markers on this runtime.
+    dependency_check = subprocess.run(
+        [sys.executable, "-I", "-m", "pip", "--isolated", "check"],
+        capture_output=True, text=True, check=False,
+    )
     pydantic_available = importlib.util.find_spec("pydantic") is not None
     report.update(
         version=distribution.version,
@@ -57,7 +55,7 @@ try:
         import_origin=str(origin),
         environment=str(prefix),
         requires_dist=requirements,
-        non_extra_requires_dist=non_extra_requirements,
+        pip_check=dependency_check.stdout + dependency_check.stderr,
         pydantic_available=pydantic_available,
     )
     checks = {
@@ -65,7 +63,7 @@ try:
         "virtual_environment": sys.prefix != sys.base_prefix,
         "import_from_environment": origin.is_relative_to(prefix),
         "metadata_version_matches": distribution.version == lenspy.__version__,
-        "no_core_dependencies": not non_extra_requirements,
+        "core_requirements_satisfied": dependency_check.returncode == 0,
         "pydantic_absent": not pydantic_available,
         "checkout_src_excluded": str((tests.parent / "src").resolve()) not in sys.path,
         "mit_license_expression": distribution.metadata.get("License-Expression") == "MIT",

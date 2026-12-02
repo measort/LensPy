@@ -109,6 +109,24 @@ if HAS_PYDANTIC:
 
 @unittest.skipUnless(HAS_PYDANTIC, "optional Pydantic extra is absent")
 class PydanticTests(unittest.TestCase):
+    def test_optional_and_parameterized_type_witness(self):
+        class Item(BaseModel):
+            description: str | None
+            groups: dict[str, list[int | None]]
+
+        source = Item(description="first", groups={})
+        description = pydantic_field(Item, "description", str | None)
+        groups = pydantic_field(Item, "groups", dict[str, list[int | None]])
+        self.assertIsNone(description.put(source, None).description)
+        self.assertEqual(groups.put(source, {"n": [2, None]}).groups, {"n": [2, None]})
+        self.assertEqual(source.model_dump(), {"description": "first", "groups": {}})
+        with self.assertRaises(TypeError):
+            pydantic_field(Item, "description", str)
+        with self.assertRaises(TypeError):
+            pydantic_field(Item, "groups", dict[str, list[str]])
+        with self.assertRaises(ValidationRejected):
+            groups.put(source, {"n": ["bad"]})
+
     def test_model_validation_uses_final_candidate_and_preserves_python_values(self):
         source = Bounds.model_validate(
             {"from": 1, "to": 11, "secret": "stored", "extra": 7}

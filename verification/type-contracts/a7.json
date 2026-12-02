@@ -1,0 +1,24 @@
+{
+  "revision": "c4add780e3d37e4bf2cc2fa899592124df4b8f7e",
+  "python": "Python 3.12.13",
+  "packages": {
+    "mypy": "2.4.1",
+    "pyright": "1.1.414",
+    "ty": "1.0.0",
+    "pydantic": "2.14.4",
+    "typing-extensions": "4.16.0"
+  },
+  "installed_signature": "(model: 'type[S]', name: 'str', focus_type: 'type[A]', /) -> 'Field[S, A]'",
+  "mypy": {
+    "returncode": 1,
+    "output": "witness.py:17: error: Argument 3 to \"pydantic_field\" has incompatible type \"UnionType | type[str]\"; expected \"type[str]\"  [arg-type]\nwitness.py:21: error: Expression is of type \"Field[Item, str]\", not \"Field[Item, str | None]\"  [assert-type]\nwitness.py:24: error: Argument 1 to \"set\" of \"_Writable\" has incompatible type \"None\"; expected \"str\"  [arg-type]\nFound 3 errors in 1 file (checked 1 source file)\n"
+  },
+  "pyright": {
+    "returncode": 1,
+    "output": ".\\witness.py\n  .\\witness.py:17:1 - error: Type of \"description\" is partially unknown\n    Type of \"description\" is \"Field[Item, Unknown]\" (reportUnknownVariableType)\n  .\\witness.py:17:51 - error: Argument of type \"UnionType\" cannot be assigned to parameter \"focus_type\" of type \"type[A@pydantic_field]\" in function \"pydantic_field\"\n    Type \"UnionType\" is not assignable to type \"type[A@pydantic_field]\" (reportArgumentType)\n  .\\witness.py:21:13 - error: \"assert_type\" mismatch: expected \"Field[Item, str | None]\" but received \"Field[Item, Unknown]\" (reportAssertTypeFailure)\n  .\\witness.py:24:13 - error: Type of \"set\" is partially unknown\n    Type of \"set\" is \"(value: Unknown, /, *, backend: Literal['fast', 'reference'] = \"fast\") -> Update[Item, Item]\" (reportUnknownMemberType)\n4 errors, 0 warnings, 0 informations\n"
+  },
+  "ty": {
+    "returncode": 0,
+    "output": "All checks passed!\n"
+  }
+}

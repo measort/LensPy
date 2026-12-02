@@ -112,7 +112,7 @@ def dataclass_field[S, A](
     if annotation is not focus_type:
         raise TypeError(f"{name!r} annotation does not match the supplied focus_type")
 
-    return _model_field(model, name, focus_type, _replace_dataclass, replace)
+    return _model_field(model, name, _replace_dataclass, replace)
 
 
 def _replace_dataclass(source: Any, changes: dict[Hashable, Any]) -> Any:
@@ -122,16 +122,15 @@ def _replace_dataclass(source: Any, changes: dict[Hashable, Any]) -> Any:
 def _model_field[S, A](
     model: type[S],
     name: str,
-    focus_type: type[A],
     rebuild: Rebuild,
     replace_fields: Callable[..., object],
     *,
-    read: Callable[[S, str], object] = getattr,
+    read: Callable[[S, str], A] = getattr,
 ) -> Field[S, A]:
     def get(source: S) -> A:
         if not isinstance(source, model):
             raise TypeError(f"expected an instance of {model.__qualname__}")
-        return cast(A, read(source, name))
+        return read(source, name)
 
     def lookup(source: S) -> Any:
         if not isinstance(source, model):

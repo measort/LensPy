@@ -115,6 +115,7 @@ dev = [
 ]
 pydantic = [
     { name = "pydantic" },
+    { name = "typing-extensions", marker = "python_full_version < '3.15'" },
 ]
 
 [package.metadata]
@@ -123,6 +124,7 @@ requires-dist = [
     { name = "mypy", marker = "extra == 'dev'", specifier = "==2.4.1" },
     { name = "pydantic", marker = "extra == 'pydantic'", specifier = ">=2.11,<3" },
     { name = "pyright", marker = "extra == 'dev'", specifier = "==1.1.414" },
+    { name = "typing-extensions", marker = "python_full_version < '3.15' and extra == 'pydantic'", specifier = ">=4.13" },
 ]
 provides-extras = ["dev", "pydantic"]
 
