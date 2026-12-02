@@ -123,6 +123,16 @@ class SharedPlanTests(unittest.TestCase):
                 Operation(parent, lambda value: value),
             ))
 
+    def test_missing_field_preflight_happens_before_any_callback(self) -> None:
+        source = document(1, 2)
+        del source["sections"][0]["blocks"][1]["text"]
+        events: list[object] = []
+        plan = SharedPlan((Operation(PATH, lambda value: events.append(value) or value),))
+
+        with self.assertRaises(KeyError):
+            plan.execute(source)
+        self.assertEqual(events, [])
+
     def test_missing_field_and_wrong_container_are_explicit(self) -> None:
         plan = SharedPlan((Operation(PATH, append_text("!")),))
         with self.assertRaises(KeyError):
