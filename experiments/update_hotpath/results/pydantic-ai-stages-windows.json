@@ -1,0 +1,2000 @@
+{
+  "provenance": {
+    "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+    "lab_sha256_lf": {
+      "optical.py": "c48c9736a54bdb2c5503ed0ed36f53d05ff9ca1dd747479ae636a2e88ac6e1f4",
+      "rules.py": "8305d234cc657b4371e7926c1ab3230f162e5822158b4ee1ea0a2e69dfedb72e",
+      "rewrite.py": "db40b1adba052b0cd9301207276acb781341a9bb1fe852fa5f3cc44470b7bd9a",
+      "native.py": "763c3278e183c78089fa8d57e8254528af5b04dac3554a62160df0d950ee1a68",
+      "upstream_fixture.py": "42ddc7585e606ed4e3f9d1e78582ec51fb90f43246b8cfb0eee201557d007442",
+      "uv.lock": "001e2247498c376299c9d24f6ff10cd8b7e18e0aec165f1719eb6d82cadf5274"
+    },
+    "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.22000-SP0",
+    "packages": {
+      "pydantic-ai-slim": "2.77.0",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5"
+    },
+    "lenspy_sha256_lf": {
+      "fields.py": "f0ed7fa223fa8c11453545d0754179088a12b610448ed6343dd261757a3a92c7",
+      "operations.py": "064a2eaf1017d9644c88de87a15fe525ddb6a2f4847fc0f46669faf3fc76e0f0",
+      "optics.py": "7e43c077db55292ed66dd6425d6e8d29080d2fd30bc7631fdb951cb7679f0e06",
+      "pydantic.py": "028bab531a0da7f026d00ef3d9b4617751f61c474617ae26dbd0918906f58f97",
+      "results.py": "6ba1ef828242f336727e3d165a35fecafc6eefd92b79dce96c3fe23d1dc1089a",
+      "_async.py": "9edeaa933f86eb78ae55f0c052071f02d01c2748577e4ebaa2a279dba20f4440",
+      "_checked.py": "9e89b5e6478f78a7c2656053490ea5bdcf89b23d0a9f68a39994b90d72388b4e",
+      "_display.py": "24f422eb5a398680be8c07f8733fda8e612a1296311d36d919712347ce9db163",
+      "_engine.py": "d3b089dd6f9c1a6f5c058ef060fcc1aa518b466e7e6b35ab148d824dbbff4d2f",
+      "_patches.py": "8370c15ab77096ab6dd9b12fbecb770a3dad9ef14656f753c102501be061d0b6",
+      "__init__.py": "5fd7c041dcf92eb3d5d08f6a42419554d44f7cb270311d0990e623855e74b779"
+    },
+    "harness_sha256_lf": {
+      "agent_stages.py": "d00fac531b2cbbf7e2bec6671a1bd056747f40f28f78ef6221c9b078893bc62c",
+      "pydantic_ai_worker.py": "bff5215584977d8ac8edfeedc7be11292b932a6727284b5ef19c45abf4810d54"
+    }
+  },
+  "warmup_per_case": 4,
+  "cases": {
+    "fixture": {
+      "processor_messages": 4,
+      "samples": [
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3033700,
+            "elapsed_ns": 35900,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 2640200,
+            "elapsed_ns": 543200,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 3833600,
+            "elapsed_ns": 11400,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 3650900,
+            "elapsed_ns": 357300,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 5391500,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3049000,
+            "elapsed_ns": 39200,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 2640500,
+            "elapsed_ns": 581800,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 4140500,
+            "elapsed_ns": 15500,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 3864100,
+            "elapsed_ns": 529500,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 6688600,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3423200,
+            "elapsed_ns": 26100,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 2963300,
+            "elapsed_ns": 632500,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 4263100,
+            "elapsed_ns": 25100,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 4071500,
+            "elapsed_ns": 392600,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 5796500,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 2874200,
+            "elapsed_ns": 28500,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 2459100,
+            "elapsed_ns": 586500,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 3640500,
+            "elapsed_ns": 11300,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 3485000,
+            "elapsed_ns": 311200,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 5309400,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 2955100,
+            "elapsed_ns": 25900,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 2460500,
+            "elapsed_ns": 675500,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 3779100,
+            "elapsed_ns": 16700,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 3582300,
+            "elapsed_ns": 399200,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 5293900,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3861000,
+            "elapsed_ns": 59700,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 2832300,
+            "elapsed_ns": 1247000,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 4699200,
+            "elapsed_ns": 13300,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 4520600,
+            "elapsed_ns": 349800,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 6126600,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 2692300,
+            "elapsed_ns": 21800,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 2327600,
+            "elapsed_ns": 479200,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 3416100,
+            "elapsed_ns": 21700,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 3233400,
+            "elapsed_ns": 387700,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 5121700,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3275600,
+            "elapsed_ns": 28700,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 2804100,
+            "elapsed_ns": 697500,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 4401900,
+            "elapsed_ns": 16300,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 4176900,
+            "elapsed_ns": 439200,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 6389500,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3771500,
+            "elapsed_ns": 27500,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 2951200,
+            "elapsed_ns": 1005300,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 4639000,
+            "elapsed_ns": 24700,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 4436400,
+            "elapsed_ns": 407600,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 6177700,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 2873100,
+            "elapsed_ns": 25700,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 2504500,
+            "elapsed_ns": 518800,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 3610100,
+            "elapsed_ns": 12500,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 3451400,
+            "elapsed_ns": 326700,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 5053400,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3402500,
+            "elapsed_ns": 89300,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 2706000,
+            "elapsed_ns": 1179500,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 5007200,
+            "elapsed_ns": 21900,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 4756200,
+            "elapsed_ns": 472100,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 7267700,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 4498100,
+            "elapsed_ns": 99100,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 3121700,
+            "elapsed_ns": 2011700,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 6278600,
+            "elapsed_ns": 21400,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 6079100,
+            "elapsed_ns": 382400,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 7874500,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3060300,
+            "elapsed_ns": 37700,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 2574900,
+            "elapsed_ns": 713400,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 4225900,
+            "elapsed_ns": 16300,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 3966000,
+            "elapsed_ns": 507800,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 7072100,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 4119100,
+            "elapsed_ns": 26800,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 3688200,
+            "elapsed_ns": 610900,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 5057000,
+            "elapsed_ns": 31800,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 4842300,
+            "elapsed_ns": 518600,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 7082400,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 2887400,
+            "elapsed_ns": 22700,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 2494500,
+            "elapsed_ns": 552300,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 3674100,
+            "elapsed_ns": 11000,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 3503300,
+            "elapsed_ns": 307500,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 5199300,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 4509200,
+            "elapsed_ns": 45700,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 3867000,
+            "elapsed_ns": 984800,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 6363000,
+            "elapsed_ns": 18700,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 6057800,
+            "elapsed_ns": 538300,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 8188500,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3193100,
+            "elapsed_ns": 25800,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 2812000,
+            "elapsed_ns": 554100,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 3967900,
+            "elapsed_ns": 18400,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 3802300,
+            "elapsed_ns": 327100,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 5472000,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 2715300,
+            "elapsed_ns": 23000,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 2374100,
+            "elapsed_ns": 480100,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 3636500,
+            "elapsed_ns": 15700,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 3405000,
+            "elapsed_ns": 469600,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 5901400,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3962500,
+            "elapsed_ns": 42900,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 3506100,
+            "elapsed_ns": 659400,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 4863900,
+            "elapsed_ns": 21000,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 4643600,
+            "elapsed_ns": 419200,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 6444200,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 2936800,
+            "elapsed_ns": 25200,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 2568700,
+            "elapsed_ns": 509300,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 3703000,
+            "elapsed_ns": 10200,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 3535600,
+            "elapsed_ns": 313600,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 5185400,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3184200,
+            "elapsed_ns": 41300,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 2595300,
+            "elapsed_ns": 816900,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 4485200,
+            "elapsed_ns": 19500,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 4033600,
+            "elapsed_ns": 825400,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 6830300,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 4005100,
+            "elapsed_ns": 25500,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 3590800,
+            "elapsed_ns": 593400,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 4826200,
+            "elapsed_ns": 11900,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 4652600,
+            "elapsed_ns": 350800,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 6347900,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 2835900,
+            "elapsed_ns": 23000,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 2448000,
+            "elapsed_ns": 525100,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 3629500,
+            "elapsed_ns": 11000,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 3446800,
+            "elapsed_ns": 336600,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 5158000,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3932600,
+            "elapsed_ns": 26600,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 3322300,
+            "elapsed_ns": 852400,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 5083400,
+            "elapsed_ns": 34000,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 4751600,
+            "elapsed_ns": 671900,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 7045000,
+            "on_caller_thread": true
+          }
+        }
+      ]
+    },
+    "noop": {
+      "processor_messages": 4,
+      "samples": [
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3111000,
+            "elapsed_ns": 9500,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 2723000,
+            "elapsed_ns": 525900,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 3852700,
+            "elapsed_ns": 10700,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 3685900,
+            "elapsed_ns": 333400,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 5254100,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 2519600,
+            "elapsed_ns": 9500,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 2164900,
+            "elapsed_ns": 487100,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 3254900,
+            "elapsed_ns": 10800,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 3068300,
+            "elapsed_ns": 323100,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 4733300,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3883200,
+            "elapsed_ns": 9800,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 3376200,
+            "elapsed_ns": 713700,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 5310200,
+            "elapsed_ns": 56800,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 4910300,
+            "elapsed_ns": 964300,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 7417500,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3286100,
+            "elapsed_ns": 17400,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 2892000,
+            "elapsed_ns": 559000,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 4054800,
+            "elapsed_ns": 22900,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 3893800,
+            "elapsed_ns": 374400,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 5649400,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 2700700,
+            "elapsed_ns": 9100,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 2329800,
+            "elapsed_ns": 502500,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 3579700,
+            "elapsed_ns": 19700,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 3274000,
+            "elapsed_ns": 614900,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 5722800,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3319300,
+            "elapsed_ns": 9700,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 2892000,
+            "elapsed_ns": 574600,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 4116200,
+            "elapsed_ns": 10500,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 3954100,
+            "elapsed_ns": 296400,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 5640600,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3057600,
+            "elapsed_ns": 9100,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 2679500,
+            "elapsed_ns": 516100,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 3780200,
+            "elapsed_ns": 14100,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 3613400,
+            "elapsed_ns": 329700,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 5268100,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 2948500,
+            "elapsed_ns": 9400,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 2569800,
+            "elapsed_ns": 556200,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 4172900,
+            "elapsed_ns": 39200,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 3883600,
+            "elapsed_ns": 594200,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 6682900,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3574900,
+            "elapsed_ns": 20000,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 3172000,
+            "elapsed_ns": 594500,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 4476900,
+            "elapsed_ns": 30100,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 4239500,
+            "elapsed_ns": 475400,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 6328900,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3013300,
+            "elapsed_ns": 9100,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 2541000,
+            "elapsed_ns": 646800,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 3884400,
+            "elapsed_ns": 16400,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 3705400,
+            "elapsed_ns": 376400,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 5697400,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3901000,
+            "elapsed_ns": 36200,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 3332500,
+            "elapsed_ns": 805700,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 4946800,
+            "elapsed_ns": 32000,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 4738700,
+            "elapsed_ns": 431300,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 6923000,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3260000,
+            "elapsed_ns": 9500,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 2851700,
+            "elapsed_ns": 567300,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 4062700,
+            "elapsed_ns": 12600,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 3860900,
+            "elapsed_ns": 360300,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 5519700,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 2829300,
+            "elapsed_ns": 8500,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 2480100,
+            "elapsed_ns": 485300,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 3566600,
+            "elapsed_ns": 13300,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 3398000,
+            "elapsed_ns": 400000,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 5284500,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3636000,
+            "elapsed_ns": 12400,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 3151900,
+            "elapsed_ns": 653900,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 4657800,
+            "elapsed_ns": 14200,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 4471500,
+            "elapsed_ns": 403700,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 6356600,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 2750500,
+            "elapsed_ns": 9700,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 2347700,
+            "elapsed_ns": 556000,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 3533800,
+            "elapsed_ns": 10900,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 3352300,
+            "elapsed_ns": 350500,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 4989100,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 2852500,
+            "elapsed_ns": 10000,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 2403700,
+            "elapsed_ns": 596400,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 3845300,
+            "elapsed_ns": 24600,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 3630200,
+            "elapsed_ns": 425000,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 5937000,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 4029900,
+            "elapsed_ns": 9800,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 3497800,
+            "elapsed_ns": 717400,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 5255600,
+            "elapsed_ns": 15200,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 4960900,
+            "elapsed_ns": 529100,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 7175300,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 2215600,
+            "elapsed_ns": 12700,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 1849400,
+            "elapsed_ns": 516100,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 3086100,
+            "elapsed_ns": 19900,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 2845800,
+            "elapsed_ns": 523300,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 5372900,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3543600,
+            "elapsed_ns": 17700,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 3062900,
+            "elapsed_ns": 744900,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 4700100,
+            "elapsed_ns": 22500,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 4422300,
+            "elapsed_ns": 507500,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 6872900,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 4930500,
+            "elapsed_ns": 13600,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 3687900,
+            "elapsed_ns": 1524300,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 6021100,
+            "elapsed_ns": 18500,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 5748200,
+            "elapsed_ns": 472100,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 7830300,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3370100,
+            "elapsed_ns": 9500,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 2926900,
+            "elapsed_ns": 590400,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 4198400,
+            "elapsed_ns": 15500,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 4001300,
+            "elapsed_ns": 366600,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 5565000,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 4403800,
+            "elapsed_ns": 18600,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 3849300,
+            "elapsed_ns": 820700,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 5612700,
+            "elapsed_ns": 15100,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 5399600,
+            "elapsed_ns": 434700,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 7905700,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 4661500,
+            "elapsed_ns": 10300,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 4123100,
+            "elapsed_ns": 743600,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 5635200,
+            "elapsed_ns": 18300,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 5403100,
+            "elapsed_ns": 458900,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 7326400,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3739200,
+            "elapsed_ns": 16200,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 3107800,
+            "elapsed_ns": 857700,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 4917800,
+            "elapsed_ns": 35100,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 4687100,
+            "elapsed_ns": 480800,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 7605900,
+            "on_caller_thread": true
+          }
+        }
+      ]
+    },
+    "mixed": {
+      "processor_messages": 50,
+      "samples": [
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3602500,
+            "elapsed_ns": 125000,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 3189700,
+            "elapsed_ns": 681600,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 5560200,
+            "elapsed_ns": 11900,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 5378200,
+            "elapsed_ns": 447000,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 7447700,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 4376000,
+            "elapsed_ns": 123100,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 3831000,
+            "elapsed_ns": 857500,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 6486200,
+            "elapsed_ns": 12500,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 6210500,
+            "elapsed_ns": 592200,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 9088300,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3394600,
+            "elapsed_ns": 91900,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 2954800,
+            "elapsed_ns": 672500,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 5236400,
+            "elapsed_ns": 9600,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 5056800,
+            "elapsed_ns": 430100,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 6870900,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 5387200,
+            "elapsed_ns": 125600,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 4664000,
+            "elapsed_ns": 1091000,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 7784800,
+            "elapsed_ns": 15100,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 7503500,
+            "elapsed_ns": 614800,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 10000300,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3290400,
+            "elapsed_ns": 147500,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 2859500,
+            "elapsed_ns": 757200,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 5295100,
+            "elapsed_ns": 10200,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 5115400,
+            "elapsed_ns": 398100,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 7017800,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 4267200,
+            "elapsed_ns": 116700,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 3819200,
+            "elapsed_ns": 782100,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 6515800,
+            "elapsed_ns": 15900,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 6261100,
+            "elapsed_ns": 795400,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 9408300,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3377700,
+            "elapsed_ns": 112900,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 2966800,
+            "elapsed_ns": 668800,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 5468500,
+            "elapsed_ns": 12900,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 5158300,
+            "elapsed_ns": 614900,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 7758900,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 5092900,
+            "elapsed_ns": 158500,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 4499700,
+            "elapsed_ns": 1011700,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 7805500,
+            "elapsed_ns": 15400,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 7475600,
+            "elapsed_ns": 707900,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 9944500,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3722400,
+            "elapsed_ns": 129800,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 3166100,
+            "elapsed_ns": 840000,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 5729900,
+            "elapsed_ns": 13200,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 5518100,
+            "elapsed_ns": 537400,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 8708400,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3840100,
+            "elapsed_ns": 125700,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 3402000,
+            "elapsed_ns": 716000,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 5843500,
+            "elapsed_ns": 11200,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 5637500,
+            "elapsed_ns": 457500,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 7571000,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3511400,
+            "elapsed_ns": 86000,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 3039900,
+            "elapsed_ns": 694500,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 5488100,
+            "elapsed_ns": 9800,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 5270800,
+            "elapsed_ns": 453700,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 7401700,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3536100,
+            "elapsed_ns": 84700,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 3061600,
+            "elapsed_ns": 703000,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 5629400,
+            "elapsed_ns": 21600,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 5422300,
+            "elapsed_ns": 480800,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 7394900,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3376600,
+            "elapsed_ns": 113600,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 3008900,
+            "elapsed_ns": 617800,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 5338400,
+            "elapsed_ns": 11500,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 5163100,
+            "elapsed_ns": 434600,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 7043500,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3743600,
+            "elapsed_ns": 113300,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 3291900,
+            "elapsed_ns": 735600,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 5768100,
+            "elapsed_ns": 20700,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 5574000,
+            "elapsed_ns": 462700,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 7596100,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3352900,
+            "elapsed_ns": 94700,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 2950500,
+            "elapsed_ns": 632500,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 5441200,
+            "elapsed_ns": 11300,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 5255200,
+            "elapsed_ns": 445300,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 7223100,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3567700,
+            "elapsed_ns": 162500,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 3036800,
+            "elapsed_ns": 960300,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 6364100,
+            "elapsed_ns": 16200,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 6057500,
+            "elapsed_ns": 620000,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 8442900,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3938000,
+            "elapsed_ns": 120100,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 3365100,
+            "elapsed_ns": 860500,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 6002900,
+            "elapsed_ns": 13500,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 5744000,
+            "elapsed_ns": 524100,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 7780100,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3230800,
+            "elapsed_ns": 151300,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 2834300,
+            "elapsed_ns": 746600,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 5822300,
+            "elapsed_ns": 14900,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 5496500,
+            "elapsed_ns": 620000,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 7792600,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 5915200,
+            "elapsed_ns": 161800,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 4240600,
+            "elapsed_ns": 2463900,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 9009200,
+            "elapsed_ns": 13200,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 8766100,
+            "elapsed_ns": 526900,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 10913200,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3739600,
+            "elapsed_ns": 149600,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 3048900,
+            "elapsed_ns": 1085300,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 6960300,
+            "elapsed_ns": 26800,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 6651500,
+            "elapsed_ns": 705500,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 10088400,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 5387400,
+            "elapsed_ns": 106600,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 4899900,
+            "elapsed_ns": 781100,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 8540900,
+            "elapsed_ns": 19000,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 8278500,
+            "elapsed_ns": 616800,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 10104600,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 3855500,
+            "elapsed_ns": 136300,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 3187100,
+            "elapsed_ns": 1097500,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 6332800,
+            "elapsed_ns": 24400,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 6064700,
+            "elapsed_ns": 594500,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 8603700,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 5849200,
+            "elapsed_ns": 147700,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 5291300,
+            "elapsed_ns": 895900,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 8579200,
+            "elapsed_ns": 30000,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 8038900,
+            "elapsed_ns": 989500,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 11285900,
+            "on_caller_thread": true
+          }
+        },
+        {
+          "prepared_history_projection": {
+            "start_offset_ns": 4445700,
+            "elapsed_ns": 95300,
+            "on_caller_thread": false
+          },
+          "ProcessHistory.before_model_request": {
+            "start_offset_ns": 4000400,
+            "elapsed_ns": 698400,
+            "on_caller_thread": true
+          },
+          "local_model_callback": {
+            "start_offset_ns": 6395600,
+            "elapsed_ns": 13600,
+            "on_caller_thread": false
+          },
+          "FunctionModel.request": {
+            "start_offset_ns": 6182200,
+            "elapsed_ns": 494800,
+            "on_caller_thread": true
+          },
+          "Agent.run_sync": {
+            "start_offset_ns": 0,
+            "elapsed_ns": 8216700,
+            "on_caller_thread": true
+          }
+        }
+      ]
+    }
+  },
+  "method": "One retained public Update processor and Agent. Five nested or disjoint inclusive wall spans per request. Hooks include awaited dispatch, scheduler and observer overhead."
+}

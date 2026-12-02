@@ -1,0 +1,2398 @@
+{
+  "lenspy": {
+    "commit": "becff4d7755fd21278a0d8d643e477cfae76e12c",
+    "package_git_tree": "8d05eb2682a8140ddf68822a15adcd25d6739476"
+  },
+  "host": {
+    "python": "3.12.13 (main, Apr 14 2026, 14:31:26) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.22000-SP0",
+    "architecture": "AMD64",
+    "clock": {
+      "implementation": "QueryPerformanceCounter()",
+      "monotonic": true,
+      "adjustable": false,
+      "resolution": 1e-07
+    },
+    "packages": {
+      "ast_serialize": "0.13.1",
+      "attrs": "26.1.0",
+      "beautifulsoup4": "4.15.0",
+      "defusedxml": "0.7.1",
+      "fastjsonschema": "2.22.3",
+      "Jinja2": "3.1.6",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "jupyterlab_pygments": "0.3.0",
+      "jupyter_client": "8.10.0",
+      "jupyter_core": "5.9.1",
+      "lenspy": "0.1.0a7",
+      "librt": "0.17.0",
+      "MarkupSafe": "3.0.4",
+      "mistune": "3.4.0",
+      "mypy": "2.4.1",
+      "mypy_extensions": "1.2.0",
+      "nbclient": "0.11.0",
+      "nbconvert": "7.17.2",
+      "nbformat": "5.10.4",
+      "packaging": "26.4",
+      "pandocfilters": "1.5.1",
+      "pathspec": "1.1.1",
+      "platformdirs": "4.14.9",
+      "Pygments": "2.21.0",
+      "python-dateutil": "4.0.0",
+      "pyzmq": "27.3.0",
+      "referencing": "0.37.0",
+      "rpds-py": "2026.9.1",
+      "soupsieve": "4.1.4",
+      "tornado": "6.6.1",
+      "traitlets": "5.16.1",
+      "turbohtml": "1.16.5",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6"
+    }
+  },
+  "harness_commit": "1ca0238968f7e143a5b5c88f2525f261ba976867",
+  "harness_sha256_lf": {
+    "nbconvert_crossover.py": "0ecd53705c11d950aa65254739f2083d9c358a9e20868cbb442b68f0f52c7ecb",
+    "schema_compile.py": "b2e8c23a1e7cc41f011c427412e98398697b75c0222282577bdee39b0835c50b",
+    "nbconvert_worker.py": "b88f22858522236d24379040a352c8a13f114a7d9ea063c22d7e0be9fbfff4cb",
+    "paired.py": "c36778457c744b5258a1ff3c642578df1458ed43d2a1dd64c9eb5c5124646c7c"
+  },
+  "seed": 14017,
+  "lanes": [
+    "public",
+    "duplicate",
+    "matched",
+    "handwritten",
+    "schema"
+  ],
+  "blocks": [
+    {
+      "order": [
+        "handwritten",
+        "schema",
+        "duplicate",
+        "matched",
+        "public"
+      ],
+      "fixtures": {
+        "inject": {
+          "normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+          "cache_cold_export_ns": 45031900,
+          "samples": [
+            [
+              "handwritten",
+              292778300
+            ],
+            [
+              "schema",
+              13905100
+            ],
+            [
+              "duplicate",
+              298576700
+            ],
+            [
+              "matched",
+              295080200
+            ],
+            [
+              "public",
+              320659800
+            ],
+            [
+              "public",
+              316628300
+            ],
+            [
+              "matched",
+              302285600
+            ],
+            [
+              "duplicate",
+              284728900
+            ],
+            [
+              "schema",
+              13681400
+            ],
+            [
+              "handwritten",
+              278480100
+            ]
+          ],
+          "cache": {
+            "calls": 33,
+            "hits": 32,
+            "misses": 1,
+            "fallbacks": 0,
+            "entries": 1,
+            "schema_minor": 5,
+            "snapshot_bytes": 10862,
+            "generated_functions": 18,
+            "shallow_generated_code_bytes": 31648
+          },
+          "invalid_intermediate": [
+            "NotebookValidationError",
+            [
+              "cells",
+              0,
+              "execution_count"
+            ],
+            "'invalid' is not of type 'integer', 'null'",
+            [
+              "corrupt"
+            ]
+          ]
+        },
+        "library": {
+          "normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+          "cache_cold_export_ns": 42534400,
+          "samples": [
+            [
+              "handwritten",
+              284320700
+            ],
+            [
+              "schema",
+              21641800
+            ],
+            [
+              "duplicate",
+              284810800
+            ],
+            [
+              "matched",
+              272674900
+            ],
+            [
+              "public",
+              280643500
+            ],
+            [
+              "public",
+              291575800
+            ],
+            [
+              "matched",
+              278800900
+            ],
+            [
+              "duplicate",
+              295320300
+            ],
+            [
+              "schema",
+              25245800
+            ],
+            [
+              "handwritten",
+              289292900
+            ]
+          ],
+          "cache": {
+            "calls": 33,
+            "hits": 32,
+            "misses": 1,
+            "fallbacks": 0,
+            "entries": 1,
+            "schema_minor": 4,
+            "snapshot_bytes": 10563,
+            "generated_functions": 17,
+            "shallow_generated_code_bytes": 30416
+          },
+          "invalid_intermediate": [
+            "NotebookValidationError",
+            [
+              "cells",
+              4,
+              "execution_count"
+            ],
+            "'invalid' is not of type 'integer', 'null'",
+            [
+              "corrupt"
+            ]
+          ]
+        },
+        "schema_checks": {
+          "valid": 2,
+          "invalid": 3,
+          "same_warnings_errors_and_input": true,
+          "distinct_wrappers": true,
+          "mutation_order_and_options_fall_back": true,
+          "eviction": "v4.5 -> v4.4 -> v4.5",
+          "cache_after_validation_trace": true
+        }
+      },
+      "provenance": {
+        "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+        "lab_sha256_lf": {
+          "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+          "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+          "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+          "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+        }
+      }
+    },
+    {
+      "order": [
+        "matched",
+        "public",
+        "handwritten",
+        "schema",
+        "duplicate"
+      ],
+      "fixtures": {
+        "library": {
+          "normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+          "cache_cold_export_ns": 46771300,
+          "samples": [
+            [
+              "matched",
+              309585300
+            ],
+            [
+              "public",
+              312329200
+            ],
+            [
+              "handwritten",
+              310553800
+            ],
+            [
+              "schema",
+              16817100
+            ],
+            [
+              "duplicate",
+              284098000
+            ],
+            [
+              "duplicate",
+              292282600
+            ],
+            [
+              "schema",
+              17445700
+            ],
+            [
+              "handwritten",
+              308619700
+            ],
+            [
+              "public",
+              359398400
+            ],
+            [
+              "matched",
+              339505400
+            ]
+          ],
+          "cache": {
+            "calls": 33,
+            "hits": 32,
+            "misses": 1,
+            "fallbacks": 0,
+            "entries": 1,
+            "schema_minor": 4,
+            "snapshot_bytes": 10563,
+            "generated_functions": 17,
+            "shallow_generated_code_bytes": 30416
+          }
+        },
+        "inject": {
+          "normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+          "cache_cold_export_ns": 42213200,
+          "samples": [
+            [
+              "matched",
+              266677900
+            ],
+            [
+              "public",
+              284955900
+            ],
+            [
+              "handwritten",
+              305579500
+            ],
+            [
+              "schema",
+              15151100
+            ],
+            [
+              "duplicate",
+              293142800
+            ],
+            [
+              "duplicate",
+              279091200
+            ],
+            [
+              "schema",
+              13827800
+            ],
+            [
+              "handwritten",
+              294322600
+            ],
+            [
+              "public",
+              279496700
+            ],
+            [
+              "matched",
+              290455400
+            ]
+          ],
+          "cache": {
+            "calls": 33,
+            "hits": 32,
+            "misses": 1,
+            "fallbacks": 0,
+            "entries": 1,
+            "schema_minor": 5,
+            "snapshot_bytes": 10862,
+            "generated_functions": 18,
+            "shallow_generated_code_bytes": 31648
+          }
+        }
+      },
+      "provenance": {
+        "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+        "lab_sha256_lf": {
+          "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+          "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+          "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+          "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+        }
+      }
+    },
+    {
+      "order": [
+        "public",
+        "handwritten",
+        "schema",
+        "duplicate",
+        "matched"
+      ],
+      "fixtures": {
+        "inject": {
+          "normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+          "cache_cold_export_ns": 41162200,
+          "samples": [
+            [
+              "public",
+              318579500
+            ],
+            [
+              "handwritten",
+              322779700
+            ],
+            [
+              "schema",
+              14456000
+            ],
+            [
+              "duplicate",
+              294556400
+            ],
+            [
+              "matched",
+              304803700
+            ],
+            [
+              "matched",
+              324167100
+            ],
+            [
+              "duplicate",
+              313545900
+            ],
+            [
+              "schema",
+              16716800
+            ],
+            [
+              "handwritten",
+              304268300
+            ],
+            [
+              "public",
+              296779900
+            ]
+          ],
+          "cache": {
+            "calls": 33,
+            "hits": 32,
+            "misses": 1,
+            "fallbacks": 0,
+            "entries": 1,
+            "schema_minor": 5,
+            "snapshot_bytes": 10862,
+            "generated_functions": 18,
+            "shallow_generated_code_bytes": 31648
+          }
+        },
+        "library": {
+          "normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+          "cache_cold_export_ns": 44152100,
+          "samples": [
+            [
+              "public",
+              276031900
+            ],
+            [
+              "handwritten",
+              305370100
+            ],
+            [
+              "schema",
+              25340200
+            ],
+            [
+              "duplicate",
+              292562700
+            ],
+            [
+              "matched",
+              277217800
+            ],
+            [
+              "matched",
+              266073600
+            ],
+            [
+              "duplicate",
+              265092300
+            ],
+            [
+              "schema",
+              19523800
+            ],
+            [
+              "handwritten",
+              291018700
+            ],
+            [
+              "public",
+              292177200
+            ]
+          ],
+          "cache": {
+            "calls": 33,
+            "hits": 32,
+            "misses": 1,
+            "fallbacks": 0,
+            "entries": 1,
+            "schema_minor": 4,
+            "snapshot_bytes": 10563,
+            "generated_functions": 17,
+            "shallow_generated_code_bytes": 30416
+          }
+        }
+      },
+      "provenance": {
+        "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+        "lab_sha256_lf": {
+          "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+          "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+          "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+          "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+        }
+      }
+    },
+    {
+      "order": [
+        "duplicate",
+        "matched",
+        "public",
+        "handwritten",
+        "schema"
+      ],
+      "fixtures": {
+        "library": {
+          "normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+          "cache_cold_export_ns": 45509900,
+          "samples": [
+            [
+              "duplicate",
+              364002100
+            ],
+            [
+              "matched",
+              341965800
+            ],
+            [
+              "public",
+              319073400
+            ],
+            [
+              "handwritten",
+              355809600
+            ],
+            [
+              "schema",
+              20474400
+            ],
+            [
+              "schema",
+              20395900
+            ],
+            [
+              "handwritten",
+              342472600
+            ],
+            [
+              "public",
+              308885100
+            ],
+            [
+              "matched",
+              332064500
+            ],
+            [
+              "duplicate",
+              295966300
+            ]
+          ],
+          "cache": {
+            "calls": 33,
+            "hits": 32,
+            "misses": 1,
+            "fallbacks": 0,
+            "entries": 1,
+            "schema_minor": 4,
+            "snapshot_bytes": 10563,
+            "generated_functions": 17,
+            "shallow_generated_code_bytes": 30416
+          }
+        },
+        "inject": {
+          "normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+          "cache_cold_export_ns": 42499000,
+          "samples": [
+            [
+              "duplicate",
+              300951100
+            ],
+            [
+              "matched",
+              299442600
+            ],
+            [
+              "public",
+              270287800
+            ],
+            [
+              "handwritten",
+              276454000
+            ],
+            [
+              "schema",
+              13286700
+            ],
+            [
+              "schema",
+              13264900
+            ],
+            [
+              "handwritten",
+              296064400
+            ],
+            [
+              "public",
+              295221000
+            ],
+            [
+              "matched",
+              295367500
+            ],
+            [
+              "duplicate",
+              275091100
+            ]
+          ],
+          "cache": {
+            "calls": 33,
+            "hits": 32,
+            "misses": 1,
+            "fallbacks": 0,
+            "entries": 1,
+            "schema_minor": 5,
+            "snapshot_bytes": 10862,
+            "generated_functions": 18,
+            "shallow_generated_code_bytes": 31648
+          }
+        }
+      },
+      "provenance": {
+        "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+        "lab_sha256_lf": {
+          "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+          "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+          "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+          "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+        }
+      }
+    },
+    {
+      "order": [
+        "schema",
+        "duplicate",
+        "matched",
+        "public",
+        "handwritten"
+      ],
+      "fixtures": {
+        "inject": {
+          "normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+          "cache_cold_export_ns": 48902900,
+          "samples": [
+            [
+              "schema",
+              18643900
+            ],
+            [
+              "duplicate",
+              361172000
+            ],
+            [
+              "matched",
+              346919500
+            ],
+            [
+              "public",
+              318052300
+            ],
+            [
+              "handwritten",
+              325576400
+            ],
+            [
+              "handwritten",
+              309536200
+            ],
+            [
+              "public",
+              309730300
+            ],
+            [
+              "matched",
+              288586900
+            ],
+            [
+              "duplicate",
+              297535100
+            ],
+            [
+              "schema",
+              15584600
+            ]
+          ],
+          "cache": {
+            "calls": 33,
+            "hits": 32,
+            "misses": 1,
+            "fallbacks": 0,
+            "entries": 1,
+            "schema_minor": 5,
+            "snapshot_bytes": 10862,
+            "generated_functions": 18,
+            "shallow_generated_code_bytes": 31648
+          }
+        },
+        "library": {
+          "normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+          "cache_cold_export_ns": 45844300,
+          "samples": [
+            [
+              "schema",
+              21277600
+            ],
+            [
+              "duplicate",
+              293933800
+            ],
+            [
+              "matched",
+              269134000
+            ],
+            [
+              "public",
+              279266700
+            ],
+            [
+              "handwritten",
+              285213300
+            ],
+            [
+              "handwritten",
+              317314500
+            ],
+            [
+              "public",
+              334775600
+            ],
+            [
+              "matched",
+              348955000
+            ],
+            [
+              "duplicate",
+              357875500
+            ],
+            [
+              "schema",
+              28839700
+            ]
+          ],
+          "cache": {
+            "calls": 33,
+            "hits": 32,
+            "misses": 1,
+            "fallbacks": 0,
+            "entries": 1,
+            "schema_minor": 4,
+            "snapshot_bytes": 10563,
+            "generated_functions": 17,
+            "shallow_generated_code_bytes": 30416
+          }
+        }
+      },
+      "provenance": {
+        "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+        "lab_sha256_lf": {
+          "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+          "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+          "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+          "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+        }
+      }
+    },
+    {
+      "order": [
+        "duplicate",
+        "schema",
+        "public",
+        "matched",
+        "handwritten"
+      ],
+      "fixtures": {
+        "library": {
+          "normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+          "cache_cold_export_ns": 44945900,
+          "samples": [
+            [
+              "duplicate",
+              291461600
+            ],
+            [
+              "schema",
+              15654400
+            ],
+            [
+              "public",
+              303125800
+            ],
+            [
+              "matched",
+              303103300
+            ],
+            [
+              "handwritten",
+              335273800
+            ],
+            [
+              "handwritten",
+              338163300
+            ],
+            [
+              "matched",
+              365682300
+            ],
+            [
+              "public",
+              332577700
+            ],
+            [
+              "schema",
+              24845900
+            ],
+            [
+              "duplicate",
+              298768200
+            ]
+          ],
+          "cache": {
+            "calls": 33,
+            "hits": 32,
+            "misses": 1,
+            "fallbacks": 0,
+            "entries": 1,
+            "schema_minor": 4,
+            "snapshot_bytes": 10563,
+            "generated_functions": 17,
+            "shallow_generated_code_bytes": 30416
+          }
+        },
+        "inject": {
+          "normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+          "cache_cold_export_ns": 41903900,
+          "samples": [
+            [
+              "duplicate",
+              300444900
+            ],
+            [
+              "schema",
+              14362900
+            ],
+            [
+              "public",
+              297472100
+            ],
+            [
+              "matched",
+              290831500
+            ],
+            [
+              "handwritten",
+              278650900
+            ],
+            [
+              "handwritten",
+              272495500
+            ],
+            [
+              "matched",
+              278410200
+            ],
+            [
+              "public",
+              295204900
+            ],
+            [
+              "schema",
+              14111100
+            ],
+            [
+              "duplicate",
+              291285900
+            ]
+          ],
+          "cache": {
+            "calls": 33,
+            "hits": 32,
+            "misses": 1,
+            "fallbacks": 0,
+            "entries": 1,
+            "schema_minor": 5,
+            "snapshot_bytes": 10862,
+            "generated_functions": 18,
+            "shallow_generated_code_bytes": 31648
+          }
+        }
+      },
+      "provenance": {
+        "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+        "lab_sha256_lf": {
+          "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+          "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+          "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+          "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+        }
+      }
+    },
+    {
+      "order": [
+        "handwritten",
+        "duplicate",
+        "schema",
+        "public",
+        "matched"
+      ],
+      "fixtures": {
+        "inject": {
+          "normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+          "cache_cold_export_ns": 52141800,
+          "samples": [
+            [
+              "handwritten",
+              361124500
+            ],
+            [
+              "duplicate",
+              353278600
+            ],
+            [
+              "schema",
+              18213200
+            ],
+            [
+              "public",
+              344576200
+            ],
+            [
+              "matched",
+              357169100
+            ],
+            [
+              "matched",
+              450237500
+            ],
+            [
+              "public",
+              468116000
+            ],
+            [
+              "schema",
+              20460700
+            ],
+            [
+              "duplicate",
+              483845700
+            ],
+            [
+              "handwritten",
+              458524900
+            ]
+          ],
+          "cache": {
+            "calls": 33,
+            "hits": 32,
+            "misses": 1,
+            "fallbacks": 0,
+            "entries": 1,
+            "schema_minor": 5,
+            "snapshot_bytes": 10862,
+            "generated_functions": 18,
+            "shallow_generated_code_bytes": 31648
+          }
+        },
+        "library": {
+          "normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+          "cache_cold_export_ns": 65432100,
+          "samples": [
+            [
+              "handwritten",
+              482177000
+            ],
+            [
+              "duplicate",
+              622649100
+            ],
+            [
+              "schema",
+              36015300
+            ],
+            [
+              "public",
+              349400500
+            ],
+            [
+              "matched",
+              320616300
+            ],
+            [
+              "matched",
+              363257800
+            ],
+            [
+              "public",
+              352006400
+            ],
+            [
+              "schema",
+              22455600
+            ],
+            [
+              "duplicate",
+              338233400
+            ],
+            [
+              "handwritten",
+              318339300
+            ]
+          ],
+          "cache": {
+            "calls": 33,
+            "hits": 32,
+            "misses": 1,
+            "fallbacks": 0,
+            "entries": 1,
+            "schema_minor": 4,
+            "snapshot_bytes": 10563,
+            "generated_functions": 17,
+            "shallow_generated_code_bytes": 30416
+          }
+        }
+      },
+      "provenance": {
+        "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+        "lab_sha256_lf": {
+          "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+          "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+          "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+          "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+        }
+      }
+    },
+    {
+      "order": [
+        "schema",
+        "public",
+        "matched",
+        "handwritten",
+        "duplicate"
+      ],
+      "fixtures": {
+        "library": {
+          "normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+          "cache_cold_export_ns": 55567000,
+          "samples": [
+            [
+              "schema",
+              26825400
+            ],
+            [
+              "public",
+              358229800
+            ],
+            [
+              "matched",
+              362048300
+            ],
+            [
+              "handwritten",
+              365749500
+            ],
+            [
+              "duplicate",
+              326740000
+            ],
+            [
+              "duplicate",
+              334417200
+            ],
+            [
+              "handwritten",
+              325319600
+            ],
+            [
+              "matched",
+              360587000
+            ],
+            [
+              "public",
+              373359900
+            ],
+            [
+              "schema",
+              23471600
+            ]
+          ],
+          "cache": {
+            "calls": 33,
+            "hits": 32,
+            "misses": 1,
+            "fallbacks": 0,
+            "entries": 1,
+            "schema_minor": 4,
+            "snapshot_bytes": 10563,
+            "generated_functions": 17,
+            "shallow_generated_code_bytes": 30416
+          }
+        },
+        "inject": {
+          "normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+          "cache_cold_export_ns": 67475700,
+          "samples": [
+            [
+              "schema",
+              19588500
+            ],
+            [
+              "public",
+              352194500
+            ],
+            [
+              "matched",
+              359665900
+            ],
+            [
+              "handwritten",
+              324856500
+            ],
+            [
+              "duplicate",
+              339733900
+            ],
+            [
+              "duplicate",
+              357033200
+            ],
+            [
+              "handwritten",
+              468851500
+            ],
+            [
+              "matched",
+              334131100
+            ],
+            [
+              "public",
+              311813800
+            ],
+            [
+              "schema",
+              17766000
+            ]
+          ],
+          "cache": {
+            "calls": 33,
+            "hits": 32,
+            "misses": 1,
+            "fallbacks": 0,
+            "entries": 1,
+            "schema_minor": 5,
+            "snapshot_bytes": 10862,
+            "generated_functions": 18,
+            "shallow_generated_code_bytes": 31648
+          }
+        }
+      },
+      "provenance": {
+        "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+        "lab_sha256_lf": {
+          "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+          "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+          "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+          "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+        }
+      }
+    },
+    {
+      "order": [
+        "public",
+        "matched",
+        "handwritten",
+        "duplicate",
+        "schema"
+      ],
+      "fixtures": {
+        "inject": {
+          "normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+          "cache_cold_export_ns": 42750100,
+          "samples": [
+            [
+              "public",
+              350299000
+            ],
+            [
+              "matched",
+              360493500
+            ],
+            [
+              "handwritten",
+              377076800
+            ],
+            [
+              "duplicate",
+              348589000
+            ],
+            [
+              "schema",
+              15758300
+            ],
+            [
+              "schema",
+              16769000
+            ],
+            [
+              "duplicate",
+              356918400
+            ],
+            [
+              "handwritten",
+              369100600
+            ],
+            [
+              "matched",
+              365591600
+            ],
+            [
+              "public",
+              347983500
+            ]
+          ],
+          "cache": {
+            "calls": 33,
+            "hits": 32,
+            "misses": 1,
+            "fallbacks": 0,
+            "entries": 1,
+            "schema_minor": 5,
+            "snapshot_bytes": 10862,
+            "generated_functions": 18,
+            "shallow_generated_code_bytes": 31648
+          }
+        },
+        "library": {
+          "normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+          "cache_cold_export_ns": 44702100,
+          "samples": [
+            [
+              "public",
+              314925400
+            ],
+            [
+              "matched",
+              315028600
+            ],
+            [
+              "handwritten",
+              313880500
+            ],
+            [
+              "duplicate",
+              291844900
+            ],
+            [
+              "schema",
+              23275900
+            ],
+            [
+              "schema",
+              21849600
+            ],
+            [
+              "duplicate",
+              339129700
+            ],
+            [
+              "handwritten",
+              319211800
+            ],
+            [
+              "matched",
+              295378600
+            ],
+            [
+              "public",
+              363457400
+            ]
+          ],
+          "cache": {
+            "calls": 33,
+            "hits": 32,
+            "misses": 1,
+            "fallbacks": 0,
+            "entries": 1,
+            "schema_minor": 4,
+            "snapshot_bytes": 10563,
+            "generated_functions": 17,
+            "shallow_generated_code_bytes": 30416
+          }
+        }
+      },
+      "provenance": {
+        "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+        "lab_sha256_lf": {
+          "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+          "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+          "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+          "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+        }
+      }
+    },
+    {
+      "order": [
+        "matched",
+        "handwritten",
+        "duplicate",
+        "schema",
+        "public"
+      ],
+      "fixtures": {
+        "library": {
+          "normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+          "cache_cold_export_ns": 54083000,
+          "samples": [
+            [
+              "matched",
+              320296200
+            ],
+            [
+              "handwritten",
+              306295900
+            ],
+            [
+              "duplicate",
+              335585200
+            ],
+            [
+              "schema",
+              17938700
+            ],
+            [
+              "public",
+              280784100
+            ],
+            [
+              "public",
+              287668700
+            ],
+            [
+              "schema",
+              19218500
+            ],
+            [
+              "duplicate",
+              271537800
+            ],
+            [
+              "handwritten",
+              260754000
+            ],
+            [
+              "matched",
+              256416600
+            ]
+          ],
+          "cache": {
+            "calls": 33,
+            "hits": 32,
+            "misses": 1,
+            "fallbacks": 0,
+            "entries": 1,
+            "schema_minor": 4,
+            "snapshot_bytes": 10563,
+            "generated_functions": 17,
+            "shallow_generated_code_bytes": 30416
+          }
+        },
+        "inject": {
+          "normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+          "cache_cold_export_ns": 38950000,
+          "samples": [
+            [
+              "matched",
+              292132200
+            ],
+            [
+              "handwritten",
+              268608500
+            ],
+            [
+              "duplicate",
+              290041500
+            ],
+            [
+              "schema",
+              14271100
+            ],
+            [
+              "public",
+              268478800
+            ],
+            [
+              "public",
+              278508300
+            ],
+            [
+              "schema",
+              14298000
+            ],
+            [
+              "duplicate",
+              269530600
+            ],
+            [
+              "handwritten",
+              271903600
+            ],
+            [
+              "matched",
+              308817600
+            ]
+          ],
+          "cache": {
+            "calls": 33,
+            "hits": 32,
+            "misses": 1,
+            "fallbacks": 0,
+            "entries": 1,
+            "schema_minor": 5,
+            "snapshot_bytes": 10862,
+            "generated_functions": 18,
+            "shallow_generated_code_bytes": 31648
+          }
+        }
+      },
+      "provenance": {
+        "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+        "lab_sha256_lf": {
+          "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+          "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+          "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+          "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+        }
+      }
+    },
+    {
+      "order": [
+        "handwritten",
+        "public",
+        "schema",
+        "matched",
+        "duplicate"
+      ],
+      "fixtures": {
+        "inject": {
+          "normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+          "cache_cold_export_ns": 54749300,
+          "samples": [
+            [
+              "handwritten",
+              355273400
+            ],
+            [
+              "public",
+              346923200
+            ],
+            [
+              "schema",
+              17125100
+            ],
+            [
+              "matched",
+              330592800
+            ],
+            [
+              "duplicate",
+              346580100
+            ],
+            [
+              "duplicate",
+              334561200
+            ],
+            [
+              "matched",
+              312063500
+            ],
+            [
+              "schema",
+              14650900
+            ],
+            [
+              "public",
+              287279700
+            ],
+            [
+              "handwritten",
+              286194700
+            ]
+          ],
+          "cache": {
+            "calls": 33,
+            "hits": 32,
+            "misses": 1,
+            "fallbacks": 0,
+            "entries": 1,
+            "schema_minor": 5,
+            "snapshot_bytes": 10862,
+            "generated_functions": 18,
+            "shallow_generated_code_bytes": 31648
+          }
+        },
+        "library": {
+          "normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+          "cache_cold_export_ns": 48313400,
+          "samples": [
+            [
+              "handwritten",
+              291655000
+            ],
+            [
+              "public",
+              281898900
+            ],
+            [
+              "schema",
+              18571800
+            ],
+            [
+              "matched",
+              327681200
+            ],
+            [
+              "duplicate",
+              320957400
+            ],
+            [
+              "duplicate",
+              284765600
+            ],
+            [
+              "matched",
+              280085600
+            ],
+            [
+              "schema",
+              18364200
+            ],
+            [
+              "public",
+              277951400
+            ],
+            [
+              "handwritten",
+              279850600
+            ]
+          ],
+          "cache": {
+            "calls": 33,
+            "hits": 32,
+            "misses": 1,
+            "fallbacks": 0,
+            "entries": 1,
+            "schema_minor": 4,
+            "snapshot_bytes": 10563,
+            "generated_functions": 17,
+            "shallow_generated_code_bytes": 30416
+          }
+        }
+      },
+      "provenance": {
+        "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+        "lab_sha256_lf": {
+          "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+          "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+          "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+          "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+        }
+      }
+    },
+    {
+      "order": [
+        "public",
+        "schema",
+        "matched",
+        "duplicate",
+        "handwritten"
+      ],
+      "fixtures": {
+        "library": {
+          "normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+          "cache_cold_export_ns": 43119900,
+          "samples": [
+            [
+              "public",
+              290680500
+            ],
+            [
+              "schema",
+              17870700
+            ],
+            [
+              "matched",
+              284780300
+            ],
+            [
+              "duplicate",
+              290424800
+            ],
+            [
+              "handwritten",
+              274210000
+            ],
+            [
+              "handwritten",
+              445532700
+            ],
+            [
+              "duplicate",
+              305189900
+            ],
+            [
+              "matched",
+              290563500
+            ],
+            [
+              "schema",
+              18077100
+            ],
+            [
+              "public",
+              263403800
+            ]
+          ],
+          "cache": {
+            "calls": 33,
+            "hits": 32,
+            "misses": 1,
+            "fallbacks": 0,
+            "entries": 1,
+            "schema_minor": 4,
+            "snapshot_bytes": 10563,
+            "generated_functions": 17,
+            "shallow_generated_code_bytes": 30416
+          }
+        },
+        "inject": {
+          "normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+          "cache_cold_export_ns": 39250300,
+          "samples": [
+            [
+              "public",
+              278801300
+            ],
+            [
+              "schema",
+              14549800
+            ],
+            [
+              "matched",
+              296004600
+            ],
+            [
+              "duplicate",
+              271553000
+            ],
+            [
+              "handwritten",
+              278729100
+            ],
+            [
+              "handwritten",
+              270919900
+            ],
+            [
+              "duplicate",
+              282909300
+            ],
+            [
+              "matched",
+              283275300
+            ],
+            [
+              "schema",
+              16197400
+            ],
+            [
+              "public",
+              271156100
+            ]
+          ],
+          "cache": {
+            "calls": 33,
+            "hits": 32,
+            "misses": 1,
+            "fallbacks": 0,
+            "entries": 1,
+            "schema_minor": 5,
+            "snapshot_bytes": 10862,
+            "generated_functions": 18,
+            "shallow_generated_code_bytes": 31648
+          }
+        }
+      },
+      "provenance": {
+        "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+        "lab_sha256_lf": {
+          "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+          "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+          "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+          "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+        }
+      }
+    },
+    {
+      "order": [
+        "schema",
+        "matched",
+        "duplicate",
+        "handwritten",
+        "public"
+      ],
+      "fixtures": {
+        "inject": {
+          "normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+          "cache_cold_export_ns": 39941900,
+          "samples": [
+            [
+              "schema",
+              14250700
+            ],
+            [
+              "matched",
+              303487900
+            ],
+            [
+              "duplicate",
+              284889400
+            ],
+            [
+              "handwritten",
+              286982900
+            ],
+            [
+              "public",
+              303268400
+            ],
+            [
+              "public",
+              308570500
+            ],
+            [
+              "handwritten",
+              305268400
+            ],
+            [
+              "duplicate",
+              293919100
+            ],
+            [
+              "matched",
+              287440900
+            ],
+            [
+              "schema",
+              12690800
+            ]
+          ],
+          "cache": {
+            "calls": 33,
+            "hits": 32,
+            "misses": 1,
+            "fallbacks": 0,
+            "entries": 1,
+            "schema_minor": 5,
+            "snapshot_bytes": 10862,
+            "generated_functions": 18,
+            "shallow_generated_code_bytes": 31648
+          }
+        },
+        "library": {
+          "normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+          "cache_cold_export_ns": 58028000,
+          "samples": [
+            [
+              "schema",
+              17733700
+            ],
+            [
+              "matched",
+              296186800
+            ],
+            [
+              "duplicate",
+              283320400
+            ],
+            [
+              "handwritten",
+              260581100
+            ],
+            [
+              "public",
+              265204600
+            ],
+            [
+              "public",
+              259937500
+            ],
+            [
+              "handwritten",
+              282396900
+            ],
+            [
+              "duplicate",
+              291626500
+            ],
+            [
+              "matched",
+              264614000
+            ],
+            [
+              "schema",
+              19160200
+            ]
+          ],
+          "cache": {
+            "calls": 33,
+            "hits": 32,
+            "misses": 1,
+            "fallbacks": 0,
+            "entries": 1,
+            "schema_minor": 4,
+            "snapshot_bytes": 10563,
+            "generated_functions": 17,
+            "shallow_generated_code_bytes": 30416
+          }
+        }
+      },
+      "provenance": {
+        "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+        "lab_sha256_lf": {
+          "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+          "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+          "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+          "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+        }
+      }
+    },
+    {
+      "order": [
+        "duplicate",
+        "handwritten",
+        "public",
+        "schema",
+        "matched"
+      ],
+      "fixtures": {
+        "library": {
+          "normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+          "cache_cold_export_ns": 42358900,
+          "samples": [
+            [
+              "duplicate",
+              308689900
+            ],
+            [
+              "handwritten",
+              288030700
+            ],
+            [
+              "public",
+              291820200
+            ],
+            [
+              "schema",
+              18048600
+            ],
+            [
+              "matched",
+              278903300
+            ],
+            [
+              "matched",
+              311855000
+            ],
+            [
+              "schema",
+              19898100
+            ],
+            [
+              "public",
+              303543900
+            ],
+            [
+              "handwritten",
+              280963100
+            ],
+            [
+              "duplicate",
+              280215100
+            ]
+          ],
+          "cache": {
+            "calls": 33,
+            "hits": 32,
+            "misses": 1,
+            "fallbacks": 0,
+            "entries": 1,
+            "schema_minor": 4,
+            "snapshot_bytes": 10563,
+            "generated_functions": 17,
+            "shallow_generated_code_bytes": 30416
+          }
+        },
+        "inject": {
+          "normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+          "cache_cold_export_ns": 39001200,
+          "samples": [
+            [
+              "duplicate",
+              283745100
+            ],
+            [
+              "handwritten",
+              296171700
+            ],
+            [
+              "public",
+              285858100
+            ],
+            [
+              "schema",
+              13459900
+            ],
+            [
+              "matched",
+              270593900
+            ],
+            [
+              "matched",
+              285690800
+            ],
+            [
+              "schema",
+              13247900
+            ],
+            [
+              "public",
+              284330400
+            ],
+            [
+              "handwritten",
+              288391700
+            ],
+            [
+              "duplicate",
+              290947500
+            ]
+          ],
+          "cache": {
+            "calls": 33,
+            "hits": 32,
+            "misses": 1,
+            "fallbacks": 0,
+            "entries": 1,
+            "schema_minor": 5,
+            "snapshot_bytes": 10862,
+            "generated_functions": 18,
+            "shallow_generated_code_bytes": 31648
+          }
+        }
+      },
+      "provenance": {
+        "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+        "lab_sha256_lf": {
+          "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+          "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+          "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+          "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+        }
+      }
+    },
+    {
+      "order": [
+        "matched",
+        "duplicate",
+        "handwritten",
+        "public",
+        "schema"
+      ],
+      "fixtures": {
+        "inject": {
+          "normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+          "cache_cold_export_ns": 43467200,
+          "samples": [
+            [
+              "matched",
+              299626000
+            ],
+            [
+              "duplicate",
+              304136500
+            ],
+            [
+              "handwritten",
+              295341100
+            ],
+            [
+              "public",
+              291411300
+            ],
+            [
+              "schema",
+              15521900
+            ],
+            [
+              "schema",
+              14564600
+            ],
+            [
+              "public",
+              300799100
+            ],
+            [
+              "handwritten",
+              291012100
+            ],
+            [
+              "duplicate",
+              290125100
+            ],
+            [
+              "matched",
+              273103600
+            ]
+          ],
+          "cache": {
+            "calls": 33,
+            "hits": 32,
+            "misses": 1,
+            "fallbacks": 0,
+            "entries": 1,
+            "schema_minor": 5,
+            "snapshot_bytes": 10862,
+            "generated_functions": 18,
+            "shallow_generated_code_bytes": 31648
+          }
+        },
+        "library": {
+          "normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+          "cache_cold_export_ns": 42299900,
+          "samples": [
+            [
+              "matched",
+              290031900
+            ],
+            [
+              "duplicate",
+              328994500
+            ],
+            [
+              "handwritten",
+              286302400
+            ],
+            [
+              "public",
+              258025400
+            ],
+            [
+              "schema",
+              17734700
+            ],
+            [
+              "schema",
+              16858400
+            ],
+            [
+              "public",
+              261411500
+            ],
+            [
+              "handwritten",
+              265644400
+            ],
+            [
+              "duplicate",
+              268311700
+            ],
+            [
+              "matched",
+              271972700
+            ]
+          ],
+          "cache": {
+            "calls": 33,
+            "hits": 32,
+            "misses": 1,
+            "fallbacks": 0,
+            "entries": 1,
+            "schema_minor": 4,
+            "snapshot_bytes": 10563,
+            "generated_functions": 17,
+            "shallow_generated_code_bytes": 30416
+          }
+        }
+      },
+      "provenance": {
+        "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+        "lab_sha256_lf": {
+          "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+          "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+          "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+          "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+        }
+      }
+    }
+  ],
+  "summary": {
+    "inject": {
+      "lane_median_ns_per_op": {
+        "public": 305919450.0,
+        "duplicate": 295865400.0,
+        "matched": 298682900.0,
+        "handwritten": 296125650.0,
+        "schema": 15043250.0
+      },
+      "contrasts": {
+        "duplicate_vs_public": {
+          "median_delta_ns": 3612450.0,
+          "median_delta_pct": 1.0346672013118008,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -0.15964851006534664,
+              3.006316536568221
+            ],
+            "nominal_coverage": 0.96484375,
+            "pairs": 15
+          },
+          "alt_faster_blocks": 4
+        },
+        "matched_vs_public": {
+          "median_delta_ns": 3861900.0,
+          "median_delta_pct": 1.2303303723295356,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -3.2895065672605583,
+              4.486193922575965
+            ],
+            "nominal_coverage": 0.96484375,
+            "pairs": 15
+          },
+          "alt_faster_blocks": 7
+        },
+        "handwritten_vs_public": {
+          "median_delta_ns": 3504800.0,
+          "median_delta_pct": 1.1455639827569364,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -1.1837573500362297,
+              2.5210785556004645
+            ],
+            "nominal_coverage": 0.96484375,
+            "pairs": 15
+          },
+          "alt_faster_blocks": 6
+        },
+        "schema_vs_public": {
+          "median_delta_ns": -292093300.0,
+          "median_delta_pct": -94.98961609920106,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -95.31597006954718,
+              -94.77700662410503
+            ],
+            "nominal_coverage": 0.96484375,
+            "pairs": 15
+          },
+          "alt_faster_blocks": 15
+        },
+        "matched_vs_duplicate": {
+          "median_delta_ns": -1485050.0,
+          "median_delta_pct": -0.4262686915039504,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -3.5499745975597685,
+              3.258077272810911
+            ],
+            "nominal_coverage": 0.96484375,
+            "pairs": 15
+          },
+          "alt_faster_blocks": 8
+        },
+        "handwritten_vs_duplicate": {
+          "median_delta_ns": -2406650.0,
+          "median_delta_pct": -0.8681023037995561,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -3.4061741105391063,
+              3.115544868026321
+            ],
+            "nominal_coverage": 0.96484375,
+            "pairs": 15
+          },
+          "alt_faster_blocks": 9
+        },
+        "schema_vs_duplicate": {
+          "median_delta_ns": -281628400.0,
+          "median_delta_pct": -95.1880145498595,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -95.35268072009279,
+              -94.87375726090825
+            ],
+            "nominal_coverage": 0.96484375,
+            "pairs": 15
+          },
+          "alt_faster_blocks": 15
+        },
+        "handwritten_vs_matched": {
+          "median_delta_ns": -196900.0,
+          "median_delta_pct": -0.06196633110224781,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -3.747700316453939,
+              2.7672100694532853
+            ],
+            "nominal_coverage": 0.96484375,
+            "pairs": 15
+          },
+          "alt_faster_blocks": 8
+        },
+        "schema_vs_matched": {
+          "median_delta_ns": -284889650.0,
+          "median_delta_pct": -95.05552190183151,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -95.38197533236755,
+              -94.7468229335449
+            ],
+            "nominal_coverage": 0.96484375,
+            "pairs": 15
+          },
+          "alt_faster_blocks": 15
+        },
+        "schema_vs_handwritten": {
+          "median_delta_ns": -282654900.0,
+          "median_delta_pct": -95.16939513964029,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -95.36231499284564,
+              -94.83367758548364
+            ],
+            "nominal_coverage": 0.96484375,
+            "pairs": 15
+          },
+          "alt_faster_blocks": 15
+        }
+      }
+    },
+    "library": {
+      "lane_median_ns_per_op": {
+        "public": 297682050.0,
+        "duplicate": 298653100.0,
+        "matched": 303883400.0,
+        "handwritten": 301263900.0,
+        "schema": 20250150.0
+      },
+      "contrasts": {
+        "duplicate_vs_public": {
+          "median_delta_ns": 16004950.0,
+          "median_delta_pct": 5.097454688486569,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -6.988414210973515,
+              8.193743934762555
+            ],
+            "nominal_coverage": 0.96484375,
+            "pairs": 15
+          },
+          "alt_faster_blocks": 6
+        },
+        "matched_vs_public": {
+          "median_delta_ns": 2023350.0,
+          "median_delta_pct": 0.6590262592658602,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -3.3699523437774492,
+              6.790295426704507
+            ],
+            "nominal_coverage": 0.96484375,
+            "pairs": 15
+          },
+          "alt_faster_blocks": 7
+        },
+        "handwritten_vs_public": {
+          "median_delta_ns": 5827650.0,
+          "median_delta_pct": 2.0818600972438484,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -4.429272776104575,
+              6.258681275820033
+            ],
+            "nominal_coverage": 0.96484375,
+            "pairs": 15
+          },
+          "alt_faster_blocks": 6
+        },
+        "schema_vs_public": {
+          "median_delta_ns": -278708700.0,
+          "median_delta_pct": -93.34807722129747,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -93.51221465758911,
+              -92.10431511920524
+            ],
+            "nominal_coverage": 0.96484375,
+            "pairs": 15
+          },
+          "alt_faster_blocks": 15
+        },
+        "matched_vs_duplicate": {
+          "median_delta_ns": -7181800.0,
+          "median_delta_pct": -2.5757143753754597,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -5.008902644110003,
+              2.1306929240854533
+            ],
+            "nominal_coverage": 0.96484375,
+            "pairs": 15
+          },
+          "alt_faster_blocks": 9
+        },
+        "handwritten_vs_duplicate": {
+          "median_delta_ns": -3258750.0,
+          "median_delta_pct": -1.1234529574435825,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -6.600491169005296,
+              6.94583568693905
+            ],
+            "nominal_coverage": 0.96484375,
+            "pairs": 15
+          },
+          "alt_faster_blocks": 8
+        },
+        "schema_vs_duplicate": {
+          "median_delta_ns": -281356550.0,
+          "median_delta_pct": -93.58307697632598,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -93.9148751278122,
+              -92.39258076596609
+            ],
+            "nominal_coverage": 0.96484375,
+            "pairs": 15
+          },
+          "alt_faster_blocks": 15
+        },
+        "handwritten_vs_matched": {
+          "median_delta_ns": -4831450.0,
+          "median_delta_pct": -1.6755133577753045,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -3.6841632186970563,
+              4.014283129014906
+            ],
+            "nominal_coverage": 0.96484375,
+            "pairs": 15
+          },
+          "alt_faster_blocks": 8
+        },
+        "schema_vs_matched": {
+          "median_delta_ns": -282640850.0,
+          "median_delta_pct": -93.55707034766698,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -93.92266902371107,
+              -91.8915722493039
+            ],
+            "nominal_coverage": 0.96484375,
+            "pairs": 15
+          },
+          "alt_faster_blocks": 15
+        },
+        "schema_vs_handwritten": {
+          "median_delta_ns": -276205250.0,
+          "median_delta_pct": -93.33091151432582,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -93.98603076664472,
+              -92.69585141489311
+            ],
+            "nominal_coverage": 0.96484375,
+            "pairs": 15
+          },
+          "alt_faster_blocks": 15
+        }
+      }
+    }
+  }
+}

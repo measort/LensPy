@@ -1,0 +1,4465 @@
+{
+  "lenspy": {
+    "commit": "becff4d7755fd21278a0d8d643e477cfae76e12c",
+    "package_git_tree": "8d05eb2682a8140ddf68822a15adcd25d6739476"
+  },
+  "harness": {
+    "checkout_head": "d84ea5b5d0bb94092763960047916a05e90ab8fe",
+    "sha256_lf": {
+      "experiments/update_hotpath/paired.py": "c36778457c744b5258a1ff3c642578df1458ed43d2a1dd64c9eb5c5124646c7c",
+      "experiments/update_hotpath/nbconvert_worker.py": "b88f22858522236d24379040a352c8a13f114a7d9ea063c22d7e0be9fbfff4cb",
+      "experiments/application_reuse/paired.py": "2a2af9a204b93aa446f1ef4ffda7bcb4afd3d0afc76630d371ae728a2670f354",
+      "experiments/application_reuse/lab_replay.py": "c77f596d99d1ea2f65b8b7df3ccf2efeafc1d88c4d2355a5e26948bf245adbd9"
+    }
+  },
+  "runtime": {
+    "python": "3.12.13 (main, Apr 14 2026, 14:31:26) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.22000-SP0",
+    "architecture": "AMD64",
+    "clock": {
+      "implementation": "QueryPerformanceCounter()",
+      "monotonic": true,
+      "adjustable": false,
+      "resolution": 1e-07
+    },
+    "packages": {
+      "ast_serialize": "0.13.1",
+      "attrs": "26.1.0",
+      "beautifulsoup4": "4.15.0",
+      "defusedxml": "0.7.1",
+      "fastjsonschema": "2.22.3",
+      "Jinja2": "3.1.6",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "jupyterlab_pygments": "0.3.0",
+      "jupyter_client": "8.10.0",
+      "jupyter_core": "5.9.1",
+      "lenspy": "0.1.0a7",
+      "librt": "0.17.0",
+      "MarkupSafe": "3.0.4",
+      "mistune": "3.4.0",
+      "mypy": "2.4.1",
+      "mypy_extensions": "1.2.0",
+      "nbclient": "0.11.0",
+      "nbconvert": "7.17.2",
+      "nbformat": "5.10.4",
+      "packaging": "26.4",
+      "pandocfilters": "1.5.1",
+      "pathspec": "1.1.1",
+      "platformdirs": "4.14.9",
+      "Pygments": "2.21.0",
+      "python-dateutil": "4.0.0",
+      "pyzmq": "27.3.0",
+      "referencing": "0.37.0",
+      "rpds-py": "2026.9.1",
+      "soupsieve": "4.1.4",
+      "tornado": "6.6.1",
+      "traitlets": "5.16.1",
+      "turbohtml": "1.16.5",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6"
+    }
+  },
+  "settings": {
+    "lanes": [
+      "public",
+      "residual",
+      "matched",
+      "handwritten"
+    ],
+    "blocks": 12,
+    "hot_iterations": 30000,
+    "operations": 4,
+    "warmup": 2,
+    "seed": 20261202
+  },
+  "method": "One fresh process per lane per block, same workload seed within a block. Each complete cycle (one block per lane) places every lane once in each position. Intervals are pointwise binomial intervals for the median of 100*(alternative/base-1) across blocks. Nominal coverage assumes independent blocks with a common continuous median. The sign favors the alternative when negative. Compare directly measured boundaries.",
+  "summary": {
+    "e2e_inject": {
+      "lane_median_ns_per_op": {
+        "public": 332097037.5,
+        "residual": 337469087.5,
+        "matched": 337795150.0,
+        "handwritten": 313690087.5
+      },
+      "contrasts": {
+        "residual_vs_public": {
+          "median_delta_ns": 4477775.0,
+          "median_delta_pct": 1.8587837681638242,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -10.352560362721485,
+              11.446325769330157
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 6
+        },
+        "matched_vs_public": {
+          "median_delta_ns": -12570487.5,
+          "median_delta_pct": -3.4831673176288938,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -10.367064948023918,
+              9.740732056797064
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 8
+        },
+        "handwritten_vs_public": {
+          "median_delta_ns": -24668462.5,
+          "median_delta_pct": -6.84929896359312,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -9.564720490212064,
+              -0.28337664491758785
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 10
+        },
+        "matched_vs_residual": {
+          "median_delta_ns": -917662.5,
+          "median_delta_pct": -0.26187350997048386,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -11.76122570684801,
+              12.180506623784426
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 7
+        },
+        "handwritten_vs_residual": {
+          "median_delta_ns": -15513662.5,
+          "median_delta_pct": -4.514940704950776,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -15.646716496631207,
+              2.6892248756571924
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 8
+        },
+        "handwritten_vs_matched": {
+          "median_delta_ns": -14215600.0,
+          "median_delta_pct": -4.147377456128426,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -8.822646536032641,
+              4.5800497034329535
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 8
+        }
+      }
+    },
+    "e2e_library": {
+      "lane_median_ns_per_op": {
+        "public": 318380875.0,
+        "residual": 311634512.5,
+        "matched": 305408437.5,
+        "handwritten": 308187137.5
+      },
+      "contrasts": {
+        "residual_vs_public": {
+          "median_delta_ns": -7743687.5,
+          "median_delta_pct": -2.335303919194426,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -13.365486820515926,
+              9.17270310780971
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 9
+        },
+        "matched_vs_public": {
+          "median_delta_ns": -18990850.0,
+          "median_delta_pct": -5.705003277461962,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -11.794386767410202,
+              -0.8189389059624963
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 10
+        },
+        "handwritten_vs_public": {
+          "median_delta_ns": -8255912.5,
+          "median_delta_pct": -2.690594824567971,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -8.393480316851177,
+              12.070496653374096
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 7
+        },
+        "matched_vs_residual": {
+          "median_delta_ns": -1821000.0,
+          "median_delta_pct": -0.5738736505096098,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -5.830845953588359,
+              0.4953408030026196
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 7
+        },
+        "handwritten_vs_residual": {
+          "median_delta_ns": -146825.0,
+          "median_delta_pct": -0.0529628226297818,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -3.3881930881546785,
+              7.044355559402415
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 6
+        },
+        "handwritten_vs_matched": {
+          "median_delta_ns": 9428025.0,
+          "median_delta_pct": 3.1062475203301187,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -2.479199363626994,
+              7.9186253141233065
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 4
+        }
+      }
+    },
+    "hot_changed": {
+      "lane_median_ns_per_op": {
+        "public": 4840.391666666666,
+        "residual": 4390.768333333333,
+        "matched": 4393.4366666666665,
+        "handwritten": 2838.1066666666666
+      },
+      "contrasts": {
+        "residual_vs_public": {
+          "median_delta_ns": -174.9616666666666,
+          "median_delta_pct": -3.6867071622610323,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -19.503752600145518,
+              3.071600520922413
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 7
+        },
+        "matched_vs_public": {
+          "median_delta_ns": -208.61499999999978,
+          "median_delta_pct": -4.379669355303056,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -10.415588860058255,
+              2.0025953264006136
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 9
+        },
+        "handwritten_vs_public": {
+          "median_delta_ns": -2117.865,
+          "median_delta_pct": -42.97263676967292,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -47.60456298577982,
+              -32.03088127896982
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 12
+        },
+        "matched_vs_residual": {
+          "median_delta_ns": 21.46333333333314,
+          "median_delta_pct": 0.5167977145855374,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -7.569606310350174,
+              7.19025634024355
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 5
+        },
+        "handwritten_vs_residual": {
+          "median_delta_ns": -1568.6183333333329,
+          "median_delta_pct": -37.578727638692186,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -42.42946765968375,
+              -32.47253872711971
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 12
+        },
+        "handwritten_vs_matched": {
+          "median_delta_ns": -1653.9016666666666,
+          "median_delta_pct": -37.42912501040567,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -44.19184697157602,
+              -29.359919522020007
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 12
+        }
+      }
+    },
+    "hot_noop": {
+      "lane_median_ns_per_op": {
+        "public": 1659.2094294955155,
+        "residual": 1648.3161615151212,
+        "matched": 1586.7710313093928,
+        "handwritten": 635.6040145376946
+      },
+      "contrasts": {
+        "residual_vs_public": {
+          "median_delta_ns": -75.1608815978127,
+          "median_delta_pct": -4.595245729662173,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -9.523052115441565,
+              7.166916054912287
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 7
+        },
+        "matched_vs_public": {
+          "median_delta_ns": -22.465072855189874,
+          "median_delta_pct": -1.477187445862338,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -14.753107577235646,
+              3.8655492598654417
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 7
+        },
+        "handwritten_vs_public": {
+          "median_delta_ns": -999.2414390983961,
+          "median_delta_pct": -63.21653302631486,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -66.28099113789949,
+              -58.25194277640411
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 12
+        },
+        "matched_vs_residual": {
+          "median_delta_ns": -26.61798539561869,
+          "median_delta_pct": -1.5585496227001339,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -14.879992871665682,
+              12.156003638897994
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 6
+        },
+        "handwritten_vs_residual": {
+          "median_delta_ns": -1019.2524423993865,
+          "median_delta_pct": -62.4502914199615,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -64.42959936470602,
+              -57.6249610187715
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 12
+        },
+        "handwritten_vs_matched": {
+          "median_delta_ns": -964.4159914641059,
+          "median_delta_pct": -59.73156742364651,
+          "delta_pct_interval": {
+            "bounds_pct": [
+              -64.05999314588567,
+              -55.90078344145096
+            ],
+            "nominal_coverage": 0.96142578125,
+            "pairs": 12
+          },
+          "alt_faster_blocks": 12
+        }
+      }
+    }
+  },
+  "blocks": [
+    {
+      "seed": 20261202,
+      "order": [
+        "matched",
+        "handwritten",
+        "public",
+        "residual"
+      ],
+      "arms": {
+        "matched": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1344395200,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1272369500,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 131202600,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 48117000,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {}
+        },
+        "handwritten": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1430944400,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1299704300,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 80287100,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 17611500,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {}
+        },
+        "public": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1250697800,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1159720300,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 153233000,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 47754500,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {
+            "changed": {
+              "get": {
+                "elapsed_ns": 16544200,
+                "operations": 30000
+              },
+              "callback": {
+                "elapsed_ns": 19885400,
+                "operations": 30000
+              },
+              "put": {
+                "elapsed_ns": 91320900,
+                "operations": 30000
+              },
+              "identity_call": {
+                "elapsed_ns": 1209100,
+                "operations": 30000
+              }
+            },
+            "noop": {
+              "get": {
+                "elapsed_ns": 19231400,
+                "operations": 29991
+              },
+              "callback": {
+                "elapsed_ns": 22477300,
+                "operations": 29991
+              },
+              "put": {
+                "elapsed_ns": 10240900,
+                "operations": 29991
+              },
+              "identity_call": {
+                "elapsed_ns": 888100,
+                "operations": 29991
+              }
+            }
+          }
+        },
+        "residual": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1523587800,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1266098000,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 130534300,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 51542000,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {}
+        }
+      }
+    },
+    {
+      "seed": 20261203,
+      "order": [
+        "handwritten",
+        "public",
+        "residual",
+        "matched"
+      ],
+      "arms": {
+        "handwritten": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1290635700,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1470691600,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 91534400,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 19572700,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {}
+        },
+        "public": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1404326000,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1284996200,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 132230000,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 49306900,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {
+            "changed": {
+              "get": {
+                "elapsed_ns": 15469000,
+                "operations": 30000
+              },
+              "callback": {
+                "elapsed_ns": 17027400,
+                "operations": 30000
+              },
+              "put": {
+                "elapsed_ns": 86719600,
+                "operations": 30000
+              },
+              "identity_call": {
+                "elapsed_ns": 857800,
+                "operations": 30000
+              }
+            },
+            "noop": {
+              "get": {
+                "elapsed_ns": 15219600,
+                "operations": 29991
+              },
+              "callback": {
+                "elapsed_ns": 25122200,
+                "operations": 29991
+              },
+              "put": {
+                "elapsed_ns": 15696800,
+                "operations": 29991
+              },
+              "identity_call": {
+                "elapsed_ns": 1069900,
+                "operations": 29991
+              }
+            }
+          }
+        },
+        "residual": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1608116800,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1482589500,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 132911800,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 49380400,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {}
+        },
+        "matched": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1342877700,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1220933800,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 122850900,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 42032600,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {}
+        }
+      }
+    },
+    {
+      "seed": 20261204,
+      "order": [
+        "residual",
+        "matched",
+        "handwritten",
+        "public"
+      ],
+      "arms": {
+        "residual": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1126682200,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1052057000,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 121562100,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 45426300,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {}
+        },
+        "matched": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1263917800,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1052214200,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 116205700,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 45811900,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {}
+        },
+        "handwritten": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1152406800,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1135535100,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 82087800,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 16464800,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {}
+        },
+        "public": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1057050400,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1155843000,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 120772200,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 46258300,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {
+            "changed": {
+              "get": {
+                "elapsed_ns": 14360100,
+                "operations": 30000
+              },
+              "callback": {
+                "elapsed_ns": 15255300,
+                "operations": 30000
+              },
+              "put": {
+                "elapsed_ns": 77433400,
+                "operations": 30000
+              },
+              "identity_call": {
+                "elapsed_ns": 808400,
+                "operations": 30000
+              }
+            },
+            "noop": {
+              "get": {
+                "elapsed_ns": 13258600,
+                "operations": 29991
+              },
+              "callback": {
+                "elapsed_ns": 15051700,
+                "operations": 29991
+              },
+              "put": {
+                "elapsed_ns": 9531000,
+                "operations": 29991
+              },
+              "identity_call": {
+                "elapsed_ns": 1016000,
+                "operations": 29991
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261205,
+      "order": [
+        "public",
+        "residual",
+        "matched",
+        "handwritten"
+      ],
+      "arms": {
+        "public": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1331032100,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1054291100,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 120034400,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 45296000,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {
+            "changed": {
+              "get": {
+                "elapsed_ns": 13488800,
+                "operations": 30000
+              },
+              "callback": {
+                "elapsed_ns": 15330500,
+                "operations": 30000
+              },
+              "put": {
+                "elapsed_ns": 81953900,
+                "operations": 30000
+              },
+              "identity_call": {
+                "elapsed_ns": 828800,
+                "operations": 30000
+              }
+            },
+            "noop": {
+              "get": {
+                "elapsed_ns": 13676100,
+                "operations": 29991
+              },
+              "callback": {
+                "elapsed_ns": 15581400,
+                "operations": 29991
+              },
+              "put": {
+                "elapsed_ns": 9623700,
+                "operations": 29991
+              },
+              "identity_call": {
+                "elapsed_ns": 813400,
+                "operations": 29991
+              }
+            }
+          }
+        },
+        "residual": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1080244100,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1042389800,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 118764000,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 41097200,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {}
+        },
+        "matched": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1097025600,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1045657100,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 119383500,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 44394900,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {}
+        },
+        "handwritten": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1203722600,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1181999800,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 85596300,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 18910200,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {}
+        }
+      }
+    },
+    {
+      "seed": 20261206,
+      "order": [
+        "matched",
+        "handwritten",
+        "public",
+        "residual"
+      ],
+      "arms": {
+        "matched": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1357966000,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1222333700,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 129851900,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 48840400,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {}
+        },
+        "handwritten": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1285127600,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1316557000,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 78668900,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 20355900,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {}
+        },
+        "public": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1680799600,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1310676300,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 144307500,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 48660600,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {
+            "changed": {
+              "get": {
+                "elapsed_ns": 13398000,
+                "operations": 30000
+              },
+              "callback": {
+                "elapsed_ns": 17551300,
+                "operations": 30000
+              },
+              "put": {
+                "elapsed_ns": 88273100,
+                "operations": 30000
+              },
+              "identity_call": {
+                "elapsed_ns": 986000,
+                "operations": 30000
+              }
+            },
+            "noop": {
+              "get": {
+                "elapsed_ns": 15361800,
+                "operations": 29991
+              },
+              "callback": {
+                "elapsed_ns": 18072100,
+                "operations": 29991
+              },
+              "put": {
+                "elapsed_ns": 10226900,
+                "operations": 29991
+              },
+              "identity_call": {
+                "elapsed_ns": 870900,
+                "operations": 29991
+              }
+            }
+          }
+        },
+        "residual": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1340632700,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1298019200,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 125809500,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 54622600,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {}
+        }
+      }
+    },
+    {
+      "seed": 20261207,
+      "order": [
+        "handwritten",
+        "public",
+        "residual",
+        "matched"
+      ],
+      "arms": {
+        "handwritten": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1220415300,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1216311400,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 84690100,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 19524600,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {}
+        },
+        "public": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1223883500,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1262050800,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 159702600,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 53218400,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {
+            "changed": {
+              "get": {
+                "elapsed_ns": 14790800,
+                "operations": 30000
+              },
+              "callback": {
+                "elapsed_ns": 24740100,
+                "operations": 30000
+              },
+              "put": {
+                "elapsed_ns": 89831000,
+                "operations": 30000
+              },
+              "identity_call": {
+                "elapsed_ns": 868500,
+                "operations": 30000
+              }
+            },
+            "noop": {
+              "get": {
+                "elapsed_ns": 17558600,
+                "operations": 29991
+              },
+              "callback": {
+                "elapsed_ns": 26891100,
+                "operations": 29991
+              },
+              "put": {
+                "elapsed_ns": 11100000,
+                "operations": 29991
+              },
+              "identity_call": {
+                "elapsed_ns": 875600,
+                "operations": 29991
+              }
+            }
+          }
+        },
+        "residual": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1339697000,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1209771700,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 128554600,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 49144900,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {}
+        },
+        "matched": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1205636800,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1194589500,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 151752200,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 64512700,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {}
+        }
+      }
+    },
+    {
+      "seed": 20261208,
+      "order": [
+        "public",
+        "residual",
+        "matched",
+        "handwritten"
+      ],
+      "arms": {
+        "public": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1325744200,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1168116900,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 129232300,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 49734200,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {
+            "changed": {
+              "get": {
+                "elapsed_ns": 15200100,
+                "operations": 30000
+              },
+              "callback": {
+                "elapsed_ns": 19661100,
+                "operations": 30000
+              },
+              "put": {
+                "elapsed_ns": 82469300,
+                "operations": 30000
+              },
+              "identity_call": {
+                "elapsed_ns": 871000,
+                "operations": 30000
+              }
+            },
+            "noop": {
+              "get": {
+                "elapsed_ns": 17259300,
+                "operations": 29991
+              },
+              "callback": {
+                "elapsed_ns": 24615400,
+                "operations": 29991
+              },
+              "put": {
+                "elapsed_ns": 10249900,
+                "operations": 29991
+              },
+              "identity_call": {
+                "elapsed_ns": 849200,
+                "operations": 29991
+              }
+            }
+          }
+        },
+        "residual": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1477493200,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1322307200,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 133201800,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 46057900,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {}
+        },
+        "matched": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1227590800,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1183256500,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 131820300,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 51656700,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {}
+        },
+        "handwritten": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1207608100,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1231345900,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 86524300,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 22780200,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {}
+        }
+      }
+    },
+    {
+      "seed": 20261209,
+      "order": [
+        "residual",
+        "matched",
+        "handwritten",
+        "public"
+      ],
+      "arms": {
+        "residual": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1192328700,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1202202000,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 162861100,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 53356800,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {}
+        },
+        "matched": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1362401200,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1200704600,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 134026700,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 44712800,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {}
+        },
+        "handwritten": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1224393100,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1167903500,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 85708100,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 20159300,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {}
+        },
+        "public": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1229136200,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1224815400,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 149609400,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 49788500,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {
+            "changed": {
+              "get": {
+                "elapsed_ns": 14510100,
+                "operations": 30000
+              },
+              "callback": {
+                "elapsed_ns": 15200700,
+                "operations": 30000
+              },
+              "put": {
+                "elapsed_ns": 86690400,
+                "operations": 30000
+              },
+              "identity_call": {
+                "elapsed_ns": 903100,
+                "operations": 30000
+              }
+            },
+            "noop": {
+              "get": {
+                "elapsed_ns": 15458000,
+                "operations": 29991
+              },
+              "callback": {
+                "elapsed_ns": 20549600,
+                "operations": 29991
+              },
+              "put": {
+                "elapsed_ns": 11671900,
+                "operations": 29991
+              },
+              "identity_call": {
+                "elapsed_ns": 905600,
+                "operations": 29991
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261210,
+      "order": [
+        "handwritten",
+        "residual",
+        "public",
+        "matched"
+      ],
+      "arms": {
+        "handwritten": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1200605300,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1185528600,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 77670500,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 18208300,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {}
+        },
+        "residual": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1237954400,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1193242900,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 124647000,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 42969400,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {}
+        },
+        "public": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1285045100,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1547361500,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 167314400,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 60913200,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {
+            "changed": {
+              "get": {
+                "elapsed_ns": 17301600,
+                "operations": 30000
+              },
+              "callback": {
+                "elapsed_ns": 25420200,
+                "operations": 30000
+              },
+              "put": {
+                "elapsed_ns": 93511600,
+                "operations": 30000
+              },
+              "identity_call": {
+                "elapsed_ns": 881200,
+                "operations": 30000
+              }
+            },
+            "noop": {
+              "get": {
+                "elapsed_ns": 17910700,
+                "operations": 29991
+              },
+              "callback": {
+                "elapsed_ns": 25034100,
+                "operations": 29991
+              },
+              "put": {
+                "elapsed_ns": 17408400,
+                "operations": 29991
+              },
+              "identity_call": {
+                "elapsed_ns": 1544100,
+                "operations": 29991
+              }
+            }
+          }
+        },
+        "matched": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1410217900,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1364859700,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 194205800,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 47179400,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {}
+        }
+      }
+    },
+    {
+      "seed": 20261211,
+      "order": [
+        "residual",
+        "public",
+        "matched",
+        "handwritten"
+      ],
+      "arms": {
+        "residual": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1403045100,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1277433100,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 149913500,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 59859200,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {}
+        },
+        "public": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1436854700,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1515047900,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 222045400,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 56546500,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {
+            "changed": {
+              "get": {
+                "elapsed_ns": 16440500,
+                "operations": 30000
+              },
+              "callback": {
+                "elapsed_ns": 18479400,
+                "operations": 30000
+              },
+              "put": {
+                "elapsed_ns": 87991400,
+                "operations": 30000
+              },
+              "identity_call": {
+                "elapsed_ns": 858300,
+                "operations": 30000
+              }
+            },
+            "noop": {
+              "get": {
+                "elapsed_ns": 15031200,
+                "operations": 29991
+              },
+              "callback": {
+                "elapsed_ns": 16656400,
+                "operations": 29991
+              },
+              "put": {
+                "elapsed_ns": 10350700,
+                "operations": 29991
+              },
+              "identity_call": {
+                "elapsed_ns": 1220600,
+                "operations": 29991
+              }
+            }
+          }
+        },
+        "matched": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1395923700,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1264362500,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 131785900,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 45945500,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {}
+        },
+        "handwritten": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1334440900,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1234151200,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 86306000,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 19214600,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {}
+        }
+      }
+    },
+    {
+      "seed": 20261212,
+      "order": [
+        "matched",
+        "handwritten",
+        "residual",
+        "public"
+      ],
+      "arms": {
+        "matched": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1358900100,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1240148700,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 142422400,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 47998300,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {}
+        },
+        "handwritten": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1421138400,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1313410800,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 82945400,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 18651400,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {}
+        },
+        "residual": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1359120000,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1226978100,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 136888700,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 49980500,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {}
+        },
+        "public": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1516072300,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1416269400,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 146116000,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 55314200,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {
+            "changed": {
+              "get": {
+                "elapsed_ns": 19299400,
+                "operations": 30000
+              },
+              "callback": {
+                "elapsed_ns": 20111500,
+                "operations": 30000
+              },
+              "put": {
+                "elapsed_ns": 98443600,
+                "operations": 30000
+              },
+              "identity_call": {
+                "elapsed_ns": 876300,
+                "operations": 30000
+              }
+            },
+            "noop": {
+              "get": {
+                "elapsed_ns": 15854600,
+                "operations": 29991
+              },
+              "callback": {
+                "elapsed_ns": 17886600,
+                "operations": 29991
+              },
+              "put": {
+                "elapsed_ns": 9779300,
+                "operations": 29991
+              },
+              "identity_call": {
+                "elapsed_ns": 839000,
+                "operations": 29991
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261213,
+      "order": [
+        "public",
+        "matched",
+        "handwritten",
+        "residual"
+      ],
+      "arms": {
+        "public": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1448215300,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1392754800,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 142453000,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 54697800,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {
+            "changed": {
+              "get": {
+                "elapsed_ns": 15248100,
+                "operations": 30000
+              },
+              "callback": {
+                "elapsed_ns": 21928200,
+                "operations": 30000
+              },
+              "put": {
+                "elapsed_ns": 90588400,
+                "operations": 30000
+              },
+              "identity_call": {
+                "elapsed_ns": 905100,
+                "operations": 30000
+              }
+            },
+            "noop": {
+              "get": {
+                "elapsed_ns": 16676200,
+                "operations": 29991
+              },
+              "callback": {
+                "elapsed_ns": 17270500,
+                "operations": 29991
+              },
+              "put": {
+                "elapsed_ns": 10625100,
+                "operations": 29991
+              },
+              "identity_call": {
+                "elapsed_ns": 874100,
+                "operations": 29991
+              }
+            }
+          }
+        },
+        "matched": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1388582400,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1308289300,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 167233200,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 62762500,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {}
+        },
+        "handwritten": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1295776600,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1275854200,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 89083000,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 17603400,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {}
+        },
+        "residual": {
+          "timings": {
+            "e2e_inject": {
+              "elapsed_ns": 1536130600,
+              "operations": 4
+            },
+            "e2e_library": {
+              "elapsed_ns": 1353418700,
+              "operations": 4
+            },
+            "hot_changed": {
+              "elapsed_ns": 156015300,
+              "operations": 30000
+            },
+            "hot_noop": {
+              "elapsed_ns": 49488900,
+              "operations": 29991
+            }
+          },
+          "checks": {
+            "cell_contract": {
+              "fixture_cases": 6,
+              "dynamic_config": true,
+              "missing_or_null_metadata": true,
+              "errors": {
+                "outputs": [
+                  "AttributeError",
+                  "outputs"
+                ],
+                "execution_count": [
+                  "AttributeError",
+                  "execution_count"
+                ],
+                "cell_type": [
+                  "AttributeError",
+                  "cell_type"
+                ]
+              }
+            },
+            "inject_normalized_sha256": "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+            "library_normalized_sha256": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "provenance": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "lab.py": "847578baed2fa73d9874f277c6248756ca2660188e14e8adaea7e52b2591ec68",
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "patches/handwritten.patch": "0910325ac27fe0c62010a1a7ebd689a047cfe1e95152f8e063347d7cb33686e0",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "nbconvert": "7.17.2",
+            "nbformat": "5.10.4",
+            "inject": {
+              "path": "tests/exporters/files/notebook_inject.ipynb",
+              "sha256": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "cells": 15,
+              "code": 13,
+              "changed": 12,
+              "noop": 1
+            },
+            "library": {
+              "path": "docs/source/nbconvert_library.ipynb",
+              "sha256": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc",
+              "cells": 40,
+              "code": 13,
+              "changed": 0,
+              "noop": 13
+            }
+          },
+          "diagnostics": {}
+        }
+      }
+    }
+  ]
+}
