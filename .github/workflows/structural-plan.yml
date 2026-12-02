@@ -53,3 +53,26 @@ jobs:
           name: structural-plan-st3
           path: ${{ runner.temp }}/st3.json
           if-no-files-found: error
+
+  st4-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Run ST-4 runtime and differential tests
+        run: |
+          $env:PYTHONPATH = "src"
+          python -m unittest discover -s tests -p test_repr_boundaries.py -v
+          python -m unittest discover -s experiments/structural_plan -p test_st4.py -v
+      - name: Measure ST-4 optic description caching
+        run: |
+          python experiments/structural_plan/benchmark_st4.py --samples 9 --iterations 100 --memory-optics 5000 --output "$env:RUNNER_TEMP\st4-windows.json"
+          Get-FileHash "$env:RUNNER_TEMP\st4-windows.json" -Algorithm SHA256
+          Get-Content "$env:RUNNER_TEMP\st4-windows.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: structural-plan-st4-windows
+          path: \${{ runner.temp }}\st4-windows.json
+          if-no-files-found: error
