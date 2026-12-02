@@ -1,0 +1,2162 @@
+{
+  "worker": "nbconvert_worker.py",
+  "revisions": {
+    "main": {
+      "commit": "becff4d7755fd21278a0d8d643e477cfae76e12c",
+      "package_git_tree": "8d05eb2682a8140ddf68822a15adcd25d6739476"
+    },
+    "candidate": {
+      "commit": "b7b8fda494252505404149880d9c931b5695ff0a",
+      "package_git_tree": "c07a56a71f8d4f4e18a9eac974b7c7c6fff67784"
+    }
+  },
+  "runtime": {
+    "python": "3.12.13 (main, Apr 14 2026, 14:31:26) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.22000-SP0",
+    "architecture": "AMD64",
+    "clock": {
+      "implementation": "QueryPerformanceCounter()",
+      "monotonic": true,
+      "adjustable": false,
+      "resolution": 1e-07
+    },
+    "packages": {
+      "ast_serialize": "0.13.1",
+      "attrs": "26.1.0",
+      "beautifulsoup4": "4.15.0",
+      "defusedxml": "0.7.1",
+      "fastjsonschema": "2.22.3",
+      "Jinja2": "3.1.6",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "jupyterlab_pygments": "0.3.0",
+      "jupyter_client": "8.10.0",
+      "jupyter_core": "5.9.1",
+      "lenspy": "0.1.0a7",
+      "librt": "0.17.0",
+      "MarkupSafe": "3.0.4",
+      "mistune": "3.4.0",
+      "mypy": "2.4.1",
+      "mypy_extensions": "1.2.0",
+      "nbclient": "0.11.0",
+      "nbconvert": "7.17.2",
+      "nbformat": "5.10.4",
+      "packaging": "26.4",
+      "pandocfilters": "1.5.1",
+      "pathspec": "1.1.1",
+      "platformdirs": "4.14.9",
+      "Pygments": "2.21.0",
+      "python-dateutil": "4.0.0",
+      "pyzmq": "27.3.0",
+      "referencing": "0.37.0",
+      "rpds-py": "2026.9.1",
+      "soupsieve": "4.1.4",
+      "tornado": "6.6.1",
+      "traitlets": "5.16.1",
+      "turbohtml": "1.16.5",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6"
+    }
+  },
+  "settings": {
+    "requests": 16,
+    "warmup": 2,
+    "pairs": 12,
+    "profile_pairs": 1,
+    "seed": 20261202
+  },
+  "method": "Fresh sequential applications per arm and pair with the same interpreter, dependencies and workload seed. Randomized AB/BA blocks balance measurement order. Timing uses the worker's uninstrumented application batches. Delta is 100*(candidate/main-1) within each pair. Intervals use binomial order statistics across process pairs; nominal coverage assumes independent pairs with a common continuous median. They describe one replay on one host. Profile workers run separately after timing.",
+  "summary": {
+    "new_service": {
+      "main_median_us": 288004.378125,
+      "candidate_median_us": 287299.390625,
+      "paired_median_delta_us": 952.4812500000407,
+      "paired_median_delta_pct": 0.34385444610409155,
+      "paired_delta_pct": [
+        -1.1406445181680769,
+        1.2476927421290585,
+        -6.519538201007102,
+        -22.176226487270156,
+        8.740455741208141,
+        7.72565494122508,
+        24.393482397138232,
+        -0.4116900365820686,
+        -0.32788417184382856,
+        5.747587528351383,
+        1.0155930640520117,
+        -3.1620131341769886
+      ],
+      "paired_median_interval": {
+        "bounds_pct": [
+          -3.1620131341769886,
+          7.72565494122508
+        ],
+        "nominal_coverage": 0.96142578125,
+        "pairs": 12
+      },
+      "candidate_faster_pairs": 6
+    },
+    "retained_service": {
+      "main_median_us": 277484.28125,
+      "candidate_median_us": 281220.046875,
+      "paired_median_delta_us": 2581.306249999994,
+      "paired_median_delta_pct": 0.8906533845940534,
+      "paired_delta_pct": [
+        0.19046497567889453,
+        -0.7797638640036353,
+        13.787832453623249,
+        -5.014752535785261,
+        3.4311273543518706,
+        -0.7124263069770875,
+        15.320319061374565,
+        -7.690029164051005,
+        6.669679077490631,
+        1.9619831932263354,
+        -1.194480221697003,
+        1.5908417935092123
+      ],
+      "paired_median_interval": {
+        "bounds_pct": [
+          -1.194480221697003,
+          6.669679077490631
+        ],
+        "nominal_coverage": 0.96142578125,
+        "pairs": 12
+      },
+      "candidate_faster_pairs": 5
+    }
+  },
+  "timing_pairs": [
+    {
+      "seed": 20261202,
+      "order": [
+        "main",
+        "candidate"
+      ],
+      "arms": {
+        "main": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "package": "7.17.2",
+            "upstream_files": {
+              "nbconvert/preprocessors/clearoutput.py": "81657dade38c5f82449157a07e24f43ff9a2518696720647423dbce647df0546",
+              "pyproject.toml": "127efc02a6cacd9975e663299bfee00965986194f2fdfdbe6f1ae711d7c89a13",
+              "tests/exporters/files/notebook_inject.ipynb": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "docs/source/nbconvert_library.ipynb": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc"
+            },
+            "patched_preprocessor": "d8adbcb9c5799a3ac0d8336ad29d90d0ca5d5b2666c2e5b421b3d9fb8df716cb",
+            "notebooks": [
+              {
+                "cells": 15,
+                "code": 13,
+                "outputs_before": 12
+              },
+              {
+                "cells": 40,
+                "code": 13,
+                "outputs_before": 0
+              }
+            ],
+            "native_output_sha256": [
+              "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+              "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+            ],
+            "new_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+            "retained_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "elapsed_ns": {
+            "new_service": 4368205800,
+            "retained_service": 4264773600
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        },
+        "candidate": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "package": "7.17.2",
+            "upstream_files": {
+              "nbconvert/preprocessors/clearoutput.py": "81657dade38c5f82449157a07e24f43ff9a2518696720647423dbce647df0546",
+              "pyproject.toml": "127efc02a6cacd9975e663299bfee00965986194f2fdfdbe6f1ae711d7c89a13",
+              "tests/exporters/files/notebook_inject.ipynb": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "docs/source/nbconvert_library.ipynb": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc"
+            },
+            "patched_preprocessor": "d8adbcb9c5799a3ac0d8336ad29d90d0ca5d5b2666c2e5b421b3d9fb8df716cb",
+            "notebooks": [
+              {
+                "cells": 15,
+                "code": 13,
+                "outputs_before": 12
+              },
+              {
+                "cells": 40,
+                "code": 13,
+                "outputs_before": 0
+              }
+            ],
+            "native_output_sha256": [
+              "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+              "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+            ],
+            "new_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+            "retained_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "elapsed_ns": {
+            "new_service": 4318380100,
+            "retained_service": 4272896500
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261203,
+      "order": [
+        "candidate",
+        "main"
+      ],
+      "arms": {
+        "candidate": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "package": "7.17.2",
+            "upstream_files": {
+              "nbconvert/preprocessors/clearoutput.py": "81657dade38c5f82449157a07e24f43ff9a2518696720647423dbce647df0546",
+              "pyproject.toml": "127efc02a6cacd9975e663299bfee00965986194f2fdfdbe6f1ae711d7c89a13",
+              "tests/exporters/files/notebook_inject.ipynb": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "docs/source/nbconvert_library.ipynb": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc"
+            },
+            "patched_preprocessor": "d8adbcb9c5799a3ac0d8336ad29d90d0ca5d5b2666c2e5b421b3d9fb8df716cb",
+            "notebooks": [
+              {
+                "cells": 15,
+                "code": 13,
+                "outputs_before": 12
+              },
+              {
+                "cells": 40,
+                "code": 13,
+                "outputs_before": 0
+              }
+            ],
+            "native_output_sha256": [
+              "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+              "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+            ],
+            "new_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+            "retained_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "elapsed_ns": {
+            "new_service": 4418724300,
+            "retained_service": 4264492000
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        },
+        "main": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "package": "7.17.2",
+            "upstream_files": {
+              "nbconvert/preprocessors/clearoutput.py": "81657dade38c5f82449157a07e24f43ff9a2518696720647423dbce647df0546",
+              "pyproject.toml": "127efc02a6cacd9975e663299bfee00965986194f2fdfdbe6f1ae711d7c89a13",
+              "tests/exporters/files/notebook_inject.ipynb": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "docs/source/nbconvert_library.ipynb": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc"
+            },
+            "patched_preprocessor": "d8adbcb9c5799a3ac0d8336ad29d90d0ca5d5b2666c2e5b421b3d9fb8df716cb",
+            "notebooks": [
+              {
+                "cells": 15,
+                "code": 13,
+                "outputs_before": 12
+              },
+              {
+                "cells": 40,
+                "code": 13,
+                "outputs_before": 0
+              }
+            ],
+            "native_output_sha256": [
+              "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+              "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+            ],
+            "new_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+            "retained_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "elapsed_ns": {
+            "new_service": 4364271600,
+            "retained_service": 4298006300
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261204,
+      "order": [
+        "main",
+        "candidate"
+      ],
+      "arms": {
+        "main": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "package": "7.17.2",
+            "upstream_files": {
+              "nbconvert/preprocessors/clearoutput.py": "81657dade38c5f82449157a07e24f43ff9a2518696720647423dbce647df0546",
+              "pyproject.toml": "127efc02a6cacd9975e663299bfee00965986194f2fdfdbe6f1ae711d7c89a13",
+              "tests/exporters/files/notebook_inject.ipynb": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "docs/source/nbconvert_library.ipynb": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc"
+            },
+            "patched_preprocessor": "d8adbcb9c5799a3ac0d8336ad29d90d0ca5d5b2666c2e5b421b3d9fb8df716cb",
+            "notebooks": [
+              {
+                "cells": 15,
+                "code": 13,
+                "outputs_before": 12
+              },
+              {
+                "cells": 40,
+                "code": 13,
+                "outputs_before": 0
+              }
+            ],
+            "native_output_sha256": [
+              "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+              "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+            ],
+            "new_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+            "retained_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "elapsed_ns": {
+            "new_service": 4653271300,
+            "retained_service": 4298802600
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        },
+        "candidate": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "package": "7.17.2",
+            "upstream_files": {
+              "nbconvert/preprocessors/clearoutput.py": "81657dade38c5f82449157a07e24f43ff9a2518696720647423dbce647df0546",
+              "pyproject.toml": "127efc02a6cacd9975e663299bfee00965986194f2fdfdbe6f1ae711d7c89a13",
+              "tests/exporters/files/notebook_inject.ipynb": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "docs/source/nbconvert_library.ipynb": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc"
+            },
+            "patched_preprocessor": "d8adbcb9c5799a3ac0d8336ad29d90d0ca5d5b2666c2e5b421b3d9fb8df716cb",
+            "notebooks": [
+              {
+                "cells": 15,
+                "code": 13,
+                "outputs_before": 12
+              },
+              {
+                "cells": 40,
+                "code": 13,
+                "outputs_before": 0
+              }
+            ],
+            "native_output_sha256": [
+              "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+              "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+            ],
+            "new_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+            "retained_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "elapsed_ns": {
+            "new_service": 4349899500,
+            "retained_service": 4891514300
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261205,
+      "order": [
+        "candidate",
+        "main"
+      ],
+      "arms": {
+        "candidate": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "package": "7.17.2",
+            "upstream_files": {
+              "nbconvert/preprocessors/clearoutput.py": "81657dade38c5f82449157a07e24f43ff9a2518696720647423dbce647df0546",
+              "pyproject.toml": "127efc02a6cacd9975e663299bfee00965986194f2fdfdbe6f1ae711d7c89a13",
+              "tests/exporters/files/notebook_inject.ipynb": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "docs/source/nbconvert_library.ipynb": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc"
+            },
+            "patched_preprocessor": "d8adbcb9c5799a3ac0d8336ad29d90d0ca5d5b2666c2e5b421b3d9fb8df716cb",
+            "notebooks": [
+              {
+                "cells": 15,
+                "code": 13,
+                "outputs_before": 12
+              },
+              {
+                "cells": 40,
+                "code": 13,
+                "outputs_before": 0
+              }
+            ],
+            "native_output_sha256": [
+              "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+              "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+            ],
+            "new_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+            "retained_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "elapsed_ns": {
+            "new_service": 4384215900,
+            "retained_service": 4271476700
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        },
+        "main": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "package": "7.17.2",
+            "upstream_files": {
+              "nbconvert/preprocessors/clearoutput.py": "81657dade38c5f82449157a07e24f43ff9a2518696720647423dbce647df0546",
+              "pyproject.toml": "127efc02a6cacd9975e663299bfee00965986194f2fdfdbe6f1ae711d7c89a13",
+              "tests/exporters/files/notebook_inject.ipynb": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "docs/source/nbconvert_library.ipynb": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc"
+            },
+            "patched_preprocessor": "d8adbcb9c5799a3ac0d8336ad29d90d0ca5d5b2666c2e5b421b3d9fb8df716cb",
+            "notebooks": [
+              {
+                "cells": 15,
+                "code": 13,
+                "outputs_before": 12
+              },
+              {
+                "cells": 40,
+                "code": 13,
+                "outputs_before": 0
+              }
+            ],
+            "native_output_sha256": [
+              "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+              "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+            ],
+            "new_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+            "retained_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "elapsed_ns": {
+            "new_service": 5633517500,
+            "retained_service": 4496989600
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261206,
+      "order": [
+        "main",
+        "candidate"
+      ],
+      "arms": {
+        "main": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "package": "7.17.2",
+            "upstream_files": {
+              "nbconvert/preprocessors/clearoutput.py": "81657dade38c5f82449157a07e24f43ff9a2518696720647423dbce647df0546",
+              "pyproject.toml": "127efc02a6cacd9975e663299bfee00965986194f2fdfdbe6f1ae711d7c89a13",
+              "tests/exporters/files/notebook_inject.ipynb": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "docs/source/nbconvert_library.ipynb": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc"
+            },
+            "patched_preprocessor": "d8adbcb9c5799a3ac0d8336ad29d90d0ca5d5b2666c2e5b421b3d9fb8df716cb",
+            "notebooks": [
+              {
+                "cells": 15,
+                "code": 13,
+                "outputs_before": 12
+              },
+              {
+                "cells": 40,
+                "code": 13,
+                "outputs_before": 0
+              }
+            ],
+            "native_output_sha256": [
+              "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+              "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+            ],
+            "new_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+            "retained_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "elapsed_ns": {
+            "new_service": 4768350900,
+            "retained_service": 4677555900
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        },
+        "candidate": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "package": "7.17.2",
+            "upstream_files": {
+              "nbconvert/preprocessors/clearoutput.py": "81657dade38c5f82449157a07e24f43ff9a2518696720647423dbce647df0546",
+              "pyproject.toml": "127efc02a6cacd9975e663299bfee00965986194f2fdfdbe6f1ae711d7c89a13",
+              "tests/exporters/files/notebook_inject.ipynb": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "docs/source/nbconvert_library.ipynb": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc"
+            },
+            "patched_preprocessor": "d8adbcb9c5799a3ac0d8336ad29d90d0ca5d5b2666c2e5b421b3d9fb8df716cb",
+            "notebooks": [
+              {
+                "cells": 15,
+                "code": 13,
+                "outputs_before": 12
+              },
+              {
+                "cells": 40,
+                "code": 13,
+                "outputs_before": 0
+              }
+            ],
+            "native_output_sha256": [
+              "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+              "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+            ],
+            "new_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+            "retained_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "elapsed_ns": {
+            "new_service": 5185126500,
+            "retained_service": 4838048800
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261207,
+      "order": [
+        "candidate",
+        "main"
+      ],
+      "arms": {
+        "candidate": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "package": "7.17.2",
+            "upstream_files": {
+              "nbconvert/preprocessors/clearoutput.py": "81657dade38c5f82449157a07e24f43ff9a2518696720647423dbce647df0546",
+              "pyproject.toml": "127efc02a6cacd9975e663299bfee00965986194f2fdfdbe6f1ae711d7c89a13",
+              "tests/exporters/files/notebook_inject.ipynb": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "docs/source/nbconvert_library.ipynb": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc"
+            },
+            "patched_preprocessor": "d8adbcb9c5799a3ac0d8336ad29d90d0ca5d5b2666c2e5b421b3d9fb8df716cb",
+            "notebooks": [
+              {
+                "cells": 15,
+                "code": 13,
+                "outputs_before": 12
+              },
+              {
+                "cells": 40,
+                "code": 13,
+                "outputs_before": 0
+              }
+            ],
+            "native_output_sha256": [
+              "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+              "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+            ],
+            "new_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+            "retained_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "elapsed_ns": {
+            "new_service": 4920453100,
+            "retained_service": 4560216900
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        },
+        "main": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "package": "7.17.2",
+            "upstream_files": {
+              "nbconvert/preprocessors/clearoutput.py": "81657dade38c5f82449157a07e24f43ff9a2518696720647423dbce647df0546",
+              "pyproject.toml": "127efc02a6cacd9975e663299bfee00965986194f2fdfdbe6f1ae711d7c89a13",
+              "tests/exporters/files/notebook_inject.ipynb": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "docs/source/nbconvert_library.ipynb": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc"
+            },
+            "patched_preprocessor": "d8adbcb9c5799a3ac0d8336ad29d90d0ca5d5b2666c2e5b421b3d9fb8df716cb",
+            "notebooks": [
+              {
+                "cells": 15,
+                "code": 13,
+                "outputs_before": 12
+              },
+              {
+                "cells": 40,
+                "code": 13,
+                "outputs_before": 0
+              }
+            ],
+            "native_output_sha256": [
+              "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+              "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+            ],
+            "new_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+            "retained_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "elapsed_ns": {
+            "new_service": 4567577800,
+            "retained_service": 4592938200
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261208,
+      "order": [
+        "main",
+        "candidate"
+      ],
+      "arms": {
+        "main": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "package": "7.17.2",
+            "upstream_files": {
+              "nbconvert/preprocessors/clearoutput.py": "81657dade38c5f82449157a07e24f43ff9a2518696720647423dbce647df0546",
+              "pyproject.toml": "127efc02a6cacd9975e663299bfee00965986194f2fdfdbe6f1ae711d7c89a13",
+              "tests/exporters/files/notebook_inject.ipynb": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "docs/source/nbconvert_library.ipynb": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc"
+            },
+            "patched_preprocessor": "d8adbcb9c5799a3ac0d8336ad29d90d0ca5d5b2666c2e5b421b3d9fb8df716cb",
+            "notebooks": [
+              {
+                "cells": 15,
+                "code": 13,
+                "outputs_before": 12
+              },
+              {
+                "cells": 40,
+                "code": 13,
+                "outputs_before": 0
+              }
+            ],
+            "native_output_sha256": [
+              "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+              "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+            ],
+            "new_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+            "retained_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "elapsed_ns": {
+            "new_service": 4451029100,
+            "retained_service": 4410875500
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        },
+        "candidate": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "package": "7.17.2",
+            "upstream_files": {
+              "nbconvert/preprocessors/clearoutput.py": "81657dade38c5f82449157a07e24f43ff9a2518696720647423dbce647df0546",
+              "pyproject.toml": "127efc02a6cacd9975e663299bfee00965986194f2fdfdbe6f1ae711d7c89a13",
+              "tests/exporters/files/notebook_inject.ipynb": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "docs/source/nbconvert_library.ipynb": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc"
+            },
+            "patched_preprocessor": "d8adbcb9c5799a3ac0d8336ad29d90d0ca5d5b2666c2e5b421b3d9fb8df716cb",
+            "notebooks": [
+              {
+                "cells": 15,
+                "code": 13,
+                "outputs_before": 12
+              },
+              {
+                "cells": 40,
+                "code": 13,
+                "outputs_before": 0
+              }
+            ],
+            "native_output_sha256": [
+              "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+              "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+            ],
+            "new_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+            "retained_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "elapsed_ns": {
+            "new_service": 5536790100,
+            "retained_service": 5086635700
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261209,
+      "order": [
+        "candidate",
+        "main"
+      ],
+      "arms": {
+        "candidate": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "package": "7.17.2",
+            "upstream_files": {
+              "nbconvert/preprocessors/clearoutput.py": "81657dade38c5f82449157a07e24f43ff9a2518696720647423dbce647df0546",
+              "pyproject.toml": "127efc02a6cacd9975e663299bfee00965986194f2fdfdbe6f1ae711d7c89a13",
+              "tests/exporters/files/notebook_inject.ipynb": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "docs/source/nbconvert_library.ipynb": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc"
+            },
+            "patched_preprocessor": "d8adbcb9c5799a3ac0d8336ad29d90d0ca5d5b2666c2e5b421b3d9fb8df716cb",
+            "notebooks": [
+              {
+                "cells": 15,
+                "code": 13,
+                "outputs_before": 12
+              },
+              {
+                "cells": 40,
+                "code": 13,
+                "outputs_before": 0
+              }
+            ],
+            "native_output_sha256": [
+              "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+              "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+            ],
+            "new_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+            "retained_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "elapsed_ns": {
+            "new_service": 5061564700,
+            "retained_service": 4411240300
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        },
+        "main": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "package": "7.17.2",
+            "upstream_files": {
+              "nbconvert/preprocessors/clearoutput.py": "81657dade38c5f82449157a07e24f43ff9a2518696720647423dbce647df0546",
+              "pyproject.toml": "127efc02a6cacd9975e663299bfee00965986194f2fdfdbe6f1ae711d7c89a13",
+              "tests/exporters/files/notebook_inject.ipynb": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "docs/source/nbconvert_library.ipynb": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc"
+            },
+            "patched_preprocessor": "d8adbcb9c5799a3ac0d8336ad29d90d0ca5d5b2666c2e5b421b3d9fb8df716cb",
+            "notebooks": [
+              {
+                "cells": 15,
+                "code": 13,
+                "outputs_before": 12
+              },
+              {
+                "cells": 40,
+                "code": 13,
+                "outputs_before": 0
+              }
+            ],
+            "native_output_sha256": [
+              "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+              "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+            ],
+            "new_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+            "retained_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "elapsed_ns": {
+            "new_service": 5082488800,
+            "retained_service": 4778725700
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261210,
+      "order": [
+        "candidate",
+        "main"
+      ],
+      "arms": {
+        "candidate": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "package": "7.17.2",
+            "upstream_files": {
+              "nbconvert/preprocessors/clearoutput.py": "81657dade38c5f82449157a07e24f43ff9a2518696720647423dbce647df0546",
+              "pyproject.toml": "127efc02a6cacd9975e663299bfee00965986194f2fdfdbe6f1ae711d7c89a13",
+              "tests/exporters/files/notebook_inject.ipynb": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "docs/source/nbconvert_library.ipynb": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc"
+            },
+            "patched_preprocessor": "d8adbcb9c5799a3ac0d8336ad29d90d0ca5d5b2666c2e5b421b3d9fb8df716cb",
+            "notebooks": [
+              {
+                "cells": 15,
+                "code": 13,
+                "outputs_before": 12
+              },
+              {
+                "cells": 40,
+                "code": 13,
+                "outputs_before": 0
+              }
+            ],
+            "native_output_sha256": [
+              "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+              "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+            ],
+            "new_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+            "retained_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "elapsed_ns": {
+            "new_service": 4633320400,
+            "retained_service": 4700568800
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        },
+        "main": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "package": "7.17.2",
+            "upstream_files": {
+              "nbconvert/preprocessors/clearoutput.py": "81657dade38c5f82449157a07e24f43ff9a2518696720647423dbce647df0546",
+              "pyproject.toml": "127efc02a6cacd9975e663299bfee00965986194f2fdfdbe6f1ae711d7c89a13",
+              "tests/exporters/files/notebook_inject.ipynb": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "docs/source/nbconvert_library.ipynb": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc"
+            },
+            "patched_preprocessor": "d8adbcb9c5799a3ac0d8336ad29d90d0ca5d5b2666c2e5b421b3d9fb8df716cb",
+            "notebooks": [
+              {
+                "cells": 15,
+                "code": 13,
+                "outputs_before": 12
+              },
+              {
+                "cells": 40,
+                "code": 13,
+                "outputs_before": 0
+              }
+            ],
+            "native_output_sha256": [
+              "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+              "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+            ],
+            "new_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+            "retained_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "elapsed_ns": {
+            "new_service": 4648562300,
+            "retained_service": 4406658800
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261211,
+      "order": [
+        "main",
+        "candidate"
+      ],
+      "arms": {
+        "main": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "package": "7.17.2",
+            "upstream_files": {
+              "nbconvert/preprocessors/clearoutput.py": "81657dade38c5f82449157a07e24f43ff9a2518696720647423dbce647df0546",
+              "pyproject.toml": "127efc02a6cacd9975e663299bfee00965986194f2fdfdbe6f1ae711d7c89a13",
+              "tests/exporters/files/notebook_inject.ipynb": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "docs/source/nbconvert_library.ipynb": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc"
+            },
+            "patched_preprocessor": "d8adbcb9c5799a3ac0d8336ad29d90d0ca5d5b2666c2e5b421b3d9fb8df716cb",
+            "notebooks": [
+              {
+                "cells": 15,
+                "code": 13,
+                "outputs_before": 12
+              },
+              {
+                "cells": 40,
+                "code": 13,
+                "outputs_before": 0
+              }
+            ],
+            "native_output_sha256": [
+              "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+              "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+            ],
+            "new_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+            "retained_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "elapsed_ns": {
+            "new_service": 4561639100,
+            "retained_service": 4353411400
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        },
+        "candidate": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "package": "7.17.2",
+            "upstream_files": {
+              "nbconvert/preprocessors/clearoutput.py": "81657dade38c5f82449157a07e24f43ff9a2518696720647423dbce647df0546",
+              "pyproject.toml": "127efc02a6cacd9975e663299bfee00965986194f2fdfdbe6f1ae711d7c89a13",
+              "tests/exporters/files/notebook_inject.ipynb": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "docs/source/nbconvert_library.ipynb": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc"
+            },
+            "patched_preprocessor": "d8adbcb9c5799a3ac0d8336ad29d90d0ca5d5b2666c2e5b421b3d9fb8df716cb",
+            "notebooks": [
+              {
+                "cells": 15,
+                "code": 13,
+                "outputs_before": 12
+              },
+              {
+                "cells": 40,
+                "code": 13,
+                "outputs_before": 0
+              }
+            ],
+            "native_output_sha256": [
+              "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+              "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+            ],
+            "new_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+            "retained_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "elapsed_ns": {
+            "new_service": 4823823300,
+            "retained_service": 4438824600
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261212,
+      "order": [
+        "candidate",
+        "main"
+      ],
+      "arms": {
+        "candidate": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "package": "7.17.2",
+            "upstream_files": {
+              "nbconvert/preprocessors/clearoutput.py": "81657dade38c5f82449157a07e24f43ff9a2518696720647423dbce647df0546",
+              "pyproject.toml": "127efc02a6cacd9975e663299bfee00965986194f2fdfdbe6f1ae711d7c89a13",
+              "tests/exporters/files/notebook_inject.ipynb": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "docs/source/nbconvert_library.ipynb": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc"
+            },
+            "patched_preprocessor": "d8adbcb9c5799a3ac0d8336ad29d90d0ca5d5b2666c2e5b421b3d9fb8df716cb",
+            "notebooks": [
+              {
+                "cells": 15,
+                "code": 13,
+                "outputs_before": 12
+              },
+              {
+                "cells": 40,
+                "code": 13,
+                "outputs_before": 0
+              }
+            ],
+            "native_output_sha256": [
+              "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+              "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+            ],
+            "new_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+            "retained_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "elapsed_ns": {
+            "new_service": 4547652400,
+            "retained_service": 4415244700
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        },
+        "main": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "package": "7.17.2",
+            "upstream_files": {
+              "nbconvert/preprocessors/clearoutput.py": "81657dade38c5f82449157a07e24f43ff9a2518696720647423dbce647df0546",
+              "pyproject.toml": "127efc02a6cacd9975e663299bfee00965986194f2fdfdbe6f1ae711d7c89a13",
+              "tests/exporters/files/notebook_inject.ipynb": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "docs/source/nbconvert_library.ipynb": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc"
+            },
+            "patched_preprocessor": "d8adbcb9c5799a3ac0d8336ad29d90d0ca5d5b2666c2e5b421b3d9fb8df716cb",
+            "notebooks": [
+              {
+                "cells": 15,
+                "code": 13,
+                "outputs_before": 12
+              },
+              {
+                "cells": 40,
+                "code": 13,
+                "outputs_before": 0
+              }
+            ],
+            "native_output_sha256": [
+              "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+              "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+            ],
+            "new_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+            "retained_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "elapsed_ns": {
+            "new_service": 4501931100,
+            "retained_service": 4468621500
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261213,
+      "order": [
+        "main",
+        "candidate"
+      ],
+      "arms": {
+        "main": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "package": "7.17.2",
+            "upstream_files": {
+              "nbconvert/preprocessors/clearoutput.py": "81657dade38c5f82449157a07e24f43ff9a2518696720647423dbce647df0546",
+              "pyproject.toml": "127efc02a6cacd9975e663299bfee00965986194f2fdfdbe6f1ae711d7c89a13",
+              "tests/exporters/files/notebook_inject.ipynb": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "docs/source/nbconvert_library.ipynb": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc"
+            },
+            "patched_preprocessor": "d8adbcb9c5799a3ac0d8336ad29d90d0ca5d5b2666c2e5b421b3d9fb8df716cb",
+            "notebooks": [
+              {
+                "cells": 15,
+                "code": 13,
+                "outputs_before": 12
+              },
+              {
+                "cells": 40,
+                "code": 13,
+                "outputs_before": 0
+              }
+            ],
+            "native_output_sha256": [
+              "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+              "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+            ],
+            "new_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+            "retained_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "elapsed_ns": {
+            "new_service": 4709164500,
+            "retained_service": 4681728900
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        },
+        "candidate": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "package": "7.17.2",
+            "upstream_files": {
+              "nbconvert/preprocessors/clearoutput.py": "81657dade38c5f82449157a07e24f43ff9a2518696720647423dbce647df0546",
+              "pyproject.toml": "127efc02a6cacd9975e663299bfee00965986194f2fdfdbe6f1ae711d7c89a13",
+              "tests/exporters/files/notebook_inject.ipynb": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "docs/source/nbconvert_library.ipynb": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc"
+            },
+            "patched_preprocessor": "d8adbcb9c5799a3ac0d8336ad29d90d0ca5d5b2666c2e5b421b3d9fb8df716cb",
+            "notebooks": [
+              {
+                "cells": 15,
+                "code": 13,
+                "outputs_before": 12
+              },
+              {
+                "cells": 40,
+                "code": 13,
+                "outputs_before": 0
+              }
+            ],
+            "native_output_sha256": [
+              "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+              "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+            ],
+            "new_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+            "retained_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "elapsed_ns": {
+            "new_service": 4560260100,
+            "retained_service": 4756207800
+          },
+          "requests": {
+            "new_service": 16,
+            "retained_service": 16
+          }
+        }
+      }
+    }
+  ],
+  "profile_pairs": [
+    {
+      "seed": 20261214,
+      "order": [
+        "main",
+        "candidate"
+      ],
+      "arms": {
+        "main": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "package": "7.17.2",
+            "upstream_files": {
+              "nbconvert/preprocessors/clearoutput.py": "81657dade38c5f82449157a07e24f43ff9a2518696720647423dbce647df0546",
+              "pyproject.toml": "127efc02a6cacd9975e663299bfee00965986194f2fdfdbe6f1ae711d7c89a13",
+              "tests/exporters/files/notebook_inject.ipynb": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "docs/source/nbconvert_library.ipynb": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc"
+            },
+            "patched_preprocessor": "d8adbcb9c5799a3ac0d8336ad29d90d0ca5d5b2666c2e5b421b3d9fb8df716cb",
+            "notebooks": [
+              {
+                "cells": 15,
+                "code": 13,
+                "outputs_before": 12
+              },
+              {
+                "cells": 40,
+                "code": 13,
+                "outputs_before": 0
+              }
+            ],
+            "native_output_sha256": [
+              "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+              "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+            ],
+            "new_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+            "retained_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "profile": {
+            "instances": [
+              {
+                "number": 1,
+                "kind": "PLens",
+                "born": "new_service_warmup",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_warmup": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_warmup": 13
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 2,
+                "kind": "PLens",
+                "born": "new_service_warmup",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_warmup": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_warmup": 13
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 3,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 13
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 4,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 13
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 5,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 13
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 6,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 13
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 7,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 13
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 8,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 13
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 9,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 13
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 10,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 13
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 11,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 13
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 12,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 13
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 13,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 13
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 14,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 13
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 15,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 13
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 16,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 13
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 17,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 13
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 18,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 13
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 19,
+                "kind": "PLens",
+                "born": "retained_service_startup",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "retained_service_startup": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "retained_service_warmup": 26,
+                  "retained_service_requests": 208
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              }
+            ]
+          },
+          "snapshots": {
+            "new_service": {
+              "direct_roots": {},
+              "live_optics": [],
+              "live_optic_bytes": 0,
+              "distinct_cached_text_bytes": 0,
+              "live_directly_bound_updates_by_optic": {},
+              "live_directly_bound_update_bytes": 0,
+              "live_bytes_allocated_in_lenspy_since_start": 0,
+              "allocation_sites_in_lenspy": {}
+            },
+            "startup": {
+              "direct_roots": {
+                "clear_update": {
+                  "type": "Update",
+                  "optic_number": null
+                }
+              },
+              "live_optics": [],
+              "live_optic_bytes": 0,
+              "distinct_cached_text_bytes": 0,
+              "live_directly_bound_updates_by_optic": {
+                "19": 1
+              },
+              "live_directly_bound_update_bytes": 56,
+              "live_bytes_allocated_in_lenspy_since_start": 550,
+              "allocation_sites_in_lenspy": {
+                "optics.py": {
+                  "bytes": 326,
+                  "blocks": 5
+                },
+                "_engine.py": {
+                  "bytes": 224,
+                  "blocks": 2
+                }
+              }
+            },
+            "retained_service": {
+              "direct_roots": {
+                "clear_update": {
+                  "type": "Update",
+                  "optic_number": null
+                }
+              },
+              "live_optics": [],
+              "live_optic_bytes": 0,
+              "distinct_cached_text_bytes": 0,
+              "live_directly_bound_updates_by_optic": {
+                "19": 1
+              },
+              "live_directly_bound_update_bytes": 56,
+              "live_bytes_allocated_in_lenspy_since_start": 550,
+              "allocation_sites_in_lenspy": {
+                "optics.py": {
+                  "bytes": 326,
+                  "blocks": 5
+                },
+                "_engine.py": {
+                  "bytes": 224,
+                  "blocks": 2
+                }
+              }
+            }
+          }
+        },
+        "candidate": {
+          "checks": {
+            "integration_commit": "54547fea6f40c2e4386b1a4785b24f84231db97a",
+            "lab_sha256_lf": {
+              "patches/lenspy.patch": "2178dcf48add7c37c4cf7e1db326eec7292e06c53e5821d7556176f9f93aa859",
+              "uv.lock": "c63e7a3e8532427d995f377f2dca9ca940e735180e69aed79aca49106b586424"
+            },
+            "upstream_commit": "3793bf8574408dc6c38266b8c9a80be015285386",
+            "package": "7.17.2",
+            "upstream_files": {
+              "nbconvert/preprocessors/clearoutput.py": "81657dade38c5f82449157a07e24f43ff9a2518696720647423dbce647df0546",
+              "pyproject.toml": "127efc02a6cacd9975e663299bfee00965986194f2fdfdbe6f1ae711d7c89a13",
+              "tests/exporters/files/notebook_inject.ipynb": "fe19076c19e59df4dfeeddd40fd3bc759fd6b587691137fdb663e153e61bd286",
+              "docs/source/nbconvert_library.ipynb": "4618c1c110515b9eac51efa24f771dca8fc8e5367504c316973b9f63448decfc"
+            },
+            "patched_preprocessor": "d8adbcb9c5799a3ac0d8336ad29d90d0ca5d5b2666c2e5b421b3d9fb8df716cb",
+            "notebooks": [
+              {
+                "cells": 15,
+                "code": 13,
+                "outputs_before": 12
+              },
+              {
+                "cells": 40,
+                "code": 13,
+                "outputs_before": 0
+              }
+            ],
+            "native_output_sha256": [
+              "47de4b48b6148566d90e5e4fa2aa9f349b603d4a5201108c898917c092640691",
+              "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+            ],
+            "new_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8",
+            "retained_service": "6f773a9ddaa08c23b6050c7e23e123fbe5ed2b28756711adf6f6f6fa1bc403e8"
+          },
+          "profile": {
+            "instances": [
+              {
+                "number": 1,
+                "kind": "PLens",
+                "born": "new_service_warmup",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_warmup": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_warmup": 13
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 2,
+                "kind": "PLens",
+                "born": "new_service_warmup",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_warmup": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_warmup": 13
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 3,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 13
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 4,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 13
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 5,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 13
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 6,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 13
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 7,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 13
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 8,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 13
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 9,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 13
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 10,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 13
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 11,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 13
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 12,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 13
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 13,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 13
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 14,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 13
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 15,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 13
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 16,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 13
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 17,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 13
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 18,
+                "kind": "PLens",
+                "born": "new_service_requests",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "new_service_requests": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "new_service_requests": 13
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 19,
+                "kind": "PLens",
+                "born": "retained_service_startup",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 1,
+                "repeat_binds": 0,
+                "binds_by_phase": {
+                  "retained_service_startup": 1
+                },
+                "direct_update_calls_by_phase": {
+                  "retained_service_warmup": 26,
+                  "retained_service_requests": 208
+                },
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              }
+            ]
+          },
+          "snapshots": {
+            "new_service": {
+              "direct_roots": {},
+              "live_optics": [],
+              "live_optic_bytes": 0,
+              "distinct_cached_text_bytes": 0,
+              "live_directly_bound_updates_by_optic": {},
+              "live_directly_bound_update_bytes": 0,
+              "live_bytes_allocated_in_lenspy_since_start": 0,
+              "allocation_sites_in_lenspy": {}
+            },
+            "startup": {
+              "direct_roots": {
+                "clear_update": {
+                  "type": "Update",
+                  "optic_number": null
+                }
+              },
+              "live_optics": [],
+              "live_optic_bytes": 0,
+              "distinct_cached_text_bytes": 0,
+              "live_directly_bound_updates_by_optic": {
+                "19": 1
+              },
+              "live_directly_bound_update_bytes": 56,
+              "live_bytes_allocated_in_lenspy_since_start": 550,
+              "allocation_sites_in_lenspy": {
+                "optics.py": {
+                  "bytes": 326,
+                  "blocks": 5
+                },
+                "_engine.py": {
+                  "bytes": 224,
+                  "blocks": 2
+                }
+              }
+            },
+            "retained_service": {
+              "direct_roots": {
+                "clear_update": {
+                  "type": "Update",
+                  "optic_number": null
+                }
+              },
+              "live_optics": [],
+              "live_optic_bytes": 0,
+              "distinct_cached_text_bytes": 0,
+              "live_directly_bound_updates_by_optic": {
+                "19": 1
+              },
+              "live_directly_bound_update_bytes": 56,
+              "live_bytes_allocated_in_lenspy_since_start": 550,
+              "allocation_sites_in_lenspy": {
+                "optics.py": {
+                  "bytes": 326,
+                  "blocks": 5
+                },
+                "_engine.py": {
+                  "bytes": 224,
+                  "blocks": 2
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

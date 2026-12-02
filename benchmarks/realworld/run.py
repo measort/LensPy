@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+from contextlib import nullcontext
 import difflib
 import hashlib
 import importlib.metadata
@@ -168,7 +169,11 @@ def stats(values: list[float]) -> dict[str, Any]:
     }
 
 
-async def measure(upstream: Path, roots: dict[str, Path], args: argparse.Namespace) -> dict[str, Any]:
+async def measure(
+    upstream: Path, roots: dict[str, Path], args: argparse.Namespace, *,
+    arms: tuple[str, ...] = ARMS, load_module=load_file, route_batch=None,
+    completed_batch=None,
+) -> dict[str, Any]:
     # Fixed, public fixture values: no production settings, credentials, or DB.
     os.environ.update({
         "PROJECT_NAME": "LensPy isolated route comparison",
@@ -229,11 +234,11 @@ async def measure(upstream: Path, roots: dict[str, Path], args: argparse.Namespa
     headers["absent"] = {}
 
     try:
-        for arm in ARMS:
+        for arm in arms:
             root = roots[arm]
             if arm != "native":
                 helper_name = f"app.benchmark_update_{arm}"
-                helper = load_file(helper_name, root / f"backend/app/benchmark_update_{arm}.py")
+                helper = load_module(helper_name, root / f"backend/app/benchmark_update_{arm}.py")
                 action = helper.apply_candidate
 
                 def transform(item: Item, request: ItemUpdate, apply: Any = action) -> None:
@@ -246,7 +251,7 @@ async def measure(upstream: Path, roots: dict[str, Path], args: argparse.Namespa
                     item.sqlmodel_update(update_dict)
 
             transforms[arm] = transform
-            module = load_file(f"benchmark_items_{arm}", root / ROUTE)
+            module = load_module(f"benchmark_items_{arm}", root / ROUTE)
             app = FastAPI()
             app.include_router(module.router, prefix="/api/v1")
             engine = create_engine("sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool)
@@ -285,7 +290,7 @@ async def measure(upstream: Path, roots: dict[str, Path], args: argparse.Namespa
         checks: dict[str, Any] = {}
         for name, body, user, identity, expected in cases:
             results: dict[str, Any] = {}
-            for arm in ARMS:
+            for arm in arms:
                 reset(arm)
                 before = state(arm)
                 response = await clients[arm].put(f"/api/v1/items/{identity}", json=body, headers=headers[user])
@@ -305,14 +310,15 @@ async def measure(upstream: Path, roots: dict[str, Path], args: argparse.Namespa
                     assert recovery.status_code == 200
                     assert state(arm) == before | {"title": "Recovered title"}
                     results[arm]["next_request_recovered"] = True
-            assert results["handwritten"] == results["lenspy"], (name, "candidate arms differ")
-            if name != "null_title":
+            if "handwritten" in results and "lenspy" in results:
+                assert results["handwritten"] == results["lenspy"], (name, "candidate arms differ")
+            if name != "null_title" and "native" in results and "handwritten" in results:
                 assert results["native"] == results["handwritten"], (name, "native observable difference")
             checks[name] = results
 
         # Source snapshot and ORM identity contracts are checked outside timing.
         identity_checks: dict[str, Any] = {}
-        for arm in ARMS:
+        for arm in arms:
             model = row()
             identity = id(model)
             request = ItemUpdate(title="Replacement", description=None)
@@ -336,7 +342,7 @@ async def measure(upstream: Path, roots: dict[str, Path], args: argparse.Namespa
         # Independently prove that alternating payloads execute real UPDATEs.
         # Remove the SQL event hook before any measured batch.
         sql_probes: dict[str, Any] = {}
-        for arm in ARMS:
+        for arm in arms:
             reset(arm)
             statements: list[str] = []
 
@@ -370,14 +376,14 @@ async def measure(upstream: Path, roots: dict[str, Path], args: argparse.Namespa
         for scenario, bodies in scenarios.items():
             request_models = [ItemUpdate.model_validate(body) for body in bodies]
             encoded = [json.dumps(body).encode() for body in bodies]
-            samples = {kind: {arm: [] for arm in ARMS} for kind in ("hotpath", "asgi")}
+            samples = {kind: {arm: [] for arm in arms} for kind in ("hotpath", "asgi")}
             for round_index in range(args.samples):
                 # A randomized starting permutation, then balanced rotations, avoids
                 # always measuring the same arm after warmup or at a cooler CPU state.
-                if round_index % 3 == 0:
-                    base = list(ARMS)
+                if round_index % len(arms) == 0:
+                    base = list(arms)
                     rng.shuffle(base)
-                offset = round_index % 3
+                offset = round_index % len(arms)
                 order = base[offset:] + base[:offset]
                 orders.append({"scenario": scenario, "round": round_index, "arms": order})
                 for arm in order:
@@ -400,16 +406,20 @@ async def measure(upstream: Path, roots: dict[str, Path], args: argparse.Namespa
                         response = await client.put(url, content=encoded[index % 2], headers=request_headers)
                         assert response.status_code == 200
                     reset(arm)
-                    start = time.perf_counter_ns()
-                    for index in range(args.requests):
-                        response = await client.put(url, content=encoded[index % 2], headers=request_headers)
-                        assert response.status_code == 200
-                    elapsed = time.perf_counter_ns() - start
+                    context = nullcontext() if route_batch is None else route_batch(arm, scenario)
+                    with context:
+                        start = time.perf_counter_ns()
+                        for index in range(args.requests):
+                            response = await client.put(url, content=encoded[index % 2], headers=request_headers)
+                            assert response.status_code == 200
+                        elapsed = time.perf_counter_ns() - start
                     samples["asgi"][arm].append(elapsed / args.requests / 1000)
                     expected_body = bodies[(args.requests - 1) % 2]
                     persisted = state(arm)
                     for key, value in expected_body.items():
                         assert persisted[key] == value
+                    if completed_batch is not None:
+                        completed_batch(arm, scenario, elapsed, persisted)
             results[scenario] = {kind: {arm: stats(values) for arm, values in entries.items()} for kind, entries in samples.items()}
         return {"correctness": checks, "identity": identity_checks, "sql_probes": sql_probes, "measurements": results, "orders": orders}
     finally:

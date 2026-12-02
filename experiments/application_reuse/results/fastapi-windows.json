@@ -1,0 +1,2859 @@
+{
+  "worker": "fastapi_workload.py",
+  "revisions": {
+    "main": {
+      "commit": "becff4d7755fd21278a0d8d643e477cfae76e12c",
+      "package_git_tree": "8d05eb2682a8140ddf68822a15adcd25d6739476"
+    },
+    "candidate": {
+      "commit": "b7b8fda494252505404149880d9c931b5695ff0a",
+      "package_git_tree": "c07a56a71f8d4f4e18a9eac974b7c7c6fff67784"
+    }
+  },
+  "runtime": {
+    "python": "3.14.4 (main, Apr 14 2026, 14:30:57) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.22000-SP0",
+    "architecture": "AMD64",
+    "clock": {
+      "implementation": "QueryPerformanceCounter()",
+      "monotonic": true,
+      "adjustable": false,
+      "resolution": 1e-07
+    },
+    "packages": {
+      "alembic": "1.20.0",
+      "annotated-doc": "0.0.4",
+      "annotated-types": "0.7.0",
+      "anyio": "4.14.2",
+      "app": "0.1.0",
+      "argon2-cffi": "25.1.0",
+      "argon2-cffi-bindings": "25.1.0",
+      "bcrypt": "5.0.0",
+      "certifi": "2026.10.19",
+      "cffi": "2.0.0",
+      "click": "8.4.2",
+      "colorama": "0.4.6",
+      "detect-installer": "0.1.0",
+      "dkimpy": "1.1.8",
+      "dnspython": "2.9.2",
+      "emails": "1.1.2",
+      "email-validator": "2.3.0",
+      "fastapi": "0.141.1",
+      "fastapi-cli": "0.0.32",
+      "fastapi-cloud-cli": "0.21.0",
+      "fastar": "0.11.0",
+      "greenlet": "3.5.2",
+      "h11": "0.16.0",
+      "httpcore": "1.0.9",
+      "httptools": "0.8.0",
+      "httpx": "0.28.1",
+      "idna": "3.18",
+      "Jinja2": "3.1.6",
+      "Mako": "1.4.2",
+      "markdown-it-py": "4.2.0",
+      "MarkupSafe": "3.0.3",
+      "mdurl": "0.1.2",
+      "psycopg": "3.3.6",
+      "psycopg-binary": "3.3.6",
+      "puremagic": "2.2.0",
+      "pwdlib": "0.3.1",
+      "pycparser": "3.0",
+      "pydantic": "2.13.5",
+      "pydantic_core": "2.46.5",
+      "pydantic-extra-types": "2.11.1",
+      "pydantic-settings": "2.15.0",
+      "Pygments": "2.20.0",
+      "PyJWT": "2.15.0",
+      "python-dateutil": "2.9.0.post0",
+      "python-dotenv": "1.2.2",
+      "python-multipart": "0.0.32",
+      "PyYAML": "6.0.3",
+      "rich": "15.0.0",
+      "rich-toolkit": "0.20.1",
+      "rignore": "0.7.6",
+      "sentry-sdk": "2.70.0",
+      "shellingham": "1.5.4",
+      "six": "1.17.0",
+      "SQLAlchemy": "2.0.51",
+      "sqlmodel": "0.0.47",
+      "starlette": "1.3.1",
+      "typer": "0.27.2",
+      "typing_extensions": "4.15.0",
+      "typing-inspection": "0.4.2",
+      "tzdata": "2026.2",
+      "urllib3": "2.8.0",
+      "uvicorn": "0.49.0",
+      "watchfiles": "1.2.0",
+      "websockets": "16.0"
+    }
+  },
+  "settings": {
+    "requests": 32,
+    "warmup": 8,
+    "pairs": 12,
+    "profile_pairs": 1,
+    "seed": 20261202
+  },
+  "method": "Fresh sequential applications per arm and pair with the same interpreter, dependencies and workload seed. Randomized AB/BA blocks balance measurement order. Timing uses the worker's uninstrumented application batches. Delta is 100*(candidate/main-1) within each pair. Intervals use binomial order statistics across process pairs; nominal coverage assumes independent pairs with a common continuous median. They describe one replay on one host. Profile workers run separately after timing.",
+  "summary": {
+    "title_only": {
+      "main_median_us": 5477.0109375,
+      "candidate_median_us": 5389.043750000001,
+      "paired_median_delta_us": -53.66718750000018,
+      "paired_median_delta_pct": -0.9901055300424066,
+      "paired_delta_pct": [
+        7.507139088465342,
+        -30.777262677412452,
+        -4.699310507878129,
+        -22.004502012810644,
+        -8.213650471395152,
+        2.681824990917292,
+        1.3941849871588419,
+        0.3439729064025787,
+        1.1016361510072903,
+        -25.296377396019174,
+        1.4569835452741264,
+        -2.324183966487392
+      ],
+      "paired_median_interval": {
+        "bounds_pct": [
+          -22.004502012810644,
+          1.4569835452741264
+        ],
+        "nominal_coverage": 0.96142578125,
+        "pairs": 12
+      },
+      "candidate_faster_pairs": 6
+    },
+    "description_only": {
+      "main_median_us": 5709.2875,
+      "candidate_median_us": 5394.071875,
+      "paired_median_delta_us": -451.3703125000002,
+      "paired_median_delta_pct": -7.908694314108872,
+      "paired_delta_pct": [
+        -3.677389883338622,
+        -40.16157626008565,
+        -14.645834851520057,
+        -16.04497030155739,
+        -8.511595687981588,
+        -11.784586549445741,
+        2.314317127869514,
+        16.977789514170727,
+        -9.001245938657053,
+        -7.305792940236156,
+        -5.536388979136508,
+        2.5933397517530876
+      ],
+      "paired_median_interval": {
+        "bounds_pct": [
+          -14.645834851520057,
+          2.314317127869514
+        ],
+        "nominal_coverage": 0.96142578125,
+        "pairs": 12
+      },
+      "candidate_faster_pairs": 9
+    },
+    "both": {
+      "main_median_us": 5690.94375,
+      "candidate_median_us": 5202.3875,
+      "paired_median_delta_us": -371.7328124999999,
+      "paired_median_delta_pct": -6.602584402238676,
+      "paired_delta_pct": [
+        31.767907747931858,
+        -29.501766996106614,
+        -12.958584937905881,
+        -10.199408881344086,
+        -7.992680432911992,
+        -10.295377970248087,
+        -1.122912238759699,
+        -2.330735172848275,
+        -4.001283061299665,
+        -18.66034761667055,
+        -3.4984659686080444,
+        -5.21248837156536
+      ],
+      "paired_median_interval": {
+        "bounds_pct": [
+          -12.958584937905881,
+          -2.330735172848275
+        ],
+        "nominal_coverage": 0.96142578125,
+        "pairs": 12
+      },
+      "candidate_faster_pairs": 11
+    },
+    "empty_patch": {
+      "main_median_us": 5066.510937499999,
+      "candidate_median_us": 4870.415625,
+      "paired_median_delta_us": -239.82343749999973,
+      "paired_median_delta_pct": -4.768424847945785,
+      "paired_delta_pct": [
+        5.652051777328637,
+        -32.71029966125537,
+        -7.1355364911450785,
+        7.246598566950868,
+        -10.291512977455808,
+        0.07798044548701366,
+        4.1808434817638185,
+        2.4610141478621284,
+        -2.4013132047464913,
+        -12.645000897474834,
+        -7.295409908975559,
+        -8.348091823622926
+      ],
+      "paired_median_interval": {
+        "bounds_pct": [
+          -10.291512977455808,
+          4.1808434817638185
+        ],
+        "nominal_coverage": 0.96142578125,
+        "pairs": 12
+      },
+      "candidate_faster_pairs": 7
+    }
+  },
+  "timing_pairs": [
+    {
+      "seed": 20261202,
+      "order": [
+        "main",
+        "candidate"
+      ],
+      "arms": {
+        "main": {
+          "checks": {
+            "status_codes": {
+              "both": 200,
+              "title_only": 200,
+              "description_only": 200,
+              "description_null": 200,
+              "empty_patch": 200,
+              "extra_ignored": 200,
+              "missing_item": 404,
+              "wrong_owner": 403,
+              "invalid_token": 403,
+              "missing_token": 401,
+              "empty_title": 422,
+              "long_title": 422,
+              "wrong_title_type": 422,
+              "wrong_description_type": 422,
+              "missing_body": 422,
+              "null_title": 422
+            },
+            "cases_sha256": "a4094d9c4f58210d45c8c638cf429d01ff0f9e9b3088130a1ad81f33fb932afe",
+            "final_stored_rows": {
+              "title_only": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "title": "Updated B",
+                "created_at": "2026-01-01T00:00:00Z"
+              },
+              "description_only": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "title": "Original title",
+                "created_at": "2026-01-01T00:00:00Z"
+              },
+              "both": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "title": "Updated B",
+                "created_at": "2026-01-01T00:00:00Z"
+              },
+              "empty_patch": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "title": "Original title",
+                "created_at": "2026-01-01T00:00:00Z"
+              }
+            },
+            "sql_probe": {
+              "alternating_requests": 3,
+              "sql_updates": 3,
+              "empty_requests": 3,
+              "empty_sql_updates": 0
+            },
+            "orm_identity": {
+              "same_orm_identity": true,
+              "request_unchanged": true,
+              "rejection_before_orm_mutation": true
+            },
+            "upstream_commit": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+            "patch_sha256": "2716969e7648bb94bdfa5a4fc6b5d646e5c433872b01af289fd54d27b6c990e9",
+            "upstream_lock_sha256_lf": "d907e51372ce7294350fe92fca464ee70962035bbf9a2f6e1c67af5eea80ced2",
+            "packages": {
+              "fastapi": "0.141.1",
+              "sqlmodel": "0.0.47",
+              "pydantic": "2.13.5",
+              "starlette": "1.3.1",
+              "httpx": "0.28.1",
+              "sqlalchemy": "2.0.51",
+              "pyjwt": "2.15.0"
+            }
+          },
+          "requests": {
+            "title_only": 32,
+            "description_only": 32,
+            "both": 32,
+            "empty_patch": 32
+          },
+          "elapsed_ns": {
+            "title_only": 171905700,
+            "description_only": 179725300,
+            "both": 181658800,
+            "empty_patch": 160904400
+          }
+        },
+        "candidate": {
+          "checks": {
+            "status_codes": {
+              "both": 200,
+              "title_only": 200,
+              "description_only": 200,
+              "description_null": 200,
+              "empty_patch": 200,
+              "extra_ignored": 200,
+              "missing_item": 404,
+              "wrong_owner": 403,
+              "invalid_token": 403,
+              "missing_token": 401,
+              "empty_title": 422,
+              "long_title": 422,
+              "wrong_title_type": 422,
+              "wrong_description_type": 422,
+              "missing_body": 422,
+              "null_title": 422
+            },
+            "cases_sha256": "a4094d9c4f58210d45c8c638cf429d01ff0f9e9b3088130a1ad81f33fb932afe",
+            "final_stored_rows": {
+              "title_only": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Updated B"
+              },
+              "description_only": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Original title"
+              },
+              "both": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Updated B"
+              },
+              "empty_patch": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Original title"
+              }
+            },
+            "sql_probe": {
+              "alternating_requests": 3,
+              "sql_updates": 3,
+              "empty_requests": 3,
+              "empty_sql_updates": 0
+            },
+            "orm_identity": {
+              "same_orm_identity": true,
+              "request_unchanged": true,
+              "rejection_before_orm_mutation": true
+            },
+            "upstream_commit": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+            "patch_sha256": "2716969e7648bb94bdfa5a4fc6b5d646e5c433872b01af289fd54d27b6c990e9",
+            "upstream_lock_sha256_lf": "d907e51372ce7294350fe92fca464ee70962035bbf9a2f6e1c67af5eea80ced2",
+            "packages": {
+              "fastapi": "0.141.1",
+              "sqlmodel": "0.0.47",
+              "pydantic": "2.13.5",
+              "starlette": "1.3.1",
+              "httpx": "0.28.1",
+              "sqlalchemy": "2.0.51",
+              "pyjwt": "2.15.0"
+            }
+          },
+          "requests": {
+            "title_only": 32,
+            "description_only": 32,
+            "both": 32,
+            "empty_patch": 32
+          },
+          "elapsed_ns": {
+            "title_only": 184810900,
+            "description_only": 173116100,
+            "both": 239368000,
+            "empty_patch": 169998800
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261203,
+      "order": [
+        "candidate",
+        "main"
+      ],
+      "arms": {
+        "candidate": {
+          "checks": {
+            "status_codes": {
+              "both": 200,
+              "title_only": 200,
+              "description_only": 200,
+              "description_null": 200,
+              "empty_patch": 200,
+              "extra_ignored": 200,
+              "missing_item": 404,
+              "wrong_owner": 403,
+              "invalid_token": 403,
+              "missing_token": 401,
+              "empty_title": 422,
+              "long_title": 422,
+              "wrong_title_type": 422,
+              "wrong_description_type": 422,
+              "missing_body": 422,
+              "null_title": 422
+            },
+            "cases_sha256": "a4094d9c4f58210d45c8c638cf429d01ff0f9e9b3088130a1ad81f33fb932afe",
+            "final_stored_rows": {
+              "title_only": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "title": "Updated B",
+                "created_at": "2026-01-01T00:00:00Z"
+              },
+              "description_only": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "title": "Original title",
+                "created_at": "2026-01-01T00:00:00Z"
+              },
+              "both": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "title": "Updated B",
+                "created_at": "2026-01-01T00:00:00Z"
+              },
+              "empty_patch": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "title": "Original title",
+                "created_at": "2026-01-01T00:00:00Z"
+              }
+            },
+            "sql_probe": {
+              "alternating_requests": 3,
+              "sql_updates": 3,
+              "empty_requests": 3,
+              "empty_sql_updates": 0
+            },
+            "orm_identity": {
+              "same_orm_identity": true,
+              "request_unchanged": true,
+              "rejection_before_orm_mutation": true
+            },
+            "upstream_commit": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+            "patch_sha256": "2716969e7648bb94bdfa5a4fc6b5d646e5c433872b01af289fd54d27b6c990e9",
+            "upstream_lock_sha256_lf": "d907e51372ce7294350fe92fca464ee70962035bbf9a2f6e1c67af5eea80ced2",
+            "packages": {
+              "fastapi": "0.141.1",
+              "sqlmodel": "0.0.47",
+              "pydantic": "2.13.5",
+              "starlette": "1.3.1",
+              "httpx": "0.28.1",
+              "sqlalchemy": "2.0.51",
+              "pyjwt": "2.15.0"
+            }
+          },
+          "requests": {
+            "title_only": 32,
+            "description_only": 32,
+            "both": 32,
+            "empty_patch": 32
+          },
+          "elapsed_ns": {
+            "title_only": 169850100,
+            "description_only": 174505000,
+            "both": 176545200,
+            "empty_patch": 163027400
+          }
+        },
+        "main": {
+          "checks": {
+            "status_codes": {
+              "both": 200,
+              "title_only": 200,
+              "description_only": 200,
+              "description_null": 200,
+              "empty_patch": 200,
+              "extra_ignored": 200,
+              "missing_item": 404,
+              "wrong_owner": 403,
+              "invalid_token": 403,
+              "missing_token": 401,
+              "empty_title": 422,
+              "long_title": 422,
+              "wrong_title_type": 422,
+              "wrong_description_type": 422,
+              "missing_body": 422,
+              "null_title": 422
+            },
+            "cases_sha256": "a4094d9c4f58210d45c8c638cf429d01ff0f9e9b3088130a1ad81f33fb932afe",
+            "final_stored_rows": {
+              "title_only": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Updated B"
+              },
+              "description_only": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Original title"
+              },
+              "both": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Updated B"
+              },
+              "empty_patch": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Original title"
+              }
+            },
+            "sql_probe": {
+              "alternating_requests": 3,
+              "sql_updates": 3,
+              "empty_requests": 3,
+              "empty_sql_updates": 0
+            },
+            "orm_identity": {
+              "same_orm_identity": true,
+              "request_unchanged": true,
+              "rejection_before_orm_mutation": true
+            },
+            "upstream_commit": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+            "patch_sha256": "2716969e7648bb94bdfa5a4fc6b5d646e5c433872b01af289fd54d27b6c990e9",
+            "upstream_lock_sha256_lf": "d907e51372ce7294350fe92fca464ee70962035bbf9a2f6e1c67af5eea80ced2",
+            "packages": {
+              "fastapi": "0.141.1",
+              "sqlmodel": "0.0.47",
+              "pydantic": "2.13.5",
+              "starlette": "1.3.1",
+              "httpx": "0.28.1",
+              "sqlalchemy": "2.0.51",
+              "pyjwt": "2.15.0"
+            }
+          },
+          "requests": {
+            "title_only": 32,
+            "description_only": 32,
+            "both": 32,
+            "empty_patch": 32
+          },
+          "elapsed_ns": {
+            "title_only": 245367500,
+            "description_only": 291627000,
+            "both": 250425000,
+            "empty_patch": 242276900
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261204,
+      "order": [
+        "main",
+        "candidate"
+      ],
+      "arms": {
+        "main": {
+          "checks": {
+            "status_codes": {
+              "both": 200,
+              "title_only": 200,
+              "description_only": 200,
+              "description_null": 200,
+              "empty_patch": 200,
+              "extra_ignored": 200,
+              "missing_item": 404,
+              "wrong_owner": 403,
+              "invalid_token": 403,
+              "missing_token": 401,
+              "empty_title": 422,
+              "long_title": 422,
+              "wrong_title_type": 422,
+              "wrong_description_type": 422,
+              "missing_body": 422,
+              "null_title": 422
+            },
+            "cases_sha256": "a4094d9c4f58210d45c8c638cf429d01ff0f9e9b3088130a1ad81f33fb932afe",
+            "final_stored_rows": {
+              "title_only": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Updated B"
+              },
+              "description_only": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Original title"
+              },
+              "both": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Updated B"
+              },
+              "empty_patch": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Original title"
+              }
+            },
+            "sql_probe": {
+              "alternating_requests": 3,
+              "sql_updates": 3,
+              "empty_requests": 3,
+              "empty_sql_updates": 0
+            },
+            "orm_identity": {
+              "same_orm_identity": true,
+              "request_unchanged": true,
+              "rejection_before_orm_mutation": true
+            },
+            "upstream_commit": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+            "patch_sha256": "2716969e7648bb94bdfa5a4fc6b5d646e5c433872b01af289fd54d27b6c990e9",
+            "upstream_lock_sha256_lf": "d907e51372ce7294350fe92fca464ee70962035bbf9a2f6e1c67af5eea80ced2",
+            "packages": {
+              "fastapi": "0.141.1",
+              "sqlmodel": "0.0.47",
+              "pydantic": "2.13.5",
+              "starlette": "1.3.1",
+              "httpx": "0.28.1",
+              "sqlalchemy": "2.0.51",
+              "pyjwt": "2.15.0"
+            }
+          },
+          "requests": {
+            "title_only": 32,
+            "description_only": 32,
+            "both": 32,
+            "empty_patch": 32
+          },
+          "elapsed_ns": {
+            "title_only": 175955600,
+            "description_only": 196231900,
+            "both": 182561600,
+            "empty_patch": 167432400
+          }
+        },
+        "candidate": {
+          "checks": {
+            "status_codes": {
+              "both": 200,
+              "title_only": 200,
+              "description_only": 200,
+              "description_null": 200,
+              "empty_patch": 200,
+              "extra_ignored": 200,
+              "missing_item": 404,
+              "wrong_owner": 403,
+              "invalid_token": 403,
+              "missing_token": 401,
+              "empty_title": 422,
+              "long_title": 422,
+              "wrong_title_type": 422,
+              "wrong_description_type": 422,
+              "missing_body": 422,
+              "null_title": 422
+            },
+            "cases_sha256": "a4094d9c4f58210d45c8c638cf429d01ff0f9e9b3088130a1ad81f33fb932afe",
+            "final_stored_rows": {
+              "title_only": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Updated B"
+              },
+              "description_only": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Original title"
+              },
+              "both": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Updated B"
+              },
+              "empty_patch": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Original title"
+              }
+            },
+            "sql_probe": {
+              "alternating_requests": 3,
+              "sql_updates": 3,
+              "empty_requests": 3,
+              "empty_sql_updates": 0
+            },
+            "orm_identity": {
+              "same_orm_identity": true,
+              "request_unchanged": true,
+              "rejection_before_orm_mutation": true
+            },
+            "upstream_commit": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+            "patch_sha256": "2716969e7648bb94bdfa5a4fc6b5d646e5c433872b01af289fd54d27b6c990e9",
+            "upstream_lock_sha256_lf": "d907e51372ce7294350fe92fca464ee70962035bbf9a2f6e1c67af5eea80ced2",
+            "packages": {
+              "fastapi": "0.141.1",
+              "sqlmodel": "0.0.47",
+              "pydantic": "2.13.5",
+              "starlette": "1.3.1",
+              "httpx": "0.28.1",
+              "sqlalchemy": "2.0.51",
+              "pyjwt": "2.15.0"
+            }
+          },
+          "requests": {
+            "title_only": 32,
+            "description_only": 32,
+            "both": 32,
+            "empty_patch": 32
+          },
+          "elapsed_ns": {
+            "title_only": 167686900,
+            "description_only": 167492100,
+            "both": 158904200,
+            "empty_patch": 155485200
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261205,
+      "order": [
+        "candidate",
+        "main"
+      ],
+      "arms": {
+        "candidate": {
+          "checks": {
+            "status_codes": {
+              "both": 200,
+              "title_only": 200,
+              "description_only": 200,
+              "description_null": 200,
+              "empty_patch": 200,
+              "extra_ignored": 200,
+              "missing_item": 404,
+              "wrong_owner": 403,
+              "invalid_token": 403,
+              "missing_token": 401,
+              "empty_title": 422,
+              "long_title": 422,
+              "wrong_title_type": 422,
+              "wrong_description_type": 422,
+              "missing_body": 422,
+              "null_title": 422
+            },
+            "cases_sha256": "a4094d9c4f58210d45c8c638cf429d01ff0f9e9b3088130a1ad81f33fb932afe",
+            "final_stored_rows": {
+              "title_only": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Updated B"
+              },
+              "description_only": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Original title"
+              },
+              "both": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Updated B"
+              },
+              "empty_patch": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Original title"
+              }
+            },
+            "sql_probe": {
+              "alternating_requests": 3,
+              "sql_updates": 3,
+              "empty_requests": 3,
+              "empty_sql_updates": 0
+            },
+            "orm_identity": {
+              "same_orm_identity": true,
+              "request_unchanged": true,
+              "rejection_before_orm_mutation": true
+            },
+            "upstream_commit": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+            "patch_sha256": "2716969e7648bb94bdfa5a4fc6b5d646e5c433872b01af289fd54d27b6c990e9",
+            "upstream_lock_sha256_lf": "d907e51372ce7294350fe92fca464ee70962035bbf9a2f6e1c67af5eea80ced2",
+            "packages": {
+              "fastapi": "0.141.1",
+              "sqlmodel": "0.0.47",
+              "pydantic": "2.13.5",
+              "starlette": "1.3.1",
+              "httpx": "0.28.1",
+              "sqlalchemy": "2.0.51",
+              "pyjwt": "2.15.0"
+            }
+          },
+          "requests": {
+            "title_only": 32,
+            "description_only": 32,
+            "both": 32,
+            "empty_patch": 32
+          },
+          "elapsed_ns": {
+            "title_only": 172726100,
+            "description_only": 162293300,
+            "both": 170176700,
+            "empty_patch": 183637600
+          }
+        },
+        "main": {
+          "checks": {
+            "status_codes": {
+              "both": 200,
+              "title_only": 200,
+              "description_only": 200,
+              "description_null": 200,
+              "empty_patch": 200,
+              "extra_ignored": 200,
+              "missing_item": 404,
+              "wrong_owner": 403,
+              "invalid_token": 403,
+              "missing_token": 401,
+              "empty_title": 422,
+              "long_title": 422,
+              "wrong_title_type": 422,
+              "wrong_description_type": 422,
+              "missing_body": 422,
+              "null_title": 422
+            },
+            "cases_sha256": "a4094d9c4f58210d45c8c638cf429d01ff0f9e9b3088130a1ad81f33fb932afe",
+            "final_stored_rows": {
+              "title_only": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "title": "Updated B",
+                "created_at": "2026-01-01T00:00:00Z"
+              },
+              "description_only": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "title": "Original title",
+                "created_at": "2026-01-01T00:00:00Z"
+              },
+              "both": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "title": "Updated B",
+                "created_at": "2026-01-01T00:00:00Z"
+              },
+              "empty_patch": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "title": "Original title",
+                "created_at": "2026-01-01T00:00:00Z"
+              }
+            },
+            "sql_probe": {
+              "alternating_requests": 3,
+              "sql_updates": 3,
+              "empty_requests": 3,
+              "empty_sql_updates": 0
+            },
+            "orm_identity": {
+              "same_orm_identity": true,
+              "request_unchanged": true,
+              "rejection_before_orm_mutation": true
+            },
+            "upstream_commit": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+            "patch_sha256": "2716969e7648bb94bdfa5a4fc6b5d646e5c433872b01af289fd54d27b6c990e9",
+            "upstream_lock_sha256_lf": "d907e51372ce7294350fe92fca464ee70962035bbf9a2f6e1c67af5eea80ced2",
+            "packages": {
+              "fastapi": "0.141.1",
+              "sqlmodel": "0.0.47",
+              "pydantic": "2.13.5",
+              "starlette": "1.3.1",
+              "httpx": "0.28.1",
+              "sqlalchemy": "2.0.51",
+              "pyjwt": "2.15.0"
+            }
+          },
+          "requests": {
+            "title_only": 32,
+            "description_only": 32,
+            "both": 32,
+            "empty_patch": 32
+          },
+          "elapsed_ns": {
+            "title_only": 221456500,
+            "description_only": 193309800,
+            "both": 189505100,
+            "empty_patch": 171229300
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261206,
+      "order": [
+        "main",
+        "candidate"
+      ],
+      "arms": {
+        "main": {
+          "checks": {
+            "status_codes": {
+              "both": 200,
+              "title_only": 200,
+              "description_only": 200,
+              "description_null": 200,
+              "empty_patch": 200,
+              "extra_ignored": 200,
+              "missing_item": 404,
+              "wrong_owner": 403,
+              "invalid_token": 403,
+              "missing_token": 401,
+              "empty_title": 422,
+              "long_title": 422,
+              "wrong_title_type": 422,
+              "wrong_description_type": 422,
+              "missing_body": 422,
+              "null_title": 422
+            },
+            "cases_sha256": "a4094d9c4f58210d45c8c638cf429d01ff0f9e9b3088130a1ad81f33fb932afe",
+            "final_stored_rows": {
+              "title_only": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "title": "Updated B",
+                "created_at": "2026-01-01T00:00:00Z"
+              },
+              "description_only": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "title": "Original title",
+                "created_at": "2026-01-01T00:00:00Z"
+              },
+              "both": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "title": "Updated B",
+                "created_at": "2026-01-01T00:00:00Z"
+              },
+              "empty_patch": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "title": "Original title",
+                "created_at": "2026-01-01T00:00:00Z"
+              }
+            },
+            "sql_probe": {
+              "alternating_requests": 3,
+              "sql_updates": 3,
+              "empty_requests": 3,
+              "empty_sql_updates": 0
+            },
+            "orm_identity": {
+              "same_orm_identity": true,
+              "request_unchanged": true,
+              "rejection_before_orm_mutation": true
+            },
+            "upstream_commit": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+            "patch_sha256": "2716969e7648bb94bdfa5a4fc6b5d646e5c433872b01af289fd54d27b6c990e9",
+            "upstream_lock_sha256_lf": "d907e51372ce7294350fe92fca464ee70962035bbf9a2f6e1c67af5eea80ced2",
+            "packages": {
+              "fastapi": "0.141.1",
+              "sqlmodel": "0.0.47",
+              "pydantic": "2.13.5",
+              "starlette": "1.3.1",
+              "httpx": "0.28.1",
+              "sqlalchemy": "2.0.51",
+              "pyjwt": "2.15.0"
+            }
+          },
+          "requests": {
+            "title_only": 32,
+            "description_only": 32,
+            "both": 32,
+            "empty_patch": 32
+          },
+          "elapsed_ns": {
+            "title_only": 178109600,
+            "description_only": 191566900,
+            "both": 182688400,
+            "empty_patch": 171693900
+          }
+        },
+        "candidate": {
+          "checks": {
+            "status_codes": {
+              "both": 200,
+              "title_only": 200,
+              "description_only": 200,
+              "description_null": 200,
+              "empty_patch": 200,
+              "extra_ignored": 200,
+              "missing_item": 404,
+              "wrong_owner": 403,
+              "invalid_token": 403,
+              "missing_token": 401,
+              "empty_title": 422,
+              "long_title": 422,
+              "wrong_title_type": 422,
+              "wrong_description_type": 422,
+              "missing_body": 422,
+              "null_title": 422
+            },
+            "cases_sha256": "a4094d9c4f58210d45c8c638cf429d01ff0f9e9b3088130a1ad81f33fb932afe",
+            "final_stored_rows": {
+              "title_only": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Updated B"
+              },
+              "description_only": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Original title"
+              },
+              "both": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Updated B"
+              },
+              "empty_patch": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Original title"
+              }
+            },
+            "sql_probe": {
+              "alternating_requests": 3,
+              "sql_updates": 3,
+              "empty_requests": 3,
+              "empty_sql_updates": 0
+            },
+            "orm_identity": {
+              "same_orm_identity": true,
+              "request_unchanged": true,
+              "rejection_before_orm_mutation": true
+            },
+            "upstream_commit": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+            "patch_sha256": "2716969e7648bb94bdfa5a4fc6b5d646e5c433872b01af289fd54d27b6c990e9",
+            "upstream_lock_sha256_lf": "d907e51372ce7294350fe92fca464ee70962035bbf9a2f6e1c67af5eea80ced2",
+            "packages": {
+              "fastapi": "0.141.1",
+              "sqlmodel": "0.0.47",
+              "pydantic": "2.13.5",
+              "starlette": "1.3.1",
+              "httpx": "0.28.1",
+              "sqlalchemy": "2.0.51",
+              "pyjwt": "2.15.0"
+            }
+          },
+          "requests": {
+            "title_only": 32,
+            "description_only": 32,
+            "both": 32,
+            "empty_patch": 32
+          },
+          "elapsed_ns": {
+            "title_only": 163480300,
+            "description_only": 175261500,
+            "both": 168086700,
+            "empty_patch": 154024000
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261207,
+      "order": [
+        "candidate",
+        "main"
+      ],
+      "arms": {
+        "candidate": {
+          "checks": {
+            "status_codes": {
+              "both": 200,
+              "title_only": 200,
+              "description_only": 200,
+              "description_null": 200,
+              "empty_patch": 200,
+              "extra_ignored": 200,
+              "missing_item": 404,
+              "wrong_owner": 403,
+              "invalid_token": 403,
+              "missing_token": 401,
+              "empty_title": 422,
+              "long_title": 422,
+              "wrong_title_type": 422,
+              "wrong_description_type": 422,
+              "missing_body": 422,
+              "null_title": 422
+            },
+            "cases_sha256": "a4094d9c4f58210d45c8c638cf429d01ff0f9e9b3088130a1ad81f33fb932afe",
+            "final_stored_rows": {
+              "title_only": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Updated B"
+              },
+              "description_only": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Original title"
+              },
+              "both": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Updated B"
+              },
+              "empty_patch": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Original title"
+              }
+            },
+            "sql_probe": {
+              "alternating_requests": 3,
+              "sql_updates": 3,
+              "empty_requests": 3,
+              "empty_sql_updates": 0
+            },
+            "orm_identity": {
+              "same_orm_identity": true,
+              "request_unchanged": true,
+              "rejection_before_orm_mutation": true
+            },
+            "upstream_commit": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+            "patch_sha256": "2716969e7648bb94bdfa5a4fc6b5d646e5c433872b01af289fd54d27b6c990e9",
+            "upstream_lock_sha256_lf": "d907e51372ce7294350fe92fca464ee70962035bbf9a2f6e1c67af5eea80ced2",
+            "packages": {
+              "fastapi": "0.141.1",
+              "sqlmodel": "0.0.47",
+              "pydantic": "2.13.5",
+              "starlette": "1.3.1",
+              "httpx": "0.28.1",
+              "sqlalchemy": "2.0.51",
+              "pyjwt": "2.15.0"
+            }
+          },
+          "requests": {
+            "title_only": 32,
+            "description_only": 32,
+            "both": 32,
+            "empty_patch": 32
+          },
+          "elapsed_ns": {
+            "title_only": 178904700,
+            "description_only": 167649600,
+            "both": 175532300,
+            "empty_patch": 158368200
+          }
+        },
+        "main": {
+          "checks": {
+            "status_codes": {
+              "both": 200,
+              "title_only": 200,
+              "description_only": 200,
+              "description_null": 200,
+              "empty_patch": 200,
+              "extra_ignored": 200,
+              "missing_item": 404,
+              "wrong_owner": 403,
+              "invalid_token": 403,
+              "missing_token": 401,
+              "empty_title": 422,
+              "long_title": 422,
+              "wrong_title_type": 422,
+              "wrong_description_type": 422,
+              "missing_body": 422,
+              "null_title": 422
+            },
+            "cases_sha256": "a4094d9c4f58210d45c8c638cf429d01ff0f9e9b3088130a1ad81f33fb932afe",
+            "final_stored_rows": {
+              "title_only": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Updated B"
+              },
+              "description_only": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Original title"
+              },
+              "both": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Updated B"
+              },
+              "empty_patch": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Original title"
+              }
+            },
+            "sql_probe": {
+              "alternating_requests": 3,
+              "sql_updates": 3,
+              "empty_requests": 3,
+              "empty_sql_updates": 0
+            },
+            "orm_identity": {
+              "same_orm_identity": true,
+              "request_unchanged": true,
+              "rejection_before_orm_mutation": true
+            },
+            "upstream_commit": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+            "patch_sha256": "2716969e7648bb94bdfa5a4fc6b5d646e5c433872b01af289fd54d27b6c990e9",
+            "upstream_lock_sha256_lf": "d907e51372ce7294350fe92fca464ee70962035bbf9a2f6e1c67af5eea80ced2",
+            "packages": {
+              "fastapi": "0.141.1",
+              "sqlmodel": "0.0.47",
+              "pydantic": "2.13.5",
+              "starlette": "1.3.1",
+              "httpx": "0.28.1",
+              "sqlalchemy": "2.0.51",
+              "pyjwt": "2.15.0"
+            }
+          },
+          "requests": {
+            "title_only": 32,
+            "description_only": 32,
+            "both": 32,
+            "empty_patch": 32
+          },
+          "elapsed_ns": {
+            "title_only": 174232100,
+            "description_only": 190045700,
+            "both": 195678100,
+            "empty_patch": 158244800
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261208,
+      "order": [
+        "main",
+        "candidate"
+      ],
+      "arms": {
+        "main": {
+          "checks": {
+            "status_codes": {
+              "both": 200,
+              "title_only": 200,
+              "description_only": 200,
+              "description_null": 200,
+              "empty_patch": 200,
+              "extra_ignored": 200,
+              "missing_item": 404,
+              "wrong_owner": 403,
+              "invalid_token": 403,
+              "missing_token": 401,
+              "empty_title": 422,
+              "long_title": 422,
+              "wrong_title_type": 422,
+              "wrong_description_type": 422,
+              "missing_body": 422,
+              "null_title": 422
+            },
+            "cases_sha256": "a4094d9c4f58210d45c8c638cf429d01ff0f9e9b3088130a1ad81f33fb932afe",
+            "final_stored_rows": {
+              "title_only": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "title": "Updated B",
+                "created_at": "2026-01-01T00:00:00Z"
+              },
+              "description_only": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "title": "Original title",
+                "created_at": "2026-01-01T00:00:00Z"
+              },
+              "both": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "title": "Updated B",
+                "created_at": "2026-01-01T00:00:00Z"
+              },
+              "empty_patch": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "title": "Original title",
+                "created_at": "2026-01-01T00:00:00Z"
+              }
+            },
+            "sql_probe": {
+              "alternating_requests": 3,
+              "sql_updates": 3,
+              "empty_requests": 3,
+              "empty_sql_updates": 0
+            },
+            "orm_identity": {
+              "same_orm_identity": true,
+              "request_unchanged": true,
+              "rejection_before_orm_mutation": true
+            },
+            "upstream_commit": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+            "patch_sha256": "2716969e7648bb94bdfa5a4fc6b5d646e5c433872b01af289fd54d27b6c990e9",
+            "upstream_lock_sha256_lf": "d907e51372ce7294350fe92fca464ee70962035bbf9a2f6e1c67af5eea80ced2",
+            "packages": {
+              "fastapi": "0.141.1",
+              "sqlmodel": "0.0.47",
+              "pydantic": "2.13.5",
+              "starlette": "1.3.1",
+              "httpx": "0.28.1",
+              "sqlalchemy": "2.0.51",
+              "pyjwt": "2.15.0"
+            }
+          },
+          "requests": {
+            "title_only": 32,
+            "description_only": 32,
+            "both": 32,
+            "empty_patch": 32
+          },
+          "elapsed_ns": {
+            "title_only": 169805300,
+            "description_only": 171627300,
+            "both": 167733500,
+            "empty_patch": 145219500
+          }
+        },
+        "candidate": {
+          "checks": {
+            "status_codes": {
+              "both": 200,
+              "title_only": 200,
+              "description_only": 200,
+              "description_null": 200,
+              "empty_patch": 200,
+              "extra_ignored": 200,
+              "missing_item": 404,
+              "wrong_owner": 403,
+              "invalid_token": 403,
+              "missing_token": 401,
+              "empty_title": 422,
+              "long_title": 422,
+              "wrong_title_type": 422,
+              "wrong_description_type": 422,
+              "missing_body": 422,
+              "null_title": 422
+            },
+            "cases_sha256": "a4094d9c4f58210d45c8c638cf429d01ff0f9e9b3088130a1ad81f33fb932afe",
+            "final_stored_rows": {
+              "title_only": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Updated B"
+              },
+              "description_only": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Original title"
+              },
+              "both": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Updated B"
+              },
+              "empty_patch": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Original title"
+              }
+            },
+            "sql_probe": {
+              "alternating_requests": 3,
+              "sql_updates": 3,
+              "empty_requests": 3,
+              "empty_sql_updates": 0
+            },
+            "orm_identity": {
+              "same_orm_identity": true,
+              "request_unchanged": true,
+              "rejection_before_orm_mutation": true
+            },
+            "upstream_commit": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+            "patch_sha256": "2716969e7648bb94bdfa5a4fc6b5d646e5c433872b01af289fd54d27b6c990e9",
+            "upstream_lock_sha256_lf": "d907e51372ce7294350fe92fca464ee70962035bbf9a2f6e1c67af5eea80ced2",
+            "packages": {
+              "fastapi": "0.141.1",
+              "sqlmodel": "0.0.47",
+              "pydantic": "2.13.5",
+              "starlette": "1.3.1",
+              "httpx": "0.28.1",
+              "sqlalchemy": "2.0.51",
+              "pyjwt": "2.15.0"
+            }
+          },
+          "requests": {
+            "title_only": 32,
+            "description_only": 32,
+            "both": 32,
+            "empty_patch": 32
+          },
+          "elapsed_ns": {
+            "title_only": 172172700,
+            "description_only": 175599300,
+            "both": 165850000,
+            "empty_patch": 151290900
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261209,
+      "order": [
+        "candidate",
+        "main"
+      ],
+      "arms": {
+        "candidate": {
+          "checks": {
+            "status_codes": {
+              "both": 200,
+              "title_only": 200,
+              "description_only": 200,
+              "description_null": 200,
+              "empty_patch": 200,
+              "extra_ignored": 200,
+              "missing_item": 404,
+              "wrong_owner": 403,
+              "invalid_token": 403,
+              "missing_token": 401,
+              "empty_title": 422,
+              "long_title": 422,
+              "wrong_title_type": 422,
+              "wrong_description_type": 422,
+              "missing_body": 422,
+              "null_title": 422
+            },
+            "cases_sha256": "a4094d9c4f58210d45c8c638cf429d01ff0f9e9b3088130a1ad81f33fb932afe",
+            "final_stored_rows": {
+              "title_only": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Updated B"
+              },
+              "description_only": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Original title"
+              },
+              "both": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Updated B"
+              },
+              "empty_patch": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Original title"
+              }
+            },
+            "sql_probe": {
+              "alternating_requests": 3,
+              "sql_updates": 3,
+              "empty_requests": 3,
+              "empty_sql_updates": 0
+            },
+            "orm_identity": {
+              "same_orm_identity": true,
+              "request_unchanged": true,
+              "rejection_before_orm_mutation": true
+            },
+            "upstream_commit": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+            "patch_sha256": "2716969e7648bb94bdfa5a4fc6b5d646e5c433872b01af289fd54d27b6c990e9",
+            "upstream_lock_sha256_lf": "d907e51372ce7294350fe92fca464ee70962035bbf9a2f6e1c67af5eea80ced2",
+            "packages": {
+              "fastapi": "0.141.1",
+              "sqlmodel": "0.0.47",
+              "pydantic": "2.13.5",
+              "starlette": "1.3.1",
+              "httpx": "0.28.1",
+              "sqlalchemy": "2.0.51",
+              "pyjwt": "2.15.0"
+            }
+          },
+          "requests": {
+            "title_only": 32,
+            "description_only": 32,
+            "both": 32,
+            "empty_patch": 32
+          },
+          "elapsed_ns": {
+            "title_only": 181654400,
+            "description_only": 203771800,
+            "both": 165578900,
+            "empty_patch": 163911700
+          }
+        },
+        "main": {
+          "checks": {
+            "status_codes": {
+              "both": 200,
+              "title_only": 200,
+              "description_only": 200,
+              "description_null": 200,
+              "empty_patch": 200,
+              "extra_ignored": 200,
+              "missing_item": 404,
+              "wrong_owner": 403,
+              "invalid_token": 403,
+              "missing_token": 401,
+              "empty_title": 422,
+              "long_title": 422,
+              "wrong_title_type": 422,
+              "wrong_description_type": 422,
+              "missing_body": 422,
+              "null_title": 422
+            },
+            "cases_sha256": "a4094d9c4f58210d45c8c638cf429d01ff0f9e9b3088130a1ad81f33fb932afe",
+            "final_stored_rows": {
+              "title_only": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "title": "Updated B",
+                "created_at": "2026-01-01T00:00:00Z"
+              },
+              "description_only": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "title": "Original title",
+                "created_at": "2026-01-01T00:00:00Z"
+              },
+              "both": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "title": "Updated B",
+                "created_at": "2026-01-01T00:00:00Z"
+              },
+              "empty_patch": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "title": "Original title",
+                "created_at": "2026-01-01T00:00:00Z"
+              }
+            },
+            "sql_probe": {
+              "alternating_requests": 3,
+              "sql_updates": 3,
+              "empty_requests": 3,
+              "empty_sql_updates": 0
+            },
+            "orm_identity": {
+              "same_orm_identity": true,
+              "request_unchanged": true,
+              "rejection_before_orm_mutation": true
+            },
+            "upstream_commit": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+            "patch_sha256": "2716969e7648bb94bdfa5a4fc6b5d646e5c433872b01af289fd54d27b6c990e9",
+            "upstream_lock_sha256_lf": "d907e51372ce7294350fe92fca464ee70962035bbf9a2f6e1c67af5eea80ced2",
+            "packages": {
+              "fastapi": "0.141.1",
+              "sqlmodel": "0.0.47",
+              "pydantic": "2.13.5",
+              "starlette": "1.3.1",
+              "httpx": "0.28.1",
+              "sqlalchemy": "2.0.51",
+              "pyjwt": "2.15.0"
+            }
+          },
+          "requests": {
+            "title_only": 32,
+            "description_only": 32,
+            "both": 32,
+            "empty_patch": 32
+          },
+          "elapsed_ns": {
+            "title_only": 181031700,
+            "description_only": 174197000,
+            "both": 169530200,
+            "empty_patch": 159974700
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261210,
+      "order": [
+        "candidate",
+        "main"
+      ],
+      "arms": {
+        "candidate": {
+          "checks": {
+            "status_codes": {
+              "both": 200,
+              "title_only": 200,
+              "description_only": 200,
+              "description_null": 200,
+              "empty_patch": 200,
+              "extra_ignored": 200,
+              "missing_item": 404,
+              "wrong_owner": 403,
+              "invalid_token": 403,
+              "missing_token": 401,
+              "empty_title": 422,
+              "long_title": 422,
+              "wrong_title_type": 422,
+              "wrong_description_type": 422,
+              "missing_body": 422,
+              "null_title": 422
+            },
+            "cases_sha256": "a4094d9c4f58210d45c8c638cf429d01ff0f9e9b3088130a1ad81f33fb932afe",
+            "final_stored_rows": {
+              "title_only": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Updated B"
+              },
+              "description_only": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Original title"
+              },
+              "both": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Updated B"
+              },
+              "empty_patch": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Original title"
+              }
+            },
+            "sql_probe": {
+              "alternating_requests": 3,
+              "sql_updates": 3,
+              "empty_requests": 3,
+              "empty_sql_updates": 0
+            },
+            "orm_identity": {
+              "same_orm_identity": true,
+              "request_unchanged": true,
+              "rejection_before_orm_mutation": true
+            },
+            "upstream_commit": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+            "patch_sha256": "2716969e7648bb94bdfa5a4fc6b5d646e5c433872b01af289fd54d27b6c990e9",
+            "upstream_lock_sha256_lf": "d907e51372ce7294350fe92fca464ee70962035bbf9a2f6e1c67af5eea80ced2",
+            "packages": {
+              "fastapi": "0.141.1",
+              "sqlmodel": "0.0.47",
+              "pydantic": "2.13.5",
+              "starlette": "1.3.1",
+              "httpx": "0.28.1",
+              "sqlalchemy": "2.0.51",
+              "pyjwt": "2.15.0"
+            }
+          },
+          "requests": {
+            "title_only": 32,
+            "description_only": 32,
+            "both": 32,
+            "empty_patch": 32
+          },
+          "elapsed_ns": {
+            "title_only": 166505700,
+            "description_only": 154910000,
+            "both": 163407000,
+            "empty_patch": 147809600
+          }
+        },
+        "main": {
+          "checks": {
+            "status_codes": {
+              "both": 200,
+              "title_only": 200,
+              "description_only": 200,
+              "description_null": 200,
+              "empty_patch": 200,
+              "extra_ignored": 200,
+              "missing_item": 404,
+              "wrong_owner": 403,
+              "invalid_token": 403,
+              "missing_token": 401,
+              "empty_title": 422,
+              "long_title": 422,
+              "wrong_title_type": 422,
+              "wrong_description_type": 422,
+              "missing_body": 422,
+              "null_title": 422
+            },
+            "cases_sha256": "a4094d9c4f58210d45c8c638cf429d01ff0f9e9b3088130a1ad81f33fb932afe",
+            "final_stored_rows": {
+              "title_only": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "title": "Updated B",
+                "created_at": "2026-01-01T00:00:00Z"
+              },
+              "description_only": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "title": "Original title",
+                "created_at": "2026-01-01T00:00:00Z"
+              },
+              "both": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "title": "Updated B",
+                "created_at": "2026-01-01T00:00:00Z"
+              },
+              "empty_patch": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "title": "Original title",
+                "created_at": "2026-01-01T00:00:00Z"
+              }
+            },
+            "sql_probe": {
+              "alternating_requests": 3,
+              "sql_updates": 3,
+              "empty_requests": 3,
+              "empty_sql_updates": 0
+            },
+            "orm_identity": {
+              "same_orm_identity": true,
+              "request_unchanged": true,
+              "rejection_before_orm_mutation": true
+            },
+            "upstream_commit": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+            "patch_sha256": "2716969e7648bb94bdfa5a4fc6b5d646e5c433872b01af289fd54d27b6c990e9",
+            "upstream_lock_sha256_lf": "d907e51372ce7294350fe92fca464ee70962035bbf9a2f6e1c67af5eea80ced2",
+            "packages": {
+              "fastapi": "0.141.1",
+              "sqlmodel": "0.0.47",
+              "pydantic": "2.13.5",
+              "starlette": "1.3.1",
+              "httpx": "0.28.1",
+              "sqlalchemy": "2.0.51",
+              "pyjwt": "2.15.0"
+            }
+          },
+          "requests": {
+            "title_only": 32,
+            "description_only": 32,
+            "both": 32,
+            "empty_patch": 32
+          },
+          "elapsed_ns": {
+            "title_only": 164691400,
+            "description_only": 170233100,
+            "both": 170217900,
+            "empty_patch": 151446300
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261211,
+      "order": [
+        "main",
+        "candidate"
+      ],
+      "arms": {
+        "main": {
+          "checks": {
+            "status_codes": {
+              "both": 200,
+              "title_only": 200,
+              "description_only": 200,
+              "description_null": 200,
+              "empty_patch": 200,
+              "extra_ignored": 200,
+              "missing_item": 404,
+              "wrong_owner": 403,
+              "invalid_token": 403,
+              "missing_token": 401,
+              "empty_title": 422,
+              "long_title": 422,
+              "wrong_title_type": 422,
+              "wrong_description_type": 422,
+              "missing_body": 422,
+              "null_title": 422
+            },
+            "cases_sha256": "a4094d9c4f58210d45c8c638cf429d01ff0f9e9b3088130a1ad81f33fb932afe",
+            "final_stored_rows": {
+              "title_only": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Updated B"
+              },
+              "description_only": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Original title"
+              },
+              "both": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Updated B"
+              },
+              "empty_patch": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Original title"
+              }
+            },
+            "sql_probe": {
+              "alternating_requests": 3,
+              "sql_updates": 3,
+              "empty_requests": 3,
+              "empty_sql_updates": 0
+            },
+            "orm_identity": {
+              "same_orm_identity": true,
+              "request_unchanged": true,
+              "rejection_before_orm_mutation": true
+            },
+            "upstream_commit": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+            "patch_sha256": "2716969e7648bb94bdfa5a4fc6b5d646e5c433872b01af289fd54d27b6c990e9",
+            "upstream_lock_sha256_lf": "d907e51372ce7294350fe92fca464ee70962035bbf9a2f6e1c67af5eea80ced2",
+            "packages": {
+              "fastapi": "0.141.1",
+              "sqlmodel": "0.0.47",
+              "pydantic": "2.13.5",
+              "starlette": "1.3.1",
+              "httpx": "0.28.1",
+              "sqlalchemy": "2.0.51",
+              "pyjwt": "2.15.0"
+            }
+          },
+          "requests": {
+            "title_only": 32,
+            "description_only": 32,
+            "both": 32,
+            "empty_patch": 32
+          },
+          "elapsed_ns": {
+            "title_only": 236699900,
+            "description_only": 185669100,
+            "both": 203131800,
+            "empty_patch": 178835100
+          }
+        },
+        "candidate": {
+          "checks": {
+            "status_codes": {
+              "both": 200,
+              "title_only": 200,
+              "description_only": 200,
+              "description_null": 200,
+              "empty_patch": 200,
+              "extra_ignored": 200,
+              "missing_item": 404,
+              "wrong_owner": 403,
+              "invalid_token": 403,
+              "missing_token": 401,
+              "empty_title": 422,
+              "long_title": 422,
+              "wrong_title_type": 422,
+              "wrong_description_type": 422,
+              "missing_body": 422,
+              "null_title": 422
+            },
+            "cases_sha256": "a4094d9c4f58210d45c8c638cf429d01ff0f9e9b3088130a1ad81f33fb932afe",
+            "final_stored_rows": {
+              "title_only": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Updated B"
+              },
+              "description_only": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Original title"
+              },
+              "both": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Updated B"
+              },
+              "empty_patch": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Original title"
+              }
+            },
+            "sql_probe": {
+              "alternating_requests": 3,
+              "sql_updates": 3,
+              "empty_requests": 3,
+              "empty_sql_updates": 0
+            },
+            "orm_identity": {
+              "same_orm_identity": true,
+              "request_unchanged": true,
+              "rejection_before_orm_mutation": true
+            },
+            "upstream_commit": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+            "patch_sha256": "2716969e7648bb94bdfa5a4fc6b5d646e5c433872b01af289fd54d27b6c990e9",
+            "upstream_lock_sha256_lf": "d907e51372ce7294350fe92fca464ee70962035bbf9a2f6e1c67af5eea80ced2",
+            "packages": {
+              "fastapi": "0.141.1",
+              "sqlmodel": "0.0.47",
+              "pydantic": "2.13.5",
+              "starlette": "1.3.1",
+              "httpx": "0.28.1",
+              "sqlalchemy": "2.0.51",
+              "pyjwt": "2.15.0"
+            }
+          },
+          "requests": {
+            "title_only": 32,
+            "description_only": 32,
+            "both": 32,
+            "empty_patch": 32
+          },
+          "elapsed_ns": {
+            "title_only": 176823400,
+            "description_only": 172104500,
+            "both": 165226700,
+            "empty_patch": 156221400
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261212,
+      "order": [
+        "candidate",
+        "main"
+      ],
+      "arms": {
+        "candidate": {
+          "checks": {
+            "status_codes": {
+              "both": 200,
+              "title_only": 200,
+              "description_only": 200,
+              "description_null": 200,
+              "empty_patch": 200,
+              "extra_ignored": 200,
+              "missing_item": 404,
+              "wrong_owner": 403,
+              "invalid_token": 403,
+              "missing_token": 401,
+              "empty_title": 422,
+              "long_title": 422,
+              "wrong_title_type": 422,
+              "wrong_description_type": 422,
+              "missing_body": 422,
+              "null_title": 422
+            },
+            "cases_sha256": "a4094d9c4f58210d45c8c638cf429d01ff0f9e9b3088130a1ad81f33fb932afe",
+            "final_stored_rows": {
+              "title_only": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Updated B"
+              },
+              "description_only": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Original title"
+              },
+              "both": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Updated B"
+              },
+              "empty_patch": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Original title"
+              }
+            },
+            "sql_probe": {
+              "alternating_requests": 3,
+              "sql_updates": 3,
+              "empty_requests": 3,
+              "empty_sql_updates": 0
+            },
+            "orm_identity": {
+              "same_orm_identity": true,
+              "request_unchanged": true,
+              "rejection_before_orm_mutation": true
+            },
+            "upstream_commit": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+            "patch_sha256": "2716969e7648bb94bdfa5a4fc6b5d646e5c433872b01af289fd54d27b6c990e9",
+            "upstream_lock_sha256_lf": "d907e51372ce7294350fe92fca464ee70962035bbf9a2f6e1c67af5eea80ced2",
+            "packages": {
+              "fastapi": "0.141.1",
+              "sqlmodel": "0.0.47",
+              "pydantic": "2.13.5",
+              "starlette": "1.3.1",
+              "httpx": "0.28.1",
+              "sqlalchemy": "2.0.51",
+              "pyjwt": "2.15.0"
+            }
+          },
+          "requests": {
+            "title_only": 32,
+            "description_only": 32,
+            "both": 32,
+            "empty_patch": 32
+          },
+          "elapsed_ns": {
+            "title_only": 173913300,
+            "description_only": 166311500,
+            "both": 163338400,
+            "empty_patch": 148827300
+          }
+        },
+        "main": {
+          "checks": {
+            "status_codes": {
+              "both": 200,
+              "title_only": 200,
+              "description_only": 200,
+              "description_null": 200,
+              "empty_patch": 200,
+              "extra_ignored": 200,
+              "missing_item": 404,
+              "wrong_owner": 403,
+              "invalid_token": 403,
+              "missing_token": 401,
+              "empty_title": 422,
+              "long_title": 422,
+              "wrong_title_type": 422,
+              "wrong_description_type": 422,
+              "missing_body": 422,
+              "null_title": 422
+            },
+            "cases_sha256": "a4094d9c4f58210d45c8c638cf429d01ff0f9e9b3088130a1ad81f33fb932afe",
+            "final_stored_rows": {
+              "title_only": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Updated B"
+              },
+              "description_only": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Original title"
+              },
+              "both": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Updated B"
+              },
+              "empty_patch": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Original title"
+              }
+            },
+            "sql_probe": {
+              "alternating_requests": 3,
+              "sql_updates": 3,
+              "empty_requests": 3,
+              "empty_sql_updates": 0
+            },
+            "orm_identity": {
+              "same_orm_identity": true,
+              "request_unchanged": true,
+              "rejection_before_orm_mutation": true
+            },
+            "upstream_commit": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+            "patch_sha256": "2716969e7648bb94bdfa5a4fc6b5d646e5c433872b01af289fd54d27b6c990e9",
+            "upstream_lock_sha256_lf": "d907e51372ce7294350fe92fca464ee70962035bbf9a2f6e1c67af5eea80ced2",
+            "packages": {
+              "fastapi": "0.141.1",
+              "sqlmodel": "0.0.47",
+              "pydantic": "2.13.5",
+              "starlette": "1.3.1",
+              "httpx": "0.28.1",
+              "sqlalchemy": "2.0.51",
+              "pyjwt": "2.15.0"
+            }
+          },
+          "requests": {
+            "title_only": 32,
+            "description_only": 32,
+            "both": 32,
+            "empty_patch": 32
+          },
+          "elapsed_ns": {
+            "title_only": 171415800,
+            "description_only": 176058800,
+            "both": 169259900,
+            "empty_patch": 160539300
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261213,
+      "order": [
+        "main",
+        "candidate"
+      ],
+      "arms": {
+        "main": {
+          "checks": {
+            "status_codes": {
+              "both": 200,
+              "title_only": 200,
+              "description_only": 200,
+              "description_null": 200,
+              "empty_patch": 200,
+              "extra_ignored": 200,
+              "missing_item": 404,
+              "wrong_owner": 403,
+              "invalid_token": 403,
+              "missing_token": 401,
+              "empty_title": 422,
+              "long_title": 422,
+              "wrong_title_type": 422,
+              "wrong_description_type": 422,
+              "missing_body": 422,
+              "null_title": 422
+            },
+            "cases_sha256": "a4094d9c4f58210d45c8c638cf429d01ff0f9e9b3088130a1ad81f33fb932afe",
+            "final_stored_rows": {
+              "title_only": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Updated B"
+              },
+              "description_only": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Original title"
+              },
+              "both": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Updated B"
+              },
+              "empty_patch": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Original title"
+              }
+            },
+            "sql_probe": {
+              "alternating_requests": 3,
+              "sql_updates": 3,
+              "empty_requests": 3,
+              "empty_sql_updates": 0
+            },
+            "orm_identity": {
+              "same_orm_identity": true,
+              "request_unchanged": true,
+              "rejection_before_orm_mutation": true
+            },
+            "upstream_commit": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+            "patch_sha256": "2716969e7648bb94bdfa5a4fc6b5d646e5c433872b01af289fd54d27b6c990e9",
+            "upstream_lock_sha256_lf": "d907e51372ce7294350fe92fca464ee70962035bbf9a2f6e1c67af5eea80ced2",
+            "packages": {
+              "fastapi": "0.141.1",
+              "sqlmodel": "0.0.47",
+              "pydantic": "2.13.5",
+              "starlette": "1.3.1",
+              "httpx": "0.28.1",
+              "sqlalchemy": "2.0.51",
+              "pyjwt": "2.15.0"
+            }
+          },
+          "requests": {
+            "title_only": 32,
+            "description_only": 32,
+            "both": 32,
+            "empty_patch": 32
+          },
+          "elapsed_ns": {
+            "title_only": 174573100,
+            "description_only": 169927600,
+            "both": 176292000,
+            "empty_patch": 163352300
+          }
+        },
+        "candidate": {
+          "checks": {
+            "status_codes": {
+              "both": 200,
+              "title_only": 200,
+              "description_only": 200,
+              "description_null": 200,
+              "empty_patch": 200,
+              "extra_ignored": 200,
+              "missing_item": 404,
+              "wrong_owner": 403,
+              "invalid_token": 403,
+              "missing_token": 401,
+              "empty_title": 422,
+              "long_title": 422,
+              "wrong_title_type": 422,
+              "wrong_description_type": 422,
+              "missing_body": 422,
+              "null_title": 422
+            },
+            "cases_sha256": "a4094d9c4f58210d45c8c638cf429d01ff0f9e9b3088130a1ad81f33fb932afe",
+            "final_stored_rows": {
+              "title_only": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Updated B"
+              },
+              "description_only": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Original title"
+              },
+              "both": {
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Updated B"
+              },
+              "empty_patch": {
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001",
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Original title"
+              }
+            },
+            "sql_probe": {
+              "alternating_requests": 3,
+              "sql_updates": 3,
+              "empty_requests": 3,
+              "empty_sql_updates": 0
+            },
+            "orm_identity": {
+              "same_orm_identity": true,
+              "request_unchanged": true,
+              "rejection_before_orm_mutation": true
+            },
+            "upstream_commit": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+            "patch_sha256": "2716969e7648bb94bdfa5a4fc6b5d646e5c433872b01af289fd54d27b6c990e9",
+            "upstream_lock_sha256_lf": "d907e51372ce7294350fe92fca464ee70962035bbf9a2f6e1c67af5eea80ced2",
+            "packages": {
+              "fastapi": "0.141.1",
+              "sqlmodel": "0.0.47",
+              "pydantic": "2.13.5",
+              "starlette": "1.3.1",
+              "httpx": "0.28.1",
+              "sqlalchemy": "2.0.51",
+              "pyjwt": "2.15.0"
+            }
+          },
+          "requests": {
+            "title_only": 32,
+            "description_only": 32,
+            "both": 32,
+            "empty_patch": 32
+          },
+          "elapsed_ns": {
+            "title_only": 170515700,
+            "description_only": 174334400,
+            "both": 167102800,
+            "empty_patch": 149715500
+          }
+        }
+      }
+    }
+  ],
+  "profile_pairs": [
+    {
+      "seed": 20261214,
+      "order": [
+        "main",
+        "candidate"
+      ],
+      "arms": {
+        "main": {
+          "checks": {
+            "status_codes": {
+              "both": 200,
+              "title_only": 200,
+              "description_only": 200,
+              "description_null": 200,
+              "empty_patch": 200,
+              "extra_ignored": 200,
+              "missing_item": 404,
+              "wrong_owner": 403,
+              "invalid_token": 403,
+              "missing_token": 401,
+              "empty_title": 422,
+              "long_title": 422,
+              "wrong_title_type": 422,
+              "wrong_description_type": 422,
+              "missing_body": 422,
+              "null_title": 422
+            },
+            "cases_sha256": "a4094d9c4f58210d45c8c638cf429d01ff0f9e9b3088130a1ad81f33fb932afe",
+            "final_stored_rows": {
+              "title_only": {
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Updated B",
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001"
+              },
+              "description_only": {
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Original title",
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001"
+              },
+              "both": {
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Updated B",
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001"
+              },
+              "empty_patch": {
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Original title",
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001"
+              }
+            },
+            "sql_probe": {
+              "alternating_requests": 3,
+              "sql_updates": 3,
+              "empty_requests": 3,
+              "empty_sql_updates": 0
+            },
+            "orm_identity": {
+              "same_orm_identity": true,
+              "request_unchanged": true,
+              "rejection_before_orm_mutation": true
+            },
+            "upstream_commit": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+            "patch_sha256": "2716969e7648bb94bdfa5a4fc6b5d646e5c433872b01af289fd54d27b6c990e9",
+            "upstream_lock_sha256_lf": "d907e51372ce7294350fe92fca464ee70962035bbf9a2f6e1c67af5eea80ced2",
+            "packages": {
+              "fastapi": "0.141.1",
+              "sqlmodel": "0.0.47",
+              "pydantic": "2.13.5",
+              "starlette": "1.3.1",
+              "httpx": "0.28.1",
+              "sqlalchemy": "2.0.51",
+              "pyjwt": "2.15.0"
+            }
+          },
+          "requests": {
+            "title_only": 32,
+            "description_only": 32,
+            "both": 32,
+            "empty_patch": 32
+          },
+          "profile": {
+            "instances": [
+              {
+                "number": 1,
+                "kind": "PLens",
+                "born": "startup",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 0,
+                "repeat_binds": 0,
+                "binds_by_phase": {},
+                "direct_update_calls_by_phase": {},
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 2,
+                "kind": "PLens",
+                "born": "startup",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 0,
+                "repeat_binds": 0,
+                "binds_by_phase": {},
+                "direct_update_calls_by_phase": {},
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              }
+            ]
+          },
+          "snapshots": {
+            "startup": {
+              "direct_roots": {
+                "title": {
+                  "type": "PLens",
+                  "optic_number": 1
+                },
+                "description": {
+                  "type": "PLens",
+                  "optic_number": 2
+                }
+              },
+              "live_optics": [
+                {
+                  "number": 1,
+                  "optic_bytes": 64,
+                  "cached_text_bytes": 0
+                },
+                {
+                  "number": 2,
+                  "optic_bytes": 64,
+                  "cached_text_bytes": 0
+                }
+              ],
+              "live_optic_bytes": 128,
+              "distinct_cached_text_bytes": 0,
+              "live_directly_bound_updates_by_optic": {},
+              "live_directly_bound_update_bytes": 0,
+              "live_bytes_allocated_in_lenspy_since_start": 1794,
+              "allocation_sites_in_lenspy": {
+                "optics.py": {
+                  "bytes": 1794,
+                  "blocks": 20
+                }
+              }
+            },
+            "after_routes": {
+              "direct_roots": {
+                "title": {
+                  "type": "PLens",
+                  "optic_number": 1
+                },
+                "description": {
+                  "type": "PLens",
+                  "optic_number": 2
+                }
+              },
+              "live_optics": [
+                {
+                  "number": 1,
+                  "optic_bytes": 64,
+                  "cached_text_bytes": 0
+                },
+                {
+                  "number": 2,
+                  "optic_bytes": 64,
+                  "cached_text_bytes": 0
+                }
+              ],
+              "live_optic_bytes": 128,
+              "distinct_cached_text_bytes": 0,
+              "live_directly_bound_updates_by_optic": {},
+              "live_directly_bound_update_bytes": 0,
+              "live_bytes_allocated_in_lenspy_since_start": 2034,
+              "allocation_sites_in_lenspy": {
+                "optics.py": {
+                  "bytes": 1794,
+                  "blocks": 20
+                },
+                "_patches.py": {
+                  "bytes": 240,
+                  "blocks": 2
+                }
+              }
+            }
+          },
+          "edit_calls_by_phase_and_field": {
+            "validation_and_warmup": {
+              "title": 29,
+              "description": 24
+            },
+            "title_only": {
+              "title": 32
+            },
+            "description_only": {
+              "description": 32
+            },
+            "both": {
+              "title": 32,
+              "description": 32
+            },
+            "empty_patch": {}
+          }
+        },
+        "candidate": {
+          "checks": {
+            "status_codes": {
+              "both": 200,
+              "title_only": 200,
+              "description_only": 200,
+              "description_null": 200,
+              "empty_patch": 200,
+              "extra_ignored": 200,
+              "missing_item": 404,
+              "wrong_owner": 403,
+              "invalid_token": 403,
+              "missing_token": 401,
+              "empty_title": 422,
+              "long_title": 422,
+              "wrong_title_type": 422,
+              "wrong_description_type": 422,
+              "missing_body": 422,
+              "null_title": 422
+            },
+            "cases_sha256": "a4094d9c4f58210d45c8c638cf429d01ff0f9e9b3088130a1ad81f33fb932afe",
+            "final_stored_rows": {
+              "title_only": {
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Updated B",
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001"
+              },
+              "description_only": {
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Original title",
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001"
+              },
+              "both": {
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Updated B",
+                "description": "Updated B",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001"
+              },
+              "empty_patch": {
+                "created_at": "2026-01-01T00:00:00Z",
+                "title": "Original title",
+                "description": "Original description",
+                "id": "00000000-0000-4000-8000-000000000003",
+                "owner_id": "00000000-0000-4000-8000-000000000001"
+              }
+            },
+            "sql_probe": {
+              "alternating_requests": 3,
+              "sql_updates": 3,
+              "empty_requests": 3,
+              "empty_sql_updates": 0
+            },
+            "orm_identity": {
+              "same_orm_identity": true,
+              "request_unchanged": true,
+              "rejection_before_orm_mutation": true
+            },
+            "upstream_commit": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+            "patch_sha256": "2716969e7648bb94bdfa5a4fc6b5d646e5c433872b01af289fd54d27b6c990e9",
+            "upstream_lock_sha256_lf": "d907e51372ce7294350fe92fca464ee70962035bbf9a2f6e1c67af5eea80ced2",
+            "packages": {
+              "fastapi": "0.141.1",
+              "sqlmodel": "0.0.47",
+              "pydantic": "2.13.5",
+              "starlette": "1.3.1",
+              "httpx": "0.28.1",
+              "sqlalchemy": "2.0.51",
+              "pyjwt": "2.15.0"
+            }
+          },
+          "requests": {
+            "title_only": 32,
+            "description_only": 32,
+            "both": 32,
+            "empty_patch": 32
+          },
+          "profile": {
+            "instances": [
+              {
+                "number": 1,
+                "kind": "PLens",
+                "born": "startup",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 0,
+                "repeat_binds": 0,
+                "binds_by_phase": {},
+                "direct_update_calls_by_phase": {},
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              },
+              {
+                "number": 2,
+                "kind": "PLens",
+                "born": "startup",
+                "path_steps": 1,
+                "tree_height": 1,
+                "modify_binds": 0,
+                "repeat_binds": 0,
+                "binds_by_phase": {},
+                "direct_update_calls_by_phase": {},
+                "cache_fills": 0,
+                "binds_arriving_with_cached_display": 0
+              }
+            ]
+          },
+          "snapshots": {
+            "startup": {
+              "direct_roots": {
+                "title": {
+                  "type": "PLens",
+                  "optic_number": 1
+                },
+                "description": {
+                  "type": "PLens",
+                  "optic_number": 2
+                }
+              },
+              "live_optics": [
+                {
+                  "number": 1,
+                  "optic_bytes": 72,
+                  "cached_text_bytes": 0
+                },
+                {
+                  "number": 2,
+                  "optic_bytes": 72,
+                  "cached_text_bytes": 0
+                }
+              ],
+              "live_optic_bytes": 144,
+              "distinct_cached_text_bytes": 0,
+              "live_directly_bound_updates_by_optic": {},
+              "live_directly_bound_update_bytes": 0,
+              "live_bytes_allocated_in_lenspy_since_start": 1810,
+              "allocation_sites_in_lenspy": {
+                "optics.py": {
+                  "bytes": 1810,
+                  "blocks": 20
+                }
+              }
+            },
+            "after_routes": {
+              "direct_roots": {
+                "title": {
+                  "type": "PLens",
+                  "optic_number": 1
+                },
+                "description": {
+                  "type": "PLens",
+                  "optic_number": 2
+                }
+              },
+              "live_optics": [
+                {
+                  "number": 1,
+                  "optic_bytes": 72,
+                  "cached_text_bytes": 0
+                },
+                {
+                  "number": 2,
+                  "optic_bytes": 72,
+                  "cached_text_bytes": 0
+                }
+              ],
+              "live_optic_bytes": 144,
+              "distinct_cached_text_bytes": 0,
+              "live_directly_bound_updates_by_optic": {},
+              "live_directly_bound_update_bytes": 0,
+              "live_bytes_allocated_in_lenspy_since_start": 2050,
+              "allocation_sites_in_lenspy": {
+                "optics.py": {
+                  "bytes": 1810,
+                  "blocks": 20
+                },
+                "_patches.py": {
+                  "bytes": 240,
+                  "blocks": 2
+                }
+              }
+            }
+          },
+          "edit_calls_by_phase_and_field": {
+            "validation_and_warmup": {
+              "title": 29,
+              "description": 24
+            },
+            "title_only": {
+              "title": 32
+            },
+            "description_only": {
+              "description": 32
+            },
+            "both": {
+              "title": 32,
+              "description": 32
+            },
+            "empty_patch": {}
+          }
+        }
+      }
+    }
+  ]
+}

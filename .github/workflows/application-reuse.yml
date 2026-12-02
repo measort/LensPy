@@ -1,0 +1,68 @@
+name: Real application optic reuse
+
+on:
+  pull_request:
+    paths:
+      - experiments/application_reuse/**
+      - benchmarks/realworld/**
+      - .github/workflows/application-reuse.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fastapi:
+    name: Paired FastAPI item route
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Fetch the cache candidate and its original main baseline
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: b7b8fda494252505404149880d9c931b5695ff0a
+          fetch-depth: 3
+          path: lenspy-candidate
+          persist-credentials: false
+      - name: Fetch the application at the established route benchmark revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: fastapi/full-stack-fastapi-template
+          ref: f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd
+          path: realworld-upstream
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.14'
+      - name: Install the locked application environment
+        run: |
+          python -m pip install 'uv==0.13.9'
+          uv sync --project realworld-upstream --frozen --package app --no-dev --python "$(command -v python)"
+      - name: Validate the profiler on both source trees
+        run: |
+          mkdir "$RUNNER_TEMP/lenspy-main"
+          git -C lenspy-candidate archive becff4d7755fd21278a0d8d643e477cfae76e12c src/lenspy | tar -x -C "$RUNNER_TEMP/lenspy-main"
+          for source in "$RUNNER_TEMP/lenspy-main/src" "$GITHUB_WORKSPACE/lenspy-candidate/src"; do
+            PYTHONPATH="$source" realworld-upstream/.venv/bin/python -m unittest discover -s experiments/application_reuse -p test_optic_profile.py -v
+          done
+      - name: Compare uninstrumented requests and collect separate retention profiles
+        run: |
+          python experiments/application_reuse/paired.py \
+            --repo lenspy-candidate --worker experiments/application_reuse/fastapi_workload.py \
+            --python realworld-upstream/.venv/bin/python --upstream realworld-upstream \
+            --pairs 12 --requests 32 --warmup 8 --output "$RUNNER_TEMP/fastapi.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: fastapi-optic-reuse
+          path: ${{ runner.temp }}/fastapi.json
+          if-no-files-found: error
+      - name: Record raw samples and digest
+        working-directory: ${{ runner.temp }}
+        run: |
+          sha256sum fastapi.json
+          echo 'BEGIN FASTAPI'
+          cat fastapi.json
+          echo 'END FASTAPI'
