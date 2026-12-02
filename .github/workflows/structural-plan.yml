@@ -4,6 +4,7 @@ on:
     paths:
       - experiments/structural_plan/**
       - .github/workflows/structural-plan.yml
+      - uv.lock
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,4 +28,13 @@ jobs:
         with:
           name: structural-plan-st2
           path: ${{ runner.temp }}/st2.json
+          if-no-files-found: error
+      - name: Measure ST-3 binding, hot execution and complete workloads
+        run: |
+          python experiments/structural_plan/benchmark_st3.py --samples 8 --iterations 12 --prepare-iterations 30 --batch-iterations 3 --output "$RUNNER_TEMP/st3.json"
+          echo "ST3_RAW=$(jq -c . "$RUNNER_TEMP/st3.json")"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: structural-plan-st3
+          path: ${{ runner.temp }}/st3.json
           if-no-files-found: error
